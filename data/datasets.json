@@ -59,12 +59,12 @@
     ]
    },
    "availability": "gated",
-   "access": "Gated on Hugging Face with automatic approval (log in and agree to share username and email). 100 h are released as 430 WebDataset tar shards (1.06 TB), per-episode preview videos (26 GB) and 193 object meshes (2.3 GB); the full 500 h is planned before November 2026.",
+   "access": "Gated on Hugging Face with automatic approval (log in and agree to share username and email). 100 h are released as 430 WebDataset tar shards (1.06 TB), per-episode preview videos (26 GB) and 193 object meshes (2.3 GB). The card plans the full 500 h 'before November 2026'; on 2026-11-29 it still listed 100 h.",
    "gate": {
     "kind": "hf_gate",
     "approval": "automatic",
     "url": "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale",
-    "checked": "2026-11-02"
+    "checked": "2026-11-29"
    },
    "license": "CC BY-NC 4.0",
    "caveats": [
@@ -72,7 +72,8 @@
     "Each episode's 17 files sit inside a ~2.5 GB tar shard; fetching one episode needs range reads over the tar headers or the whole shard.",
     "Glove rate differs by session (30-100 Hz); the card says to use the per-sample timestamps. The glove's 8-bit frame counter skips values in most sessions, which the release does not explain.",
     "Tactile unit: the card calls the values the glove's calibrated output in newtons; episode.h5 marks them 'newton_assumed_from_vendor_calibrated_output'. Tangential components have no stated unit.",
-    "Participants are predominantly male (95 of 15,324 episodes by female participants, per the card)."
+    "Participants are predominantly male (95 of 15,324 episodes by female participants, per the card).",
+    "The full 500 h release has missed the card's date: on 2026-11-29 the card still said 'before November 2026' and listed 100 h, and the repository was last modified 2026-10-23."
    ],
    "links": {
     "project": "https://touch-scale.github.io/",
@@ -132,7 +133,9 @@
     "All 17 files of 9 episodes opened: shards data/train-00000, -00032, -00083, -00204, -00406, -00422 and -00429 of 430 (byte-range reads), plus previews/train/000/5a1ae97d-9456-479a-8a4e-4cd6c7f07773.mp4",
     "https://arxiv.org/html/2610.10288",
     "https://touch-scale.github.io/",
-    "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale-OXT (dataset page and HF API metadata, read without login, 2026-10-25)"
+    "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale-OXT (dataset page and HF API metadata, read without login, 2026-10-25)",
+    "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale (card and HF API metadata, read without login, 2026-11-29)",
+    "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale_OXT (card, dataset page and HF API metadata, read without login, 2026-11-29)"
    ],
    "unconfirmed": [
     "Maker: episode.h5 metadata attribute source_dataset reads 'Orbbec Gemini 345Lg; Intel RealSense D405; Tujian EI-G012'. Tujian is the pinyin of 途见 (Tachin Technology), whose EI-G series is the TachinGlove on tachin.com; the paper names only the 'Tachin Glove'. Paper: 'The data are purchased by Overfit Lab and captured by Noitom under our contracted data-collection process.'",
@@ -148,7 +151,7 @@
     "objects=905 is the card's '905+'; 193 of them have meshes.",
     "scene_types are the 7 environment words of the card; scenes=22 counts the scene field of episodes.parquet (the paper's 9 high-level settings refer to the full 500 h).",
     "imu.txt header says '#timestamp[ns]' but the first column holds Unix seconds (e.g. 1788249254.095250); measured rate 201.7-203.0 Hz in the 8 sampled episodes.",
-    "TouchScale-OXT: its public card (read 2026-11-02, repository last modified 2026-10-26) states 15,488 trajectories and 3,521,366 frames at 10 Hz (97.8 h) across 920 task zarrs, while 15,324 episodes minus the 236 it says were dropped is 15,088, the figure the derived-release note uses; the card's trajectory count is not reconciled. TouchScale itself (2077AIDataFoundation/TouchScale) was last modified 2026-10-23, so the 500 h release planned before November 2026 is not on Hugging Face as of 2026-11-02."
+    "TouchScale_OXT (formerly TouchScale-OXT): the card read 2026-11-29 accounts for its 15,488 trajectories: 236 of 15,324 episodes dropped (15,088), then 408 episodes with hand gaps became 808 (15,488). This replaces the 15,088 figure used earlier in the derived-release note."
    ],
    "rank": {
     "n": 4,
@@ -224,9 +227,9 @@
    ],
    "used_by_other": [
     {
-     "name": "2077AIDataFoundation/TouchScale-OXT (Hugging Face dataset)",
-     "url": "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale-OXT",
-     "note": "derived release by the same publisher: the 100 h converted to FTP-1 zarr for Open-X-Tactile, 15,088 trajectories (236 dropped for failed head-pose checks), 920 per-task zarr.zip files, 10 Hz, 224x224 RGB, 21 MANO joint angles per hand estimated from the head camera, ~1.01 TB; Hugging Face gate, manual approval per the HF API (2026-10-25); CC BY-NC 4.0; files not opened"
+     "name": "2077AIDataFoundation/TouchScale_OXT (Hugging Face dataset)",
+     "url": "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale_OXT",
+     "note": "derived release by the same publisher: the 100 h converted to FTP-1 zarr for Open-X-Tactile, 15,488 trajectories and 3,521,366 frames at 10 Hz (97.8 h; 236 episodes dropped for failed head-pose checks, 408 split at hand-tracking gaps), 920 per-task zarr.zip files, 224x224 RGB, 21 MANO joint angles per hand estimated from the head camera, ~1 TB; Hugging Face gate, manual approval per the HF API (2026-11-29); CC BY-NC 4.0; files not opened"
     }
    ]
   },
@@ -3693,8 +3696,8 @@
     "kind": "form",
     "approval": "not stated",
     "url": "https://huggingface.co/datasets/ACERobotics/ACE-Data-0",
-    "checked": "2026-11-26",
-    "note": "The dataset card asks for a personal access form for non-commercial academic research; the Hugging Face gate itself was off on 2026-10-16, 2026-10-18, 2026-11-02 and 2026-11-26 (API gated: false; repository last modified 2026-10-14)."
+    "checked": "2026-11-29",
+    "note": "The dataset card asks for a personal access form for non-commercial academic research; the Hugging Face gate itself was off on 2026-10-16, 2026-10-18, 2026-11-02, 2026-11-26 and 2026-11-29 (API gated: false; repository last modified 2026-10-14)."
    },
    "license": "ACE-Data-0 Research License Agreement v1.0 (non-commercial academic research only, no redistribution)",
    "caveats": [
@@ -4821,7 +4824,7 @@
     "kind": "hf_gate",
     "approval": "manual",
     "url": "https://huggingface.co/datasets/InternRobotics/EgoExplorer-100",
-    "checked": "2026-11-26",
+    "checked": "2026-11-29",
     "note": "Hugging Face lists the EgoExplorer-100 gate as manual approval; the page asks for a log-in and agreement to share account information and names no form (read 2026-11-26; access not requested). The mini and OXT repositories, also listed as manual approval on 2026-11-26, each ask for their own Google form."
    },
    "license": "Apache-2.0 (EgoExplorer-100 card); CC BY-NC 4.0 (mini release and OXT cards)",
@@ -8514,7 +8517,7 @@
     "kind": "hf_gate",
     "approval": "automatic",
     "url": "https://huggingface.co/datasets/SharpaIT/Robotic_Origami_Challenge",
-    "checked": "2026-11-25",
+    "checked": "2026-11-29",
     "note": "No extra terms: the card sets no gate prompt or form fields; the Hugging Face gate shares the username and email with the authors. The ungated third-party mirror iris-kaist/origami-v3-merged holds the first 46 seasons."
    },
    "license": "CC BY 4.0",
