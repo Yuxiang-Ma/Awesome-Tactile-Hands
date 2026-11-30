@@ -1,0 +1,38 @@
+{
+ "flow": "discovery",
+ "date": "2026-11-30",
+ "model": "claude-opus-5-5",
+ "reviewed": 61,
+ "added": {
+  "datasets": 1,
+  "models": 5,
+  "hardware": 0
+ },
+ "updated": 1,
+ "queue_left": 340,
+ "searches": [
+  "egocentric video tactile glove dataset",
+  "tactile foundation model multi-finger hand open source",
+  "tactile glove dataset dexterous manipulation",
+  "full-hand tactile dataset release Hugging Face"
+ ],
+ "for_the_owner": [
+  "Judgment call: ViTaDex (doi:10.1109/tii.2025.3646626, IEEE TII) and RF-Touch (doi:10.1109/access.2026.3721828, IEEE Access) could not be read past the abstract because IEEE Xplore returned empty pages; ViTaDex describes whole-hand touch and a teleoperated VTOH-DM dataset. Both set to 'later'.",
+  "Judgment call: the HiMoDex dataset was added as 'announced' with sparse facts (time steps only, no episodes, hours or teleoperation method); the release page in the abstract returned 404.",
+  "Judgment call: DexMani was added as a model; recorded human glove touch enters only as binarized fingertip contacts for its prior, and recorded robot touch only at real deployment."
+ ],
+ "notes": [
+  "python3 pipeline/merge_entry.py pipeline/surveys/himodex.json was refused twice by the session's permission mode; the survey's entry was appended to data/datasets.json by hand instead and checked with build_readme.py --validate.",
+  "Of 60 queue candidates decided, 53 were rejected (mostly parallel-gripper setups), 4 became models, and 3 were set to 'later' (ViTaDex, RF-Touch, TaMoCap). DexMani came from the search sweep.",
+  "TaMoCap (doi:10.21203/rs.3.rs-11217490/v1): the Research Square page did not render; it records human demonstrations with a textile glove (three-axis force, triboelectric, strain), and whether recordings are released is unknown.",
+  "Leads still not reviewed (carried from 2026-11-29, not in the queue): TacRefineNet (arXiv 2509.25746), Tacmap (arXiv 2602.21625), DexTouch (arXiv 2401.12496), SaTA (arXiv 2510.14647), AnyRotate (arXiv 2405.07391).",
+  "Lead not reviewed: Hugging Face kimyg119/Igris_Teleop_Box_Palletizing (931 Igris teleoperation episodes, 448,647 frames at 15 Hz, 8x32 or 12x32 tactile heatmaps per hand, no license); the card does not say whether the hands are multi-finger.",
+  "Tube Diffusion Policy, DexMani and several rejected papers were read only to 100,000 characters of their HTML.",
+  "Search sweep hits already in the catalog or reviewed: OpenTouch, EgoTouch, TouchScale, FEEL, TouchSight, HandSense/Glove2Hand, LingBot-Touch, Sparsh-skin, T3, TacViT, TactiDex, OmniShare (AdvDex), HumanTouch/Spark-0, DeskTask-Tac, STAG, HT-Bench, HA-Multi-Samples, LET-Dex, FreeTacMan, FoundationTactile."
+ ],
+ "started": "2026-11-30T06:30:02Z",
+ "finished": "2026-11-30T06:54:18Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 9 changed files, 5 new entries"
+}

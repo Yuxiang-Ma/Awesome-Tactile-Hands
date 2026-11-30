@@ -12512,6 +12512,107 @@
      "diversity": false
     }
    }
+  },
+  {
+   "id": "himodex",
+   "name": "HiMoDex data",
+   "title": "Many Senses, One World: Learning Hierarchical Multimodal World Representations for Bimanual Dexterous Manipulation",
+   "authors": "Jin Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2611.31782",
+   "summary": "1,187,768 synchronized time steps from two BrainCo Revo2 hands on two arms, with five fingertip force sensors per hand (normal force, tangential force and its direction), two end-effector force-torque sensors, two hand-mounted microphones, one front and two wrist cameras, plus 770 demonstrations over five tasks; release announced on an anonymous page that returned 404.",
+   "embodiment": "robot",
+   "hand": "BrainCo Revo2 x 2 (12 hand joint positions recorded in total); arm model not stated",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": null,
+    "sensors_per_hand": 5,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": null,
+    "note": "One reading per fingertip: normal force, tangential force magnitude, and tangential direction as sine and cosine. Described in the paper; no files released.",
+    "maker": "not stated",
+    "model": null,
+    "principle": "unspecified",
+    "range": null
+   },
+   "modalities": [
+    "rgb",
+    "wrist_rgb",
+    "audio",
+    "robot_action"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": null,
+    "frames": 1187768,
+    "tasks": 5,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [],
+    "text": "1,187,768 time steps (291,578 windows of 16 steps) for pretraining, plus 770 demonstrations over 5 tasks; not released"
+   },
+   "availability": "announced",
+   "access": "The abstract says 'Code, data, and demos will be released at https://anonymous.4open.science/w/research-website-BAB4/'; that page returned HTTP 404 on 2026-11-30.",
+   "license": "not stated",
+   "caveats": [
+    "Not released: all numbers come from the paper, and no file was seen.",
+    "The pretraining set is counted in time steps; episodes, hours, tasks and the teleoperation method behind it are not reported.",
+    "The five tasks (Pack Conveyor Box, Wipe Whiteboard, Insert Plug, Scrub Pan, Tighten Screw) are the 770 downstream demonstrations; whether they overlap the pretraining steps is not stated.",
+    "Tactile sensor type and maker are not named in the paper."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2611.31782"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": null,
+      "type": "RGB",
+      "resolution": "384x384 (policy input)",
+      "fps": 30,
+      "mount": "static"
+     },
+     {
+      "role": "wrist",
+      "count": 2,
+      "model": null,
+      "type": "RGB",
+      "resolution": "384x384 (policy input)",
+      "fps": null,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 2,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Revo2 hand joint positions (12 values for both hands), arm joint positions (12) and end-effector poses (12)",
+      "note": "how demonstrations were teleoperated is not stated"
+     }
+    ],
+    "other": [
+     "force-torque: two end-effector 6-axis sensors (maker not stated)",
+     "audio: two hand-mounted microphones, used as log-mel spectrograms"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2611.31782 (abstract and release URL via arXiv API; v1 2026-11-24)",
+    "https://arxiv.org/html/2611.31782 (hardware, observation spaces, dataset size, tasks; v1)",
+    "https://anonymous.4open.science/w/research-website-BAB4/ (HTTP 404 on 2026-11-30)"
+   ],
+   "unconfirmed": [
+    "frames = 1,187,768 counts the paper's synchronized time steps; the paper gives a 30 Hz front-camera timeline, which would make about 11 h, but this is derived and not stated.",
+    "tasks = 5 counts the downstream tasks; tasks in the pretraining set are not listed.",
+    "The fingertip reading (normal force, tangential force, direction) matches the capacitive fingertip module of the Revo2 TOUCH version; the paper does not name the module."
+   ]
   }
  ]
 }

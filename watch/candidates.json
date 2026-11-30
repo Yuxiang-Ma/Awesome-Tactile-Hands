@@ -1,97 +1,36 @@
 {
- "generated": "2026-11-29T06:36:09Z",
+ "generated": "2026-11-30T06:43:15Z",
  "log": [
-  "arXiv recent (2026-11-08 to 2026-11-29): 9 new",
-  "arXiv backfill 2019-07 (2019-07-01 to 2019-10-01): 4 new",
-  "OpenAlex search recent (2026-10-30 to 2026-11-29): 28 new",
-  "OpenAlex search backfill 2018-10 (2018-10-01 to 2019-01-01): 41 new",
-  "OpenAlex citations of 127 catalog papers: 399 new",
-  "Hugging Face: 234 new from name searches, 233 new from publishers of catalog entries",
-  "GitHub: 11 new"
+  "arXiv recent (2026-11-09 to 2026-11-30): 7 new",
+  "arXiv backfill 2019-10 (2019-10-01 to 2020-01-01): 1 new",
+  "OpenAlex search recent (2026-10-31 to 2026-11-30): 27 new",
+  "OpenAlex search backfill 2019-01 (2019-01-01 to 2019-04-01): 30 new",
+  "OpenAlex citations of 135 catalog papers: 378 new",
+  "Hugging Face: 234 new from name searches, 238 new from publishers of catalog entries",
+  "GitHub: 10 new"
  ],
  "problems": [],
  "sources_failed": [],
- "new_tonight": 13,
+ "new_tonight": 35,
  "queued": 400,
- "dropped_low_score": 583,
+ "dropped_low_score": 551,
  "candidates": [
   {
-   "key": "arxiv:2611.29240",
-   "title": "Tacinf: A Unified Tactile Infrastructure for Robot Manipulation",
-   "url": "https://arxiv.org/abs/2611.29240",
-   "date": "2026-11-22",
-   "authors": "Qiwei Wu et al.",
-   "abstract": "Force-aware manipulation requires robots to infer appropriate interaction forces from task context and tactile feedback. We present Tacinf, a low-cost, modular infrastructure that enables policies to predict robot actions and fingertip forces from task language, vision, and touch. Task instructions can optionally specify the desired force level. Tacinf integrates simulation data synthesis and tactile benchmarking (Tabero), vision-tactile-language-action (VTLA) policy learning, handheld data collection using the same gripper as robot deployment (Tacumi), and task-aligned sim-to-real evaluation (Taco). Together, these components form an integrated workflow connecting data collection from multiple sources, foundation-model training, and hardware deployment. We validate each component, including the simulation data, benchmark, controller, and Tacumi, and are releasing the full stack as open source. A foundation model fine-tuned solely on tactile simulation data transfers zero-shot to different real-robot tasks. Across eight policy variants, mean task success rates are strongly correlated between simulation and the real robot (Pearson r=0.998, mean maximum rank violation MMRV=0.010). For the four policies with reported force measurements, mean grip force is higher under firm instructions than under gentle instructions on all three tasks in both domains. When both object positions and instances are randomized, a mixture of teleoperation, simulation, and Tacumi data raises mean real",
-   "score": 14.5,
+   "key": "arxiv:2610.03538",
+   "title": "RATE: Risk-Aware Tactile Encoding for Contact-rich Robotic Manipulation",
+   "date": "2026-10-02",
+   "url": "https://arxiv.org/abs/2610.03538",
+   "authors": "Yuyao Jiang et al.",
+   "abstract": "Tactile sensing is particularly valuable for contact-rich robotic manipulation. Recent work has made substantial progress in tactile representation learning for robotic manipulation. However, similar tactile observations can arise from interaction conditions with very different task-risk implications, such as sensor noise, task-necessary variations, and emerging undesirable contact. Without context-grounded risk information, these cases can be ambiguous to downstream policies, leading to unnecessary corrections to benign variations or delayed responses to genuinely risky contact. To address this limitation, we propose Risk-Aware Tactile Encoding (RATE), which learns tactile representations that encode task-conditioned interaction risk. Specifically, history-conditioned prediction captures interaction context, while alert supervision associates this context with task-conditioned risk. The learned risk-aware representation complements conventional tactile features through a lightweight residual adapter. Experiments in both simulation and the real world demonstrate substantial improvements in task success, with controlled ablations confirming the complementary benefits of alert-guided learning and predictive temporal modeling.",
+   "score": 10.0,
    "hints": [
-    "dataset",
     "model"
    ],
    "found_by": [
-    "arxiv recent",
-    "openalex cites dataset:dexumi",
-    "openalex cites dataset:sparsh_x",
-    "openalex cites dataset:tactalign",
-    "openalex cites model:omnivtla"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2611.20718",
-   "title": "TaF-Foundation: Wrench-Grounded Cross-Sensor Tactile Representations",
-   "url": "https://arxiv.org/abs/2611.20718",
-   "date": "2026-11-16",
-   "authors": "Jiaming Jiang et al.",
-   "abstract": "Tactile sensing is essential for contact-rich manipulation, yet heterogeneous sensing mechanisms and observation formats hinder cross-hardware transfer. Since physical contact is governed by Newtonian mechanics, we ground tactile representations in six-dimensional wrenches, establishing a common physical reference across sensing mechanisms. Specifically, we pair tactile observations from all sensors with wrench measurements, enabling shared physical supervision without requiring direct tactile-to-tactile pairing between sensors. To support learning at scale, we develop a dedicated acquisition platform and collect over 100 million paired tactile observations and wrench measurements from 24 sensors spanning four families of sensing principles. Building on this dataset, our framework combines sensor-specific input adaptation with a shared tactile encoder. By learning to reconstruct wrenches, the encoder maps observations from different sensors into a shared, continuous feature space grounded in contact physics. To leverage these representations for manipulation, we introduce TaF-Policy, which integrates tactile features with visual observations and robot states to generate action chunks. We evaluate the learned representations through wrench estimation, cross-sensor retrieval, few-shot adaptation to unseen sensors, and robotic manipulation. On the core benchmark, our method reduces single-frame force RMSE by 17.1% and improves cross-sensor retrieval R@1 by 13.11 percentage point",
-   "score": 11.5,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "arxiv recent",
-    "openalex cites dataset:ht_bench",
     "openalex cites dataset:trex",
-    "openalex cites model:pp_tac"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2609.33882",
-   "title": "DexTaG: Tactile-as-Guidance in Reinforcement Learning for Dexterous Manipulation",
-   "date": "2026-09-27",
-   "url": "https://arxiv.org/abs/2609.33882",
-   "authors": "Han Yang et al.",
-   "abstract": "Glove-based motion capture is emerging as a scalable approach to collecting dexterous-hand demonstration data. However, due to the kinematic gap between the human and robot hand, the recorded human motions cannot be executed directly on the robot, especially for contact-rich tool-use tasks involving in-hand reorientation. Prior work bridges this gap in simulation through reinforcement learning (RL) or trajectory optimization, but the human contact pattern is hard to preserve under such formulations, often producing unnatural manipulation and unstable functional grasps. These methods also train a separate policy or solve a separate optimization for each reference trajectory, which is inefficient. To solve these problems, we propose DexTaG, a tactile-guided RL framework for dexterous manipulation. During training, tactile signals captured by the glove guide policy search toward the measured human contact pattern, reducing reliance on precise reference geometry for contact supervision. To improve efficiency, we train a single generalizable retargeter jointly on all training trajectories of the same object. The retargeter is further distilled into a tactile-free student controller conditioned on the target object trajectory for real-world deployment. On marker-pen and hammer manipulation tasks, DexTaG learns natural, contact-rich behaviors that baselines with distance-based contact heuristics fail to learn, generalizes to held-out trajectories of the same object and task, and out",
-   "score": 11.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:dexumi",
-    "openalex cites dataset:hato",
-    "openalex cites model:dexgrasp_vla",
-    "openalex cites model:ptld",
-    "openalex cites model:vtao_bimanip"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2611.28752",
-   "title": "VTLA-RL: Learning Visuotactile Policies for Load-Adaptive Grasping",
-   "url": "https://arxiv.org/abs/2611.28752",
-   "date": "2026-11-21",
-   "authors": "Qiwei Wu et al.",
-   "abstract": "Vision-language-action foundation models learn general manipulation priors, but object mass and local slip are difficult to infer from vision alone. Changing loads require contact-driven grasp adjustments that demonstrations collected under fixed conditions may not adequately cover. We present VTLA-RL to study visuotactile grasping policies and their reinforcement learning (RL) post-training under varying loads. Our main approach shares a visual encoder between tactile-image histories and RGB inputs to jointly generate and execute motion and bilateral force targets in a unified action space. Mixed real and simulated demonstrations first establish motion and contact priors. Two-stage multi-task RL then uses only simulated interaction to optimize the policy through task-success returns without continued real-demonstration supervision, and the trained policy deploys directly to real robots. We compare tactile representations and RL post-training routes in simulation and separately evaluate load variation and placement perturbations on hardware. The full method achieves higher grasping success than the supervised initialization, while RL post-training gains differ across approaches, providing empirical evidence for choosing representations and training approaches for this task.",
-   "score": 10.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "arxiv recent",
-    "openalex cites dataset:ftp1_sharpa",
-    "openalex cites model:omnivtla",
-    "openalex cites model:touchworld"
+    "openalex cites model:cgp",
+    "openalex cites model:kinedex",
+    "openalex cites model:vitacformer"
    ],
    "first_seen": "2026-11-24"
   },
@@ -151,43 +90,6 @@
    "first_seen": "2026-11-24"
   },
   {
-   "key": "arxiv:2608.15897",
-   "title": "Tactile Sim2Real without Tactile Simulation via Bottlenecked Latent Reconstruction",
-   "date": "2026-08-16",
-   "url": "https://arxiv.org/abs/2608.15897",
-   "authors": "Fan Yang et al.",
-   "abstract": "Robot sensor designs, particularly tactile sensors, are highly diverse and evolve rapidly. Modeling each sensor in simulation demands substantial domain expertise and computational approximations can degrade the fidelity of the simulated signals. We propose Sim2Real via Bottlenecked Latent Reconstruction (SBLR), a framework that avoids sensor-specific simulation entirely by (1) training policies on a simulator-native oracle sensor that is easy to construct without modeling any particular sensor (e.g. we use a point-cloud and finger-tip forces as a tactile oracle), and (2) aligning real sensor latent embeddings to those of the oracle sensor at inference time. Policy training proceeds in two-stage: the policy first learns from the oracle sensor latents, then a bottlenecked latent reconstruction adapts it to the information loss expected when using the real sensor instead of the oracle. The alignment between oracle and real sensor is learned from unpaired random-play data collected in both simulation and the real world, using rectified-flow-based transformation networks trained on nearest-neighbor pseudo-pairs. Simulation experiments on three contact-rich tasks show that SBLR matches or approaches the performance of an oracle with direct access to tactile simulation. Hardware experiments on Peg Insertion and Gear Meshing with GelSight Mini and DIGIT sensors demonstrate 85-97.5% zero-shot success without requiring any sensor-specific modeling or calibration, outperforming a physi",
-   "score": 9.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:ftp1_sharpa",
-    "openalex cites dataset:tactalign",
-    "openalex cites model:cop_sim2real",
-    "openalex cites model:omnivtla"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2606.11767",
-   "title": "Blind Dexterous Grasping via Real2Sim2Real Tactile Policy Learning",
-   "date": "2026-06-10",
-   "url": "https://arxiv.org/abs/2606.11767",
-   "authors": "Shengcheng Luo et al.",
-   "abstract": "Blind grasping with a dexterous hand is a crucial manipulation capability. Nevertheless, learning such tactile-only policies for real robots remains challenging due to the tactile sim-to-real gap and the limited expressiveness of sparse tactile signals. To bridge this gap, we propose a framework for tactile-only blind grasping that is deployable on a physical multi-fingered robotic hand. Our approach combines three key components. First, we introduce a Real2Sim tactile calibration pipeline that constructs a contact-calibrated digital-twin simulator capable of reproducing real tactile signals. Second, we improve the expressiveness of sparse tactile observations using a layout-aware tactile encoder, which incorporates sensor-geometry priors through self-supervised pretraining. Third, to improve generalization to unseen objects, we train object-specific reinforcement-learning experts in the calibrated simulator and aggregate their successful grasp trajectories into a tactile-conditioned Diffusion Policy. We evaluate our method on a physical LEAP Hand equipped with distributed tactile sensing across 10 seen and 10 unseen objects. The deployed policy achieves a 27\\% real-world grasp success rate across all 20 objects, without real-world grasping demonstrations or visual input. Simulation ablations show that layout-aware tactile pretraining improves grasping performance, while sensing-level evaluations confirm that Real2Sim calibration increases the consistency of tactile contact e",
-   "score": 9.0,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:pp_tac",
-    "openalex cites model:robot_synesthesia"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
    "key": "doi:10.1109/wrcsara71458.2026.11732568",
    "title": "High-Rate Full-Hand Tactile Sensing for Sim-to-Real Recognition and Grasping",
    "date": "2026-08-01",
@@ -222,60 +124,6 @@
    "first_seen": "2026-11-24"
   },
   {
-   "key": "arxiv:2509.23075",
-   "title": "In-Hand Manipulation of Articulated Tools with Dexterous Robot Hands with Sim-to-Real Transfer",
-   "date": "2025-09-27",
-   "url": "https://arxiv.org/abs/2509.23075",
-   "authors": "Soofiyan Atar et al.",
-   "abstract": "Reinforcement learning (RL) and sim-to-real transfer have advanced rigid-object manipulation. However, policies remain brittle for articulated mechanisms due to contact-rich dynamics that require both stable grasping and simultaneous free in-hand articulation. Furthermore, articulated objects and robot hands exhibit under-modeled joint phenomena such as friction, stiction, and backlash in real life that can increase the sim-to-real gap, and robot hands still fall short of idealized tactile sensing, both in terms of coverage, sensitivity, and specificity. In this paper, we present an original approach to learning dexterous in-hand manipulation of articulated tools that has reduced articulation and kinematic redundancy relative to the human hand. Our approach augments a simulation-trained base policy with a sensor-driven refinement learned from hardware demonstrations. This refinement conditions on proprioception and target articulation states while fusing whole-hand tactile and force-torque feedback with the policy's action intent through cross-attention. The resulting controller adapts online to instance-specific articulation properties, stabilizes contact interactions, and regulates internal forces under perturbations. We validate our method across diverse real-world tools, including scissors, pliers, minimally invasive surgical instruments, and staplers, demonstrating robust sim-to-real transfer, improved disturbance resilience, and generalization across structurally relate",
-   "score": 8.5,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:hato",
-    "openalex cites model:robot_synesthesia"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2509.13591",
-   "title": "Object Pose Estimation through Dexterous Touch",
-   "date": "2025-09-16",
-   "url": "https://arxiv.org/abs/2509.13591",
-   "authors": "Amir-Hossein Shahidzadeh et al.",
-   "abstract": "Robust object pose estimation is essential for manipulation and interaction tasks in robotics, particularly in scenarios where visual data is limited or sensitive to lighting, occlusions, and appearances. Tactile sensors often offer limited and local contact information, making it challenging to reconstruct the pose from partial data. Our approach uses sensorimotor exploration to actively control a robot hand to interact with the object. We train with Reinforcement Learning (RL) to explore and collect tactile data. The collected 3D point clouds are used to iteratively refine the object's shape and pose. In our setup, one hand holds the object steady while the other performs active exploration. We show that our method can actively explore an object's surface to identify critical pose features without prior knowledge of the object's geometry. Supplementary material and more demonstrations will be provided at https://amirshahid.github.io/BimanualTactilePose .",
-   "score": 8.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites dataset:hato",
-    "openalex cites model:tactofind"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2610.03538",
-   "title": "RATE: Risk-Aware Tactile Encoding for Contact-rich Robotic Manipulation",
-   "date": "2026-10-02",
-   "url": "https://arxiv.org/abs/2610.03538",
-   "authors": "Yuyao Jiang et al.",
-   "abstract": "Tactile sensing is particularly valuable for contact-rich robotic manipulation. Recent work has made substantial progress in tactile representation learning for robotic manipulation. However, similar tactile observations can arise from interaction conditions with very different task-risk implications, such as sensor noise, task-necessary variations, and emerging undesirable contact. Without context-grounded risk information, these cases can be ambiguous to downstream policies, leading to unnecessary corrections to benign variations or delayed responses to genuinely risky contact. To address this limitation, we propose Risk-Aware Tactile Encoding (RATE), which learns tactile representations that encode task-conditioned interaction risk. Specifically, history-conditioned prediction captures interaction context, while alert supervision associates this context with task-conditioned risk. The learned risk-aware representation complements conventional tactile features through a lightweight residual adapter. Experiments in both simulation and the real world demonstrate substantial improvements in task success, with controlled ablations confirming the complementary benefits of alert-guided learning and predictive temporal modeling.",
-   "score": 8.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:trex",
-    "openalex cites model:cgp",
-    "openalex cites model:vitacformer"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
    "key": "arxiv:2609.33235",
    "title": "Learning with Object-centric Representations of Tactile Interactive Perception for Robot Manipulation",
    "date": "2026-09-27",
@@ -294,23 +142,6 @@
    "first_seen": "2026-11-24"
   },
   {
-   "key": "arxiv:2608.30237",
-   "title": "Motus2: A Self-Evolving General World Model for Dexterous Manipulation",
-   "date": "2026-08-31",
-   "url": "https://arxiv.org/abs/2608.30237",
-   "authors": "Hongzhe Bi et al.",
-   "abstract": "General embodied agents should perceive, predict, act, evaluate, and improve within a unified system. World models have shown great promise in building such agents, yet existing models typically append an action output head to a world simulator, without coupling them into a closed decision-and-learning loop for policy improvement. We present Motus2, a self-evolving general world model for dexterous manipulation. Motus2 advances world modeling through model scaling and data scaling. For model scaling, a single model with shared weights exposes three control interfaces: a policy (world-action model), a simulator (action-conditioned world model), and an evaluator (value model). The policy proposes candidate action chunks, the simulator predicts their visual consequences, and the evaluator assesses the predicted outcomes. Their coupling forms a closed decision-and-learning loop for policy improvement. This formulation uses curated expert demonstrations for action learning, while failed and suboptimal interactions provide valuable evidence for dynamics modeling and value learning. For data scaling, Motus2 progresses from large-scale monocular egocentric data to synchronized stereo egocentric data, followed by robot-domain adaptation with robot trajectories and supplementary human-robot alignment data. Motus2 further studies global-autoregressive and hybrid-memory extensions of its sliding-window context, adds tactile feedback for contact-aware control, and is instantiated on a ful",
-   "score": 8.0,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:trex"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
    "key": "arxiv:2607.29231",
    "title": "TacPrint: A Wearable Fingertip Tactile Sensor for Human-to-Robot Contact Reproduction",
    "date": "2026-07-31",
@@ -323,60 +154,6 @@
     "openalex cites dataset:dexumi",
     "openalex cites dataset:dexvitac",
     "openalex cites model:pp_tac"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2606.31236",
-   "title": "TactX: Learning Shared Tactile Representations Across Diverse Sensors",
-   "date": "2026-06-30",
-   "url": "https://arxiv.org/abs/2606.31236",
-   "authors": "Junsung Park et al.",
-   "abstract": "Tactile sensors provide critical information for contact-rich manipulation, yet tactile representations and policies remain tightly coupled to each specific sensor, limiting transferability across robots and hardware platforms. We propose TactX, a framework for learning a transferable tactile representation across sensors spanning three fundamentally different transduction modalities: resistive, magnetic, and vision-based. TactX maps heterogeneous tactile observations into a shared latent space through modality-specific encoders trained on paired contact data. Such paired interactions provide a natural alignment signal across modalities, and the encoders are jointly trained across all sensor pairs, inducing a consistent latent space for all sensor types. Our experiments show that TactX aligns tactile representations across sensors while preserving object-level contact information, as evidenced by sensor-identity prediction and object classification in the learned latent space. We evaluate TactX on four contact-rich manipulation tasks: pick-and-place, plug insertion, board wiping, and object reorientation, and show that policies trained with one sensor transfer zero-shot to physically distinct sensors through the shared latent. This improves the average success rate from 27.5% for vision-only policy to 45.9%, providing a step toward sensor-agnostic tactile manipulation.",
-   "score": 8.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:hato",
-    "openalex cites dataset:sparsh_skin",
-    "openalex cites dataset:sparsh_x"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2606.24450",
-   "title": "NoContactNoWorries: Estimating Contact through Vision and Proprioception for In-Hand Dexterous Manipulation",
-   "date": "2026-06-23",
-   "url": "https://arxiv.org/abs/2606.24450",
-   "authors": "Soham Patil et al.",
-   "abstract": "Perceiving physical contact is fundamental to dexterous manipulation. While robots often rely on dedicated hardware tactile sensors, humans exhibit a remarkable ability to infer contact by integrating visual information with an innate sense of their body's pose and movement. Inspired by this embodied perceptual skill, we investigate whether a robot can learn to infer contact from vision, an approach that also offers a scalable alternative to tactile hardware specifically for binary contact estimation, which faces practical challenges in cost, fragility, and integration. We present NoContactNoWorries, a transformer-based multimodal framework that fuses RGB-D vision with the robot's proprioception to infer binary contact states as a pseudo-tactile signal for hand-object interactions. We validate by training a single contact prediction model on multiple objects and show that the inferred contact signal supports downstream reinforcement learning agents for in-hand object reorientation, generalizing to novel objects. Experiments in both simulation and on a real-world robot validate our approach, highlighting the feasibility of inferring contact from vision and proprioception. Project Page: https://soham2560.github.io/no-contact-no-worries/",
-   "score": 8.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:robot_synesthesia",
-    "openalex cites model:upvital",
-    "openalex cites model:vitacformer"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2605.21429",
-   "title": "roto 2.0: The Robot Tactile Olympiad",
-   "date": "2026-05-20",
-   "url": "https://arxiv.org/abs/2605.21429",
-   "authors": "Elle Miller et al.",
-   "abstract": "Tactile-based reinforcement learning (RL) is currently hindered by fragmented research and a focus on over-saturated orientation tasks. We introduce v2 of the Robot Tactile Olympiad (\\texttt{roto 2.0}), a GPU-parallelised benchmark designed to standardise tactile-based RL across four distinct robotic morphologies (16-DOF to 24-DOF). Unlike prior benchmarks, roto focuses on end-to-end \"blind\" manipulation, utilising only proprioception and tactile sensing without state information or distillation. We demonstrate a significant performance leap, with our blind agents achieving 13 Baoding ball rotations in 10 seconds, an order of magnitude faster than current state-of-the-art speeds. By open-sourcing our environments and robustly tuned baselines, we reduce the barrier to entry and enable researchers to prioritise fundamental algorithmic challenges over tedious RL tuning. Website: https://elle-miller.github.io/roto/",
-   "score": 8.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites model:robot_synesthesia"
    ],
    "first_seen": "2026-11-24"
   },
@@ -399,73 +176,37 @@
    "first_seen": "2026-11-24"
   },
   {
-   "key": "arxiv:2611.26764",
-   "title": "TacHOI: Contact-Aware Object Reconstruction and Tracking for Egocentric Videos",
-   "url": "https://arxiv.org/abs/2611.26764",
-   "date": "2026-11-19",
-   "authors": "Jackson Codd et al.",
-   "abstract": "Egocentric videos offer a scalable source of human demonstrations for robot learning. However, recovering metric object geometry and motion from monocular video is hindered by scale-depth ambiguity and hand-induced occlusion, while image-derived contact and shape priors alone cannot uniquely determine metric scale. We introduce TacHOI, a training-free framework that integrates tactile contact with monocular vision for joint hand-object reconstruction and tracking, without requiring object templates or depth sensors. Starting from pretrained visual estimates, TacHOI uses tactile contact to constrain object depth relative to the estimated hand, while spatially separated contacts on a metrically calibrated hand provide a physical ruler for object extent. It incorporates these constraints into a joint optimization of hand poses, object trajectories, and anisotropic object scale alongside visual alignment. Across 100 ARCTIC and HO3D sequences with synthesized tactile observations, TacHOI achieves the lowest median ADD-S* among the evaluated baselines, reducing error from 15.6 to 3.6 cm on ARCTIC and achieving 2.8 cm on HO3D. Additional experiments on OpenTouch demonstrate its applicability to measured tactile observations.",
+   "key": "arxiv:2609.29822",
+   "title": "Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning",
+   "date": "2026-09-24",
+   "url": "https://arxiv.org/abs/2609.29822",
+   "authors": "Tomohiro Motoda et al.",
+   "abstract": "Robotic imitation learning often relies on external cameras, yet local interaction cues such as object proximity, contact onset, and grasp state are difficult to observe near the fingertips because of occlusion and limited temporal resolution. We study how to effectively incorporate complementary fingertip sensing into imitation learning using pressure-sensitive tactile and reflective proximity sensors, along with pretrained sensor encoders. The two modalities provide information at different manipulation phases: proximity sensing is informative before contact, whereas tactile sensing becomes informative after contact. However, naively adding these signals to a policy does not consistently improve performance and can even underperform vision-only policies, suggesting that sparse, phase-dependent sensor signals are difficult to exploit from limited demonstrations. We therefore propose a proprioception-anchored pretraining method, PROprioceptive-and-PRoactive Anchoring (PROPRA), which independently aligns each fingertip sensor history with proprioceptive and action segments. This provides a continuously available sensorimotor reference, allowing each sensor to be aligned independently during its informative phases. Experiments on real-world manipulation tasks show that our pretraining method improves average success rates over vision-only policies and image-anchored pretraining baselines. Representation analysis further shows that it preserves richer information about pre-conta",
    "score": 7.5,
    "hints": [
     "model"
    ],
    "found_by": [
-    "arxiv recent",
-    "openalex cites dataset:feelsight",
-    "openalex cites model:vitam"
-   ],
-   "first_seen": "2026-11-27"
-  },
-  {
-   "key": "arxiv:2611.09293",
-   "title": "MDF++: Visuo-Tactile World Action Model with End-to-end Representation Learning",
-   "url": "https://arxiv.org/abs/2611.09293",
-   "date": "2026-11-06",
-   "authors": "Zixuan Huang et al.",
-   "abstract": "Recently, world-action models (WAMs) have emerged as a powerful framework for robot manipulation. By jointly modeling action generation and future observation prediction, WAMs can act and anticipate the outcomes of the actions. However, existing WAMs typically rely on frozen pretrained encoders trained with reconstruction, which may not produce representations well suited for robot control. In this paper, we tackle the problem of learning physicallygrounded, control-relevant representations for WAMs. We propose MDF++, a visuo-tactile world-action model that learns latent representations of multisensory observations end-to-end with a diffusion backbone. While naive joint training can lead to feature collapse, MDF++ introduces a multi-task learning strategy that leverages cross-modal correlations to learn task-relevant representations. We evaluate MDF++ on a suite of contact-rich manipulation tasks, including realworld bolt screwing and nut mating, and show that it outperforms WAMs built on frozen pretrained representations by up to 50%. Additional videos are available on our website: jointmdf.github.io.",
-   "score": 7.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "arxiv recent",
-    "openalex cites dataset:feelsight",
-    "openalex cites model:robot_synesthesia"
+    "openalex cites dataset:sparsh_x",
+    "openalex cites model:htt"
    ],
    "first_seen": "2026-11-24"
   },
   {
-   "key": "arxiv:2609.08673",
-   "title": "BIDETA: Brain-Inspired Data-Efficient Tactile Adaptation for Unseen Sensors",
-   "date": "2026-09-08",
-   "url": "https://arxiv.org/abs/2609.08673",
-   "authors": "Bo-Heng Liu et al.",
-   "abstract": "Vision-based tactile sensors provide high-resolution contact information for robotic perception and contact-rich manipulation, advancing embodied intelligence through more reliable physical interaction. However, device-specific sensing mechanisms cause tactile foundation models to degrade on unfamiliar hardware. Existing cross-sensor methods often require calibration data, paired observations, or iterative training. To address this problem, we propose Brain-Inspired Data-Efficient Tactile Adaptation (BIDETA), a gradient-free framework that uses a frozen tactile encoder and a few labeled target contacts to jointly predict labels for an unlabeled query batch. Inspired by the brain's rapid sensory adaptation, BIDETA combines rapid support memory, support-conditioned spectral graphs, and reliability-gated recurrence to preserve pretrained representations, repair sensor-dependent feature neighborhoods, and integrate reliable cross-query evidence. Experiments on SITR, TacVerse Shape, and TacQuad show that BIDETA substantially improves adaptation to unknown sensors: with only 10\\% labeled target data on SITR, it raises mean Sparsh accuracy from 6.86\\% for the frozen source classifier to 87.09\\%, exceeding the strongest implemented prior comparison by 47.22 percentage points, and these gains generalize across datasets, pretrained backbones, and tactile tasks. In the SITR timing benchmark with TVL, BIDETA also achieves approximately 20x faster target-sensor adaptation than the best ba",
-   "score": 7.5,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:sparsh_skin",
-    "openalex cites dataset:sparsh_x"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2609.07002",
-   "title": "WM-Craftnet: World Synesthesia Model for Generalizable and Robust Dexterous In-Hand Manipulation",
-   "date": "2026-09-07",
-   "url": "https://arxiv.org/abs/2609.07002",
-   "authors": "Jie Yin et al.",
-   "abstract": "Generalizable and robust dexterous in-hand manipulation requires a policy to infer object pose, geometry, contact, and potential slip from partial and noisy observations. Although recent tactile and visuotactile RL methods achieve strong in-hand rotation in controlled settings, their robustness often degrades under pose shifts, force disturbances, and object variation. We propose WM-Craftnet, a world-model-conditioned framework that learns compact action-conditioned latent dynamics from proprioception, depth, tactile sensing, and actions, supervised by multimodal reconstruction and reward prediction. Rather than using the world model for latent imagination or policy optimization, WM-Craftnet uses the learned World Synesthesia Model (WSM) as recurrent task context for an asymmetric actor--critic policy. Importantly, WSM is trained to reconstruct clean depth targets from noisy depth inputs, providing a denoised geometric state for real-robot deployment. Ablations over recurrent baselines, auxiliary heads, tactile masking, and WSM modality heads show that predictive world modeling, clean-depth supervision, and tactile contact cues all shape the learned state. A WSM pretrained on nine \\(z\\)-axis objects serves as a reusable prior for \\(49\\)-object downstream policy learning. This context improves multi-object rotation, with quantitative and qualitative evidence for unseen-object, perturbation-recovery, and sim-to-real transfer.",
+   "key": "arxiv:2609.25887",
+   "title": "What is the Better Curriculum: Controller-Shaped Grasping Behavior for Contact Force-Sensitive Manipulation",
+   "date": "2026-09-22",
+   "url": "https://arxiv.org/abs/2609.25887",
+   "authors": "Ziyan Feng et al.",
+   "abstract": "How should a robot learn to manipulate objects so fragile that sub-Newton contact forces can cause irreversible damage? Existing visuo-tactile policy learning typically treats tactile sensing as an additional policy input. In direct-contact force-sensitive manipulation, however, the bottleneck can arise earlier, during data collection: manual gripper control is too delayed and coarse-grained to reliably maintain the narrow force range required for stable grasping. We therefore use a deterministic 25 Hz tactile reflex controller as a collection-time teacher, producing demonstrations with controller-shaped grasping behavior for tactile-free policy learning. On Action Chunking with Transformers (ACT), policies trained from reflex-shaped demonstrations recover the teacher's grasping profile and achieve 95% stable grasps on the nominal plastic-cup task, substantially outperforming visually screened manual demonstrations. The same intervention improves in-distribution stability on $π_{0.5}$ and shows a favorable exploratory trend on an unseen paper-cup variant. Under randomized external disturbance, however, the reflex-data $π_{0.5}$ policy still fails in 45% of policy-only trials, whereas a deployment-time reflex arbiter retains all grasps. These results reveal a new role for tactile feedback in force-sensitive manipulation: rather than integrating tactile into the policy, we use it as a collection-time teacher that shapes grasping behavior in demonstrations for policy learning, w",
    "score": 7.5,
    "hints": [
     "model"
    ],
    "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites model:robot_synesthesia"
+    "openalex cites dataset:dexumi",
+    "openalex cites model:kinedex",
+    "openalex cites model:omnivtla"
    ],
    "first_seen": "2026-11-24"
   },
@@ -488,20 +229,19 @@
    "first_seen": "2026-11-26"
   },
   {
-   "key": "doi:10.1109/aim65483.2026.11658279",
-   "title": "Learning Blind Grasping with Uniaxial Fingertip Force Sensors",
-   "date": "2026-07-01",
-   "url": "https://doi.org/10.1109/aim65483.2026.11658279",
-   "authors": "Edgar Lee et al.",
-   "abstract": "Grasping under limited sensing remains a fundamental challenge for real-world robotic manipulation, as vision and high-resolution tactile sensors often introduce cost, fragility, and integration complexity. This work demonstrates that reliable multifingered grasping can be achieved under extremely minimal sensing by relying solely on uniaxial fingertip force feedback and joint proprioception, without vision or multi-axis/tactile sensing. To enable such blind grasping, we employ an efficient teacher-student training pipeline in which a reinforcement-learned teacher exploits privileged simulation-only observations to generate demonstrations for distilling a transformer-based student policy operating under partial observation. The student policy is trained to act using only sensing modalities available at real-world deployment. We validate the proposed approach on real hardware across 18 objects, including both in-distribution and out-of-distribution cases, achieving a 98.3 % overall grasp success rate. These results demonstrate strong robustness and generalization beyond the simulation training distribution, while significantly reducing sensing requirements for real-world grasping systems.",
+   "key": "arxiv:2607.02503",
+   "title": "VT-WAM: Visual-Tactile World Action Model for Contact-Rich Manipulation",
+   "date": "2026-07-02",
+   "url": "https://arxiv.org/abs/2607.02503",
+   "authors": "Shuai Tian et al.",
+   "abstract": "Contact-rich manipulation requires policies to react to local deformation, pressure, slip, and friction, yet these cues are temporally sparse and often invisible in visual observations. Existing visual-tactile policies usually feed tactile observations directly into action prediction, but rarely model tactile deformation dynamics during action generation. In this paper, we introduce VT-WAM, a Visual-Tactile World Action Model that jointly learns future visual prediction, tactile deformation prediction, and action prediction within a unified flow matching framework. In particular, VT-WAM introduces (1) Asymmetric Mixture-of-Transformers (MoT) attention to bridge a first-frame visual anchor with temporal tactile dynamics, and (2) contact-gated Action-Visual-Tactile Attention Guidance (AVTAG) to encourage action queries to rely on tactile evidence during contact phases. Across six real-world contact-rich manipulation tasks, VT-WAM achieves a 71.67% average success rate, outperforming Fast-WAM by 26.67% and OmniVTLA by 35.84%. Ablations demonstrate that modeling tactile deformation dynamics and guiding contact-phase tactile attention are both important for contact-rich tasks. Project website: https://vt-wam.github.io/.",
    "score": 7.5,
    "hints": [
     "model"
    ],
    "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites dataset:hato",
-    "openalex cites model:robot_synesthesia"
+    "openalex cites model:kinedex",
+    "openalex cites model:omnivtla"
    ],
    "first_seen": "2026-11-24"
   },
@@ -558,22 +298,21 @@
    "first_seen": "2026-11-24"
   },
   {
-   "key": "arxiv:2602.07326",
-   "title": "Why Look at It at All?: Vision-Free Multifingered Blind Grasping Using Uniaxial Fingertip Force Sensing",
-   "date": "2026-02-07",
-   "url": "https://arxiv.org/abs/2602.07326",
-   "authors": "Edgar Lee et al.",
-   "abstract": "Grasping under limited sensing remains a fundamental challenge for real-world robotic manipulation, as vision and high-resolution tactile sensors often introduce cost, fragility, and integration complexity. This work demonstrates that reliable multifingered grasping can be achieved under extremely minimal sensing by relying solely on uniaxial fingertip force feedback and joint proprioception, without vision or multi-axis/tactile sensing. To enable such blind grasping, we employ an efficient teacher-student training pipeline in which a reinforcement-learned teacher exploits privileged simulation-only observations to generate demonstrations for distilling a transformer-based student policy operating under partial observation. The student policy is trained to act using only sensing modalities available at real-world deployment. We validate the proposed approach on real hardware across 18 objects, including both in-distribution and out-of-distribution cases, achieving a 98.3~$\\%$ overall grasp success rate. These results demonstrate strong robustness and generalization beyond the simulation training distribution, while significantly reducing sensing requirements for real-world grasping systems.",
+   "key": "arxiv:2606.11184",
+   "title": "TacForeSight: Force-Guided Tactile Latent Prediction for Contact-Rich Manipulation",
+   "date": "2026-01-01",
+   "url": "https://arxiv.org/abs/2606.11184",
+   "authors": "Yujie Zang et al.",
+   "abstract": "Contact-rich manipulation requires robots to continuously perceive and regulate evolving physical interactions under dynamic contact transitions or complex surface geometries. Recent imitation learning methods improve contact-aware control by incorporating tactile or force feedback, but they rarely model the asymmetric spatiotemporal roles of global force and local tactile sensing. To address this, we propose TacForeSight, a lightweight force-conditioned tactile foresight framework for real-time manipulation. The core component is TacForce Predictor, a force-conditioned tactile latent predictor that predicts short-horizon tactile latent dynamics from dual-finger tactile observations conditioned on high-frequency wrist force and torque signals. Another key component, the Predictive Tactile-Conditioned Policy, leverages the predicted latents as anticipatory contact priors, models the current-to-future tactile evolution via cross-attention, and adaptively fuses visuo-tactile features through a tactile-guided gating module. By forecasting purely within a compact latent space, TacForeSight enables proactive contact reasoning with efficient real-time inference suitable for high-frequency manipulation control. Real-robot experiments on five representative tasks and three in-process perturbation settings show that TacForeSight consistently outperforms baselines, especially under dynamic disturbances. All models and datasets will be made publicly available on the project website athtt",
    "score": 7.5,
    "hints": [
+    "dataset",
     "model"
    ],
    "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites dataset:hato",
-    "openalex cites model:robot_synesthesia"
+    "openalex cites model:kinedex"
    ],
-   "first_seen": "2026-11-24"
+   "first_seen": "2026-11-30"
   },
   {
    "key": "arxiv:2509.14984",
@@ -592,41 +331,6 @@
     "openalex cites dataset:stag"
    ],
    "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2509.04441",
-   "title": "DEXOP: A Device for Robotic Transfer of Dexterous Human Manipulation",
-   "date": "2025-09-04",
-   "url": "https://arxiv.org/abs/2509.04441",
-   "authors": "Fang, Hao-Shu et al.",
-   "abstract": "We introduce perioperation, a paradigm for robotic data collection that sensorizes and records human manipulation while maximizing the transferability of the data to real robots. We implement this paradigm in DEXOP, a passive hand exoskeleton designed to maximize human ability to collect rich sensory (vision + tactile) data for diverse dexterous manipulation tasks in natural environments. DEXOP mechanically connects human fingers to robot fingers, providing users with direct contact feedback (via proprioception) and mirrors the human hand pose to the passive robot hand to maximize the transfer of demonstrated skills to the robot. The force feedback and pose mirroring make task demonstrations more natural for humans compared to teleoperation, increasing both speed and accuracy. We evaluate DEXOP across a range of dexterous, contact-rich tasks, demonstrating its ability to collect high-quality demonstration data at scale. Policies learned with DEXOP data significantly improve task performance per unit time of data collection compared to teleoperation, making DEXOP a powerful tool for advancing robot dexterity. Our project page is at https://dex-op.github.io.",
-   "score": 7.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:dexumi",
-    "openalex cites dataset:stag"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "gh:cottontailrabbit/awesome-dexterous-hand",
-   "title": "CottontailRabbit/awesome-dexterous-hand",
-   "url": "https://github.com/CottontailRabbit/awesome-dexterous-hand",
-   "date": "2026-11-26",
-   "authors": "CottontailRabbit",
-   "abstract": "A curated list of dexterous / multi-fingered robotic hands: hardware, software, simulation, datasets, learning, teleoperation, and tactile sensing. awesome awesome-list dexterous-hand dexterous-manipulation robot-hand robotics",
-   "score": 7.0,
-   "hints": [
-    "hand",
-    "dataset"
-   ],
-   "found_by": [
-    "github 'tactile dexterous dataset'",
-    "github 'tactile hand dataset'"
-   ],
-   "first_seen": "2026-11-27"
   },
   {
    "key": "arxiv:2611.32476",
@@ -648,77 +352,6 @@
    "first_seen": "2026-11-25"
   },
   {
-   "key": "arxiv:2611.30572",
-   "title": "VeriTouch: Verified Visuo-Tactile World Models that Improve Robot Policy Learning",
-   "url": "https://arxiv.org/abs/2611.30572",
-   "date": "2026-11-23",
-   "authors": "Shuxun Wang et al.",
-   "abstract": "Scaling visuo-tactile policy learning is constrained by the high cost of real-world data collection and the difficulty of building realistic simulations. Generative models offer a scalable source of training data, yet useful demonstrations require plausible tactile feedback, temporal alignment with visual contact, and accurate actions. To this end, we present VeriTouch, a framework for generating and verifying synthetic visuo-tactile trajectories for policy learning. Conditioned on initial images and task instructions, our world model, VeriGen, jointly generates high-fidelity dual-view videos and realistic tactile sequences over complete manipulation trajectories. By integrating a dedicated tactile expert with a pretrained video model, it captures realistic visual details and tactile deformation dynamics through joint visuo-tactile modeling. Our multimodal verifier VeriEval then checks visual quality while focusing on tactile reliability, assessing tactile realism, contact-force plausibility, and temporal alignment between visible contact and tactile signals, thereby directly filtering out unreliable sequences. Finally, our inverse dynamics model, VeriIDM, combines global scene information from both camera views with fine-grained gripper details and motion across neighboring frames to extract actions from verified videos. Experiments on five real-world tasks show that synthetic data improves all four evaluated policies, with further scaling synthetic trajectories substantiall",
-   "score": 7.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "arxiv recent",
-    "openalex cites dataset:ftp1_sharpa",
-    "openalex cites dataset:trex"
-   ],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "key": "arxiv:2610.39582",
-   "title": "Kinematic-Tactile Aligned Dexterous Retargeting with Contact Wrench Space Alignment",
-   "url": "https://arxiv.org/abs/2610.39582",
-   "date": "2026-10-29",
-   "authors": "Xinyuan He et al.",
-   "abstract": "Human demonstrations provide a natural and scalable source of data for learning dexterous manipulation policies. However, existing retargeting methods primarily transfer human kinematics, while the tactile information underlying physical interaction is rarely preserved across embodiments. To address this limitation, we present a hierarchical three-stage framework for kinematic-tactile aligned dexterous retargeting. We use object-centric contact wrench space as a physical representation for tactile alignment between human and robot hands. The framework first aligns hand kinematics and contact geometry, and then constructs a human wrench support profile from tactile forces and contact geometry. Robot fingertip force targets are subsequently optimized to cover the human wrench support and converted into joint position corrections, yielding directly replayable robot hand trajectories. We evaluate the framework in simulation and real robot experiments across three pouring conditions. In the real robot experiments, our method achieves a 96.7\\% replay success rate and higher wrench transfer fidelity than representative retargeting baselines. The framework enables physically grounded transfer of kinematic and tactile information from human demonstrations to robot hands, providing a path toward scalable learning of contact-rich dexterous manipulation.",
-   "score": 7.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "arxiv recent",
-    "openalex cites dataset:tactidex",
-    "openalex cites model:aet_tacnet",
-    "openalex recent"
-   ],
-   "first_seen": "2026-11-01"
-  },
-  {
-   "key": "arxiv:2610.28259",
-   "title": "Large Multimodal Models for Direct Robot Control: GPT-6 as a Beginning",
-   "date": "2026-10-20",
-   "url": "https://arxiv.org/abs/2610.28259",
-   "authors": "Youwei Zhou et al.",
-   "abstract": "Recent advances in visuospatial understanding and agentic reasoning enable direct robotic manipulation with general-purpose multimodal models, but their embodied capabilities remain poorly understood. This paper systematically evaluate GPT-6 Astra for closed-loop robotic manipulation using a lightweight agent execution framework. We first probe three fundamental embodied capabilities-depth perception, embodied in-context learning, and tactile understanding-and demonstrate that the model can exploit depth information, acquire simple manipulation strategies from contextual demonstrations, and use tactile feedback to correct its actions. We then evaluate GPT-6 Astra across five established manipulation benchmarks along six capability dimensions. Despite competitive performance on several benchmarks-26.92\\% success on RoboDojo and 76.0\\% on RoboTwin 2.0-our analysis reveals a pronounced gap between semantic reasoning and physical execution, particularly in consequence-aware action planning, precision, and complex motion coordination. To further examine these limitations, we introduce LIBERO-GeoMotion, a new benchmark of geometry-constrained tasks that require precise pose alignment, coordinated translation and rotation, and anticipation of physical action consequences. GPT-6 Astra achieves only 11.1\\% zero-shot success, exposing the difficulty of translating spatial understanding into physically feasible motion. Real-world experiments corroborate these findings: zero-shot executi",
-   "score": 7.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites dataset:decal",
-    "openalex cites dataset:ftp1_sharpa"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "openalex:W7238629699",
-   "title": "Cross-Tactile Sensor Representation Learning",
-   "date": "2026-09-29",
-   "url": "https://openalex.org/W7238629699",
-   "authors": "Yan Zhang et al.",
-   "abstract": "Visuo-tactile sensors have been widely adopted in robotic manipulation. However, inherent heterogeneity in sensor designs hinders the learning of unified tactile representations in cross-sensor scenarios. Existing methods that focus on reconstruction or task-specific supervision often fail to capture the common information between different tactile sensors, particularly in the presence of substantial sensor variations, resulting in limited generalization to unseen sensors. To address this, we propose Cross-Tactile Sensor Representation Learning (CTSRL), a unified framework for sensor-agnostic tactile representation learning. CTSRL introduces a Cross-Sensor Modulator (CSM) to eliminate sensor-specific biases and adopts a two-stage learning paradigm: (1) leveraging aligned synthetic data for cross-sensor self-supervised learning to extract shared latent representations across sensor domains; and (2) integrating real-world multimodal tactile data to bridge the sim-to-real semantic gap through cross-modal alignment, thereby enriching representations with fine-grained semantic attributes. Experimental results show that our method demonstrates strong multi-sensor generalization, significantly improving sensor-agnostic representation learning.",
-   "score": 7.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:sparsh_x",
-    "openalex cites dataset:vint6d"
-   ],
-   "first_seen": "2026-11-25"
-  },
-  {
    "key": "arxiv:2609.14156",
    "title": "Visible Touch: Rendering Contact for Visuomotor Policies",
    "date": "2026-09-12",
@@ -736,23 +369,6 @@
    "first_seen": "2026-11-24"
   },
   {
-   "key": "doi:10.1109/iros61738.2026.11776105",
-   "title": "MG-VTLA: A Vision–Tactile–Language–Action Framework for Contact-Robust Robotic Micro-Grasping",
-   "date": "2026-09-01",
-   "url": "https://doi.org/10.1109/iros61738.2026.11776105",
-   "authors": "Jie Xu et al.",
-   "abstract": "Microscale grasping is essential in microelectronics, materials science, and biomedicine. Yet success hinges on subtle force and adhesion transitions at the moment of contact, conditions that visual feedback from scanning electron microscopy alone cannot reliably resolve. To bridge this sensory gap, we formalize microscale grasping as a Vision-Tactile-Language-Action (VTLA) problem and introduce MG-VTLA, a closed-loop policy that combines SEM imagery, piezoelectric self-sensing signals, and natural language instructions for contact-aware micromanipulation. Our contributions are threefold. First, we ground high-frequency self-sensing signals in language semantics via contrastive tactile-language alignment, enabling the policy to reason explicitly about contact states such as contact onset, stable adhesion, and overload. Second, we regularize intermediate visual representations using a frozen microscopy-specific semantic teacher, mitigating the degradation caused by microscopic domain shift. Third, we construct the MMR Expert Dataset comprising 50,000 closed-loop episodes and 3 million action-observation pairs collected on a real micromanipulation robot, with deliberate emphasis on contact-critical phases. Closed-loop experiments show that MG-VTLA achieves a 76.2% success rate, outperforming strong vision-only and tactile-informed baselines by 4.7–13.4 percentage points, while reducing environmental disturbances. Ablation studies and cross-particle generalization experiments fu",
-   "score": 7.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:omnivtla"
-   ],
-   "first_seen": "2026-11-26"
-  },
-  {
    "key": "arxiv:2607.01684",
    "title": "Imagining the Sense of Touch: Touch-Informed Manipulation via Imagined Tactile Representations",
    "date": "2026-07-02",
@@ -768,23 +384,6 @@
     "openalex cites model:vitacformer"
    ],
    "first_seen": "2026-11-25"
-  },
-  {
-   "key": "arxiv:2606.29948",
-   "title": "Heterogeneous Tactile Transformer",
-   "date": "2026-06-29",
-   "url": "https://arxiv.org/abs/2606.29948",
-   "authors": "Jianxin Bi et al.",
-   "abstract": "Tactile sensors are inherently heterogeneous: a model trained on one sensor cannot be directly used on another, which limits learning contact-rich manipulation policies from diverse tactile data at scale. To bridge this gap, we propose the Heterogeneous Tactile Transformer (HTT), a framework that learns shared tactile representations across heterogeneous sensors. HTT consists of sensor-specific encoders and a shared transformer trunk, and is pretrained with per-modality masked reconstruction together with cross-modal alignment between paired sensors. Pretraining uses our novel Heterogeneous Paired Tactile (HPT) dataset, containing 1.6M synchronized paired frames across four vision- and array-based tactile sensors. Across distinct tactile perception and real-world manipulation tasks, HTT is shown to learn transferable representations that adapt to new tasks and previously unseen sensors. Dataset, code, and model checkpoints are released at https://jxbi1010.github.io/htt-gh-page/.",
-   "score": 7.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:sparsh_x"
-   ],
-   "first_seen": "2026-11-24"
   },
   {
    "key": "arxiv:2606.30988",
@@ -821,92 +420,6 @@
    "first_seen": "2026-11-25"
   },
   {
-   "key": "hf:models/robbyant/lingbot-depth-pretrain-vitl-14-v0.5",
-   "title": "robbyant/lingbot-depth-pretrain-vitl-14-v0.5",
-   "url": "https://huggingface.co/robbyant/lingbot-depth-pretrain-vitl-14-v0.5",
-   "date": "2026-02-14",
-   "authors": "robbyant",
-   "abstract": "pytorch depth-estimation depth-completion rgb-d computer-vision robotics 3d-vision vision-transformer en dataset:custom arxiv:2601.17895 license:apache-2.0",
-   "score": 7.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-11-27"
-  },
-  {
-   "key": "arxiv:2605.17929",
-   "title": "TacSE3: Constrained SE(3) Motion Estimation from Low-Texture Visuotactile Images for In-Gripper Tracking and Compensation",
-   "date": "2026-01-01",
-   "url": "https://arxiv.org/abs/2605.17929",
-   "authors": "Zhongyuan Liao et al.",
-   "abstract": "Robotic in-hand manipulation requires reliable object-motion tracking under frequent visual occlusion, yet low-texture visuotactile images provide few stable correspondences for conventional image- or geometry-matching methods. This paper presents TacSE3, a tactile motion-estimation pipeline that maps tactile observations to a calibrated three-dimensional surfacede-formation field and estimates constrained incremental contact motion onSE(3). Planar translation is obtained from contact-centroid motion, while rotation is recovered from the spatial variation of tangential elastomer deformation using a rigid-body fit. Estimates from two opposing fingertips are transformed to the end-effector frame and fused. The normal response remains part of the local three-dimensional contact geometry, whereas the opposing-finger mechanism constrains independent object-level normal translation. Experiments demonstrate improved motion-estimation accuracy over geometry-based registration baselines and further reductions in translation–rotation cross-coupling through dual-sensor fusion. Additional evaluations show consistent behavior across tested robot poses, contact locations, object geometries, and downstream execution-time compensation with a frozen policy. The method provides short-horizon motion feedback for in-gripper tracking and compensation.",
-   "score": 7.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites dataset:sparsh_x",
-    "openalex cites model:v_hop"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2505.01974",
-   "title": "KineDex: Learning Tactile-Informed Visuomotor Policies via Kinesthetic Teaching for Dexterous Manipulation",
-   "date": "2025-10-07",
-   "url": "https://arxiv.org/abs/2505.01974",
-   "authors": "Di Zhang et al.",
-   "abstract": "Collecting demonstrations enriched with fine-grained tactile information is critical for dexterous manipulation, particularly in contact-rich tasks that require precise force control and physical interaction. While prior works primarily focus on teleoperation or video-based retargeting, they often suffer from kinematic mismatches and the absence of real-time tactile feedback, hindering the acquisition of high-fidelity tactile data. To mitigate this issue, we propose KineDex, a hand-over-hand kinesthetic teaching paradigm in which the operator's motion is directly transferred to the dexterous hand, enabling the collection of physically grounded demonstrations enriched with accurate tactile feedback. To resolve occlusions from human hand, we apply inpainting technique to preprocess the visual observations. Based on these demonstrations, we then train a visuomotor policy using tactile-augmented inputs and implement force control during deployment for precise contact-rich manipulation. We evaluate KineDex on a suite of challenging contact-rich manipulation tasks, including particularly difficult scenarios such as squeezing toothpaste onto a toothbrush, which require precise multi-finger coordination and stable force regulation. Across these tasks, KineDex achieves an average success rate of 74.4%, representing a 57.7% improvement over the variant without force control. Comparative experiments with teleoperation and user studies further validate the advantages of KineDex in data c",
-   "score": 7.0,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:tdex"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "hf:models/chrisyrniu/mxt",
-   "title": "chrisyrniu/mxt",
-   "url": "https://huggingface.co/chrisyrniu/mxt",
-   "date": "2025-07-22",
-   "authors": "chrisyrniu",
-   "abstract": "transformers Human Pretraining Manipulation robotics dataset:chrisyrniu/human2locoman arxiv:2506.16475 license:mit endpoints_compatible",
-   "score": 7.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2506.19201",
-   "title": "The MOTIF Hand: A Robotic Hand for Multimodal Observations with Thermal, Inertial, and Force Sensors",
-   "date": "2025-06-24",
-   "url": "https://arxiv.org/abs/2506.19201",
-   "authors": "Hanyang Zhou et al.",
-   "abstract": "Advancing dexterous manipulation with multi-fingered robotic hands requires rich sensory capabilities, while existing designs lack onboard thermal and torque sensing. In this work, we propose the MOTIF hand, a novel multimodal and versatile robotic hand that extends the LEAP hand by integrating: (i) dense tactile information across the fingers, (ii) a depth sensor, (iii) a thermal camera, (iv), IMU sensors, and (v) a visual sensor. The MOTIF hand is designed to be relatively low-cost (under 4000 USD) and easily reproducible. We validate our hand design through experiments that leverage its multimodal sensing for two representative tasks. First, we integrate thermal sensing into 3D reconstruction to guide temperature-aware, safe grasping. Second, we show how our hand can distinguish objects with identical appearance but different masses - a capability beyond methods that use vision only.",
-   "score": 7.0,
-   "hints": [
-    "hand"
-   ],
-   "found_by": [
-    "openalex cites dataset:tdex",
-    "openalex cites model:robot_synesthesia"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
    "key": "arxiv:2611.28697",
    "title": "Distilling Touch into Vision-Only Policies for Contact-Rich Manipulation",
    "date": "2026-11-21",
@@ -921,20 +434,6 @@
     "openalex cites dataset:ftp1_sharpa"
    ],
    "first_seen": "2026-11-29"
-  },
-  {
-   "key": "hf:datasets/kitval/inhandrotation_oxt",
-   "title": "Kitval/InHandRotation_OXT",
-   "url": "https://huggingface.co/datasets/Kitval/InHandRotation_OXT",
-   "date": "2026-11-20",
-   "authors": "Kitval",
-   "abstract": "task_categories:robotics arxiv:2611.07881 tactile visuotactile dexterous-manipulation in-hand-rotation open-x-tactile",
-   "score": 6.5,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-11-24"
   },
   {
    "key": "doi:10.21203/rs.3.rs-11217490/v1",
@@ -987,20 +486,6 @@
    "first_seen": "2026-11-24"
   },
   {
-   "key": "hf:datasets/jensenyuan/vtam_oxt",
-   "title": "JensenYuan/VTAM_OXT",
-   "url": "https://huggingface.co/datasets/JensenYuan/VTAM_OXT",
-   "date": "2026-09-24",
-   "authors": "JensenYuan",
-   "abstract": "license:cc-by-4.0 arxiv:2603.23481 robotics tactile visuo-tactile open-x-tactile ftp-1",
-   "score": 6.5,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
    "key": "doi:10.1109/iros61738.2026.11776818",
    "title": "Hierarchical Reactive Grasping for Contact-rich Manipulation via Topological Visuo-Tactile Learning",
    "date": "2026-09-01",
@@ -1016,40 +501,6 @@
     "openalex cites dataset:tdex"
    ],
    "first_seen": "2026-11-26"
-  },
-  {
-   "key": "arxiv:2608.16572",
-   "title": "ViHaTeleop: A Low-Cost, Lightweight Visual-Haptic Teleoperation System for Dexterous Manipulation Learning",
-   "date": "2026-08-17",
-   "url": "https://arxiv.org/abs/2608.16572",
-   "authors": "Fucai Zhu et al.",
-   "abstract": "Learning from demonstration is a promising approach for dexterous manipulation, but collecting high-quality contact-critical demonstrations remains difficult with low-cost teleoperation hardware. We present ViHaTeleop, a lightweight (0.7 kg), low-cost (\\$550) visual-haptic teleoperation system with SLAM-based wrist tracking, camera-based hand tracking, and finger-wise vibrotactile feedback through Linear Resonant Actuators (LRA). The system includes several design choices (LED illumination, fisheye hand camera, and tactile-aware retargeting constraints) and is deployed on Franka + LEAP Hand + 9DTact in both real and simulated environments. Under matched with/without-haptic conditions with nine participants across six contact-critical tasks, haptics improved success rates across all tasks (+2.2 to +15.6 percentage points), while completion-time effects were task-dependent. Subjective ratings showed significant gains in contact clarity and grasp confidence in both simulation and real-world settings (Wilcoxon signed-rank, $p<0.05$). We also integrate a lightweight depth-camera-based tactile proxy in Isaac Sim, enabling a full pipeline from multi-modal demonstration collection to visual-tactile policy training. Preliminary downstream validation by training visual-tactile policies from collected demonstrations shows tactile cues benefit contact-critical subtasks (peg-in-hole: +17 percentage points over vision-only).",
-   "score": 6.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:dexumi",
-    "openalex cites model:vitacformer"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "doi:10.1109/case69030.2026.11704473",
-   "title": "Cone-Constrained Human-in-the-Loop Shared Control with 3D Diffusion Policy for Dexterous Tool Manipulation",
-   "date": "2026-08-01",
-   "url": "https://doi.org/10.1109/case69030.2026.11704473",
-   "authors": "Zeyuan Ren et al.",
-   "abstract": "Dexterous hands for intelligent manufacturing are being extensively studied with the development of humanoid robot technology. Nevertheless, fine-grained human-robot collaborative dexterous hand tool operations remain challenging because they require precise control, while teleoperation imposes a high burden on the operator during precise approach and grasping. Even worse, learning-based methods may fail when real-world conditions deviate from the training distribution. To address these challenges, this study introduces cone-constrained gated human-in-the-loop shared control for dexterous hand tool manipulation based on a 3D diffusion policy (DP3), ConeGate-DP3. First, the study designed a bilateral teleoperation exoskeleton with wrist force feedback for shared control in the system. This teleoperation exoskeleton not only enables human experts to complete global approach and anomaly handling but also conveys the robot's intention to the expert through a dedicated force feedback device. Second, the DP3 policy in the system takes over during local phases once both the operator and the system confirm takeover feasibility to accomplish critical fine-grained tool operations, thereby balancing robustness and operational consistency. Third, this study proposes a geometry-based method to assess takeover feasibility from the relative configuration between the endeffector and the target tool. Validation in real-world humanrobot collaborative dexterous hand tool handling demonstrates t",
-   "score": 6.5,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:dexumi"
-   ],
-   "first_seen": "2026-11-24"
   },
   {
    "key": "arxiv:2608.00547",
@@ -1366,6 +817,23 @@
    "first_seen": "2026-11-24"
   },
   {
+   "key": "doi:10.2991/ijcis.d.210531.001",
+   "title": "Tactile–Visual Fusion Based Robotic Grasp Detection Method with a Reproducible Sensor",
+   "date": "2021-01-01",
+   "url": "https://doi.org/10.2991/ijcis.d.210531.001",
+   "authors": "Yaoxian Song et al.",
+   "abstract": "Robotic grasp detection is a fundamental problem in robotic manipulation. The conventional grasp methods, using vision information only, can cause potential damage in force-sensitive tasks. In this paper, we propose a tactile–visual based method using a reproducible sensor to realize a fine-grained and haptic grasping. Although there exist several tactile-based methods, they require expensive custom sensors in coordination with their specific datasets. In order to overcome the limitations, we introduce a low-cost and reproducible tactile fingertip and build a general tactile–visual fusion grasp dataset including 5,110 grasping trials. We further propose a hierarchical encoder–decoder neural network to predict grasp points and force in an end-to-end manner. Then comparisons of our method with the state-of-the-art methods in the benchmark are shown both in vision-based and tactile–visual fusion schemes, and our method outperforms in most scenarios. Furthermore, we also compare our fusion method with the only vision-based method in the physical experiment, and the results indicate that our end-to-end method empowers the robot with a more fine-grained grasp ability, reducing force redundancy by 41%. Our project is available at https://sites.google.com/view/tvgd",
+   "score": 6.5,
+   "hints": [
+    "dataset",
+    "model"
+   ],
+   "found_by": [
+    "openalex cites dataset:stag"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
    "key": "doi:10.1109/toh.2018.2879812",
    "title": "Toward Whole-Hand Kinesthetic Feedback: A Survey of Force Feedback Gloves",
    "date": "2018-11-19",
@@ -1397,6 +865,22 @@
     "openalex backfill 2017-07"
    ],
    "first_seen": "2026-11-24"
+  },
+  {
+   "key": "arxiv:2611.37083",
+   "title": "TouchAtlas: World-Registered Tactile Maps with a Wearable Glove",
+   "url": "https://arxiv.org/abs/2611.37083",
+   "date": "2026-11-27",
+   "authors": "Gongbo Yang et al.",
+   "abstract": "Tactile gloves capture how pressure is distributed over the hand, but not where in the scene the contact took place. We present TouchAtlas, which builds world-registered tactile maps from tactile gloves and egocentric RGB-D cameras. Each contact is registered where and when it occurred, with its pressure distribution and the hand region that made it. Registering touch is hardest exactly when it happens. As the hand presses and reaches, the contact is hidden from the camera, and the hand pose estimated from vision becomes unreliable or unavailable. The touched surfaces are often hidden too, behind or under the objects the hand reaches around. Our key observation is that the dependence runs both ways: the hand pose places a contact in the world, and the contact in turn constrains the hand pose. First, a contact must lie on the surface it touches. The camera's map gives this surface where the camera has seen it, and repeated contacts reveal it where the camera has not. Second, a contact that is held stays at one point. TouchAtlas combines both constraints with the glove's inertial orientation and intermittent visual observations to jointly estimate the hand trajectory and the touched surfaces in the world frame. The resulting map completes what the camera sees with the surfaces only the hand has reached, and a contact on a mapped surface is registered on that surface even when the hand is not seen. It runs online at 25 Hz and requires no external tracking. When the visual hand p",
+   "score": 6.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "arxiv recent"
+   ],
+   "first_seen": "2026-11-30"
   },
   {
    "key": "hf:datasets/acerobotics/ace-brain-0.7-bench",
@@ -1689,6 +1173,22 @@
    "first_seen": "2026-11-24"
   },
   {
+   "key": "hf:models/allenbi21/htt",
+   "title": "AllenBi21/HTT",
+   "url": "https://huggingface.co/AllenBi21/HTT",
+   "date": "2026-07-23",
+   "authors": "AllenBi21",
+   "abstract": "pytorch tactile robotics gelsight masked-autoencoder multimodal representation-learning feature-extraction license:cc-by-nc-4.0",
+   "score": 6.0,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
    "key": "arxiv:2603.10871",
    "title": "FG-CLTP: Fine-Grained Contrastive Language Tactile Pretraining for Robotic Manipulation",
    "date": "2026-07-08",
@@ -1936,6 +1436,22 @@
    "first_seen": "2026-11-24"
   },
   {
+   "key": "arxiv:2611.35402",
+   "title": "Bio-Skin-Palm: An Open-Source Multimodal Tactile Sensor for the Palm of Dexterous Robotic Hands",
+   "url": "https://arxiv.org/abs/2611.35402",
+   "date": "2026-11-26",
+   "authors": "Haoran Guo et al.",
+   "abstract": "Tactile sensing is critical for dexterous manipulation, yet most robotic hands remain largely fingertip-centric, leaving the palm, the hand's largest continuous interaction surface, unsensed. Our insight is that palm sensing should complement rather than replicate fingertip sensing by providing multimodal perception throughout the interaction lifecycle: pre-contact, contact, and post-contact. We present Bio-Skin-Palm, an open-source, cost-effective multimodal palm sensor for dexterous hands. Its 5.1 mm thick layered structure integrates four sensing modalities: fifteen single-axis Hall channels for distributed normal force, a triaxial Hall sensor for global shear force, two time-of-flight arrays for pre-contact proximity and coarse geometry, and a heater-thermistor pair for active thermal perception. To improve electromagnetic robustness, a permalloy layer passively homogenizes external magnetic fields, while an overlaid force-sensitive resistor layer enables active compensation of residual Hall-sensor bias. The resulting sensor provides 0-5 N measurement ranges for both normal and shear force. Passive shielding reduces static offset and dynamic RMS error by up to 36.7%, while active compensation reduces Hall-sensor RMSE by about 75%. Integrated with a LEAP Hand, Bio-Skin-Palm enables RGB-free teleoperated retrieval from an opaque duffel bag and thermal material discrimination, both achieving over 88% success. An autonomous closed-loop experiment further demonstrates its pote",
+   "score": 5.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "arxiv recent"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
    "key": "hf:datasets/skku-urp-tactile/find_holed_block",
    "title": "SKKU-URP-Tactile/find_holed_block",
    "url": "https://huggingface.co/datasets/SKKU-URP-Tactile/find_holed_block",
@@ -1979,39 +1495,6 @@
     "openalex recent"
    ],
    "first_seen": "2026-11-01"
-  },
-  {
-   "key": "arxiv:2609.29822",
-   "title": "Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning",
-   "date": "2026-09-24",
-   "url": "https://arxiv.org/abs/2609.29822",
-   "authors": "Tomohiro Motoda et al.",
-   "abstract": "Robotic imitation learning often relies on external cameras, yet local interaction cues such as object proximity, contact onset, and grasp state are difficult to observe near the fingertips because of occlusion and limited temporal resolution. We study how to effectively incorporate complementary fingertip sensing into imitation learning using pressure-sensitive tactile and reflective proximity sensors, along with pretrained sensor encoders. The two modalities provide information at different manipulation phases: proximity sensing is informative before contact, whereas tactile sensing becomes informative after contact. However, naively adding these signals to a policy does not consistently improve performance and can even underperform vision-only policies, suggesting that sparse, phase-dependent sensor signals are difficult to exploit from limited demonstrations. We therefore propose a proprioception-anchored pretraining method, PROprioceptive-and-PRoactive Anchoring (PROPRA), which independently aligns each fingertip sensor history with proprioceptive and action segments. This provides a continuously available sensorimotor reference, allowing each sensor to be aligned independently during its informative phases. Experiments on real-world manipulation tasks show that our pretraining method improves average success rates over vision-only policies and image-anchored pretraining baselines. Representation analysis further shows that it preserves richer information about pre-conta",
-   "score": 5.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:sparsh_x"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2609.25887",
-   "title": "What is the Better Curriculum: Controller-Shaped Grasping Behavior for Contact Force-Sensitive Manipulation",
-   "date": "2026-09-22",
-   "url": "https://arxiv.org/abs/2609.25887",
-   "authors": "Ziyan Feng et al.",
-   "abstract": "How should a robot learn to manipulate objects so fragile that sub-Newton contact forces can cause irreversible damage? Existing visuo-tactile policy learning typically treats tactile sensing as an additional policy input. In direct-contact force-sensitive manipulation, however, the bottleneck can arise earlier, during data collection: manual gripper control is too delayed and coarse-grained to reliably maintain the narrow force range required for stable grasping. We therefore use a deterministic 25 Hz tactile reflex controller as a collection-time teacher, producing demonstrations with controller-shaped grasping behavior for tactile-free policy learning. On Action Chunking with Transformers (ACT), policies trained from reflex-shaped demonstrations recover the teacher's grasping profile and achieve 95% stable grasps on the nominal plastic-cup task, substantially outperforming visually screened manual demonstrations. The same intervention improves in-distribution stability on $π_{0.5}$ and shows a favorable exploratory trend on an unseen paper-cup variant. Under randomized external disturbance, however, the reflex-data $π_{0.5}$ policy still fails in 45% of policy-only trials, whereas a deployment-time reflex arbiter retains all grasps. These results reveal a new role for tactile feedback in force-sensitive manipulation: rather than integrating tactile into the policy, we use it as a collection-time teacher that shapes grasping behavior in demonstrations for policy learning, w",
-   "score": 5.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:dexumi",
-    "openalex cites model:omnivtla"
-   ],
-   "first_seen": "2026-11-24"
   },
   {
    "key": "doi:10.1109/case69030.2026.11704244",
@@ -2078,22 +1561,6 @@
    ],
    "found_by": [
     "openalex cites model:robot_synesthesia"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2607.02503",
-   "title": "VT-WAM: Visual-Tactile World Action Model for Contact-Rich Manipulation",
-   "date": "2026-07-02",
-   "url": "https://arxiv.org/abs/2607.02503",
-   "authors": "Shuai Tian et al.",
-   "abstract": "Contact-rich manipulation requires policies to react to local deformation, pressure, slip, and friction, yet these cues are temporally sparse and often invisible in visual observations. Existing visual-tactile policies usually feed tactile observations directly into action prediction, but rarely model tactile deformation dynamics during action generation. In this paper, we introduce VT-WAM, a Visual-Tactile World Action Model that jointly learns future visual prediction, tactile deformation prediction, and action prediction within a unified flow matching framework. In particular, VT-WAM introduces (1) Asymmetric Mixture-of-Transformers (MoT) attention to bridge a first-frame visual anchor with temporal tactile dynamics, and (2) contact-gated Action-Visual-Tactile Attention Guidance (AVTAG) to encourage action queries to rely on tactile evidence during contact phases. Across six real-world contact-rich manipulation tasks, VT-WAM achieves a 71.67% average success rate, outperforming Fast-WAM by 26.67% and OmniVTLA by 35.84%. Ablations demonstrate that modeling tactile deformation dynamics and guiding contact-phase tactile attention are both important for contact-rich tasks. Project website: https://vt-wam.github.io/.",
-   "score": 5.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:omnivtla"
    ],
    "first_seen": "2026-11-24"
   },
@@ -2339,7 +1806,8 @@
     "dataset"
    ],
    "found_by": [
-    "openalex backfill 2018-10"
+    "openalex backfill 2018-10",
+    "openalex backfill 2019-01"
    ],
    "first_seen": "2026-11-29"
   },
@@ -2859,6 +2327,20 @@
    "first_seen": "2026-11-27"
   },
   {
+   "key": "hf:models/allenbi21/tactile-act-checkpoints",
+   "title": "AllenBi21/tactile-act-checkpoints",
+   "url": "https://huggingface.co/AllenBi21/tactile-act-checkpoints",
+   "date": "2026-05-18",
+   "authors": "AllenBi21",
+   "abstract": "",
+   "score": 5.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
    "key": "hf:models/robbyant/lingbot-world-fast",
    "title": "robbyant/lingbot-world-fast",
    "url": "https://huggingface.co/robbyant/lingbot-world-fast",
@@ -2922,6 +2404,22 @@
    "first_seen": "2026-11-27"
   },
   {
+   "key": "hf:models/motus-robotics/motus_wan2_2_5b_pretrain",
+   "title": "motus-robotics/Motus_Wan2_2_5B_pretrain",
+   "url": "https://huggingface.co/motus-robotics/Motus_Wan2_2_5B_pretrain",
+   "date": "2025-12-05",
+   "authors": "motus-robotics",
+   "abstract": "transformers safetensors Motus WAN Video-Generation Diffusion Robotics Manipulation Stage-1 text-to-video en arxiv:2512.13030 license:apache-2.0 endpoints_compatible",
+   "score": 5.0,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
    "key": "arxiv:2508.20959",
    "title": "Scaling Fabric-Based Piezoresistive Sensor Arrays for Whole-Body Tactile Sensing",
    "date": "2025-08-28",
@@ -2969,6 +2467,22 @@
    "first_seen": "2026-11-24"
   },
   {
+   "key": "doi:10.1109/tase.2025.3585040",
+   "title": "Adversarial Subgraph Contrastive Learning for Predicting Grasp Stability of Robotic Hands With Multimodal Signals",
+   "date": "2025-01-01",
+   "url": "https://doi.org/10.1109/tase.2025.3585040",
+   "authors": "Junjie Liao et al.",
+   "abstract": "Accurate prediction of grasp stability is crucial for reliable and precise operations with multi-fingered robotic hands. Traditional methods tend to oversimplify tactile information and pay equal attention to all regions of the data. This can obscure subtle yet critical variations and introduce noise, increasing the risk of stability assessment errors. To address these challenges, a novel self-supervised method, Adversarial Subgraph Contrastive Learning (ASCL), is proposed. It constructs an instance graph from the spatial distribution and features of perceptual nodes. It employs a bi-level adversarial strategy to enhance latent data representations by maximizing the mutual information between the instance graph and its semantic subgraphs, while minimizing it with its noisy subgraphs. To prevent trivial solutions and continuous relaxation of semantic subgraphs, node confidence and edge connection terms are incorporated to ensure stabilization. From an information-theoretic perspective, ASCL exhibits notable advantages on unlabeled or sparsely labeled data, well outperforming existing methods in empirical tests with robotic hands.",
+   "score": 5.0,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex cites model:tactile_gat"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
    "key": "arxiv:2310.08745",
    "title": "AcTExplore: Active Tactile Exploration on Unknown Objects",
    "date": "2024-05-13",
@@ -2997,7 +2511,8 @@
     "hand"
    ],
    "found_by": [
-    "openalex backfill 2018-10"
+    "openalex backfill 2018-10",
+    "openalex backfill 2019-01"
    ],
    "first_seen": "2026-11-29"
   },
@@ -3145,6 +2660,22 @@
     "openalex backfill 2017-04"
    ],
    "first_seen": "2026-11-24"
+  },
+  {
+   "key": "arxiv:2611.35954",
+   "title": "DexHLM: An Egocentric Dexterous Human Loco-Manipulation Dataset for Humanoids with Tactile Prediction",
+   "url": "https://arxiv.org/abs/2611.35954",
+   "date": "2026-11-26",
+   "authors": "Zhenyu Wei et al.",
+   "abstract": "Humanoid whole-body loco-manipulation requires scalable and physically reliable demonstrations, yet existing human-object interaction (HOI) datasets lack direct contact supervision and egocentric observability, often resulting in physically inconsistent interactions. We present DexHLM, a multimodal egocentric HOI benchmark for humanoid whole-body dexterous manipulation, featuring synchronized tactile sensing, egocentric RGB-D, body motion, object trajectories, and hand motion across diverse spatial layouts and long-horizon activities. To improve physical consistency, we introduce a tactile-guided refinement pipeline that leverages measured pressure to correct hand-object interactions while preserving global motion fidelity. We further establish an Egocentric HOI Recovery method for tactile-guided reconstruction from first-person observations, along with an egocentric tactile prediction model that supplies contact evidence at recovery time. Together, our work provides a scalable and physically grounded foundation for learning humanoid whole-body dexterous interaction, pointing toward low-cost egocentric data collection for embodied intelligence.",
+   "score": 4.5,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "arxiv recent"
+   ],
+   "first_seen": "2026-11-30"
   },
   {
    "key": "arxiv:2611.27967",
@@ -3485,6 +3016,21 @@
    "first_seen": "2026-11-24"
   },
   {
+   "key": "hf:models/allenbi21/tactile-act-screw-baselines",
+   "title": "AllenBi21/tactile-act-screw-baselines",
+   "url": "https://huggingface.co/AllenBi21/tactile-act-screw-baselines",
+   "date": "2026-08-11",
+   "authors": "AllenBi21",
+   "abstract": "",
+   "score": 4.5,
+   "hints": [],
+   "found_by": [
+    "hf models 'tactile'",
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-10-28"
+  },
+  {
    "key": "arxiv:2607.10132",
    "title": "TAC-LOCO: Unified Whole-Body Control for Quadrupedal TACtile-Informed LOCO-Manipulation",
    "date": "2026-07-11",
@@ -3603,8 +3149,8 @@
    "score": 4.5,
    "hints": [],
    "found_by": [
-    "openalex cites model:pp_tac",
-    "openalex cites dataset:sparsh_skin"
+    "openalex cites dataset:sparsh_skin",
+    "openalex cites model:pp_tac"
    ],
    "first_seen": "2026-11-29"
   },
@@ -3846,6 +3392,20 @@
     "hf datasets 'tactile'"
    ],
    "first_seen": "2026-11-29"
+  },
+  {
+   "key": "hf:models/acerobotics/kairos3.2-wam-14b-base",
+   "title": "ACERobotics/Kairos3.2-WAM-14B-Base",
+   "url": "https://huggingface.co/ACERobotics/Kairos3.2-WAM-14B-Base",
+   "date": "2026-11-28",
+   "authors": "ACERobotics",
+   "abstract": "kairos safetensors robotics world-action-model embodied-ai vision-language-action video-generation license:apache-2.0",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
   },
   {
    "key": "hf:datasets/anon-submission-0518/stitch_previews",
@@ -4876,20 +4436,6 @@
    "date": "2026-08-16",
    "authors": "dwssdwss",
    "abstract": "license:apache-2.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-10-28"
-  },
-  {
-   "key": "hf:models/allenbi21/tactile-act-screw-baselines",
-   "title": "AllenBi21/tactile-act-screw-baselines",
-   "url": "https://huggingface.co/AllenBi21/tactile-act-screw-baselines",
-   "date": "2026-08-11",
-   "authors": "AllenBi21",
-   "abstract": "",
    "score": 4.0,
    "hints": [],
    "found_by": [
@@ -6229,6 +5775,356 @@
     "hf publisher of a catalog entry"
    ],
    "first_seen": "2026-11-28"
+  },
+  {
+   "key": "hf:datasets/jensenyuan/calvin_lerobot",
+   "title": "JensenYuan/calvin_lerobot",
+   "url": "https://huggingface.co/datasets/JensenYuan/calvin_lerobot",
+   "date": "2026-02-26",
+   "authors": "JensenYuan",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/usc-psi-lab/psi-model",
+   "title": "USC-PSI-Lab/psi-model",
+   "url": "https://huggingface.co/USC-PSI-Lab/psi-model",
+   "date": "2026-02-23",
+   "authors": "USC-PSI-Lab",
+   "abstract": "safetensors",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/minifranka/libero_npy",
+   "title": "miniFranka/libero_npy",
+   "url": "https://huggingface.co/datasets/miniFranka/libero_npy",
+   "date": "2026-02-21",
+   "authors": "miniFranka",
+   "abstract": "license:mit",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/jensenyuan/nemotron-780k-qwen3-8b-regen-temp0",
+   "title": "JensenYuan/nemotron-780k-qwen3-8b-regen-temp0",
+   "url": "https://huggingface.co/JensenYuan/nemotron-780k-qwen3-8b-regen-temp0",
+   "date": "2026-02-18",
+   "authors": "JensenYuan",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/usc-psi-lab/psi-data",
+   "title": "USC-PSI-Lab/psi-data",
+   "url": "https://huggingface.co/datasets/USC-PSI-Lab/psi-data",
+   "date": "2026-02-18",
+   "authors": "USC-PSI-Lab",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/jensenyuan/nemotron-505k-qwen3-8b-regen-temp0",
+   "title": "JensenYuan/nemotron-505k-qwen3-8b-regen-temp0",
+   "url": "https://huggingface.co/datasets/JensenYuan/nemotron-505k-qwen3-8b-regen-temp0",
+   "date": "2026-02-17",
+   "authors": "JensenYuan",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/jensenyuan/nemotron-505k-qwen3-8b-regen-temp0",
+   "title": "JensenYuan/nemotron-505k-qwen3-8b-regen-temp0",
+   "url": "https://huggingface.co/JensenYuan/nemotron-505k-qwen3-8b-regen-temp0",
+   "date": "2026-02-17",
+   "authors": "JensenYuan",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/robbyant/robotwin-clean-and-aug-lerobot",
+   "title": "robbyant/robotwin-clean-and-aug-lerobot",
+   "url": "https://huggingface.co/datasets/robbyant/robotwin-clean-and-aug-lerobot",
+   "date": "2026-02-17",
+   "authors": "robbyant",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/beingbeyond/unihand_preview",
+   "title": "BeingBeyond/UniHand_Preview",
+   "url": "https://huggingface.co/datasets/BeingBeyond/UniHand_Preview",
+   "date": "2026-02-13",
+   "authors": "BeingBeyond",
+   "abstract": "task_categories:robotics arxiv:2601.12993 arxiv:2507.15597 lerobot vla",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/internrobotics/robointer-vlm_qwenvl25_3b",
+   "title": "InternRobotics/RoboInter-VLM_qwenvl25_3b",
+   "url": "https://huggingface.co/InternRobotics/RoboInter-VLM_qwenvl25_3b",
+   "date": "2026-02-12",
+   "authors": "InternRobotics",
+   "abstract": "transformers safetensors qwen2_5_vl image-text-to-text robotics vision-language-action-model vision-language-model arxiv:2602.09973 base_model:Qwen/Qwen2.5-VL-3B-Instruct base_model:finetune:Qwen/Qwen2.5-VL-3B-Instruct license:apache-2.0 text-generation-inference endpoints_compatible",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/internrobotics/robointer-vlm_llavaov_7b",
+   "title": "InternRobotics/RoboInter-VLM_llavaov_7B",
+   "url": "https://huggingface.co/InternRobotics/RoboInter-VLM_llavaov_7B",
+   "date": "2026-02-12",
+   "authors": "InternRobotics",
+   "abstract": "safetensors llava_qwen robotics vision-language-action-model vision-language-model arxiv:2602.09973 base_model:lmms-lab/llava-onevision-qwen2-7b-ov base_model:finetune:lmms-lab/llava-onevision-qwen2-7b-ov license:apache-2.0",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/internrobotics/robointer-vqa",
+   "title": "InternRobotics/RoboInter-VQA",
+   "url": "https://huggingface.co/datasets/InternRobotics/RoboInter-VQA",
+   "date": "2026-02-03",
+   "authors": "InternRobotics",
+   "abstract": "task_categories:robotics task_categories:visual-question-answering language:en arxiv:2602.09973 Embodied-AI Robotic manipulation intermediate-representation",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/internrobotics/robointer-data",
+   "title": "InternRobotics/RoboInter-Data",
+   "url": "https://huggingface.co/datasets/InternRobotics/RoboInter-Data",
+   "date": "2026-02-03",
+   "authors": "InternRobotics",
+   "abstract": "task_categories:robotics language:en arxiv:2602.09973 Embodied-AI Robotic manipulation intermediate-representation",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/internrobotics/robointer-vlm",
+   "title": "InternRobotics/RoboInter-VLM",
+   "url": "https://huggingface.co/InternRobotics/RoboInter-VLM",
+   "date": "2026-02-03",
+   "authors": "InternRobotics",
+   "abstract": "transformers safetensors qwen2_5_vl image-text-to-text robotics vision-language-action-model vision-language-model arxiv:2602.09973 base_model:Qwen/Qwen2.5-VL-7B-Instruct base_model:finetune:Qwen/Qwen2.5-VL-7B-Instruct license:apache-2.0 text-generation-inference endpoints_compatible",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/robbyant/lingbot-va-posttrain-robotwin",
+   "title": "robbyant/lingbot-va-posttrain-robotwin",
+   "url": "https://huggingface.co/robbyant/lingbot-va-posttrain-robotwin",
+   "date": "2026-01-29",
+   "authors": "robbyant",
+   "abstract": "transformers diffusers safetensors robotics arxiv:2601.21998 license:apache-2.0 endpoints_compatible",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/robbyant/lingbot-va-base",
+   "title": "robbyant/lingbot-va-base",
+   "url": "https://huggingface.co/robbyant/lingbot-va-base",
+   "date": "2026-01-29",
+   "authors": "robbyant",
+   "abstract": "transformers diffusers safetensors robotics arxiv:2601.21998 license:apache-2.0 endpoints_compatible",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/beingbeyond/robocasa_human_single_lerobot",
+   "title": "BeingBeyond/robocasa_human_single_lerobot",
+   "url": "https://huggingface.co/datasets/BeingBeyond/robocasa_human_single_lerobot",
+   "date": "2026-01-27",
+   "authors": "BeingBeyond",
+   "abstract": "task_categories:robotics license:cc-by-4.0 lerobot vla",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/robbyant/gm100",
+   "title": "robbyant/gm100",
+   "url": "https://huggingface.co/datasets/robbyant/gm100",
+   "date": "2026-01-26",
+   "authors": "robbyant",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:models/robbyant/lingbot-vla-4b",
+   "title": "robbyant/lingbot-vla-4b",
+   "url": "https://huggingface.co/robbyant/lingbot-vla-4b",
+   "date": "2026-01-26",
+   "authors": "robbyant",
+   "abstract": "safetensors arxiv:2601.18692 arxiv:2508.02317",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/tianxingchen/wbcd-2026",
+   "title": "TianxingChen/WBCD-2026",
+   "url": "https://huggingface.co/datasets/TianxingChen/WBCD-2026",
+   "date": "2026-01-24",
+   "authors": "TianxingChen",
+   "abstract": "",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/beingbeyond/pnd_adam-u_wipe-board",
+   "title": "BeingBeyond/PND_Adam-U_wipe-board",
+   "url": "https://huggingface.co/datasets/BeingBeyond/PND_Adam-U_wipe-board",
+   "date": "2026-01-21",
+   "authors": "BeingBeyond",
+   "abstract": "task_categories:robotics license:cc-by-4.0 arxiv:2601.12993 arxiv:2507.15597 lerobot vla",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/beingbeyond/pnd_adam-u_pull-wheel",
+   "title": "BeingBeyond/PND_Adam-U_pull-wheel",
+   "url": "https://huggingface.co/datasets/BeingBeyond/PND_Adam-U_pull-wheel",
+   "date": "2026-01-21",
+   "authors": "BeingBeyond",
+   "abstract": "task_categories:robotics license:cc-by-4.0 arxiv:2601.12993 arxiv:2507.15597 lerobot vla",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/beingbeyond/pnd_adam-u_pour-cup",
+   "title": "BeingBeyond/PND_Adam-U_pour-cup",
+   "url": "https://huggingface.co/datasets/BeingBeyond/PND_Adam-U_pour-cup",
+   "date": "2026-01-21",
+   "authors": "BeingBeyond",
+   "abstract": "task_categories:robotics license:cc-by-4.0 arxiv:2601.12993 arxiv:2507.15597 lerobot vla",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/beingbeyond/pnd_adam-u_pick-to-drawer",
+   "title": "BeingBeyond/PND_Adam-U_pick-to-drawer",
+   "url": "https://huggingface.co/datasets/BeingBeyond/PND_Adam-U_pick-to-drawer",
+   "date": "2026-01-21",
+   "authors": "BeingBeyond",
+   "abstract": "task_categories:robotics license:cc-by-4.0 arxiv:2601.12993 arxiv:2507.15597 lerobot vla",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
+  },
+  {
+   "key": "hf:datasets/beingbeyond/pnd_adam-u_pick-simple_speed2x",
+   "title": "BeingBeyond/PND_Adam-U_pick-simple_speed2x",
+   "url": "https://huggingface.co/datasets/BeingBeyond/PND_Adam-U_pick-simple_speed2x",
+   "date": "2026-01-21",
+   "authors": "BeingBeyond",
+   "abstract": "task_categories:robotics license:cc-by-4.0 arxiv:2601.12993 arxiv:2507.15597 lerobot vla",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf publisher of a catalog entry"
+   ],
+   "first_seen": "2026-11-30"
   }
  ]
 }

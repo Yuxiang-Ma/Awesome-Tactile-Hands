@@ -4574,6 +4574,180 @@
     "Whether the encoder was frozen or fine-tuned in the Sharpa-hand runs is not stated; the Sharpa hand model and sensor resolution are not named."
    ],
    "checked": "2026-11-29"
+  },
+  {
+   "id": "pechc",
+   "name": "PECHC",
+   "title": "PECHC: Robust Tactile Grasping Stabilization in Vision-Denied Peripersonal Space",
+   "authors": "Changlin Chen et al.",
+   "year": 2026,
+   "venue": "IJCAI 2026",
+   "kind": "policy",
+   "summary": "LSTM student policy for a 12-DoF XHand that reads a history of joint positions, joint velocities and five fingertip 3D forces (39-D) and outputs 12 joint-position increments, distilled from a privileged PPO teacher trained in Isaac Lab and then fine-tuned on Manus-glove expert corrections triggered by slip or overload; after calibration on one object it grasps 146/150 Visual Dexterity Dataset objects (97.3%) with no vision, against 54.5% for vanilla PPO with domain randomization and 72.7% without the correction stage.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated teacher rollouts in Isaac Lab and real failure-triggered correction data recorded with Manus Pro gloves on the XHand (mixed 70% corrections, 30% self-exploration); release not stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The IJCAI 2026 paper (pages 7549-7557) gives no code, data or project link (read 2026-11-30)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.24963/ijcai.2026/839"
+   },
+   "sources": [
+    "https://www.ijcai.org/proceedings/2026/0839.pdf (hand, observation and action spaces, Algorithm 1, Tables 1 and 2, Figure 5; read 2026-11-30)"
+   ],
+   "unconfirmed": [
+    "The fingertip sensors are described only as '3D force sensors' on the XHand; type and resolution are not named.",
+    "Teacher and distillation touch is simulated; recorded touch enters in the real correction fine-tuning and at deployment.",
+    "The 54.5% and 72.7% ablation values are read from Figure 5(b); the number of objects in those runs is not stated.",
+    "The Visual Dexterity Dataset supplies the test objects only; it holds no touch."
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "tube_diffusion_policy",
+   "name": "Tube Diffusion Policy",
+   "title": "Tube Diffusion Policy: Reactive Visual-Tactile Policy Learning for Contact-rich Manipulation",
+   "authors": "Teng Xue et al.",
+   "year": 2026,
+   "venue": "arXiv 2604.23609",
+   "kind": "policy",
+   "summary": "Reactive diffusion policy for an Allegro V5 hand on a Franka Research 3 that takes wrist (RealSense D405) and global (D435F) RGB, Digit360 fingertip tactile images encoded by ResNet-18 backbones, and proprioception, and outputs end-effector pose and hand joint commands, adding observation-conditioned streaming corrections around each diffused action chunk so that control runs above 100 Hz; on real on-table reorientation and jar opening it succeeds in 96% and 96% of 25 trials against 60% and 84% for Diffusion Policy.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Real demonstrations for the two hand tasks collected with mocap hand-tracking teleoperation (count not stated) and 150 VR-teleoperated simulation demonstrations per simulated task; release not stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv v1 text and the project page schortenger.github.io/tube-diffusion-policy give no code or data link; the page embeds one Google Drive video (read 2026-11-30)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2604.23609",
+    "project": "https://schortenger.github.io/tube-diffusion-policy/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2604.23609 (abstract via arXiv API; v1 2026-04-26)",
+    "https://arxiv.org/html/2604.23609 (hardware, policy inputs and outputs, real results; v1, first 100,000 characters read)",
+    "https://schortenger.github.io/tube-diffusion-policy/ (pipeline, hands, links; read 2026-11-30)"
+   ],
+   "unconfirmed": [
+    "The number of Digit360 sensors and which fingers carry them are not stated; the paper says they are attached to the fingertips.",
+    "No real with/without-touch comparison was seen; the only real baseline is Diffusion Policy.",
+    "The project page also shows a Tesollo DG-5F hand with dense tactile arrays; which experiments use it was not found in the text read."
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "touchatlas",
+   "name": "TouchAtlas",
+   "title": "TouchAtlas: World-Registered Tactile Maps with a Wearable Glove",
+   "authors": "Gongbo Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2611.37083",
+   "kind": "estimation",
+   "summary": "Online estimator that takes head-mounted RealSense D435 RGB-D, a glove's 48-taxel fingertip pressure arrays (80 Hz), finger joint angles and back-of-hand IMU orientation, plus HaMeR hand estimates when the hand is visible, and outputs the hand trajectory and contacts registered in the world frame with their pressure distribution and hand region, including surfaces the camera never saw; with visual hand pose withheld it cuts median contact-to-scan error from 16.2 to 3.6 mm on seen surfaces and from 11.4 to 6.7 mm on unseen ones against a visual-inertial smoother.",
+   "embodiment": "human",
+   "touch": "input",
+   "uses": [],
+   "own_data": "27 sequences from two people (about 148k RGB-D frames, 296k tactile frames, over 2,100 contact events) at a desk, a chair, an office setup and a round table; release not stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv v1 text gives no code, data or project link (read 2026-11-30)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2611.37083"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2611.37083 (abstract via arXiv API; v1 2026-11-27)",
+    "https://arxiv.org/html/2611.37083 (glove, cameras, estimator, recordings, results; v1)"
+   ],
+   "unconfirmed": [
+    "The glove maker is not named.",
+    "The estimator itself is optimization-based (Gauss-Newton over a 2 s window); its learned parts are HaMeR and a YOLO26n glove detector fine-tuned on glove images.",
+    "The two recorded people are authors; hours of recording are not stated."
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "himodex",
+   "name": "HiMoDex",
+   "title": "Many Senses, One World: Learning Hierarchical Multimodal World Representations for Bimanual Dexterous Manipulation",
+   "authors": "Jin Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2611.31782",
+   "kind": "policy",
+   "summary": "Two-stage bimanual policy for two BrainCo Revo2 hands: a hierarchical network pretrained on 1.19M time steps fuses front and wrist RGB with fingertip touch, end-effector force-torque and hand-microphone audio into world-state embeddings, which then condition a world-action transformer that outputs 36-D action chunks and predicts future states; over five real tasks (30 trials each) it averages 78.7% against 56.0% for its vision-only variant, and the 10-trial ablation gives 54% (vision), 70% (+touch), 72% (+force-torque) and 74% (+audio).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": null,
+   "dataset": "himodex",
+   "release": {
+    "code": "announced",
+    "weights": "not_released",
+    "note": "The abstract says 'Code, data, and demos will be released at https://anonymous.4open.science/w/research-website-BAB4/'; the page returned HTTP 404 on 2026-11-30, and checkpoints are not mentioned."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2611.31782"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2611.31782 (abstract via arXiv API; v1 2026-11-24)",
+    "https://arxiv.org/html/2611.31782 (hardware, inputs and outputs, results and ablation; v1)"
+   ],
+   "unconfirmed": [
+    "The 32.0-point gain in the abstract is against the strongest other baseline, not against the vision-only variant.",
+    "The ablation (Table 1) is a separate 10-trial run per task; its vision-only value (54%) differs from the main 56.0%.",
+    "Tactile sensor type and the arm model are not named."
+   ],
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "dexmani",
+   "name": "DexMani",
+   "title": "DexMani: Human-Derived Manipulability Guidance for Dexterous Rotation",
+   "authors": "Xiaoyang Chen et al.",
+   "year": 2026,
+   "venue": "arXiv 2608.00554",
+   "kind": "policy",
+   "summary": "Reinforcement-learning framework that learns a contrastive energy prior over contact-conditioned manipulability changes from human rotation demonstrations, whose contacts come from a 256-channel Juqiao piezoresistive glove (30 Hz) binarized per fingertip, and uses the frozen prior as residual guidance for PPO policies on Shadow, Allegro, XHand and LEAP hands; deployed without fine-tuning on a 16-DoF LEAP Hand with binarized TwinTac fingertip contacts plus vision and proprioception, it unscrews caps in 6/10, rotates objects in 3/10 and turns a faucet in 1/10 trials.",
+   "embodiment": "both",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Over 100,000 frames of human rotation demonstrations on 27 objects with a Juqiao tactile glove, a Manus Quantum MetaGlove and a Meta Quest 3 controller for hand pose; release not stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv v1 text has no release statement; the project page dexmani.github.io marks the paper as under review and shows no repository link (read 2026-11-30)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2608.00554",
+    "project": "https://dexmani.github.io/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2608.00554 (abstract via arXiv API; v1 2026-08-01)",
+    "https://arxiv.org/html/2608.00554 (glove, contact processing, LEAP Hand deployment, Table 5; v1, first 100,000 characters read)",
+    "https://dexmani.github.io/ (method, human data collection, simulation table; read 2026-11-30)"
+   ],
+   "unconfirmed": [
+    "Robot policies are trained on simulated binary contacts (0.01 N threshold); recorded robot touch enters only at real deployment.",
+    "Recorded human touch enters only as binarized fingertip contacts that select contacts for the manipulability labels.",
+    "The number of human participants is not stated."
+   ],
+   "checked": "2026-11-30"
   }
  ]
 }
