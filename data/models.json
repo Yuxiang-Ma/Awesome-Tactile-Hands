@@ -194,7 +194,7 @@
     "Re-checked 2026-11-01: the last push is still 2026-09-29 and the top-level listing is unchanged (no checkpoint folder).",
     "Re-checked 2026-11-02: the last push is still 2026-09-29 and the top-level listing is unchanged; a Hugging Face and web search for the name found no checkpoint."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "egopressurediff",
@@ -244,7 +244,7 @@
    "unconfirmed": [
     "ACE-Data-0 (arXiv 2607.28625) says it evaluated EgoPressureDiff 'using their released pre-trained weights'; no public checkpoint was found."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "egopressureformer",
@@ -556,7 +556,7 @@
     "https://huggingface.co/api/datasets?author=youngw"
    ],
    "unconfirmed": [],
-   "checked": "2026-11-01"
+   "checked": "2026-12-01"
   },
   {
    "id": "tactiskill",
@@ -600,7 +600,7 @@
     "Re-checked 2026-11-02: tactidex.github.io still shows 'Code (Coming Soon)' and 'Data (Coming Soon)' with no link; a web search found no repository or dataset.",
     "Re-checked 2026-11-23: the page lost the 'Coming Soon' wording; code status is read as announced because the paper and earlier page promised code, but no repository link exists now. This is the catalog's reading, not a statement by the authors."
    ],
-   "checked": "2026-11-23"
+   "checked": "2026-12-01"
   },
   {
    "id": "touchanything",
@@ -1191,7 +1191,7 @@
     "https://huggingface.co/api/datasets/vint6d/vint6d/tree/main"
    ],
    "unconfirmed": [],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "tdex",
@@ -1302,7 +1302,7 @@
    "year": 2026,
    "venue": "arXiv 2610.22932",
    "kind": "estimation",
-   "summary": "Rectified-flow diffusion transformer that takes an 8-frame RGB clip (frozen DINOv2 scene tokens and WiLoR hand-crop features) and predicts both hands' tactile fields on a 21x21 grid (217 valid cells), trained on human glove data and adapted to robot hands through anatomical region correspondences; its predictions feed PPO policies in Isaac Gym and an N0-VTLA policy on a BrainCo Revo 2 hand.",
+   "summary": "Rectified-flow diffusion transformer that takes an 8-frame RGB clip (frozen DINOv2 scene tokens and WiLoR hand-crop features) and predicts both hands' tactile fields on a 21x21 grid (217 valid cells), trained on human glove data and adapted to robot hands through anatomical region correspondences; its predictions feed PPO policies in Isaac Gym and an N0-VTLA policy on BrainCo Revo 2 hands (average real-robot success over four tasks, 10 trials each: 27.5% with zeroed touch, 45.0% with predicted touch, 55.0% with glove touch).",
    "embodiment": "both",
    "touch": "output",
    "uses": [
@@ -1317,12 +1317,12 @@
      "note": "Second human domain for cross-dataset adaptation, evaluated on an object-held-out test set of 55 episodes; training episode count not stated."
     }
    ],
-   "own_data": "Paired video and glove data on a BrainCo Revo 2 hand (880-taxel glove per hand) on an xArm6 over 5 tasks, about 123k frames, plus about 50 demonstrations each for 2 real-robot tasks; simulated contact data in Isaac Gym (2,258 episodes). Release not stated.",
+   "own_data": "Paired video and glove data on BrainCo Revo 2 hands (880-taxel glove per hand) on a dual-arm xArm6 system, about 123k frames from 5 tasks, plus VR-teleoperated demonstrations for 4 other real-robot tasks (bottle cap removal, test tube transfer, whiteboard erasing, bimanual pouring; count not stated in v2); simulated Shadow-hand contact data in Isaac Gym (70k frames for fine-tuning, 249 held-out evaluation episodes). Release not stated.",
    "dataset": null,
    "release": {
     "code": "not_released",
     "weights": "not_released",
-    "note": "The paper (HTML v1) has no code, weights or data statement and no project page (read 2026-10-25). On 2026-10-26 GitHub repository search for Ego2Contact returned nothing. The Hugging Face user qqyang holds repos named for Ego2Contact that the paper does not link: the datasets ego2contact-viz (71.7 GB of prediction renders) and ego2contact-sim-viz (MIT, 52 MB), and the model repos ego2contact-demo-videos (MIT), e2c-archive-ckpt and e2c-downstream-eval, which list .pth checkpoint files (e.g. robot_finetune/ckpt_dual42_806272/best_model.pth) and have no model card or license. The paper's authors have not announced them as a release, so code and weights stay not_released here."
+    "note": "The paper (HTML v1) has no code, weights or data statement and no project page (read 2026-10-25). On 2026-10-26 GitHub repository search for Ego2Contact returned nothing. The Hugging Face user qqyang holds repos named for Ego2Contact that the paper does not link: the datasets ego2contact-viz (71.7 GB of prediction renders) and ego2contact-sim-viz (MIT, 52 MB), and the model repos ego2contact-demo-videos (MIT), e2c-archive-ckpt and e2c-downstream-eval, which list .pth checkpoint files (e.g. robot_finetune/ckpt_dual42_806272/best_model.pth) and have no model card or license. The paper's authors have not announced them as a release, so code and weights stay not_released here. arXiv v2 (2026-11-28, HTML read 2026-12-01) links no code, weights, data or project page."
    },
    "license": "not stated",
    "links": {
@@ -1335,15 +1335,18 @@
     "https://huggingface.co/api/models?author=qqyang",
     "https://huggingface.co/api/datasets?author=qqyang",
     "https://huggingface.co/datasets/qqyang/ego2contact-sim-viz (README)",
-    "https://huggingface.co/api/models/qqyang/e2c-archive-ckpt and https://huggingface.co/api/models/qqyang/e2c-downstream-eval (file lists)"
+    "https://huggingface.co/api/models/qqyang/e2c-archive-ckpt and https://huggingface.co/api/models/qqyang/e2c-downstream-eval (file lists)",
+    "https://arxiv.org/html/2610.22932v2 (HTML v2: setup, simulation transfer, real-robot results; read 2026-12-01)"
    ],
    "unconfirmed": [
     "The maker of the 880-taxel glove worn by the Revo 2 hand is not given in the parts read.",
     "Role for egotactile set to fine-tuning because the paper fine-tunes on it for cross-dataset adaptation; whether EgoTactile also enters base training is not stated.",
     "That the Hugging Face user qqyang is the paper's first author Qianqian Yang is inferred from the user name and the Ego2Contact repo names and README; no page links the account to the paper. The checkpoint files were not downloaded or opened, so what each one contains is not confirmed.",
-    "2026-11-25: yvonneoo.github.io/ego2contact-page/ (GitHub YvonneoO/ego2contact-page, created 2026-11-02) carries the paper's title, reads 'Anonymous submission · supplementary webpage', names no authors and links no code, weights or data. The paper does not link it, so it is not recorded as the project page."
+    "2026-11-25: yvonneoo.github.io/ego2contact-page/ (GitHub YvonneoO/ego2contact-page, created 2026-11-02) carries the paper's title, reads 'Anonymous submission · supplementary webpage', names no authors and links no code, weights or data. The paper does not link it, so it is not recorded as the project page.",
+    "v1 reported 8,741 simulation fine-tuning clips (69,928 frames) from 2,258 episodes, post-training on 2 real-robot tasks with about 50 demonstrations each, and no real-robot success rates. v2 gives 70k frames and 249 held-out episodes, 4 tasks and success rates; no 2,258 or demonstration count was found in v2. The HTML was read through a page-reading tool; tables were not checked against the PDF.",
+    "2026-12-01: the same Hugging Face user also holds the dataset qqyang/e2c-train (ungated, 838.2 GB by the API, no card or license, last modified 2026-11-07), with top-level folders including resume_ckpts, sim_ft_v2 and EgoTouch_hdf5_3view_224. The paper does not link it; only the top level was listed."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "vitam",
@@ -1457,7 +1460,7 @@
     "The number of tactile sensing units is not stated; the 8 input channels and the Figure 2a labels for five fingertips are what the text gives.",
     "Kind set to estimation because the learned network outputs grasp states; the grip-force control is a hand-built fuzzy controller."
    ],
-   "checked": "2026-10-26"
+   "checked": "2026-12-01"
   },
   {
    "id": "adaptac_dex",
@@ -1551,7 +1554,7 @@
     "Re-checked 2026-11-03: seungjun-moon/rlhnd still last pushed 2026-10-08 with the same four items; the project page still says 'Code will be released at github.com/seungjun-moon/rlhnd'.",
     "Re-checked 2026-11-23: seungjun-moon/rlhnd still last pushed 2026-10-08 with the same four items; the project page text still says 'Code will be released at github.com/seungjun-moon/rlhnd'."
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-01"
   },
   {
    "id": "dexskills",
@@ -1722,7 +1725,7 @@
     "Table 3 labels the robot hand data 'Sharpa data' without naming T-Rex; the link to T-Rex is from the text. Co-author Dantong Niu is also T-Rex's first author.",
     "OpenNeoData (5,000+ h with touch) is not in the catalog; its embodiments were not checked."
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-01"
   },
   {
    "id": "transdex",
@@ -1794,7 +1797,7 @@
     "The evaluation data is probably Reach&Grasp (catalog reachgrasp: Bielefeld 58-taxel glove, CyberGlove, Vicon and EMG, with Pour, Screw and frontal-reach tasks), which OpenAlex lists among the paper's references; the abstract does not name it, so it is not linked in uses.",
     "Where the ground-truth touch was measured (glove or object) is not stated in the abstract."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "exobridge",
@@ -1904,7 +1907,7 @@
     "WiseGlove maker and the glove's sensing principle not stated; the real Shadow Hand carries 19 force-sensitive resistors on fingertips, finger links and palm read at 1 kHz and binarized.",
     "Simulation average success over the two tasks is 86.2% against 75.8% for the baseline the paper calls VTDexManip; the VTDexManip data were not used to train OccluDex itself."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "hutact",
@@ -1976,9 +1979,10 @@
     "kind 'other': CARD is a retargeting and replay framework; touch goes in as glove contact maps and as fingertip force feedback during replay.",
     "Re-checked 2026-11-01: arXiv lists only v1 (2026-10-27); the project page shows a Code button and no repository link was found in its HTML. The page abstract and the arXiv abstract give contact maintained on 43 to 78% of contact frames and GRAB task success from 12% to 32%, which are different measures from the 77.7% and 4/30 to 25/30 figures in the summary above; the summary's figures were not re-checked against the paper body.",
     "Re-checked 2026-11-02: the project page still shows a Code button with no target link; a web search for the name found no repository.",
-    "Re-checked 2026-11-23: the project page's Code button still has href '#' and the tooltip 'Link to come'; no data or weights statement; arXiv paper links are unchanged."
+    "Re-checked 2026-11-23: the project page's Code button still has href '#' and the tooltip 'Link to come'; no data or weights statement; arXiv paper links are unchanged.",
+    "2026-12-01: a web search returned a Hugging Face page boootaooo/Vid-HACO (checkpoints, pointing to github.com/Bottle101/Vid-HACO). On the same date the Hugging Face page returned HTTP 401 and the repository HTTP 404, and the project page links neither (Code button still 'Link to come'), so they are not counted as a release."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "robot_synesthesia",
@@ -2090,7 +2094,7 @@
     "How touch is produced for RL in Isaac Gym is not described; the abstract's 'over 20%' margin over visual-tactile pretraining matches 63% against 41% for the closest visual-tactile row in Table II, which the paper does not name as the comparison.",
     "Re-checked 2026-11-02: arXiv lists v1 and v2 (2025-12-25) only; no code, data or weights link found by web search."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "omnivtla",
@@ -2172,7 +2176,7 @@
     "No venue appears in the sources read; the arXiv record lists none.",
     "The released demonstrations (6 tasks x 6 demonstrations per the README, against one per task in the paper) were not opened and are not catalogued as a dataset; their tactile content is not confirmed."
    ],
-   "checked": "2026-11-26"
+   "checked": "2026-12-01"
   },
   {
    "id": "unitachand",
@@ -2250,7 +2254,7 @@
     "License: the repository has no LICENSE file in its top-level listing and the GitHub API reports none; THIRD_PARTY.md covers only SAM2, SAM3 and ProPainter (the last under the non-commercial S-Lab License 1.0). The licence of TouchBridge's own code is therefore 'not stated'.",
     "arXiv v2 (2026-11-17) was not diffed against v1; the v2 abstract read on 2026-11-23 gives the same headline results as the summary (72.5% against 77.5%, collection 7.0x faster, +25.0 and +42.5 points over DexPilot and UniDex)."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "touch_jepa",
@@ -2304,7 +2308,7 @@
     "The tactile sensors behind the HRDexDB robot labels are not named in the paper; it calls those readings 'noisy and sparse'.",
     "The planning results (86% grasp-lift, 84% place over 50 scenes per task with Touch-JEPA-AC) are in simulation."
    ],
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   },
   {
    "id": "redex",
@@ -2370,7 +2374,7 @@
     "Only the abstract was read. The glove make, taxel count, robot hand, task names and success rates are not known.",
     "Embodiment 'human': the abstract says tactile data come from tactile gloves and that the robot hand needs no tactile sensors at deployment."
    ],
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   },
   {
    "id": "mts_3dcnns",
@@ -2833,7 +2837,7 @@
     "The paper names 'Sharpa dexterous hands' without a model; 44 joint torques for two hands match the 22-DoF Sharpa Wave, which the paper does not state.",
     "T-Rex is a baseline initialised from its released mid-training checkpoint; HACo does not train on T-Rex data."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "star",
@@ -3023,7 +3027,7 @@
     "Training is in simulation (Isaac Sim, MuJoCo Adroit); recorded hand touch enters only in real-world evaluation.",
     "Real readings are interpolated from 148 sensors onto 16 regions of the 456 simulated keypoints; the paper does not describe a recorded real-touch dataset."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "twla",
@@ -3227,7 +3231,7 @@
     "Training is in simulation; recorded XELA touch enters through the calibration contacts and real-world evaluation, following the PTLD-style sim-to-real precedent.",
     "The taxel count per sensor and the sensor rate are not stated in the text read."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "tacforcing",
@@ -3479,7 +3483,7 @@
     "Training is in simulation; recorded fingertip touch enters only at real-world deployment, following the PTLD-style sim-to-real precedent.",
     "Real-world counts are from the project page table; the paper gives them only in a figure."
    ],
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   },
   {
    "id": "lingbot_touch",
@@ -3654,7 +3658,7 @@
     "Training and quantitative results are in simulation; real-hand deployment on the recorded 113-taxel touch is shown only qualitatively (Figure 4).",
     "Tactile sampling rate is not stated; real-world control runs at 20 Hz."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "touch2trace",
@@ -3724,7 +3728,7 @@
     "The fingertip pressure-array maker and taxel count are not stated; 180x40 is the tactile input size.",
     "The robot hand (in-house linkage-driven 6-DoF on a 7-DoF arm, teleoperated with a Manus Quantum glove) is not said to carry tactile sensors."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "gift",
@@ -3789,7 +3793,7 @@
     "The ring fingertip has no sensor; the tactile sample rate is not stated apart from the 20 Hz recorder.",
     "In simulation the gain is smaller (peg 14.8% against 2.5%, cube stacking 20.9% against 10.7%); fruit placement ties and handover shows no clear advantage."
    ],
-   "checked": "2026-11-27"
+   "checked": "2026-12-01"
   },
   {
    "id": "fingereye",
@@ -3860,7 +3864,7 @@
     "The tactile array maker and the meaning of the 5x10x4 input shape are not stated.",
     "Diffusion Policy with the same interface reaches 63.75%; state-as-action supervision 51.25%."
    ],
-   "checked": "2026-11-28"
+   "checked": "2026-12-01"
   },
   {
    "id": "tacot",
@@ -3926,7 +3930,7 @@
     "Syringe sizes are listed as 30/40/50 mL in the text and 30/50/60 mL in Table I.",
     "Zero-shot on an unseen 20 mL syringe: 65% (13/20) against 5% without center of pressure."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "dexfit",
@@ -3958,7 +3962,7 @@
     "The robot hand is not named in the abstract; its 16 DoF match an Allegro hand, which is not confirmed.",
     "Tactile sensor makers, taxel counts and the number of demonstrations are not in the abstract; the paper body was not read."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "taptactouch",
@@ -4280,7 +4284,7 @@
     "SharpaWave tactile sensor type and taxel count are not stated; the policy sees per-fingertip contact magnitude and position only.",
     "Training touch is simulated; recorded touch enters at real deployment."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "motus2",
@@ -4425,7 +4429,7 @@
     "Demonstration counts for cap twisting and nut tightening and the total are not given.",
     "The 57.7% gain in the abstract is against the variant without force control, a different ablation from the no-touch one."
    ],
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "dextag",
@@ -4645,7 +4649,7 @@
     "No real with/without-touch comparison was seen; the only real baseline is Diffusion Policy.",
     "The project page also shows a Tesollo DG-5F hand with dense tactile arrays; which experiments use it was not found in the text read."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "touchatlas",
@@ -4749,7 +4753,7 @@
     "Recorded human touch enters only as binarized fingertip contacts that select contacts for the manipulability labels.",
     "The number of human participants is not stated."
    ],
-   "checked": "2026-11-30"
+   "checked": "2026-12-01"
   },
   {
    "id": "hmf_robospan",
