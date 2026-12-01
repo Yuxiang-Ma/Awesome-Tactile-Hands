@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-11-30"
+  "last_updated": "2026-12-01"
  },
  "datasets": [
   {
@@ -610,7 +610,7 @@
     "scene_types": []
    },
    "availability": "public",
-   "access": "Hugging Face, ungated, 1.53 TB, LeRobot v3.",
+   "access": "Hugging Face, ungated, 1.53 TB, LeRobot v3. An Open-X-Tactile conversion, zekaiwang/TRex_OXT (MIT, created 2026-11-18, 1.6 TB), stores 5,464 episodes (5,473,459 frames) as 502 per-task Zarr ZIPs with 224x224 RGB and deformation maps plus fingertip wrenches, and drops joint targets and raw tactile images.",
    "license": "MIT",
    "caveats": [
     "Fingertips only.",
@@ -683,7 +683,8 @@
     "https://arxiv.org/abs/2606.17055",
     "https://huggingface.co/datasets/zekaiwang/trex_dataset (README.md, meta/info.json)",
     "https://tactile-rex.github.io/",
-    "https://github.com/ZhuoyangLiu2005/T-Rex (hardware_code/README.md, teleop/data_writer.py, config/default.yaml)"
+    "https://github.com/ZhuoyangLiu2005/T-Rex (hardware_code/README.md, teleop/data_writer.py, config/default.yaml)",
+    "https://huggingface.co/datasets/zekaiwang/TRex_OXT (README.md, API info and storage; read 2026-12-01; archives not opened)"
    ],
    "unconfirmed": [
     "Sensing principle set to optical (camera-based) from the released raw sensor images, which show a camera view of a patterned elastomer; the paper, card and code do not name the principle.",
@@ -5025,7 +5026,7 @@
     "text": "857 clips, 3,896,609 frames @30 Hz (~36.1 h), 70+ tasks (e.g. folding clothes, wiping tables, opening doors) in 24 environments; clips 5-632 s (median 137 s), recorded 2025-11-20 to 2025-12-30"
    },
    "availability": "public",
-   "access": "Hugging Face wkzhang/EgoTac-SC, ungated: 857 Zarr clips (458 GB) packed whole into 45 stored ZIP shards of ~10 GB with a manifest.json that maps clips to shards; linked from the project page and code README. A second repo, wkzhang/EgoTac-SC-OXT (created 2026-10-12), holds only a README.",
+   "access": "Hugging Face wkzhang/EgoTac-SC, ungated: 857 Zarr clips (458 GB) packed whole into 45 stored ZIP shards of ~10 GB with a manifest.json that maps clips to shards; linked from the project page and code README. A second repo, wkzhang/EgoTac-SC-OXT (created 2026-10-12), held only a README; on 2026-12-01 wkzhang/EgoTac_OXT (created 2026-10-12, last modified 2026-11-25, Apache-2.0, ungated) holds all 857 clips (3,896,609 frames) converted to the minimal Open-X-Tactile/FTP-1 Zarr schema in 44 ZIP archives of ~10 GiB (395.2 GB).",
    "license": "Apache-2.0",
    "caveats": [
     "Egocentric video is released only as 224x224 resized and cropped frames; the 1080p ZED 2i video, depth and point clouds, and the raw HDF5/SVO recordings are not released.",
@@ -5091,6 +5092,7 @@
     "https://huggingface.co/datasets/wkzhang/EgoTac-SC aether_v1-part-0001.zip entries of clip 1763647052611.zarr (all arrays except RGB and masks; .zarray metadata of all arrays)",
     "https://huggingface.co/datasets/wkzhang/EgoTac-SC tactile arrays and one RGB chunk of 8 clips from 8 recording days (parts 0001, 0002, 0003, 0005, 0014, 0023, 0032, 0041)",
     "https://huggingface.co/datasets/wkzhang/EgoTac-SC-OXT (tree: .gitattributes + 28-byte README with license apache-2.0)",
+    "https://huggingface.co/datasets/wkzhang/EgoTac_OXT (README.md, API info and storage; read 2026-12-01; archives not opened)",
     "https://huggingface.co/wkzhang/EgoTac (model card)",
     "https://github.com/Mr-Zwkid/EgoTac (README.md, docs/process_data_aether.md)",
     "https://arxiv.org/html/2606.13102 (FTP-1: data-source table and acknowledgments naming AetherGlove and Aether Embodied Technology (Beijing) Co., Ltd.)"
@@ -6571,7 +6573,7 @@
     "text": "11 recordings (45-90 s), 16 continuous spans, 7,126 frames at 10 Hz (11.9 min), 10 household objects; 8 single-object picks, 1 single-hand manipulation, 2 bimanual"
    },
    "availability": "public",
-   "access": "Hugging Face lilfiiiiish/juqiao-glove-0929, ungated, 3.3 GB of Zarr v2 directories (one per recording, one blosc-compressed RGB chunk per frame).",
+   "access": "Hugging Face lilfiiiiish/juqiao-glove-0929, ungated, 3.3 GB of Zarr v2 directories (one per recording, one blosc-compressed RGB chunk per frame). A resubmission under the OXT name DexHOITac, lilfiiiiish/DexHOITac_OXT (CC BY-NC 4.0, created 2026-11-23, 3.1 GB), repacks the same 11 recordings (7,122 frames) as one Zarr ZipStore per recording and says it preserves every archive byte of source revision ffb9457.",
    "license": "CC BY-NC 4.0",
    "caveats": [
     "Very small: 11 recordings from one day (2026-09-29), one external camera, 10 objects; 9 of 11 recordings have the right hand only, and an absent hand has no arrays (no zero filling).",
@@ -6625,7 +6627,8 @@
     "https://huggingface.co/datasets/lilfiiiiish/juqiao-glove-0929/tree/main/submission (README.txt, HOSTING_AND_REVIEW.txt, contributor_decisions.json, dataset_validation.json)",
     "provenance/original_export/README.md, provenance/pre_public_release_20261016/README.md and submission/hand_feature_mapping.json",
     "zarr/colacan_pick_0929.zarr (all non-RGB arrays, .zattrs, 2 RGB frames); tactile, timestamp and episode_ends arrays of the other 10 recordings",
-    "https://open-x-tactile.github.io/ (linked from the card; not read in depth)"
+    "https://open-x-tactile.github.io/ (linked from the card; not read in depth)",
+    "https://huggingface.co/datasets/lilfiiiiish/DexHOITac_OXT (README.md, API info; read 2026-12-01; archives not opened)"
    ],
    "unconfirmed": [
     "Glove maker: the card names the sensor 'juqiao glove'; 'juqiao' is the pinyin of 矩侨 (JQ Industries), maker of the catalog's jq_tactile_glove (256 raw channels in EgoTouch). The raw CSVs here have columns p1-p256, of which 132 are bound.",
@@ -9159,7 +9162,7 @@
     "text": "47,124 frames at 5 Hz (~2.6 h), 328 continuous segments from 283 source trajectories, 4 task stores (assembly 22,069 / flip 12,570 / play_data 8,814 / openbox 3,671 frames)"
    },
    "availability": "public",
-   "access": "Hugging Face kingchou007/3dtacdex, ungated: one ZIP64 archive (ZIP_STORED) per task holding a Zarr v2 store, 174 GB in total; single arrays and frames can be range-read from the archives.",
+   "access": "Hugging Face kingchou007/3dtacdex, ungated: one ZIP64 archive (ZIP_STORED) per task holding a Zarr v2 store, 174 GB in total; single arrays and frames can be range-read from the archives. A second repo, kingchou007/3DTacDex_OXT (MIT, created 2026-11-22, release 1.0.2), holds the same four task archives (47,124 frames, 328 segments) under the OXT repository name, with SHA256SUMS and the OXT submission package; its card reports OXT-QC status 'needs_review'.",
    "license": "MIT (dataset card, 'Copyright (c) 2026 3dtacdex contributors')",
    "caveats": [
     "Release 1.0.1 (2026-10-29) corrects the wrist pose: right_wrist_pose now has the FTP-1 axes (z along the extended fingers, x right, y palmward). The card says 1.0.0 exported the flange orientation directly and should not be used as an FTP-1 wrist orientation. Position is the LEAP base / flange origin; no palm-centre offset is added. The 1.0.1 archives were not opened tonight.",
@@ -9235,7 +9238,8 @@
     "https://huggingface.co/datasets/kingchou007/3dtacdex (README.md of release 1.0.1, API info, file tree and commit list re-read 2026-10-30; earlier reads also covered QUALITY_REPORT.md, CHANGELOG.md, OXT_COMPLIANCE.md and LICENSE, since removed from the Hub)",
     "https://huggingface.co/datasets/kingchou007/3dtacdex OXT_Submission_3dtacdex/metadata.json, sensor_details.json, mapping_notes.json (read before 2026-10-30; folder no longer on the Hub)",
     "https://huggingface.co/datasets/kingchou007/3dtacdex openbox/openbox.zarr.zip (ZIP central directory; every .zarray/.zattrs; data/timestamps, meta/episode_ends, data/right_tactile_data_fingers, data/sub_task_instruction chunks)",
-    "https://huggingface.co/datasets/kingchou007/3dtacdex {openbox,flip,play_data,assembly}.zarr.zip (all chunks of timestamps, episode_ends, right_tactile_data_fingers, sub_task_instruction, source_split, source_group)"
+    "https://huggingface.co/datasets/kingchou007/3dtacdex {openbox,flip,play_data,assembly}.zarr.zip (all chunks of timestamps, episode_ends, right_tactile_data_fingers, sub_task_instruction, source_split, source_group)",
+    "https://huggingface.co/datasets/kingchou007/3DTacDex_OXT (README.md, API info and storage; read 2026-12-01; archives not opened)"
    ],
    "unconfirmed": [
     "hours = 2.6 derived: 47,124 frames x 0.2 s (timestamps step 0.200 s, checked in the openbox, flip, play_data and assembly stores).",
@@ -10914,8 +10918,8 @@
     "kind": "hf_gate",
     "approval": "manual",
     "url": "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks",
-    "checked": "2026-11-27",
-    "note": "Gate text: 'You need to agree to share your Hugging Face information to access this dataset.' Hugging Face API reports gated: manual (re-read 2026-11-25 and 2026-11-27)."
+    "checked": "2026-12-01",
+    "note": "Gate text: 'You need to agree to share your Hugging Face information to access this dataset.' Hugging Face API reports gated: manual (re-read 2026-11-25 and 2026-11-27; the API field again on 2026-12-01)."
    },
    "license": "CC BY-NC 4.0",
    "caveats": [
