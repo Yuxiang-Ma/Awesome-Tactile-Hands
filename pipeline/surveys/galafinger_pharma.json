@@ -1,0 +1,143 @@
+{
+ "id": "galafinger_pharma",
+ "surveyed": "2026-12-02",
+ "entry": {
+  "id": "galafinger_pharma",
+  "name": "Galafinger pharma-handling-sample",
+  "title": "pharma-handling-sample",
+  "authors": "Galafinger Labs",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "Two TouchTronix V3 gloves (5 fingertip 4x4 pressure arrays per hand, 125 Hz, resampled to 30 Hz) and a phone camera (1080x1920) in 5 bimanual episodes (about 1 min) of boxing a medicine container and inspecting plastic ampoule strips, with force-derived contact events and grasp phases.",
+  "embodiment": "human",
+  "hand": "TouchTronix V3 thin-film tactile gloves, both hands",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 80,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 30,
+   "note": "Per hand and frame: observation.tactile.tips_<hand> (80,) = 5 fingers x 4x4 taxels, 0-255 where 255 is about 356 kPa; tips_adc_<hand> (80,) raw 12-bit ADC; 5 fingertip normal forces in N inside observation.state; 5 fingertip contact flags. Gloves sample at 125 Hz; the release has one row per 30 fps frame.",
+   "maker": "TouchTronix Robotics",
+   "model": "TouchTronix V3 glove (firmware V01.12)",
+   "principle": "unspecified",
+   "range": "0-356 kPa (255 counts)",
+   "calibrated": true
+  },
+  "modalities": [
+   "rgb",
+   "hand_pose",
+   "imu",
+   "language"
+  ],
+  "scale": {
+   "hours": 0.02,
+   "episodes": 5,
+   "frames": 2381,
+   "tasks": 2,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "5 episodes, 2,381 frames at 30 fps (about 1 min), 2 tasks"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo galafinger/pharma-handling-sample (235.7 MB, LeRobot v3.0 parquet and mp4, plus Rerun .rrd files per episode); a pyarrow/LeRobot example is in github.com/galafinger/examples.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "Vendor sample from Galafinger Labs, which sells larger and custom collections; no paper.",
+   "Very small: 5 episodes, about 1 min in total.",
+   "Fingertips only (5 x 4x4 per hand); no palm channels.",
+   "Hand keypoints (21 per hand, wrist frame) are a kinematic estimate from one bend sensor per finger with bone lengths of a generic adult hand; finger spread and wrist position are not measured.",
+   "Contact flags, grasp phases and action segments are derived automatically from fingertip force and marked for human review.",
+   "Camera-glove alignment by cross-correlating wrist angular speed with image motion was measurable on 4 of 5 episodes; the card gives an offset of 10 ms or less after alignment.",
+   "The card says each episode also ships as MCAP, but no MCAP path was seen."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/galafinger/pharma-handling-sample",
+   "code": "https://github.com/galafinger/examples",
+   "project": "https://galafinger.com"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "other",
+     "count": 1,
+     "model": "phone (model not stated)",
+     "type": "RGB",
+     "resolution": "1080x1920",
+     "fps": 30,
+     "mount": null
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "bend_sensor",
+     "system": "glove bend sensors, one per finger",
+     "note": "5 bend values per hand, 15 joint angles and 21 keypoints estimated from them"
+    },
+    {
+     "target": "wrist",
+     "method": "imu",
+     "system": "glove orientation sensor",
+     "note": "quaternion per hand; no position"
+    }
+   ],
+   "other": [
+    "fingertip contact events, action segments and per-episode quality in meta/",
+    "Rerun recordings per episode"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/galafinger/pharma-handling-sample (README.md, API file tree, commit history)",
+   "https://github.com/galafinger/examples (README.md)"
+  ],
+  "unconfirmed": [
+   "hours=0.02 from the card's '1 min'.",
+   "Glove identified with the catalog hardware entry touchtronix_fusionx_v3 from the card's description; the card does not use the name FusionX.",
+   "Camera role and mount not stated (card: 'Cameras: phone').",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "license: cc-by-4.0",
+  "url": "https://huggingface.co/datasets/galafinger/pharma-handling-sample/blob/main/README.md"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/galafinger/pharma-handling-sample",
+  "access": "open",
+  "format": "LeRobot v3.0 (data/*/*.parquet, videos/), meta/ (tasks.parquet, subtasks.jsonl, annotations.jsonl, action_segments.jsonl, contact_events.jsonl, episodes_quality.jsonl, validation.json), rerun/episode_XXXXXX.rrd",
+  "total_size": "235.7 MB",
+  "per_episode": null,
+  "partial_fetch": "single files via https://huggingface.co/datasets/galafinger/pharma-handling-sample/resolve/main/<path>"
+ },
+ "channels": [
+  {"name": "observation.images.phone", "kind": "camera", "shape": "(1920, 1080, 3)", "rate_hz": 30, "unit": "RGB", "frame": "phone camera", "note": "from the dataset card; files not opened"},
+  {"name": "observation.tactile.tips_left / tips_right", "kind": "tactile_grid", "shape": "(80,)", "rate_hz": 30, "unit": "0-255, 255 about 356 kPa", "frame": "5 fingers x 16 taxels", "note": "from the dataset card; files not opened"},
+  {"name": "observation.tactile.tips_adc_left / tips_adc_right", "kind": "tactile_grid", "shape": "(80,)", "rate_hz": 30, "unit": "raw 12-bit ADC (uncalibrated)", "frame": "same layout as tips", "note": "from the dataset card; files not opened"},
+  {"name": "observation.contact_left / contact_right", "kind": "contact_flag", "shape": "(5,)", "rate_hz": 30, "unit": "0/1", "frame": "thumb to little fingertip", "note": "derived from force; from the dataset card; files not opened"},
+  {"name": "observation.hand_keypoints_left / right", "kind": "hand_pose", "shape": "(63,)", "rate_hz": 30, "unit": "m", "frame": "wrist frame", "note": "21 keypoints estimated from bend sensors; from the dataset card; files not opened"},
+  {"name": "observation.state", "kind": "other", "shape": "(58,)", "rate_hz": 30, "unit": "mixed", "frame": "per hand: finger flex (5), joint angles (15), wrist quaternion (4), fingertip normal force in N (5)", "note": "from the dataset card; files not opened"},
+  {"name": "action", "kind": "action", "shape": "(30,)", "rate_hz": 30, "unit": "rad", "frame": "joint angles of both hands at the next frame", "note": "from the dataset card; files not opened"},
+  {"name": "task_index, subtask_index, active_hand, phase_index_left, phase_index_right", "kind": "language", "shape": "scalars", "rate_hz": 30, "unit": null, "frame": null, "note": "from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "meta/tasks.parquet and meta/episodes (LeRobot v3.0)",
+  "count": 5,
+  "fields": ["task", "sub-step labels", "grasp phase", "quality"],
+  "tasks": [
+   "Put the medicine container and its cap into the small carton box, close the box, and place the box on the table",
+   "Pick up each strip of plastic ampoules, inspect it from both sides, and put it back on the table"
+  ],
+  "scenes": []
+ }
+}

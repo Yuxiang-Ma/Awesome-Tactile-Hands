@@ -1,0 +1,147 @@
+{
+ "id": "galafinger_manipulation",
+ "surveyed": "2026-12-02",
+ "entry": {
+  "id": "galafinger_manipulation",
+  "name": "Galafinger Manipulation Sample",
+  "title": "Galafinger Manipulation Sample: tactile gloves + egocentric stereo video, 37 bimanual manipulation demos",
+  "authors": "Galafinger Labs",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "One operator wearing two TouchTronix V3 gloves (5 fingertip 4x4 pressure arrays per hand, 125 Hz, resampled to 30 Hz) with an Orbbec EGO head-mounted stereo camera (1600x900) in 37 bimanual tabletop episodes (13.7 min) of six tasks: sorting stones, squeezing a soft toy at three force levels, placing vials, slicing a cucumber, cleaning glasses and folding a T-shirt.",
+  "embodiment": "human",
+  "hand": "TouchTronix V3 thin-film tactile gloves, both hands",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 80,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 30,
+   "note": "Per hand and frame: observation.tactile.tips_<hand> (80,) = 5 fingers x 4x4 taxels, 0-255 where 255 is about 356 kPa (per-pixel kPa calibration, 22.5 mm2 pixels); tips_adc_<hand> (80,) raw 12-bit ADC; plus 5 fingertip normal forces in N inside observation.state. Gloves sample at 125 Hz; the release has one row per 30 fps video frame.",
+   "maker": "TouchTronix Robotics",
+   "model": "TouchTronix V3 glove (firmware V01.12)",
+   "principle": "unspecified",
+   "range": "0-356 kPa (255 counts)",
+   "calibrated": true
+  },
+  "modalities": [
+   "egocentric",
+   "hand_pose",
+   "imu",
+   "language"
+  ],
+  "scale": {
+   "hours": 0.23,
+   "episodes": 37,
+   "frames": 24617,
+   "tasks": 6,
+   "objects": null,
+   "subjects": 1,
+   "scenes": 1,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "37 episodes, 24,617 frames at 30 fps (13.7 min), 6 tasks, 445 sub-step labels, one operator at one table"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo galafinger/galafinger-manipulation-sample (2.0 GB, LeRobot v2.1: one parquet per episode plus left- and right-eye H.264 mp4); LeRobot 0.7.0 refuses v2.1, so the card points to a pyarrow reader in github.com/galafinger/examples.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "Vendor sample from Galafinger Labs, which sells larger and custom collections; no paper.",
+   "Fingertips only: normal pressure and force on 5 x 4x4 arrays per hand; the card says there is no shear, palm or slip signal.",
+   "Finger joint angles (15 per hand, also used as the 30-dim action) are estimated from one bend sensor per finger; wrist orientation comes from the glove IMU and wrist position is not tracked.",
+   "Camera and gloves are synchronized in software on one host clock; the card gives 0.1-0.2 s.",
+   "The card says some fingertip sensors read 1-2 N at rest, and 12 corrupted frames were replaced by the preceding frame.",
+   "Sub-step labels were drafted with AI assistance from video and force and are accurate to about 0.25-0.5 s; grasp phases (idle, grasp, hold, adjust, release) are detected automatically from fingertip force.",
+   "Episodes 30 (glasses) and 36 (T-shirt) contain a mistake and its correction, labelled as separate sub-steps."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample",
+   "code": "https://github.com/galafinger/examples",
+   "project": "https://galafinger.com"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": "Orbbec EGO",
+     "type": "stereo",
+     "resolution": "1600x900",
+     "fps": 30,
+     "mount": "head"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "bend_sensor",
+     "system": "glove bend sensors, one per finger",
+     "note": "5 bend values per hand plus 15 joint angles estimated from them"
+    },
+    {
+     "target": "wrist",
+     "method": "imu",
+     "system": "glove orientation sensor",
+     "note": "quaternion (x, y, z, w) per hand; no position"
+    }
+   ],
+   "other": [
+    "445 time-ranged sub-step labels (meta/annotations.jsonl)",
+    "automatic per-hand grasp phase",
+    "meta/modality.json for NVIDIA Isaac GR00T"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample (README.md, meta/info.json, API file tree)",
+   "https://github.com/galafinger/examples (README.md)"
+  ],
+  "unconfirmed": [
+   "hours=0.23 from the card's 13.7 min; frames and episodes from meta/info.json.",
+   "Glove identified with the catalog hardware entry touchtronix_fusionx_v3 from the card's description (TouchTronix V3, five fingertip 4x4 arrays, bend sensor per finger, orientation, USB); the card does not use the name FusionX.",
+   "range 0-356 kPa from the card ('0-255 (255 ~ 356 kPa)'); calibration is the card's 'per-pixel kPa calibration'.",
+   "modality 'imu' stands for the glove orientation quaternion; the card says 'on-glove orientation'.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "license: cc-by-4.0",
+  "url": "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample/blob/main/README.md"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample",
+  "access": "open",
+  "format": "LeRobot v2.1: data/chunk-000/episode_0000NN.parquet (glove streams and labels, one row per video frame); videos/chunk-000/observation.images.head/ and observation.images.head_r/ episode_0000NN.mp4 (H.264, 1600x900, 30 fps); meta/ tasks, episodes, subtasks, annotations, modality.json, stats",
+  "total_size": "2.0 GB",
+  "per_episode": null,
+  "partial_fetch": "single files via https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample/resolve/main/<path>"
+ },
+ "channels": [
+  {"name": "observation.images.head / observation.images.head_r", "kind": "camera", "shape": "(900, 1600, 3)", "rate_hz": 30, "unit": "RGB uint8", "frame": "head-mounted stereo camera, left and right eye", "note": "from the dataset card; files not opened"},
+  {"name": "observation.tactile.tips_left / tips_right", "kind": "tactile_grid", "shape": "(80,)", "rate_hz": 30, "unit": "0-255, 255 about 356 kPa", "frame": "5 fingers x 16 taxels (t00-t15)", "note": "from the dataset card; files not opened"},
+  {"name": "observation.tactile.tips_adc_left / tips_adc_right", "kind": "tactile_grid", "shape": "(80,)", "rate_hz": 30, "unit": "raw 12-bit ADC (uncalibrated)", "frame": "same layout as tips", "note": "from the dataset card; files not opened"},
+  {"name": "observation.state", "kind": "other", "shape": "(58,)", "rate_hz": 30, "unit": "mixed", "frame": "per hand: finger flex (5), joint angles (15), wrist quaternion (4), fingertip normal force in N (5)", "note": "from the dataset card; files not opened"},
+  {"name": "action", "kind": "action", "shape": "(30,)", "rate_hz": 30, "unit": "rad", "frame": "joint angles of both hands at the next frame", "note": "from the dataset card; files not opened"},
+  {"name": "task_index, subtask_index, phase_index_left, phase_index_right", "kind": "language", "shape": "scalars", "rate_hz": 30, "unit": null, "frame": null, "note": "task instruction, AI-drafted sub-step label, automatic grasp phase; from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "meta/episodes and meta/tasks (LeRobot v2.1)",
+  "count": 37,
+  "fields": ["task", "sub-step labels", "grasp phase"],
+  "tasks": [
+   "Pick the stones of two chosen colors from the mixed box and sort them onto two plates by color",
+   "Squeeze the soft toy gently, then medium, then hard, and release",
+   "Pick up the vials from the table one by one and place them upright into the slots of the tray",
+   "Hold the cucumber on the cutting board and slice it into rounds with the knife",
+   "Take the glasses out of the case, wipe both lenses with the cloth, and put the glasses back into the case",
+   "Spread the T-shirt flat on the table and fold it into a neat rectangle"
+  ],
+  "scenes": ["one room, one table"]
+ }
+}

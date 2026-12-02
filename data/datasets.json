@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-01"
+  "last_updated": "2026-12-02"
  },
  "datasets": [
   {
@@ -12635,6 +12635,532 @@
      "hand_pose": true,
      "scale": false,
      "diversity": false
+    }
+   }
+  },
+  {
+   "id": "galafinger_manipulation",
+   "name": "Galafinger Manipulation Sample",
+   "title": "Galafinger Manipulation Sample: tactile gloves + egocentric stereo video, 37 bimanual manipulation demos",
+   "authors": "Galafinger Labs",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (no paper)",
+   "summary": "One operator wearing two TouchTronix V3 gloves (5 fingertip 4x4 pressure arrays per hand, 125 Hz, resampled to 30 Hz) with an Orbbec EGO head-mounted stereo camera (1600x900) in 37 bimanual tabletop episodes (13.7 min) of six tasks: sorting stones, squeezing a soft toy at three force levels, placing vials, slicing a cucumber, cleaning glasses and folding a T-shirt.",
+   "embodiment": "human",
+   "hand": "TouchTronix V3 thin-film tactile gloves, both hands",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 80,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 30,
+    "note": "Per hand and frame: observation.tactile.tips_<hand> (80,) = 5 fingers x 4x4 taxels, 0-255 where 255 is about 356 kPa (per-pixel kPa calibration, 22.5 mm2 pixels); tips_adc_<hand> (80,) raw 12-bit ADC; plus 5 fingertip normal forces in N inside observation.state. Gloves sample at 125 Hz; the release has one row per 30 fps video frame.",
+    "maker": "TouchTronix Robotics",
+    "model": "TouchTronix V3 glove (firmware V01.12)",
+    "principle": "unspecified",
+    "range": "0-356 kPa (255 counts)",
+    "calibrated": true
+   },
+   "modalities": [
+    "egocentric",
+    "hand_pose",
+    "imu",
+    "language"
+   ],
+   "scale": {
+    "hours": 0.23,
+    "episodes": 37,
+    "frames": 24617,
+    "tasks": 6,
+    "objects": null,
+    "subjects": 1,
+    "scenes": 1,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "37 episodes, 24,617 frames at 30 fps (13.7 min), 6 tasks, 445 sub-step labels, one operator at one table"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face repo galafinger/galafinger-manipulation-sample (2.0 GB, LeRobot v2.1: one parquet per episode plus left- and right-eye H.264 mp4); LeRobot 0.7.0 refuses v2.1, so the card points to a pyarrow reader in github.com/galafinger/examples.",
+   "license": "CC BY 4.0",
+   "caveats": [
+    "Vendor sample from Galafinger Labs, which sells larger and custom collections; no paper.",
+    "Fingertips only: normal pressure and force on 5 x 4x4 arrays per hand; the card says there is no shear, palm or slip signal.",
+    "Finger joint angles (15 per hand, also used as the 30-dim action) are estimated from one bend sensor per finger; wrist orientation comes from the glove IMU and wrist position is not tracked.",
+    "Camera and gloves are synchronized in software on one host clock; the card gives 0.1-0.2 s.",
+    "The card says some fingertip sensors read 1-2 N at rest, and 12 corrupted frames were replaced by the preceding frame.",
+    "Sub-step labels were drafted with AI assistance from video and force and are accurate to about 0.25-0.5 s; grasp phases (idle, grasp, hold, adjust, release) are detected automatically from fingertip force.",
+    "Episodes 30 (glasses) and 36 (T-shirt) contain a mistake and its correction, labelled as separate sub-steps."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample",
+    "code": "https://github.com/galafinger/examples",
+    "project": "https://galafinger.com"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 1,
+      "model": "Orbbec EGO",
+      "type": "stereo",
+      "resolution": "1600x900",
+      "fps": 30,
+      "mount": "head"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "bend_sensor",
+      "system": "glove bend sensors, one per finger",
+      "note": "5 bend values per hand plus 15 joint angles estimated from them"
+     },
+     {
+      "target": "wrist",
+      "method": "imu",
+      "system": "glove orientation sensor",
+      "note": "quaternion (x, y, z, w) per hand; no position"
+     }
+    ],
+    "other": [
+     "445 time-ranged sub-step labels (meta/annotations.jsonl)",
+     "automatic per-hand grasp phase",
+     "meta/modality.json for NVIDIA Isaac GR00T"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/galafinger/galafinger-manipulation-sample (README.md, meta/info.json, API file tree)",
+    "https://github.com/galafinger/examples (README.md)"
+   ],
+   "unconfirmed": [
+    "hours=0.23 from the card's 13.7 min; frames and episodes from meta/info.json.",
+    "Glove identified with the catalog hardware entry touchtronix_fusionx_v3 from the card's description (TouchTronix V3, five fingertip 4x4 arrays, bend sensor per finger, orientation, USB); the card does not use the name FusionX.",
+    "range 0-356 kPa from the card ('0-255 (255 ~ 356 kPa)'); calibration is the card's 'per-pixel kPa calibration'.",
+    "modality 'imu' stands for the glove orientation quaternion; the card says 'on-glove orientation'.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 3,
+    "of": 5,
+    "flags": {
+     "calibrated": true,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "galafinger_pharma",
+   "name": "Galafinger pharma-handling-sample",
+   "title": "pharma-handling-sample",
+   "authors": "Galafinger Labs",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (no paper)",
+   "summary": "Two TouchTronix V3 gloves (5 fingertip 4x4 pressure arrays per hand, 125 Hz, resampled to 30 Hz) and a phone camera (1080x1920) in 5 bimanual episodes (about 1 min) of boxing a medicine container and inspecting plastic ampoule strips, with force-derived contact events and grasp phases.",
+   "embodiment": "human",
+   "hand": "TouchTronix V3 thin-film tactile gloves, both hands",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 80,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 30,
+    "note": "Per hand and frame: observation.tactile.tips_<hand> (80,) = 5 fingers x 4x4 taxels, 0-255 where 255 is about 356 kPa; tips_adc_<hand> (80,) raw 12-bit ADC; 5 fingertip normal forces in N inside observation.state; 5 fingertip contact flags. Gloves sample at 125 Hz; the release has one row per 30 fps frame.",
+    "maker": "TouchTronix Robotics",
+    "model": "TouchTronix V3 glove (firmware V01.12)",
+    "principle": "unspecified",
+    "range": "0-356 kPa (255 counts)",
+    "calibrated": true
+   },
+   "modalities": [
+    "rgb",
+    "hand_pose",
+    "imu",
+    "language"
+   ],
+   "scale": {
+    "hours": 0.02,
+    "episodes": 5,
+    "frames": 2381,
+    "tasks": 2,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "5 episodes, 2,381 frames at 30 fps (about 1 min), 2 tasks"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face repo galafinger/pharma-handling-sample (235.7 MB, LeRobot v3.0 parquet and mp4, plus Rerun .rrd files per episode); a pyarrow/LeRobot example is in github.com/galafinger/examples.",
+   "license": "CC BY 4.0",
+   "caveats": [
+    "Vendor sample from Galafinger Labs, which sells larger and custom collections; no paper.",
+    "Very small: 5 episodes, about 1 min in total.",
+    "Fingertips only (5 x 4x4 per hand); no palm channels.",
+    "Hand keypoints (21 per hand, wrist frame) are a kinematic estimate from one bend sensor per finger with bone lengths of a generic adult hand; finger spread and wrist position are not measured.",
+    "Contact flags, grasp phases and action segments are derived automatically from fingertip force and marked for human review.",
+    "Camera-glove alignment by cross-correlating wrist angular speed with image motion was measurable on 4 of 5 episodes; the card gives an offset of 10 ms or less after alignment.",
+    "The card says each episode also ships as MCAP, but no MCAP path was seen."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/galafinger/pharma-handling-sample",
+    "code": "https://github.com/galafinger/examples",
+    "project": "https://galafinger.com"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "other",
+      "count": 1,
+      "model": "phone (model not stated)",
+      "type": "RGB",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "mount": null
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "bend_sensor",
+      "system": "glove bend sensors, one per finger",
+      "note": "5 bend values per hand, 15 joint angles and 21 keypoints estimated from them"
+     },
+     {
+      "target": "wrist",
+      "method": "imu",
+      "system": "glove orientation sensor",
+      "note": "quaternion per hand; no position"
+     }
+    ],
+    "other": [
+     "fingertip contact events, action segments and per-episode quality in meta/",
+     "Rerun recordings per episode"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/galafinger/pharma-handling-sample (README.md, API file tree, commit history)",
+    "https://github.com/galafinger/examples (README.md)"
+   ],
+   "unconfirmed": [
+    "hours=0.02 from the card's '1 min'.",
+    "Glove identified with the catalog hardware entry touchtronix_fusionx_v3 from the card's description; the card does not use the name FusionX.",
+    "Camera role and mount not stated (card: 'Cameras: phone').",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 3,
+    "of": 5,
+    "flags": {
+     "calibrated": true,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "dexhlm",
+   "name": "DexHLM",
+   "title": "DexHLM: An Egocentric Dexterous Human Loco-Manipulation Dataset for Humanoids with Tactile Prediction",
+   "authors": "Zhenyu Wei et al.",
+   "year": 2026,
+   "venue": "NeurIPS 2026 (arXiv 2611.35954)",
+   "summary": "Six people wearing custom tactile gloves (256 sensing points per hand) and Manus MetaGloves, with an Orbbec EGO Quad headband and 22-camera OptiTrack body and object capture, in 20.1 h of whole-body manipulation of 52 objects at five height levels across six everyday scenes.",
+   "embodiment": "human",
+   "hand": "custom tactile gloves + Manus MetaGloves, both hands",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 256,
+    "coverage": [],
+    "rate_hz": 30,
+    "note": "Per-frame pressure from 256 sensing points per glove, mapped to a 32-dim representation tied to selected SMPL-X hand keypoints; all modalities aligned at 30 Hz. Layout, principle and native rate not reported.",
+    "maker": "custom (authors)",
+    "model": null,
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "egocentric",
+    "depth",
+    "hand_pose",
+    "mocap",
+    "object_pose"
+   ],
+   "scale": {
+    "hours": 20.1,
+    "episodes": null,
+    "frames": null,
+    "tasks": null,
+    "objects": 52,
+    "subjects": 6,
+    "scenes": 6,
+    "scene_types": [
+     "home"
+    ],
+    "text": "20.1 h, 52 objects, 6 everyday scenes, 6 participants; five height levels (floor to neck) and three horizontal variations; sequence and frame counts not reported"
+   },
+   "availability": "not_released",
+   "access": "The paper names a project page (dexhlm.github.io), which showed only the title on 2026-12-02; no release statement, download link or license was found.",
+   "license": "not stated",
+   "caveats": [
+    "Not released: all numbers come from the paper, and no file was seen.",
+    "The tactile gloves are custom and undescribed beyond '256 sensing points' per glove; sensing principle, layout, palm coverage and native rate are not reported.",
+    "Capture has three stages: S1 same-level, S2 cross-level transitions, S3 long-horizon scene-level activity (grasping, transport, pushing, pouring, bimanual cooking).",
+    "The paper also trains an unnamed egocentric tactile predictor (Qwen3-VL 2B/8B with LoRA and an MLP head, video clip to the 32-dim tactile vector): Pearson 0.812 for the 8B model against 0.674 for a supervised DINOv2 ViT-B/14 baseline.",
+    "Four Z CAM exocentric cameras in stage S3 are for qualitative reference only."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2611.35954",
+    "project": "https://dexhlm.github.io/"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 4,
+      "model": "Orbbec EGO Quad headband",
+      "type": "stereo",
+      "resolution": null,
+      "fps": 30,
+      "mount": "head"
+     },
+     {
+      "role": "third_person",
+      "count": 4,
+      "model": "Z CAM",
+      "type": "RGB",
+      "resolution": null,
+      "fps": null,
+      "mount": "static"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": true,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "other",
+      "system": "Manus MetaGloves",
+      "note": "fine hand motion; sensing method not stated in the paper"
+     },
+     {
+      "target": "body",
+      "method": "optical_mocap",
+      "system": "22 OptiTrack Prime X cameras",
+      "note": "whole-body SMPL-X motion and camera poses"
+     },
+     {
+      "target": "object",
+      "method": "optical_mocap",
+      "system": "22 OptiTrack Prime X cameras",
+      "note": "6-DoF rigid-body object trajectories"
+     }
+    ],
+    "other": [
+     "egocentric depth computed from stereo RGB"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2611.35954 (abstract, comments: 'Accepted at NeurIPS 2026')",
+    "https://arxiv.org/html/2611.35954v1 (Section 3.1, Appendix A, Tables)",
+    "https://dexhlm.github.io/ (title only on 2026-12-02)"
+   ],
+   "unconfirmed": [
+    "Egocentric camera count 4 from 'four-camera headband'; fps 30 is the common alignment rate, not a stated camera rate.",
+    "scene_types 'home' inferred from 'six everyday scenes' and bimanual cooking; scene names not checked.",
+    "bimanual true from 'a pair of custom tactile gloves' and bimanual cooking tasks."
+   ],
+   "rank": {
+    "n": 6,
+    "label": "Paper only",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "not released"
+    ]
+   },
+   "contents": {
+    "score": 4,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": true,
+     "diversity": true
+    }
+   }
+  },
+  {
+   "id": "brainco_revohuman",
+   "name": "BrainCo RevoHuman demo",
+   "title": "BrainCo Dexterous Manipulation Demo (RevoHuman part)",
+   "authors": "BrainCo (Owlsnet)",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (no paper)",
+   "summary": "Ten raw MCAP samples (223 s in total) of a person wearing BrainCo RevoHuman tactile gloves (241 taxels per hand, about 215 Hz, 21 glove joint angles at 200 Hz) with a head-mounted stereo camera, two wrist cameras and three pose trackers, doing bimanual tasks such as twisting a bottle cap, unzipping a bag, moving blocks with chopsticks and reorienting a toothbrush in the fingers.",
+   "embodiment": "human",
+   "hand": "BrainCo RevoHuman tactile gloves, both hands",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 241,
+    "coverage": [],
+    "rate_hz": 215,
+    "note": "Card: 241 x 2 taxel readings at about 215 Hz; layout, coverage and units not stated. A contact-projection example video projects glove contacts onto the head camera image using the calibration.",
+    "maker": "BrainCo (强脑科技)",
+    "model": "RevoHuman tactile glove",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "egocentric",
+    "wrist_rgb",
+    "hand_pose",
+    "imu",
+    "language"
+   ],
+   "scale": {
+    "hours": 0.06,
+    "episodes": 10,
+    "frames": null,
+    "tasks": 10,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "10 samples of 15.6-38.7 s (223 s in total), one per task"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face repo Owlsnet/BrainCo-Dexterous-Demo, folder revohuman/ (10 MCAP files with preview mp4, about 1.4 GB); the repo also holds 10 RevoTron robot-teleoperation samples without touch (real_robot/).",
+   "license": "not stated",
+   "caveats": [
+    "Vendor demo with no paper; the card and preview page state no license.",
+    "Raw MCAP only; topic names, tactile layout and units are not documented on the card.",
+    "Glove maker is inferred from the BrainCo branding of the preview page; the repo owner is Owlsnet and the recorder is not named.",
+    "The 2026-12-01 commit removed the samples uploaded on 2026-11-10 and replaced them; earlier links may break.",
+    "The robot part (RevoTron, two Revo3 hands, 21 joints each) has no tactile stream and is not covered by this entry."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/Owlsnet/BrainCo-Dexterous-Demo",
+    "project": "https://owlsnet-brainco-dexterous-demo.static.hf.space"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 1,
+      "model": null,
+      "type": "stereo",
+      "resolution": null,
+      "fps": 30,
+      "mount": "head"
+     },
+     {
+      "role": "wrist",
+      "count": 2,
+      "model": null,
+      "type": "RGB",
+      "resolution": null,
+      "fps": 30,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 2,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "other",
+      "system": "RevoHuman glove joint angles",
+      "note": "21 per hand at 200 Hz; sensing method not stated"
+     },
+     {
+      "target": "wrist",
+      "method": "other",
+      "system": "three pose trackers (both hands and head)",
+      "note": "125 Hz; tracker type not stated; IMU at 250 Hz"
+     }
+    ],
+    "other": [
+     "contact projection onto the head camera via calibration (example video)"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/Owlsnet/BrainCo-Dexterous-Demo (README.md, API file tree, commit history)",
+    "https://owlsnet-brainco-dexterous-demo.static.hf.space (preview page)"
+   ],
+   "unconfirmed": [
+    "hours=0.06 is the sum of the 10 listed durations (223.0 s).",
+    "Download size about 1.4 GB is the sum of the 10 listed RevoHuman sample sizes (1,406 MB); the card gives 7.78 GB for all MCAP files.",
+    "modality 'language' stands for the per-sample task names (Chinese and English) on the card.",
+    "Files not opened."
+   ],
+   "zh": {
+    "name": "灵巧手示范数据样例",
+    "title": "灵巧手示范数据样例 (RevoHuman：人手 + 触觉手套)",
+    "maker": "强脑科技",
+    "en": "official",
+    "note": "Card is bilingual (Chinese and English)."
+   },
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 3,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": true
     }
    }
   }

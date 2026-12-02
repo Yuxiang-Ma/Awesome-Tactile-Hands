@@ -1,0 +1,159 @@
+{
+ "id": "brainco_revohuman",
+ "surveyed": "2026-12-02",
+ "entry": {
+  "id": "brainco_revohuman",
+  "name": "BrainCo RevoHuman demo",
+  "title": "BrainCo Dexterous Manipulation Demo (RevoHuman part)",
+  "authors": "BrainCo (Owlsnet)",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "Ten raw MCAP samples (223 s in total) of a person wearing BrainCo RevoHuman tactile gloves (241 taxels per hand, about 215 Hz, 21 glove joint angles at 200 Hz) with a head-mounted stereo camera, two wrist cameras and three pose trackers, doing bimanual tasks such as twisting a bottle cap, unzipping a bag, moving blocks with chopsticks and reorienting a toothbrush in the fingers.",
+  "embodiment": "human",
+  "hand": "BrainCo RevoHuman tactile gloves, both hands",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 241,
+   "coverage": [],
+   "rate_hz": 215,
+   "note": "Card: 241 x 2 taxel readings at about 215 Hz; layout, coverage and units not stated. A contact-projection example video projects glove contacts onto the head camera image using the calibration.",
+   "maker": "BrainCo (强脑科技)",
+   "model": "RevoHuman tactile glove",
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "egocentric",
+   "wrist_rgb",
+   "hand_pose",
+   "imu",
+   "language"
+  ],
+  "scale": {
+   "hours": 0.06,
+   "episodes": 10,
+   "frames": null,
+   "tasks": 10,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "10 samples of 15.6-38.7 s (223 s in total), one per task"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo Owlsnet/BrainCo-Dexterous-Demo, folder revohuman/ (10 MCAP files with preview mp4, about 1.4 GB); the repo also holds 10 RevoTron robot-teleoperation samples without touch (real_robot/).",
+  "license": "not stated",
+  "caveats": [
+   "Vendor demo with no paper; the card and preview page state no license.",
+   "Raw MCAP only; topic names, tactile layout and units are not documented on the card.",
+   "Glove maker is inferred from the BrainCo branding of the preview page; the repo owner is Owlsnet and the recorder is not named.",
+   "The 2026-12-01 commit removed the samples uploaded on 2026-11-10 and replaced them; earlier links may break.",
+   "The robot part (RevoTron, two Revo3 hands, 21 joints each) has no tactile stream and is not covered by this entry."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/Owlsnet/BrainCo-Dexterous-Demo",
+   "project": "https://owlsnet-brainco-dexterous-demo.static.hf.space"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": null,
+     "type": "stereo",
+     "resolution": null,
+     "fps": 30,
+     "mount": "head"
+    },
+    {
+     "role": "wrist",
+     "count": 2,
+     "model": null,
+     "type": "RGB",
+     "resolution": null,
+     "fps": 30,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 2,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "RevoHuman glove joint angles",
+     "note": "21 per hand at 200 Hz; sensing method not stated"
+    },
+    {
+     "target": "wrist",
+     "method": "other",
+     "system": "three pose trackers (both hands and head)",
+     "note": "125 Hz; tracker type not stated; IMU at 250 Hz"
+    }
+   ],
+   "other": [
+    "contact projection onto the head camera via calibration (example video)"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/Owlsnet/BrainCo-Dexterous-Demo (README.md, API file tree, commit history)",
+   "https://owlsnet-brainco-dexterous-demo.static.hf.space (preview page)"
+  ],
+  "unconfirmed": [
+   "hours=0.06 is the sum of the 10 listed durations (223.0 s).",
+   "Download size about 1.4 GB is the sum of the 10 listed RevoHuman sample sizes (1,406 MB); the card gives 7.78 GB for all MCAP files.",
+   "modality 'language' stands for the per-sample task names (Chinese and English) on the card.",
+   "Files not opened."
+  ],
+  "zh": {
+   "name": "灵巧手示范数据样例",
+   "title": "灵巧手示范数据样例 (RevoHuman：人手 + 触觉手套)",
+   "maker": "强脑科技",
+   "en": "official",
+   "note": "Card is bilingual (Chinese and English)."
+  }
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://huggingface.co/datasets/Owlsnet/BrainCo-Dexterous-Demo/blob/main/README.md"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/Owlsnet/BrainCo-Dexterous-Demo",
+  "access": "open",
+  "format": "revohuman/<nn_task>/<nn_task>.mcap + <nn_task>_preview.mp4; index.html preview page",
+  "total_size": "about 1.4 GB (RevoHuman part); 12.6 GB repo",
+  "per_episode": "89-266 MB per MCAP",
+  "partial_fetch": "single files via https://huggingface.co/datasets/Owlsnet/BrainCo-Dexterous-Demo/resolve/main/revohuman/<path>"
+ },
+ "channels": [
+  {"name": "tactile (left, right)", "kind": "tactile_grid", "shape": "(241,) per hand", "rate_hz": 215, "unit": "not stated", "frame": "not stated", "note": "from the dataset card; files not opened"},
+  {"name": "glove joint angles", "kind": "hand_pose", "shape": "(21,) per hand", "rate_hz": 200, "unit": "not stated", "frame": null, "note": "from the dataset card; files not opened"},
+  {"name": "head stereo + two wrist cameras", "kind": "camera", "shape": null, "rate_hz": 30, "unit": null, "frame": null, "note": "from the dataset card; files not opened"},
+  {"name": "hand and head poses", "kind": "hand_pose", "shape": "3 poses", "rate_hz": 125, "unit": null, "frame": null, "note": "from the dataset card; files not opened"},
+  {"name": "IMU", "kind": "imu", "shape": null, "rate_hz": 250, "unit": null, "frame": null, "note": "from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "README table",
+  "count": 10,
+  "fields": ["task", "duration", "size"],
+  "tasks": [
+   "Twist open a bottle cap with both hands",
+   "Tighten a pump head and aim the nozzle",
+   "Insert a straw into a cup lid",
+   "Fold a placemat into a triangle",
+   "Unzip a toiletry bag",
+   "Move blocks with chopsticks",
+   "Reorient a toothbrush in hand",
+   "Walk a spoon forward in the fingers",
+   "Plug in a charger and connect the cable",
+   "Set up a tea station"
+  ],
+  "scenes": []
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "id": "dexhlm",
+ "surveyed": "2026-12-02",
+ "entry": {
+  "id": "dexhlm",
+  "name": "DexHLM",
+  "title": "DexHLM: An Egocentric Dexterous Human Loco-Manipulation Dataset for Humanoids with Tactile Prediction",
+  "authors": "Zhenyu Wei et al.",
+  "year": 2026,
+  "venue": "NeurIPS 2026 (arXiv 2611.35954)",
+  "summary": "Six people wearing custom tactile gloves (256 sensing points per hand) and Manus MetaGloves, with an Orbbec EGO Quad headband and 22-camera OptiTrack body and object capture, in 20.1 h of whole-body manipulation of 52 objects at five height levels across six everyday scenes.",
+  "embodiment": "human",
+  "hand": "custom tactile gloves + Manus MetaGloves, both hands",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 256,
+   "coverage": [],
+   "rate_hz": 30,
+   "note": "Per-frame pressure from 256 sensing points per glove, mapped to a 32-dim representation tied to selected SMPL-X hand keypoints; all modalities aligned at 30 Hz. Layout, principle and native rate not reported.",
+   "maker": "custom (authors)",
+   "model": null,
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "egocentric",
+   "depth",
+   "hand_pose",
+   "mocap",
+   "object_pose"
+  ],
+  "scale": {
+   "hours": 20.1,
+   "episodes": null,
+   "frames": null,
+   "tasks": null,
+   "objects": 52,
+   "subjects": 6,
+   "scenes": 6,
+   "scene_types": [
+    "home"
+   ],
+   "text": "20.1 h, 52 objects, 6 everyday scenes, 6 participants; five height levels (floor to neck) and three horizontal variations; sequence and frame counts not reported"
+  },
+  "availability": "not_released",
+  "access": "The paper names a project page (dexhlm.github.io), which showed only the title on 2026-12-02; no release statement, download link or license was found.",
+  "license": "not stated",
+  "caveats": [
+   "Not released: all numbers come from the paper, and no file was seen.",
+   "The tactile gloves are custom and undescribed beyond '256 sensing points' per glove; sensing principle, layout, palm coverage and native rate are not reported.",
+   "Capture has three stages: S1 same-level, S2 cross-level transitions, S3 long-horizon scene-level activity (grasping, transport, pushing, pouring, bimanual cooking).",
+   "The paper also trains an unnamed egocentric tactile predictor (Qwen3-VL 2B/8B with LoRA and an MLP head, video clip to the 32-dim tactile vector): Pearson 0.812 for the 8B model against 0.674 for a supervised DINOv2 ViT-B/14 baseline.",
+   "Four Z CAM exocentric cameras in stage S3 are for qualitative reference only."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2611.35954",
+   "project": "https://dexhlm.github.io/"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 4,
+     "model": "Orbbec EGO Quad headband",
+     "type": "stereo",
+     "resolution": null,
+     "fps": 30,
+     "mount": "head"
+    },
+    {
+     "role": "third_person",
+     "count": 4,
+     "model": "Z CAM",
+     "type": "RGB",
+     "resolution": null,
+     "fps": null,
+     "mount": "static"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": true,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "Manus MetaGloves",
+     "note": "fine hand motion; sensing method not stated in the paper"
+    },
+    {
+     "target": "body",
+     "method": "optical_mocap",
+     "system": "22 OptiTrack Prime X cameras",
+     "note": "whole-body SMPL-X motion and camera poses"
+    },
+    {
+     "target": "object",
+     "method": "optical_mocap",
+     "system": "22 OptiTrack Prime X cameras",
+     "note": "6-DoF rigid-body object trajectories"
+    }
+   ],
+   "other": [
+    "egocentric depth computed from stereo RGB"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2611.35954 (abstract, comments: 'Accepted at NeurIPS 2026')",
+   "https://arxiv.org/html/2611.35954v1 (Section 3.1, Appendix A, Tables)",
+   "https://dexhlm.github.io/ (title only on 2026-12-02)"
+  ],
+  "unconfirmed": [
+   "Egocentric camera count 4 from 'four-camera headband'; fps 30 is the common alignment rate, not a stated camera rate.",
+   "scene_types 'home' inferred from 'six everyday scenes' and bimanual cooking; scene names not checked.",
+   "bimanual true from 'a pair of custom tactile gloves' and bimanual cooking tasks."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": null
+ },
+ "download": {
+  "where": null,
+  "access": "none",
+  "format": null,
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": null
+ },
+ "channels": [
+  {"name": "tactile", "kind": "tactile_grid", "shape": "(256,) per hand; (32,) mapped representation", "rate_hz": 30, "unit": "not stated", "frame": "selected SMPL-X hand keypoints", "note": "from the paper; not released"},
+  {"name": "egocentric RGB-D", "kind": "camera", "shape": null, "rate_hz": 30, "unit": null, "frame": "head", "note": "Orbbec EGO Quad; from the paper; not released"},
+  {"name": "body motion", "kind": "body_pose", "shape": "SMPL-X", "rate_hz": 30, "unit": null, "frame": "shared world frame", "note": "OptiTrack; from the paper; not released"},
+  {"name": "hand motion", "kind": "hand_pose", "shape": null, "rate_hz": 30, "unit": null, "frame": "shared world frame", "note": "Manus MetaGloves; from the paper; not released"},
+  {"name": "object trajectories", "kind": "object_pose", "shape": "6-DoF per object", "rate_hz": 30, "unit": null, "frame": "shared world frame", "note": "from the paper; not released"}
+ ],
+ "episode_index": {
+  "where": null,
+  "count": null,
+  "fields": [],
+  "tasks": [],
+  "scenes": []
+ }
+}
