@@ -4928,6 +4928,286 @@
     "In simulation, discretized contact locations raise x-axis rotation reward from 79.37 (no touch) to 102.36 without vision (Table 2)."
    ],
    "checked": "2026-12-01"
+  },
+  {
+   "id": "adept",
+   "name": "ADEPT",
+   "title": "ADEPT: Accelerating Dexterity via Pre-Training and Post-Training using Reinforcement Learning",
+   "authors": "Jayjun Lee et al.",
+   "year": 2026,
+   "venue": "CoRL 2026 (arXiv 2608.19182)",
+   "kind": "policy",
+   "summary": "RL pretraining on object reposing over 16 primitive shapes, post-trained into insertion specialists and distilled into stereo-RGB (KUKA-Allegro) or visuo-tactile (22-DoF Sharpa hand on a Flexiv Rizon) students that take per-finger TacMap depth maps from five vision-based fingertip sensors; on the real Sharpa hand, touch raises FMB square/round peg insertion from 3/10 to 8/10.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated RL rollouts only; real-world evaluation of 10 trials per task, no demonstrations.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page adept-dexterity.github.io shows a 'Code' label but no repository link was found on it, and the arXiv HTML (v2) states no release (read 2026-12-02)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2608.19182",
+    "project": "https://adept-dexterity.github.io/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2608.19182 (abstract page)",
+    "https://arxiv.org/html/2608.19182 (hardware, Table 4; first 100,000 characters read)",
+    "https://adept-dexterity.github.io/ (venue CoRL 2026, pipeline; read 2026-12-02)"
+   ],
+   "unconfirmed": [
+    "The fingertip sensors are described only as 'a vision-based tactile sensor' on each Sharpa fingertip; maker and model are not named in the pages read, and the hand is called a '22 DoF Sharpa five-fingered hand', not Sharpa Wave.",
+    "Policy training uses simulated touch; recorded touch enters only at real deployment. The KUKA-Allegro student has no touch."
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "text2touch",
+   "name": "Text2Touch",
+   "title": "Text2Touch: Tactile In-Hand Manipulation with LLM-Designed Reward Functions",
+   "authors": "Harrison Field et al.",
+   "year": 2025,
+   "venue": "CoRL 2025 (arXiv 2509.07445)",
+   "kind": "policy",
+   "summary": "Multi-axis in-hand rotation on a 16-DoF Allegro Hand with vision-based TacTip fingertip sensors, using LLM-written reward functions for a privileged simulated teacher distilled into a tactile-proprioceptive student; on ten real objects the Deepseek-R1 reward reaches 1.37 rotations per episode against 0.99 for a human-engineered reward.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated IsaacGym rollouts; real-world evaluation on 10 household objects, 3 rotation axes, palm up and palm down.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "github.com/hpfield/Text2Touch (MIT, created 2025-09-25, last push 2025-11-06) holds allegro_gym, isaacgymenvs, rl_games and text2touch folders; no checkpoint link was seen (README not read; checked 2026-12-02)."
+   },
+   "license": "MIT",
+   "links": {
+    "paper": "https://arxiv.org/abs/2509.07445",
+    "project": "https://hpfield.github.io/text2touch-website/",
+    "code": "https://github.com/hpfield/Text2Touch"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2509.07445 (abstract page, comments: 'Accepted at CoRL 2025')",
+    "https://arxiv.org/html/2509.07445 (hardware, Table 4; first 100,000 characters read)",
+    "https://hpfield.github.io/text2touch-website/ (results tables, code link)",
+    "https://github.com/hpfield/Text2Touch (repo metadata, top-level files)"
+   ],
+   "unconfirmed": [
+    "The tactile observation passed to the student (contact pose, force or contact flag) is not stated in the part of the paper read; the TacTip sensor count is assumed to be one per fingertip (four).",
+    "Policy training uses simulated touch; recorded touch enters only at real deployment. Same lab and task family as AnyRotate."
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "anyrotate",
+   "name": "AnyRotate",
+   "title": "AnyRotate: Gravity-Invariant In-Hand Object Rotation with Sim-to-Real Touch",
+   "authors": "Max Yang et al.",
+   "year": 2024,
+   "venue": "CoRL 2024 (arXiv 2405.07391)",
+   "kind": "policy",
+   "summary": "Gravity-invariant multi-axis in-hand rotation on a 16-DoF Allegro Hand (UR5) with four front-facing vision-based fingertip sensors, whose images a CNN trained against an F/T sensor turns into contact pose and force features for a sim-trained policy; averaged over six hand orientations on 10 real objects, dense touch gives about 1.23 z-axis rotations against 0.86 with binary touch and 0.92 with proprioception only.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated rollouts for the policy; real tactile images with F/T labels for the sim-to-real observation model, not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page maxyang27896.github.io/anyrotate has 'Code (coming soon)' in its markup and links no repository; the arXiv v3 HTML states no release (read 2026-12-02)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2405.07391",
+    "project": "https://maxyang27896.github.io/anyrotate/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2405.07391 (abstract page)",
+    "https://arxiv.org/html/2405.07391v3 (hardware, policy inputs, Table 1)",
+    "https://maxyang27896.github.io/anyrotate/ (venue CoRL 2024, hardware, observation model; read 2026-12-02)"
+   ],
+   "unconfirmed": [
+    "1.23, 0.86 and 0.92 rotations are averages over the six hand orientations of Table 1 (z-axis), computed for this entry; the paper reports per-orientation values (palm up: 1.57, 1.32, 1.47).",
+    "Sensor model not named in the pages read (described as 'finger-like front-facing vision-based tactile sensors'); the lab's TacTip family is likely but not confirmed.",
+    "Policy training uses simulated touch; recorded touch enters only at real deployment."
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "mode_vla",
+   "name": "MoDE-VLA",
+   "title": "Towards Human-Like Manipulation through RL-Augmented Teleoperation and Mixture-of-Dexterous-Experts VLA",
+   "authors": "Tutian Tang et al.",
+   "year": 2026,
+   "venue": "arXiv 2603.08122",
+   "kind": "policy",
+   "summary": "Mixture-of-experts VLA that injects arm joint torques (14 values) and 6-DoF fingertip force and wrench from vision-based sensors on all ten fingers of two 22-DoF SharpaWave hands (60 values) into a pretrained pi0 backbone through residual layers, trained on teleoperation assisted by RL in-hand skills (IMCopilot); 34% average success over four real tasks (apple peeling, tube rearranging, gear assembly, charger plugging; 20 trials each) against 15% for pi0.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Teleoperated demonstrations on the SharpaNorth platform (two 7-DoF arms, two SharpaWave hands) collected with IMCopilot shared autonomy; size and release not stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page sites.google.com/view/mode-vla has a video and abstract only; the arXiv HTML states no release (read 2026-12-02)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2603.08122",
+    "project": "https://sites.google.com/view/mode-vla"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2603.08122 (abstract page)",
+    "https://arxiv.org/html/2603.08122 (hardware, observation spaces, Table II)",
+    "https://sites.google.com/view/mode-vla (read 2026-12-02)"
+   ],
+   "unconfirmed": [
+    "The paper describes each fingertip sensor as a vision-based tactile sensor giving 6-DoF force and wrench and cites 9DTact; the sensor model is not named.",
+    "Number and duration of demonstrations not checked."
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "tactful",
+   "name": "TACTFUL",
+   "title": "TACTFUL: Tactile-Driven Exploration For Object Localization and Identification in Confined Environments",
+   "authors": "Shivani Kamtikar et al.",
+   "year": 2026,
+   "venue": "IROS 2026 (arXiv 2606.24712)",
+   "kind": "policy",
+   "summary": "Vision-free exploration policy trained with RL on real hardware for an Inspire RH56DFTP five-finger hand on a UR10e, observing proprioception, all 1,062 resistive taxels (fingertips, finger pads, palm) and a Sonata embedding of the accumulated tactile point cloud, to find objects in confined workspaces and identify them by tactile reconstruction; 77% success with 0.015 m mean reconstruction error.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "RL interaction on the real hand without simulation; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv abstract page links no code or project page, and the HTML states no release (read 2026-12-02)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2606.24712"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2606.24712 (abstract page, comments: 'IROS 2026')",
+    "https://arxiv.org/html/2606.24712 (hardware, observations, Table I)"
+   ],
+   "unconfirmed": [
+    "Per-object success (0.833 on cylinder and cube, 0.667 on cup) from Table I as summarized; the full table was not checked."
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "tasa",
+   "name": "TaSA",
+   "title": "TaSA: Two-Phased Deep Predictive Learning of Tactile Sensory Attenuation for Improving In-Grasp Manipulation",
+   "authors": "Pranav Ponnivalavan et al.",
+   "year": 2026,
+   "venue": "ICRA 2026 (arXiv 2602.05468)",
+   "kind": "policy",
+   "summary": "Two-phase predictive model for an Allegro Hand with XELA uSkin curved fingertips (index and thumb, 30 tri-axial taxels each): a network predicts the self-touch signal from joint commands, and an LSTM uses it with raw touch to predict the next joints and touch; adding self-touch raises real success from 70% to 95% (paper-clip fixing), 68% to 92% (coin insertion) and 26% to 58% (pencil-lead insertion).",
+   "embodiment": "robot",
+   "touch": "both",
+   "uses": [],
+   "own_data": "Real Allegro-hand recordings with XELA uSkin fingertips for self-touch learning and three in-grasp tasks; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv abstract page and HTML (v1) link no code or data (read 2026-12-02)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2602.05468"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2602.05468 (abstract page, comments: 'ICRA2026 accepted')",
+    "https://arxiv.org/html/2602.05468v1 (hardware, model, real-world results)"
+   ],
+   "unconfirmed": [
+    "Four uSCu fingertips are mounted but the experiments use only index and thumb, per the HTML.",
+    "Self-touch prediction correlation about 0.96 (thumb) and 0.98 (index) on self-contact segments."
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "tte_handover",
+   "name": "TTE handover policy",
+   "title": "Temporal Tactile Encoding and Compliance for Intent-Aware Robot-to-Human Bimanual Handover",
+   "authors": "Pasquale Marra et al.",
+   "year": 2026,
+   "venue": "IEEE-RAS Humanoids 2026 (arXiv 2609.05282)",
+   "kind": "policy",
+   "summary": "GR00T-N1.5-3B policy for bimanual robot-to-human handover on the ergoCub humanoid that takes RGB, proprioception and a 24-dim Temporal Tactile Encoding of about 0.9 s of fingertip force history from Xela sensors (7 magnetic taxels each, four fingers per hand), with a compliance controller; 93% success over 100 trials with 10 participants against 54% without touch.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "50 teleoperated demonstrations per participant from 8 participants (Meta Quest 3), about 50k frames per condition; not released.",
+   "dataset": null,
+   "release": {
+    "code": "announced",
+    "weights": "not_released",
+    "note": "Project page hsp-iit.github.io/temporal-tactile-bimanual-handover shows 'Code coming soon' (read 2026-12-02)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2609.05282",
+    "project": "https://hsp-iit.github.io/temporal-tactile-bimanual-handover/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2609.05282 (abstract page)",
+    "https://arxiv.org/html/2609.05282 (v2: hardware, TTE, demonstrations, human-subject results)",
+    "https://hsp-iit.github.io/temporal-tactile-bimanual-handover/ (venue, results, release status; read 2026-12-02)"
+   ],
+   "unconfirmed": [
+    "The Xela sensors are described as a custom version; thumbs are not used. Tactile streams at 70 Hz per the project page.",
+    "TTE without compliance reaches 82%; success with the timing constraint is 92% for the full system."
+   ],
+   "checked": "2026-12-02"
+  },
+  {
+   "id": "tensortouch",
+   "name": "TensorTouch",
+   "title": "TensorTouch: Calibration of Tactile Sensors for High Resolution Stress Tensor and Deformation for Dexterous Manipulation",
+   "authors": "Won Kyung Do et al.",
+   "year": 2026,
+   "venue": "T-RO 2026 (arXiv 2506.08291)",
+   "kind": "estimation",
+   "summary": "Hiera-based network that maps one optical tactile image to pixel-wise displacement, normal and shear stress and contact forces, trained on FEA simulations of indentations recorded with motion capture and an ATI force sensor; on an Allegro Hand with two of these fingertip sensors it selects and pinches the moving one of two objects in 67.7% (two identical cables) to 90.0% (two rigid objects) of trials.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Bench calibration set: hand-held indenters on the sensor with motion capture and an ATI F/T sensor, plus FEA simulation; release not checked.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "github.com/armlabstanford/tensor-touch (no license file, created 2025-06-13, last push 2026-03-18) holds README.md and a model/ folder; whether checkpoints are included was not checked (README not read; 2026-12-02)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2506.08291",
+    "project": "https://tensor-touch.github.io/",
+    "code": "https://github.com/armlabstanford/tensor-touch"
+   },
+   "sources": [
+    "https://arxiv.org/html/2506.08291 (method, training data, Table II, Allegro Hand; both halves read)",
+    "https://tensor-touch.github.io/ (read 2026-12-02)",
+    "https://github.com/armlabstanford/tensor-touch (repo metadata and description '[T-RO 2026]')"
+   ],
+   "unconfirmed": [
+    "Venue T-RO 2026 comes from the repository description; the arXiv v1 names no venue.",
+    "The tactile training data is recorded on a bench, not on the hand; hand touch enters only in the selective-grasp evaluation.",
+    "The fingertip sensors are the authors' custom optical design; no model name is given."
+   ],
+   "checked": "2026-12-02"
   }
  ]
 }
