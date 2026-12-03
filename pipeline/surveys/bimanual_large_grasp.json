@@ -1,0 +1,134 @@
+{
+ "id": "bimanual_large_grasp",
+ "surveyed": "2026-12-03",
+ "entry": {
+  "id": "bimanual_large_grasp",
+  "name": "Bimanual large-object grasp (H1-2)",
+  "title": "Learning Cooperative Bimanual Dexterous Grasp of Large Objects with Tactile Sensing",
+  "authors": "Ziming Li et al.",
+  "year": 2026,
+  "venue": "IROS 2026 (arXiv 2608.10383)",
+  "summary": "353 bimanual grasp demonstrations of 33 large objects (6 to 20 poses each) by two 6-DoF Inspire RH56DFTP hands on a Unitree H1-2 humanoid, recording commanded and actual joint angles, RGB-D images, finger joint torques and tactile signals from sensors on all finger links and the palm at 15 Hz.",
+  "embodiment": "robot",
+  "hand": "Inspire RH56DFTP (6 DoF) x 2 on Unitree H1-2",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": null,
+   "coverage": [
+    "tip",
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": 15,
+   "note": "Paper: 'distributed tactile sensors along the palmar surfaces of all finger links and the palm' plus a joint torque sensor per finger; taxel count and layout not given.",
+   "maker": "Inspire Robots",
+   "model": "RH56DFTP built-in tactile sensors",
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "rgb",
+   "depth",
+   "robot_action"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": 353,
+   "frames": null,
+   "tasks": 1,
+   "objects": 33,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "353 grasp demonstrations, 33 large objects, 6-20 poses per object, 15 Hz"
+  },
+  "availability": "partial",
+  "access": "GitHub repo zhangdana483/real_bi_dex_grasp: dataset/ holds one sample folder (bucket_001_001) with viewer scripts, alongside the DDPM model and teleoperation code; the full 353 demonstrations are not in the repo.",
+  "license": "not stated",
+  "caveats": [
+   "Only one sample folder (bucket_001_001) was in the repository on 2026-12-03, although the abstract says the dataset can be found there.",
+   "The grasp generator is conditioned on point clouds only; touch and joint torque are used by the execution strategy's contact test, not as model input.",
+   "Taxel count, layout and units of the hand's tactile sensors are not given in the paper.",
+   "No license file in the repository."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2608.10383",
+   "code": "https://github.com/zhangdana483/real_bi_dex_grasp",
+   "data": "https://github.com/zhangdana483/real_bi_dex_grasp/tree/main/dataset"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "other",
+     "count": 1,
+     "model": null,
+     "type": "RGB-D",
+     "resolution": null,
+     "fps": 15,
+     "mount": null
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": true,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Inspire RH56DFTP joint angles and torques",
+     "note": "commanded and actual joint angles"
+    },
+    {
+     "target": "wrist",
+     "method": "vision_estimate",
+     "system": "teleoperation (repo folder avp_teleoperate)",
+     "note": "teleoperation device not confirmed from the paper text read; an Apple Vision Pro is suggested by the folder name"
+    }
+   ],
+   "other": [
+    "finger joint torques"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2608.10383 (abstract page, comments: IROS 2026)",
+   "https://arxiv.org/html/2608.10383 (hardware, dataset, method)",
+   "https://github.com/zhangdana483/real_bi_dex_grasp (repo metadata, dataset/ listing)"
+  ],
+  "unconfirmed": [
+   "Teleoperation through an Apple Vision Pro is inferred from the repo folder name avp_teleoperate.",
+   "Camera mount and model not checked; the paper uses single-view RGB-D input.",
+   "scene_types 'lab' assumed from the humanoid setup.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://github.com/zhangdana483/real_bi_dex_grasp"
+ },
+ "download": {
+  "where": "https://github.com/zhangdana483/real_bi_dex_grasp/tree/main/dataset",
+  "access": "open",
+  "format": "per-grasp folders (bucket_001_001) with numpy and point-cloud files; viewer scripts show_npy_dict.py, show_depth.py, view_ply.py",
+  "total_size": "about 120 MB (whole repository)",
+  "per_episode": null,
+  "partial_fetch": "single files via raw.githubusercontent.com"
+ },
+ "channels": [
+  {"name": "joint angles (commanded and actual)", "kind": "joint_state", "shape": "(12,) per pair", "rate_hz": 15, "unit": "not stated", "frame": "two 6-DoF hands", "note": "from the paper; files not opened"},
+  {"name": "RGB and depth images", "kind": "camera", "shape": "not stated", "rate_hz": 15, "unit": null, "frame": "single view", "note": "from the paper; files not opened"},
+  {"name": "joint torques", "kind": "other", "shape": "not stated", "rate_hz": 15, "unit": "not stated", "frame": "per finger", "note": "from the paper; files not opened"},
+  {"name": "tactile signals", "kind": "tactile_grid", "shape": "not stated", "rate_hz": 15, "unit": "not stated", "frame": "finger links and palm", "note": "from the paper; files not opened"}
+ ],
+ "episode_index": {
+  "where": "dataset/best_selection.csv and best_selection.json (not opened)",
+  "count": 353,
+  "fields": ["object", "pose"],
+  "tasks": ["bimanual grasp and lift of a large object"],
+  "scenes": []
+ }
+}

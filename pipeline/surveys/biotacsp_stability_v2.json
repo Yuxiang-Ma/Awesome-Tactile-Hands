@@ -1,0 +1,102 @@
+{
+ "id": "biotacsp_stability_v2",
+ "surveyed": "2026-12-03",
+ "entry": {
+  "id": "biotacsp_stability_v2",
+  "name": "BioTacSP Stability Set v2",
+  "title": "BioTacSp Stability Set (BTS3) V2",
+  "authors": "Alberto Garcia-Garcia et al.",
+  "year": 2019,
+  "venue": "IJCNN 2019 (arXiv 1901.06181)",
+  "summary": "5,831 three-fingered grasps by a Shadow Dexterous Hand with BioTac SP sensors on thumb, index and middle finger (24 electrodes each, one reading per grasp), each labelled stable or slippery after lifting: 4,682 grasps of 41 training objects and 1,149 of 10 new test objects, in palm-down, palm-side and palm-45-degree orientations.",
+  "embodiment": "robot",
+  "hand": "Shadow Dexterous Hand (thumb, index and middle finger used)",
+  "bimanual": false,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 72,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": null,
+   "note": "One sample per grasp: 24 electrode values per BioTac SP for index, middle and thumb, read once after closing the hand and before lifting.",
+   "maker": "SynTouch",
+   "model": "BioTac SP",
+   "principle": "resistive",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [],
+  "scale": {
+   "hours": null,
+   "episodes": 5831,
+   "frames": 5831,
+   "tasks": 1,
+   "objects": 51,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "5,831 grasps (4,682 train on 41 objects, 1,149 test on 10 new objects), 3 hand orientations"
+  },
+  "availability": "public",
+  "access": "GitHub repo 3dperceptionlab/biotacsp-stability-set-v2 (MIT): six CSV files, a training and a test file per hand orientation.",
+  "license": "MIT",
+  "caveats": [
+   "Static snapshots: one tactile reading per grasp, no time series, images or joint states.",
+   "Fingertips only, three fingers.",
+   "Labels are binary (stable or slippery after lift).",
+   "Extends the earlier BioTacSp Images dataset of Zapata-Impata et al. with a palm-45 orientation and a test set of 10 new objects."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/1901.06181",
+   "data": "https://github.com/3dperceptionlab/biotacsp-stability-set-v2",
+   "code": "https://github.com/3dperceptionlab/tactile-gcn"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [],
+   "other": []
+  },
+  "sources": [
+   "https://arxiv.org/abs/1901.06181 (abstract page)",
+   "https://ar5iv.labs.arxiv.org/html/1901.06181 (hand, sensors, dataset, results)",
+   "https://github.com/3dperceptionlab/biotacsp-stability-set-v2 (README.md, file list, MIT license)"
+  ],
+  "unconfirmed": [
+   "taxels_per_hand=72 is 3 sensors x 24 electrodes.",
+   "objects=51 is 41 training plus 10 test objects.",
+   "frames=episodes because each grasp is one reading.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "MIT",
+  "redistribution": "allowed",
+  "quote": "License: MIT (GitHub repository license)",
+  "url": "https://github.com/3dperceptionlab/biotacsp-stability-set-v2"
+ },
+ "download": {
+  "where": "https://github.com/3dperceptionlab/biotacsp-stability-set-v2",
+  "access": "open",
+  "format": "CSV: bts3v2_palm_down(.csv, _test.csv), bts3v2_palm_side, bts3v2_palm_45",
+  "total_size": "about 16 MB (whole repository)",
+  "per_episode": "one CSV row",
+  "partial_fetch": "single files via raw.githubusercontent.com"
+ },
+ "channels": [
+  {"name": "BioTac SP electrodes (index, middle, thumb)", "kind": "tactile_grid", "shape": "(72,)", "rate_hz": null, "unit": "not stated", "frame": "3 sensors x 24 electrodes", "note": "from the README; files not opened"},
+  {"name": "object", "kind": "other", "shape": "scalar", "rate_hz": null, "unit": null, "frame": null, "note": "from the README; files not opened"},
+  {"name": "slipped", "kind": "contact_flag", "shape": "scalar", "rate_hz": null, "unit": "stable / slippery", "frame": null, "note": "from the README; files not opened"}
+ ],
+ "episode_index": {
+  "where": "CSV rows",
+  "count": 5831,
+  "fields": ["object", "orientation", "stable/slip label"],
+  "tasks": ["three-fingered grasp and lift"],
+  "scenes": []
+ }
+}

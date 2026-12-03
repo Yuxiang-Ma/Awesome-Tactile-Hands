@@ -5208,6 +5208,187 @@
     "The fingertip sensors are the authors' custom optical design; no model name is given."
    ],
    "checked": "2026-12-02"
+  },
+  {
+   "id": "bilevel_inhand",
+   "name": "Tactile-informed bi-level in-hand framework",
+   "title": "A Tactile-Informed Bi-Level Framework with Complementary Motion-Contact Planning and Tracking for Robust Model-Based In-Hand Manipulation",
+   "authors": "Yongpeng Jiang et al.",
+   "year": 2026,
+   "venue": "IJRR (arXiv 2505.04978)",
+   "kind": "policy",
+   "summary": "Model-based in-hand manipulation for a LEAP Hand on a UR5 with four Tac3D vision-based fingertip sensors (contact points and forces at 30 Hz): contact-implicit MPC plans finger motions and contacts, and a hybrid force-motion MPC tracks them using measured contact points and forces; real tasks include opening a door, rotating a card and a valve, sliding a board, opening boxes (20-50% success per box) and cylinder rotation with finger gaiting.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": null,
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "github.com/Director-of-G/in_hand_manipulation_2 (MIT, last push 2026-11-18) is the official implementation and has a runtime release runtime-r2 (2026-11-14, 752 MB image); the framework is model-based, so there are no learned weights (read 2026-12-03)."
+   },
+   "license": "MIT",
+   "links": {
+    "paper": "https://arxiv.org/abs/2505.04978",
+    "project": "https://director-of-g.github.io/in_hand_manipulation_2/",
+    "code": "https://github.com/Director-of-G/in_hand_manipulation_2"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2505.04978 (abstract page, comments: accepted to IJRR)",
+    "https://arxiv.org/html/2505.04978v2 (method; Sec. 8 real-world setup and results)",
+    "https://director-of-g.github.io/in_hand_manipulation_2/ (read 2026-12-03)",
+    "https://github.com/Director-of-G/in_hand_manipulation_2 (repo metadata, license, release)"
+   ],
+   "unconfirmed": [
+    "The paper gives no proper name; the catalog name follows its title.",
+    "Most real-world results are in figures; in simulation (Table 4) the full method reached 100/100 success with 0.024 rad average error against 14/100 and 0.644 rad open-loop.",
+    "Tac3D senses only the finger pulp, so tasks needing side or back contact were avoided (Sec. 9.1)."
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "id": "ms_cnn",
+   "name": "MS-CNN",
+   "title": "Morphology-Specific Convolutional Neural Networks for Tactile Object Recognition with a Multi-Fingered Hand",
+   "authors": "Satoshi Funabashi et al.",
+   "year": 2019,
+   "venue": "ICRA 2019",
+   "kind": "representation",
+   "summary": "CNN whose layers follow the hand's sensor layout (finger segment, finger, whole hand), taking 720 tri-axial force values from 15 XELA uSkin patches (16 taxels each) on an Allegro Hand plus 16 joint angles as 3-channel tactile maps, for recognizing 20 objects from one time step of a repeated squeeze with the object in unknown in-hand pose; the best of seven variants exceeds 95% accuracy.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Squeezing recordings of 20 objects on an Allegro Hand with uSkin sensors; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The OpenAlex record lists the paper as closed access with no repository; no code or data link was found (read 2026-12-03)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/icra.2019.8793901"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.1109/icra.2019.8793901 (abstract, metadata)",
+    "https://api.crossref.org/works/10.1109/ICRA.2019.8793901 (authors, pages 57-63)",
+    "https://doi.org/10.1299/jsmermd.2019.1p1-t01 (companion JSME ROBOMECH 2019 paper by the same authors, abstract only)"
+   ],
+   "unconfirmed": [
+    "Full text not read (closed access); the summary rests on the abstract.",
+    "A journal extension (Funabashi et al., IEEE TNNLS 35(6), 2024, doi:10.1109/TNNLS.2022.3215723) adds transfer learning; it was not read."
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "id": "t_aog",
+   "name": "T-AOG",
+   "title": "Unsupervised Learning of Hierarchical Models for Hand-Object Interactions",
+   "authors": "Xu Xie et al.",
+   "year": 2018,
+   "venue": "ICRA 2018",
+   "kind": "estimation",
+   "summary": "Unsupervised temporal And-Or graph that segments and parses manipulation events from an open-source tactile glove (15 IMUs, Velostat force sensors on the phalanges and a 4x4 palm region) with Vicon wrist and object tracking, on people opening three kinds of medicine bottles; frame-wise recognition reaches 78.6%, 82.5% and 78.5% with pose and force against 55.3%, 62.0% and 54.1% for clustering on pose alone.",
+   "embodiment": "human",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Glove and Vicon recordings of opening three medicine bottles; size not stated, not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The paper PDF on yzhu.io and the publication page link no code or data (read 2026-12-03)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/icra.2018.8461214",
+    "project": "https://yzhu.io/publication/glove2018icra/"
+   },
+   "sources": [
+    "https://yzhu.io/publication/glove2018icra/paper.pdf (Sec. V, Table I)",
+    "https://api.openalex.org/works/doi:10.1109/icra.2018.8461214 (metadata)"
+   ],
+   "unconfirmed": [
+    "The glove is the UCLA open-source design of Liu et al. (IROS 2017); the paper says '6 customized force sensors using Velostat' record proximal and distal phalange regions and a 4x4 palm region, so the taxel count is not clear.",
+    "Number of recorded sequences and subjects not stated in the paper."
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "id": "tactilegcn",
+   "name": "TactileGCN",
+   "title": "TactileGCN: A Graph Convolutional Network for Predicting Grasp Stability with Tactile Sensors",
+   "authors": "Alberto Garcia-Garcia et al.",
+   "year": 2019,
+   "venue": "IJCNN 2019 (arXiv 1901.06181)",
+   "kind": "estimation",
+   "summary": "Graph convolutional network over the 24 electrodes of each of three BioTac SP fingertips (thumb, index, middle) on a Shadow Dexterous Hand, classifying a grasp as stable or slippery from one reading before lifting; 92.7% cross-validated accuracy and 74.1-77.4% on 10 unseen objects across three hand orientations.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [
+    {
+     "id": "biotacsp_stability_v2",
+     "role": "training",
+     "note": "4,682 training grasps on 41 objects; 1,149 test grasps on 10 unseen objects"
+    }
+   ],
+   "own_data": null,
+   "dataset": "biotacsp_stability_v2",
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "github.com/3dperceptionlab/tactile-gcn (MIT, last push 2020-04-06) holds training and evaluation code; trained weights were not seen in the top-level listing (read 2026-12-03)."
+   },
+   "license": "MIT",
+   "links": {
+    "paper": "https://arxiv.org/abs/1901.06181",
+    "code": "https://github.com/3dperceptionlab/tactile-gcn"
+   },
+   "sources": [
+    "https://arxiv.org/abs/1901.06181 (abstract page)",
+    "https://ar5iv.labs.arxiv.org/html/1901.06181 (hand, sensors, dataset, results)",
+    "https://github.com/3dperceptionlab/tactile-gcn (repo metadata, license)",
+    "https://github.com/3dperceptionlab/biotacsp-stability-set-v2 (README: citation IJCNN 2019)"
+   ],
+   "unconfirmed": [
+    "Venue IJCNN 2019 from the dataset README's citation; the arXiv page names no venue.",
+    "The logs/ folder of the code repository was not opened; it may hold checkpoints."
+   ],
+   "checked": "2026-12-03"
+  },
+  {
+   "id": "contact_neural_dynamics",
+   "name": "Contact-Aware Neural Dynamics",
+   "title": "Contact-Aware Neural Dynamics",
+   "authors": "Changwei Jing et al.",
+   "year": 2026,
+   "venue": "arXiv 2601.12796",
+   "kind": "world_model",
+   "summary": "Two-stage learned dynamics model that refines MuJoCo states of an XHand on an xArm7: from histories of object pose, joints, actions and binary contact from the hand's five tri-axial fingertip arrays (about 120 points each, read at about 80 Hz), it predicts future contact and then 6D object pose increments with a conditional diffusion model; after real fine-tuning, contact lowers single-object pose MSE from 0.0091 to 0.0082 and raises ADD-S from 82.45% to 88.23%.",
+   "embodiment": "robot",
+   "touch": "both",
+   "uses": [],
+   "own_data": "MuJoCo rollouts (8,000 single-object and 15,000 multi-object trajectories over 40 YCB objects) plus real XHand trajectories with tactile readings of unstated size; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv v1 HTML states no release and links no project page (read 2026-12-03)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2601.12796"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2601.12796 (abstract page)",
+    "https://arxiv.org/html/2601.12796v1 (hardware, model inputs and outputs, Table 1)"
+   ],
+   "unconfirmed": [
+    "Touch enters only as a binary contact flag per frame (fingertip |Fx|+|Fy|+|Fz| above 0.3 N after a 3 s offset), not as continuous force.",
+    "Multi-object setting: MSE 0.0065 to 0.0058 and ADD-S 75.82% to 79.12% with contact."
+   ],
+   "checked": "2026-12-03"
   }
  ]
 }
