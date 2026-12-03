@@ -1,0 +1,118 @@
+{
+ "id": "racket_tactile_glove",
+ "surveyed": "2026-12-03",
+ "entry": {
+  "id": "racket_tactile_glove",
+  "name": "Racket-control tactile glove",
+  "title": "High-resolution tactile observation makes hidden racket-control mechanisms learnable",
+  "authors": "Haoyang Tian et al.",
+  "year": 2026,
+  "venue": "arXiv 2610.35563",
+  "summary": "Custom 864-node tactile-inertial glove (eight arrays over four fingers, thumb and palm, six-axis IMU, 100 Hz) worn by badminton players for 14,725 strokes of five racket skills: 7,736 strokes from 50 players from beginner to national-team level and 6,989 from 24 learners in a randomized feedback study, each stroke cut as a 100-frame window centred on impact.",
+  "embodiment": "human",
+  "hand": "custom tactile-inertial glove on the racket hand",
+  "bimanual": false,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 864,
+   "coverage": [
+    "tip",
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": 100,
+   "note": "Eight arrays: four finger arrays of 96 nodes, one thumb array of 96 and three palm arrays of 128, synchronized with a six-axis IMU at 100 Hz. Units and calibration not documented in the data README.",
+   "maker": "custom (authors' lab)",
+   "model": null,
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "imu"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": 510,
+   "frames": null,
+   "tasks": 5,
+   "objects": 1,
+   "subjects": 74,
+   "scenes": null,
+   "scene_types": [],
+   "text": "510 recording files; 14,725 strokes (7,736 discovery, 6,989 learning), 5 badminton skills, 50 + 24 participants, plus posture data from 8 more"
+  },
+  "availability": "public",
+  "access": "GitHub repo haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable, data/ folder: 123 split ZIP parts of at most 24 MB, reassembled by data/restore_data.py into 510 recording files (about 7.3 GB of free space needed); analysis code in code/.",
+  "license": "not stated",
+  "caveats": [
+   "Sport skill data: one object (a badminton racket) and five stroke types; no tabletop manipulation.",
+   "The data README documents archive layout and checksums but not fields, units or license; the repository has no license file.",
+   "The synchronized video recordings are not released, per the paper.",
+   "The paper describes the glove's sensing as optical in the Fig. 2 caption and refers to a sensing circuit in the supplement; the principle is left unspecified here."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.35563",
+   "data": "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable/tree/main/data",
+   "code": "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable/tree/main/code"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "wrist",
+     "method": "imu",
+     "system": "six-axis IMU in the glove",
+     "note": "synchronized with the tactile arrays at 100 Hz"
+    }
+   ],
+   "other": [
+    "synchronized video (not released)"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2610.35563 (abstract page)",
+   "https://arxiv.org/html/2610.35563 (glove, cohorts, availability statements; first 100,000 characters read)",
+   "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable (repo metadata, data/ listing, data/README.md)"
+  ],
+  "unconfirmed": [
+   "subjects=74 is 50 discovery plus 24 learning participants; 8 further participants gave posture data only.",
+   "episodes=510 counts recording files per the data README, not strokes.",
+   "That the glove is worn only on the racket hand is inferred from the task; the pages read do not say so.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable"
+ },
+ "download": {
+  "where": "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable/tree/main/data",
+  "access": "open",
+  "format": "split ZIP parts (data_50_participants.zip.NNN, data_24_participants_learning.zip.NNN, posture parts) with data_manifest.json and restore_data.py",
+  "total_size": "about 2.9 GB compressed (repo size); about 7.3 GB restored",
+  "per_episode": null,
+  "partial_fetch": "none; each cohort is one split archive"
+ },
+ "channels": [
+  {"name": "tactile arrays", "kind": "tactile_grid", "shape": "(864,)", "rate_hz": 100, "unit": "not stated", "frame": "4 x 96 finger, 96 thumb, 3 x 128 palm", "note": "from the paper; files not opened"},
+  {"name": "IMU", "kind": "imu", "shape": "(6,)", "rate_hz": 100, "unit": "not stated", "frame": "glove", "note": "from the paper; files not opened"}
+ ],
+ "episode_index": {
+  "where": "data_manifest.json (checksums); per-file labels not documented",
+  "count": 510,
+  "fields": [],
+  "tasks": [
+   "forehand inward spinning",
+   "forehand outward spinning",
+   "backhand inward spinning",
+   "backhand outward spinning",
+   "backhand rear-court transition"
+  ],
+  "scenes": []
+ }
+}

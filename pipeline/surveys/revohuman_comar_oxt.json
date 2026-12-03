@@ -1,0 +1,155 @@
+{
+ "id": "revohuman_comar_oxt",
+ "surveyed": "2026-12-03",
+ "entry": {
+  "id": "revohuman_comar_oxt",
+  "name": "RevoHuman CoMaR_OXT",
+  "title": "CoMaR_OXT (RevoHuman demo release data-20260925 in Open-X-Tactile format)",
+  "authors": "Jia Zuo et al. (BrainCo)",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "Seven bimanual demonstrations (6,188 frames at 30 Hz, about 206 s) recorded with BrainCo RevoHuman exoskeleton tactile gloves (241 taxels per hand, force in mN, 21 joint angles per hand), a head camera, two wrist cameras and pose trackers, over six tasks: picking small objects, rotating a Rubik's cube in hand, brushing a bottle, opening a bottle cap, flattening and lint-rolling a T-shirt, and pouring water; exported to the Open-X-Tactile zarr format.",
+  "embodiment": "human",
+  "hand": "BrainCo RevoHuman exoskeleton tactile gloves, both hands",
+  "bimanual": true,
+  "sensor": {
+   "type": "piezoresistive",
+   "taxels_per_hand": 241,
+   "coverage": [
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": 30,
+   "note": "Card: left/right_tactile_data_hand (T, 14, 8, 8) per hand, one 8x8 grid per function area (14 areas, row 0 distal, empty cells 0), taxel force in mN saturating at 255; a layout table maps cells to the 241 raw taxels. Project page: 0.5 mm thin-film piezoresistive sensors on the phalanges and palm, 200 Hz at capture.",
+   "maker": "BrainCo (强脑科技)",
+   "model": "RevoHuman tactile glove",
+   "principle": "piezoresistive",
+   "range": "saturates at 255 (card: force in mN)",
+   "calibrated": null
+  },
+  "modalities": [
+   "egocentric",
+   "wrist_rgb",
+   "hand_pose",
+   "language"
+  ],
+  "scale": {
+   "hours": 0.06,
+   "episodes": 7,
+   "frames": 6188,
+   "tasks": 6,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "7 trajectories, 6,188 frames at 30 Hz (about 206 s), 6 tasks"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo Owlsnet/CoMaR_OXT (one 2.8 GB tar with a zarr store per task, read with the ReplayBuffer class of github.com/nolann030628/OXT-QC); the source release data-20260925 (three zip files) is on github.com/zuozuojia/RevoHuman.",
+  "license": "not stated",
+  "caveats": [
+   "Same glove system and maker as brainco_revohuman (Owlsnet/BrainCo-Dexterous-Demo), but different recordings and tasks; this entry covers the GitHub release data-20260925 and its Open-X-Tactile export.",
+   "Very small: 7 trajectories, about 3.4 min; the card says more data is being collected.",
+   "No paper yet: the project page's Paper and Code buttons are placeholders.",
+   "Neither the Hugging Face card nor the GitHub repository states a license.",
+   "Taxel forces saturate at 255 mN per the card."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/Owlsnet/CoMaR_OXT",
+   "project": "https://zuozuojia.github.io/RevoHuman/"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": null,
+     "type": "RGB",
+     "resolution": "960x600",
+     "fps": 30,
+     "mount": "head"
+    },
+    {
+     "role": "wrist",
+     "count": 2,
+     "model": null,
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 30,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 2,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "exoskeleton",
+     "system": "RevoHuman side-mounted exoskeleton with magnetic joint encoders",
+     "note": "21 joint angles per hand (200 Hz at capture per the project page; 30 Hz in the release)"
+    },
+    {
+     "target": "wrist",
+     "method": "other",
+     "system": "pose trackers on the head and the back of each hand",
+     "note": "card: optical trackers, world frame, (x, y, z, rotvec); tracker product not named"
+    }
+   ],
+   "other": [
+    "sub-task instruction per frame"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/Owlsnet/CoMaR_OXT (README.md, API file tree)",
+   "https://github.com/zuozuojia/RevoHuman (repo metadata, release data-20260925)",
+   "https://zuozuojia.github.io/RevoHuman/ (system description; read 2026-12-03)"
+  ],
+  "unconfirmed": [
+   "hours=0.06 from the card's 'about 206 s'.",
+   "That the GitHub release and the Hugging Face export hold the same seven trajectories rests on the card's 'Converted from the RevoHuman demo release data-20260925'; the zip files were not opened.",
+   "Coverage phalanx and palm from the project page ('phalanges & palm'); whether fingertips are covered is not stated separately.",
+   "The card's ego camera is one rectified view; the project page describes a head-mounted stereo camera (1080p, 190 degree FoV).",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://huggingface.co/datasets/Owlsnet/CoMaR_OXT"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/Owlsnet/CoMaR_OXT",
+  "access": "open",
+  "format": "CoMaR_OXT/CoMaR_OXT.tar with one .zarr per task (Open-X-Tactile / FTP-1 layout, per-frame JPEG chunks)",
+  "total_size": "2.8 GB",
+  "per_episode": null,
+  "partial_fetch": "none; the six zarr stores are inside one tar"
+ },
+ "channels": [
+  {"name": "camera_ego_rgb", "kind": "camera", "shape": "(600, 960, 3)", "rate_hz": 30, "unit": "RGB (JPEG chunks)", "frame": "head camera, rectified", "note": "from the dataset card; files not opened"},
+  {"name": "left_wrist_camera_rgb / right_wrist_camera_rgb", "kind": "camera", "shape": "(480, 640, 3)", "rate_hz": 30, "unit": "RGB (JPEG chunks)", "frame": "wrist cameras", "note": "from the dataset card; files not opened"},
+  {"name": "left/right_tactile_data_hand", "kind": "tactile_grid", "shape": "(14, 8, 8)", "rate_hz": 30, "unit": "mN, saturates at 255", "frame": "one 8x8 grid per glove function area, row 0 distal", "note": "from the dataset card; files not opened"},
+  {"name": "left/right_tactile_area_hand, _sensor_hand, _type_hand", "kind": "other", "shape": "per area", "rate_hz": null, "unit": null, "frame": null, "note": "area ids, sensor 'RevoHuman', type 'matrix'; from the dataset card; files not opened"},
+  {"name": "left_hand_joints / right_hand_joints", "kind": "joint_state", "shape": "(21,)", "rate_hz": 30, "unit": "rad", "frame": "FTP-1 FAAS slots via *_hand_joints_idx", "note": "from the dataset card; files not opened"},
+  {"name": "camera_ego_pose, left_wrist_pose, right_wrist_pose", "kind": "hand_pose", "shape": "(6,)", "rate_hz": 30, "unit": "m, rotvec", "frame": "world frame; palm frame in the Open-X-Tactile ego convention", "note": "from the dataset card; files not opened"},
+  {"name": "sub_task_instruction", "kind": "language", "shape": "string", "rate_hz": 30, "unit": null, "frame": null, "note": "from the dataset card; files not opened"},
+  {"name": "timestamps, camera_ego_real_timestamp", "kind": "other", "shape": "scalar", "rate_hz": 30, "unit": "s (Unix)", "frame": null, "note": "from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "one zarr per task inside CoMaR_OXT.tar",
+  "count": 7,
+  "fields": ["task", "sub-task instruction"],
+  "tasks": [
+   "pick up the small objects on the table",
+   "rotate the Rubik's cube in hand",
+   "clean the bottle with the bottle brush",
+   "open the bottle cap",
+   "flatten the T-shirt and clean it with the lint roller",
+   "pour water from the kettle into the cup"
+  ],
+  "scenes": []
+ }
+}

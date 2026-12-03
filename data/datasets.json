@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-02"
+  "last_updated": "2026-12-03"
  },
  "datasets": [
   {
@@ -13163,6 +13163,470 @@
      "diversity": true
     }
    }
+  },
+  {
+   "id": "revohuman_comar_oxt",
+   "name": "RevoHuman CoMaR_OXT",
+   "title": "CoMaR_OXT (RevoHuman demo release data-20260925 in Open-X-Tactile format)",
+   "authors": "Jia Zuo et al. (BrainCo)",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (no paper)",
+   "summary": "Seven bimanual demonstrations (6,188 frames at 30 Hz, about 206 s) recorded with BrainCo RevoHuman exoskeleton tactile gloves (241 taxels per hand, force in mN, 21 joint angles per hand), a head camera, two wrist cameras and pose trackers, over six tasks: picking small objects, rotating a Rubik's cube in hand, brushing a bottle, opening a bottle cap, flattening and lint-rolling a T-shirt, and pouring water; exported to the Open-X-Tactile zarr format.",
+   "embodiment": "human",
+   "hand": "BrainCo RevoHuman exoskeleton tactile gloves, both hands",
+   "bimanual": true,
+   "sensor": {
+    "type": "piezoresistive",
+    "taxels_per_hand": 241,
+    "coverage": [
+     "phalanx",
+     "palm"
+    ],
+    "rate_hz": 30,
+    "note": "Card: left/right_tactile_data_hand (T, 14, 8, 8) per hand, one 8x8 grid per function area (14 areas, row 0 distal, empty cells 0), taxel force in mN saturating at 255; a layout table maps cells to the 241 raw taxels. Project page: 0.5 mm thin-film piezoresistive sensors on the phalanges and palm, 200 Hz at capture.",
+    "maker": "BrainCo (强脑科技)",
+    "model": "RevoHuman tactile glove",
+    "principle": "piezoresistive",
+    "range": "saturates at 255 (card: force in mN)",
+    "calibrated": null
+   },
+   "modalities": [
+    "egocentric",
+    "wrist_rgb",
+    "hand_pose",
+    "language"
+   ],
+   "scale": {
+    "hours": 0.06,
+    "episodes": 7,
+    "frames": 6188,
+    "tasks": 6,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "7 trajectories, 6,188 frames at 30 Hz (about 206 s), 6 tasks"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face repo Owlsnet/CoMaR_OXT (one 2.8 GB tar with a zarr store per task, read with the ReplayBuffer class of github.com/nolann030628/OXT-QC); the source release data-20260925 (three zip files) is on github.com/zuozuojia/RevoHuman.",
+   "license": "not stated",
+   "caveats": [
+    "Same glove system and maker as brainco_revohuman (Owlsnet/BrainCo-Dexterous-Demo), but different recordings and tasks; this entry covers the GitHub release data-20260925 and its Open-X-Tactile export.",
+    "Very small: 7 trajectories, about 3.4 min; the card says more data is being collected.",
+    "No paper yet: the project page's Paper and Code buttons are placeholders.",
+    "Neither the Hugging Face card nor the GitHub repository states a license.",
+    "Taxel forces saturate at 255 mN per the card."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/Owlsnet/CoMaR_OXT",
+    "project": "https://zuozuojia.github.io/RevoHuman/"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 1,
+      "model": null,
+      "type": "RGB",
+      "resolution": "960x600",
+      "fps": 30,
+      "mount": "head"
+     },
+     {
+      "role": "wrist",
+      "count": 2,
+      "model": null,
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 30,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 2,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "exoskeleton",
+      "system": "RevoHuman side-mounted exoskeleton with magnetic joint encoders",
+      "note": "21 joint angles per hand (200 Hz at capture per the project page; 30 Hz in the release)"
+     },
+     {
+      "target": "wrist",
+      "method": "other",
+      "system": "pose trackers on the head and the back of each hand",
+      "note": "card: optical trackers, world frame, (x, y, z, rotvec); tracker product not named"
+     }
+    ],
+    "other": [
+     "sub-task instruction per frame"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/Owlsnet/CoMaR_OXT (README.md, API file tree)",
+    "https://github.com/zuozuojia/RevoHuman (repo metadata, release data-20260925)",
+    "https://zuozuojia.github.io/RevoHuman/ (system description; read 2026-12-03)"
+   ],
+   "unconfirmed": [
+    "hours=0.06 from the card's 'about 206 s'.",
+    "That the GitHub release and the Hugging Face export hold the same seven trajectories rests on the card's 'Converted from the RevoHuman demo release data-20260925'; the zip files were not opened.",
+    "Coverage phalanx and palm from the project page ('phalanges & palm'); whether fingertips are covered is not stated separately.",
+    "The card's ego camera is one rectified view; the project page describes a head-mounted stereo camera (1080p, 190 degree FoV).",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "racket_tactile_glove",
+   "name": "Racket-control tactile glove",
+   "title": "High-resolution tactile observation makes hidden racket-control mechanisms learnable",
+   "authors": "Haoyang Tian et al.",
+   "year": 2026,
+   "venue": "arXiv 2610.35563",
+   "summary": "Custom 864-node tactile-inertial glove (eight arrays over four fingers, thumb and palm, six-axis IMU, 100 Hz) worn by badminton players for 14,725 strokes of five racket skills: 7,736 strokes from 50 players from beginner to national-team level and 6,989 from 24 learners in a randomized feedback study, each stroke cut as a 100-frame window centred on impact.",
+   "embodiment": "human",
+   "hand": "custom tactile-inertial glove on the racket hand",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 864,
+    "coverage": [
+     "tip",
+     "phalanx",
+     "palm"
+    ],
+    "rate_hz": 100,
+    "note": "Eight arrays: four finger arrays of 96 nodes, one thumb array of 96 and three palm arrays of 128, synchronized with a six-axis IMU at 100 Hz. Units and calibration not documented in the data README.",
+    "maker": "custom (authors' lab)",
+    "model": null,
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "imu"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": 510,
+    "frames": null,
+    "tasks": 5,
+    "objects": 1,
+    "subjects": 74,
+    "scenes": null,
+    "scene_types": [],
+    "text": "510 recording files; 14,725 strokes (7,736 discovery, 6,989 learning), 5 badminton skills, 50 + 24 participants, plus posture data from 8 more"
+   },
+   "availability": "public",
+   "access": "GitHub repo haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable, data/ folder: 123 split ZIP parts of at most 24 MB, reassembled by data/restore_data.py into 510 recording files (about 7.3 GB of free space needed); analysis code in code/.",
+   "license": "not stated",
+   "caveats": [
+    "Sport skill data: one object (a badminton racket) and five stroke types; no tabletop manipulation.",
+    "The data README documents archive layout and checksums but not fields, units or license; the repository has no license file.",
+    "The synchronized video recordings are not released, per the paper.",
+    "The paper describes the glove's sensing as optical in the Fig. 2 caption and refers to a sensing circuit in the supplement; the principle is left unspecified here."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2610.35563",
+    "data": "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable/tree/main/data",
+    "code": "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable/tree/main/code"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "wrist",
+      "method": "imu",
+      "system": "six-axis IMU in the glove",
+      "note": "synchronized with the tactile arrays at 100 Hz"
+     }
+    ],
+    "other": [
+     "synchronized video (not released)"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2610.35563 (abstract page)",
+    "https://arxiv.org/html/2610.35563 (glove, cohorts, availability statements; first 100,000 characters read)",
+    "https://github.com/haoyangtian/High-resolution-tactile-observation-makes-hidden-racket-control-mechanisms-learnable (repo metadata, data/ listing, data/README.md)"
+   ],
+   "unconfirmed": [
+    "subjects=74 is 50 discovery plus 24 learning participants; 8 further participants gave posture data only.",
+    "episodes=510 counts recording files per the data README, not strokes.",
+    "That the glove is worn only on the racket hand is inferred from the task; the pages read do not say so.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 0,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": false,
+     "hand_pose": false,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "bimanual_large_grasp",
+   "name": "Bimanual large-object grasp (H1-2)",
+   "title": "Learning Cooperative Bimanual Dexterous Grasp of Large Objects with Tactile Sensing",
+   "authors": "Ziming Li et al.",
+   "year": 2026,
+   "venue": "IROS 2026 (arXiv 2608.10383)",
+   "summary": "353 bimanual grasp demonstrations of 33 large objects (6 to 20 poses each) by two 6-DoF Inspire RH56DFTP hands on a Unitree H1-2 humanoid, recording commanded and actual joint angles, RGB-D images, finger joint torques and tactile signals from sensors on all finger links and the palm at 15 Hz.",
+   "embodiment": "robot",
+   "hand": "Inspire RH56DFTP (6 DoF) x 2 on Unitree H1-2",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": null,
+    "coverage": [
+     "tip",
+     "phalanx",
+     "palm"
+    ],
+    "rate_hz": 15,
+    "note": "Paper: 'distributed tactile sensors along the palmar surfaces of all finger links and the palm' plus a joint torque sensor per finger; taxel count and layout not given.",
+    "maker": "Inspire Robots",
+    "model": "RH56DFTP built-in tactile sensors",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "rgb",
+    "depth",
+    "robot_action"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": 353,
+    "frames": null,
+    "tasks": 1,
+    "objects": 33,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "353 grasp demonstrations, 33 large objects, 6-20 poses per object, 15 Hz"
+   },
+   "availability": "partial",
+   "access": "GitHub repo zhangdana483/real_bi_dex_grasp: dataset/ holds one sample folder (bucket_001_001) with viewer scripts, alongside the DDPM model and teleoperation code; the full 353 demonstrations are not in the repo.",
+   "license": "not stated",
+   "caveats": [
+    "Only one sample folder (bucket_001_001) was in the repository on 2026-12-03, although the abstract says the dataset can be found there.",
+    "The grasp generator is conditioned on point clouds only; touch and joint torque are used by the execution strategy's contact test, not as model input.",
+    "Taxel count, layout and units of the hand's tactile sensors are not given in the paper.",
+    "No license file in the repository."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2608.10383",
+    "code": "https://github.com/zhangdana483/real_bi_dex_grasp",
+    "data": "https://github.com/zhangdana483/real_bi_dex_grasp/tree/main/dataset"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "other",
+      "count": 1,
+      "model": null,
+      "type": "RGB-D",
+      "resolution": null,
+      "fps": 15,
+      "mount": null
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": true,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Inspire RH56DFTP joint angles and torques",
+      "note": "commanded and actual joint angles"
+     },
+     {
+      "target": "wrist",
+      "method": "vision_estimate",
+      "system": "teleoperation (repo folder avp_teleoperate)",
+      "note": "teleoperation device not confirmed from the paper text read; an Apple Vision Pro is suggested by the folder name"
+     }
+    ],
+    "other": [
+     "finger joint torques"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2608.10383 (abstract page, comments: IROS 2026)",
+    "https://arxiv.org/html/2608.10383 (hardware, dataset, method)",
+    "https://github.com/zhangdana483/real_bi_dex_grasp (repo metadata, dataset/ listing)"
+   ],
+   "unconfirmed": [
+    "Teleoperation through an Apple Vision Pro is inferred from the repo folder name avp_teleoperate.",
+    "Camera mount and model not checked; the paper uses single-view RGB-D input.",
+    "scene_types 'lab' assumed from the humanoid setup.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 5,
+    "label": "Sample only",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "only a sample or part released",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "biotacsp_stability_v2",
+   "name": "BioTacSP Stability Set v2",
+   "title": "BioTacSp Stability Set (BTS3) V2",
+   "authors": "Alberto Garcia-Garcia et al.",
+   "year": 2019,
+   "venue": "IJCNN 2019 (arXiv 1901.06181)",
+   "summary": "5,831 three-fingered grasps by a Shadow Dexterous Hand with BioTac SP sensors on thumb, index and middle finger (24 electrodes each, one reading per grasp), each labelled stable or slippery after lifting: 4,682 grasps of 41 training objects and 1,149 of 10 new test objects, in palm-down, palm-side and palm-45-degree orientations.",
+   "embodiment": "robot",
+   "hand": "Shadow Dexterous Hand (thumb, index and middle finger used)",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 72,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": null,
+    "note": "One sample per grasp: 24 electrode values per BioTac SP for index, middle and thumb, read once after closing the hand and before lifting.",
+    "maker": "SynTouch",
+    "model": "BioTac SP",
+    "principle": "resistive",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [],
+   "scale": {
+    "hours": null,
+    "episodes": 5831,
+    "frames": 5831,
+    "tasks": 1,
+    "objects": 51,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "5,831 grasps (4,682 train on 41 objects, 1,149 test on 10 new objects), 3 hand orientations"
+   },
+   "availability": "public",
+   "access": "GitHub repo 3dperceptionlab/biotacsp-stability-set-v2 (MIT): six CSV files, a training and a test file per hand orientation.",
+   "license": "MIT",
+   "caveats": [
+    "Static snapshots: one tactile reading per grasp, no time series, images or joint states.",
+    "Fingertips only, three fingers.",
+    "Labels are binary (stable or slippery after lift).",
+    "Extends the earlier BioTacSp Images dataset of Zapata-Impata et al. with a palm-45 orientation and a test set of 10 new objects."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/1901.06181",
+    "data": "https://github.com/3dperceptionlab/biotacsp-stability-set-v2",
+    "code": "https://github.com/3dperceptionlab/tactile-gcn"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [],
+    "other": []
+   },
+   "sources": [
+    "https://arxiv.org/abs/1901.06181 (abstract page)",
+    "https://ar5iv.labs.arxiv.org/html/1901.06181 (hand, sensors, dataset, results)",
+    "https://github.com/3dperceptionlab/biotacsp-stability-set-v2 (README.md, file list, MIT license)"
+   ],
+   "unconfirmed": [
+    "taxels_per_hand=72 is 3 sensors x 24 electrodes.",
+    "objects=51 is 41 training plus 10 test objects.",
+    "frames=episodes because each grasp is one reading.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 1,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": false,
+     "hand_pose": false,
+     "scale": true,
+     "diversity": false
+    }
+   },
+   "used_by": [
+    {
+     "name": "TactileGCN, IJCNN 2019 (arXiv 1901.06181)",
+     "url": "https://arxiv.org/abs/1901.06181",
+     "note": "4,682 training grasps on 41 objects; 1,149 test grasps on 10 unseen objects",
+     "model": "tactilegcn",
+     "own": true
+    }
+   ]
   }
  ]
 }
