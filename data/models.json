@@ -5280,7 +5280,8 @@
    "sources": [
     "https://api.openalex.org/works/doi:10.1109/icra.2019.8793901 (abstract, metadata)",
     "https://api.crossref.org/works/10.1109/ICRA.2019.8793901 (authors, pages 57-63)",
-    "https://doi.org/10.1299/jsmermd.2019.1p1-t01 (companion JSME ROBOMECH 2019 paper by the same authors, abstract only)"
+    "https://doi.org/10.1299/jsmermd.2019.1p1-t01 (companion JSME ROBOMECH 2019 paper by the same authors, abstract only)",
+    "https://doi.org/10.1109/tnnls.2022.3215723 (IEEE TNNLS journal extension with transfer learning, abstract only via OpenAlex)"
    ],
    "unconfirmed": [
     "Full text not read (closed access); the summary rests on the abstract.",
@@ -5396,6 +5397,242 @@
     "Multi-object setting: MSE 0.0065 to 0.0058 and ADD-S 75.82% to 79.12% with contact."
    ],
    "checked": "2026-12-03"
+  },
+  {
+   "id": "tachinpose_vet",
+   "name": "TachinPose-VET",
+   "title": "TachinPose-VET: Egocentric 3D Hand Tracking with Vision, Electromagnetic, and Tactile Sensing",
+   "authors": "Baojun Guo et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.04906",
+   "kind": "estimation",
+   "summary": "Egocentric hand tracker that conditions an eight-frame head-mounted stereo clip on TachinGlove Pro-E glove signals (raw EMF, the glove's EMF skeleton and full-hand tactile maps of 783 taxels per hand) and outputs a SOMA-Hand mesh and 21 landmarks per hand; against a stereo-only baseline it lowers PA-MPJPE from 3.37 to 2.44 mm (27.5%), with EMF giving most of the gain and touch adding more when fused with EMF.",
+   "embodiment": "human",
+   "touch": "input",
+   "uses": [],
+   "own_data": "161 manipulation sessions (144,626 stereo timestamps) by three collectors with optical motion capture on the gloves and rig; release of these MoCap sessions not stated.",
+   "dataset": "tachin_glove_emf",
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv v1 HTML links a project website and the Hugging Face dataset Tachin-TachinTech/TachinGlove_Pro-E ('poses inferred by TachinPose-VET'); no code or weights link (read 2026-12-04)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.04906"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.04906 (abstract page)",
+    "https://arxiv.org/html/2612.04906v1 (glove, dataset, architecture, results)",
+    "https://huggingface.co/datasets/Tachin-TachinTech/TachinGlove_Pro-E (README.md)"
+   ],
+   "unconfirmed": [
+    "The released LeRobot poses are labelled TachinPose 1.5 / 1.5.1; whether that is the paper's TachinPose-VET model is not stated on the card.",
+    "Tasks in the paper's sessions: hand postures, inter-hand contact, object manipulation, pouring, cable handling, writing or wiping, and tool use; objects not named.",
+    "Results are averages over two seeds on a session-disjoint split (132 train, 29 validation sessions)."
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "m_tasa",
+   "name": "M-TaSA",
+   "title": "M-TaSA: Two-Phased Deep Predictive Learning of Multi-Fingertip Tactile Sensory Attenuation for In-Hand Grasp and Manipulation",
+   "authors": "Pranav Ponnivalavan et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.00827",
+   "kind": "policy",
+   "summary": "Multi-fingertip extension of TaSA on an Allegro Hand with four curved XELA uSkin fingertips (30 tri-axial taxels each, 360 channels): a temporal convolutional network with a contrastive head predicts self-touch from joint positions, torques and two past tactile frames, and an LSTM uses the prediction with raw touch to output the next joints, commands and touch; over four in-hand tasks on 13 objects, success rises from 46.2% (60/130) to 70.0% (91/130), and on 8 unseen objects from 33/80 to 51/80.",
+   "embodiment": "robot",
+   "touch": "both",
+   "uses": [],
+   "own_data": "1,500 empty-hand self-touch episodes of 400 steps over six finger-contact configurations, plus Manus-glove teleoperated demonstrations of rugby-ball rotation, sheet extraction and bolt turning; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv abstract page and HTML v1 link no code, data or project page (read 2026-12-04)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.00827"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.00827 (abstract page; comments: submitted to T-RO)",
+    "https://arxiv.org/html/2612.00827v1 (hardware, architecture, results)"
+   ],
+   "unconfirmed": [
+    "Predecessor TaSA (catalog id tasa) used index and thumb only; this paper uses all four fingertips.",
+    "Number of Phase II demonstrations not stated; tactile sampling rate not stated."
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "dextachil_rl",
+   "name": "DexTacHIL-RL",
+   "title": "DexTacHIL-RL: Task-Constrained Human Intervention for Visuo-Tactile Dexterous Reinforcement Learning",
+   "authors": "Ruiqiang Wang et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.05756",
+   "kind": "policy",
+   "summary": "Real-world human-in-the-loop RL policy for a LEAP Hand on a Denso arm with 9DTact visuotactile sensors on thumb, index and middle fingertips: from arm state, a one-dimensional progress coordinate along a taught path of 16-DoF hand states, RealSense images and tactile heatmaps it outputs a 6-DoF arm delta and a hand-progress delta; touch raises average success over four tasks (ball pick-and-place, cap twisting, object flipping, tube insertion) from 43% to 90% and cuts training time from 3.8 h to 2.8 h.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Key hand states from hand-over-hand teaching and online RL interaction on four real tasks; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv abstract page and HTML v1 link no code, data or project page (read 2026-12-04)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.05756"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.05756 (abstract page)",
+    "https://arxiv.org/html/2612.05756v1 (hardware, policy inputs and outputs, Table of success rates)"
+   ],
+   "unconfirmed": [
+    "Taxel or image resolution of the 9DTact sensors as used here is not reported; touch enters as tactile heatmaps."
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "tacgnn",
+   "name": "TacGNN",
+   "title": "TacGNN: Learning Tactile-Based In-Hand Manipulation With a Blind Robot Using Hierarchical Graph Neural Network",
+   "authors": "Linhan Yang et al.",
+   "year": 2023,
+   "venue": "IEEE RA-L 2023 (arXiv 2304.00736)",
+   "kind": "estimation",
+   "summary": "Hierarchical graph network that treats the 653 taxels of in-house resistive sensors on an Allegro Hand (12x6 per fingertip, 6x6 per inner link, 113 on the palm) as a 3D point graph and predicts object states for a PPO policy, without vision, on a Baoding-ball task (two balls swapped by 180 degrees); ball-position RMSE 0.096 cm against 0.152 (GCN), 0.250 (MLP) and 27.76 cm (CNN), and simulated success 94.7/88.6/79.8% on three difficulty levels against 70.6/64.5/55.1% for GCN.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated tactile rollouts in Isaac with 10% state noise; the policy was transferred to the real hand without further training. Not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page sites.google.com/view/tacgnn and the arXiv page link no code or data (read 2026-12-04)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2304.00736",
+    "project": "https://sites.google.com/view/tacgnn"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2304.00736 (abstract page; comments: accepted by RAL)",
+    "https://arxiv.org/html/2304.00736 (hardware, taxel layout, results)",
+    "https://sites.google.com/view/tacgnn (project page)"
+   ],
+   "unconfirmed": [
+    "Training is on simulated touch; the real hand's tactile sensors are used only at deployment, and the paper gives no real-robot success rates.",
+    "Journal volume and pages not read; 'RA-L' from the arXiv comment."
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "rt2c",
+   "name": "RT²C",
+   "title": "RT²C: Closing the Tactile Feedback Loop in Real-Time Chunking for Dexterous Manipulation",
+   "authors": "Xingyu Ji et al.",
+   "year": 2026,
+   "venue": "arXiv 2611.38170",
+   "kind": "policy",
+   "summary": "Reflexive Tactile Module added to a frozen pi0 backbone with real-time chunking on a Sharpa North robot with two 22-DoF Sharpa W01 hands: at every 30 Hz step it re-denoises a sliding window of upcoming actions from cached vision-language features, 6-axis force/torque from vision-based sensors in all ten fingertips (60 values) and arm joint torques, and Feedback Replay carries corrections into the next chunk; 76.5% average success over ten bimanual tasks (5.0 points above pi0), and removing touch and torque drops three tasks from 87% to 47%.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "About 250 demonstrations per task for ten bimanual tasks, teleoperated with Sharpa AE01 data gloves; not released.",
+   "dataset": null,
+   "release": {
+    "code": "announced",
+    "weights": "not_released",
+    "note": "Project page jxyjxyw.github.io/RT2C shows 'Code Coming soon'; the paper states no release (read 2026-12-04)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2611.38170",
+    "project": "https://jxyjxyw.github.io/RT2C"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2611.38170 (abstract page)",
+    "https://arxiv.org/html/2611.38170v1 (hardware, results, ablations)",
+    "https://jxyjxyw.github.io/RT2C (project page; read 2026-12-04)"
+   ],
+   "unconfirmed": [
+    "The ablation average is 86.7% vs 46.7% in the text and 87% vs 47% in the table.",
+    "Baselines MoDE-VLA, T-Rex and OpenWAM are compared, not used as training data."
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "usdconvnet_dg",
+   "name": "USDConvNet-DG",
+   "title": "Universal slip detection of robotic hand with tactile sensing",
+   "authors": "Chuangri Zhao et al.",
+   "year": 2025,
+   "venue": "Frontiers in Neurorobotics 2025",
+   "kind": "estimation",
+   "summary": "Lightweight convolutional network that classifies no-touch, slipping and stable states for the whole hand across six grasp types from the five 3-axis fingertip tactile sensors (15 values per sample) of a Seed Robotics RH8D hand, with FFT and filtering of the input; 97.1% test accuracy on about 204,000 samples of everyday objects.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "About 203,884 samples (177,555 train/validation, 26,329 test) of grasping common objects with six grasp types; the data statement says raw data 'will be made available by the authors', no link.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The article's only GitHub link (github.com/sunshine486/show) is for demonstration videos; no code or data link (read 2026-12-04)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.3389/fnbot.2025.1478758"
+   },
+   "sources": [
+    "https://www.frontiersin.org/articles/10.3389/fnbot.2025.1478758/full (hand, sensors, dataset, results, data availability statement)",
+    "https://doi.org/10.1109/acait63902.2024.11022189 (ACAIT 2024 conference version by the same authors, abstract only)"
+   ],
+   "unconfirmed": [
+    "The conference version (ACAIT 2024) describes the same five-finger hand with triaxial force sensors and three states; its network name was not read.",
+    "Validation accuracy 97.7%; test accuracy given as about 97.1% (plus or minus 1.08%)."
+   ],
+   "checked": "2026-12-04"
+  },
+  {
+   "id": "hypertaxel",
+   "name": "HyperTaxel",
+   "title": "HyperTaxel: Hyper-Resolution for Taxel-Based Tactile Signals Through Contrastive Learning",
+   "authors": "Hongyu Li et al.",
+   "year": 2024,
+   "venue": "IROS 2024 (arXiv 2408.08312)",
+   "kind": "representation",
+   "summary": "Contrastively trained geometric representation that maps sparse low-resolution taxel readings, with joint distributions over simultaneous contacts, to high-resolution contact surfaces; trained on Isaac Sim contacts for a hand resembling an Allegro Hand with XELA sensors (eleven 4x4 pads, three 4x6 pads, four 30-taxel curved tips), and used for surface classification and 6D in-hand pose estimation, with surface classification run on a real Allegro Hand with XELA sensors on a Sawyer arm.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated contact and in-hand pose datasets from Isaac Sim, plus a real surface-classification test on a Master Chef can; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv abstract page and HTML link no code or data; only a supplementary video is mentioned (read 2026-12-04)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2408.08312"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2408.08312 (abstract page; comments: accepted by IROS 2024)",
+    "https://arxiv.org/html/2408.08312 (hardware, simulated sensor layout, experiments)"
+   ],
+   "unconfirmed": [
+    "About 368 simulated taxels is summed from the stated pad layout; the real hand's taxel count is not given.",
+    "The real-robot test used only the curved tip and a 4x4 flat pad; most results are in simulation."
+   ],
+   "checked": "2026-12-04"
   }
  ]
 }

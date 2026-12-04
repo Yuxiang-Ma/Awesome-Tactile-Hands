@@ -13627,6 +13627,110 @@
      "own": true
     }
    ]
+  },
+  {
+   "id": "tachin_glove_emf",
+   "name": "TachinGlove EMF",
+   "title": "TachinGlove EMF: An Embodiment-Free Multimodal Dataset Sample for Tactile-Rich Dexterous Manipulation",
+   "authors": "TachinTech",
+   "year": 2026,
+   "venue": "Hugging Face dataset (Tachin-TachinTech/TachinGlove_Pro-E)",
+   "summary": "Bimanual TachinGlove Pro-E tactile gloves with built-in electromagnetic (EMF) tracking of five fingertips and a 25-joint skeleton per hand, a head-mounted stereo egocentric camera and an IMU, recorded over 369 raw sessions in five task groups (plug and unplug, open and close, buttons and knobs, twist caps, fabric flattening), plus a LeRobot v3 export of 625 episodes (266,994 frames at 30 fps) with bimanual TachinPose hand poses.",
+   "embodiment": "human",
+   "hand": "TachinGlove Pro-E x 2",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 783,
+    "coverage": [
+     "tip",
+     "phalanx",
+     "palm"
+    ],
+    "rate_hz": null,
+    "note": "Raw left_hand_data.npz / right_hand_data.npz hold raw tactile arrays, frame numbers, timestamps and per-patch transform maps; the card lists 15 tactile pads (patch ids 0-18, not contiguous) and maps them with meta/tactile_layout.json in the LeRobot export. 783 taxels per hand (694 on the fingers, 89 on the palm) is from the TachinPose-VET paper for the same glove model. Units and tactile sampling rate are 'still to be documented' per the card.",
+    "maker": "Tachin Technology (途见科技, Beijing)",
+    "model": "TachinGlove Pro-E",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "egocentric",
+    "hand_pose",
+    "imu"
+   ],
+   "scale": {
+    "hours": 2.5,
+    "episodes": 625,
+    "frames": 266994,
+    "tasks": 5,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [],
+    "text": "369 raw sessions in 5 provisional task groups; LeRobot export of 625 episodes, 266,994 frames at 30 fps (about 2.5 h)"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face repo Tachin-TachinTech/TachinGlove_Pro-E (51 GB): raw sessions under Raw_data/ and a LeRobot v3 release (19 ZIP volumes, about 13.4 GB) under LeRobot_Data/.",
+   "license": "CC BY-NC 4.0",
+   "caveats": [
+    "Non-commercial only: the card says commercial use requires contacting TachinTech.",
+    "Task labels are provisional folder names (Button & Knob Manipulation 56, Fabric Grasping & Flattening 20, Open & Close 120, Plug & Unplug 150, Twist Open & Close 23 sessions); the card says the taxonomy may change.",
+    "Tactile units, tactile sampling rate and the EMF coordinate convention are not yet documented on the card; streams can differ in length and rate per session.",
+    "Hand poses in the LeRobot export are inferred by the vendor's TachinPose 1.5 / 1.5.1 model (SOMA hand), not measured by motion capture; the raw EMF fingertip and skeleton streams are the glove's own tracking.",
+    "The TachinPose-VET paper trains on 161 MoCap-supervised sessions from three collectors; whether those sessions are part of this release is not stated."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/Tachin-TachinTech/TachinGlove_Pro-E",
+    "paper": "https://arxiv.org/abs/2612.04906",
+    "project": "https://www.tachin.com/en"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 2,
+      "model": null,
+      "type": "stereo",
+      "resolution": "1600x1200",
+      "fps": 30,
+      "mount": "head"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "magnetic",
+      "system": "TachinGlove Pro-E built-in EMF sensing",
+      "note": "per hand: five fingertip poses with validity flags and a 25-joint skeleton (raw npz, mm)"
+     },
+     {
+      "target": "fingers",
+      "method": "vision_estimate",
+      "system": "TachinPose 1.5 / 1.5.1 (SOMA hand) in the LeRobot export",
+      "note": "observation.joints (2, 21, 3) in m, soma_local_rotations (2, 25, 3, 3), 7-value body-to-world trajectory"
+     }
+    ],
+    "other": [
+     "EGO IMU (3-axis gyroscope and accelerometer)",
+     "per-frame hardware and host timestamps",
+     "session metadata with completeness flags"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/Tachin-TachinTech/TachinGlove_Pro-E (README.md, API metadata; read 2026-12-04)",
+    "https://arxiv.org/abs/2612.04906 (abstract page)",
+    "https://arxiv.org/html/2612.04906v1 (Sec. IV dataset, glove taxel count, dataset link)"
+   ],
+   "unconfirmed": [
+    "hours=2.5 derived as 266,994 frames / 30 fps = 2.47 h for the LeRobot export; the raw sessions' total duration is not stated.",
+    "taxels_per_hand=783 is from the TachinPose-VET paper; the card gives no taxel count. The catalog's TachinGlove hardware entry lists 783 for the Snap variant.",
+    "Camera mount 'head' from the paper ('head-mounted stereo camera'); the card says 'stereo EGO camera system'. Camera model not stated.",
+    "Files not opened."
+   ]
   }
  ]
 }
