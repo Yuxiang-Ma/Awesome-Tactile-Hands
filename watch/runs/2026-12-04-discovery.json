@@ -1,0 +1,38 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-04",
+ "model": "claude-opus-5-5",
+ "reviewed": 62,
+ "added": {
+  "datasets": 1,
+  "models": 7,
+  "hardware": 0
+ },
+ "updated": 0,
+ "queue_left": 342,
+ "searches": [
+  "visuo-tactile dexterous hand dataset 2026",
+  "tactile world model dexterous hand",
+  "触觉手套 数据集 开源",
+  "灵巧手 触觉 数据集 发布"
+ ],
+ "for_the_owner": [
+  "Viewer samples wanted: tachin_glove_emf (public on Hugging Face, CC BY-NC 4.0, 51 GB; raw npz/mp4 sessions and LeRobot v3 ZIPs).",
+  "Judgment call: TacGNN and HyperTaxel were added although both train mostly on simulated touch; each was run on a real Allegro Hand with tactile sensors (TacGNN policy transfer, HyperTaxel surface classification).",
+  "Judgment call: tachinpose_vet points to tachin_glove_emf as its dataset because the paper links that release, but the paper's 161 MoCap-supervised training sessions may not be part of it; uses is left empty."
+ ],
+ "notes": [
+  "pipeline/merge_entry.py was refused by the shell again tonight, so tachin_glove_emf was appended to data/datasets.json by direct edit; the survey is in pipeline/surveys/tachin_glove_emf.json.",
+  "Of 60 queue candidates looked at, 58 were decided: 47 rejected, 7 models, 2 duplicates (ACAIT 2024 version of USDConvNet-DG; TNNLS extension of MS-CNN, added to ms_cnn sources) and 2 leads (the two Kaboli reviews). The dataset tachin_glove_emf is the Hugging Face release linked from TachinPose-VET, recorded under its own key; the search sweep added no entries.",
+  "Hardware link added: tachin_glove_emf to tachin_glove (Pro-E variant).",
+  "Left in the queue on purpose: ASCL (doi:10.1109/tase.2025.3585040; closed access, hand not named) and GraspLite-Net (doi:10.1016/j.birob.2026.100308; evaluated on the BiGS dataset). BiGS (BioTac Grasp Stability, Chebotar et al., ICRA 2016 workshop: Barrett hand with three BioTacs, about 1,000 grasps) is not in the catalog; its old site bigs.robotics.usc.edu now redirects to rasc.usc.edu. Review BiGS as a dataset lead, then GraspLite-Net with uses bigs.",
+  "The two Kaboli reviews (arXiv 2612.00636, 2612.00432) were marked lead; the models and datasets they name were not checked against the catalog tonight.",
+  "Search sweep hits already in the catalog or reviewed: DexViTac, HT-Bench, DECO-50, DexHand-70K, HRDexDB, VTDexManip, DTWM, DexTacWAM, VT-WM, Dream-Tac, DexWM, Dexterous World Models, Contact-Aware Neural Dynamics, LingBot-Touch, OpenTouch, TactiDex, TachinGlove datasets, VTouch++, TacClaw-Infinity, SmartHand, ADL-21, HANDdata. New search hits rejected: arXiv 2006.03777, 1801.00361 (SenseNet), 2406.03813 (Touch100k).",
+  "Carried leads still not reviewed: TacRefineNet (arXiv 2509.25746), Tacmap (arXiv 2602.21625), DexTouch (arXiv 2401.12496), SaTA (arXiv 2510.14647), Hugging Face kimyg119/Igris_Teleop_Box_Palletizing, VTG three-finger visual-tactile dataset (doi:10.1109/lra.2024.3477168); the Transformer in Touch survey (arXiv 2405.12779) lead is still unchecked."
+ ],
+ "started": "2026-12-04T06:30:02Z",
+ "finished": "2026-12-04T06:44:00Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 9 changed files, 8 new entries"
+}
