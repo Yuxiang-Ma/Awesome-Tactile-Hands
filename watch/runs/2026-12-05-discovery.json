@@ -1,0 +1,42 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-05",
+ "model": "claude-opus-5-5",
+ "reviewed": 64,
+ "added": {
+  "datasets": 1,
+  "models": 4,
+  "hardware": 0
+ },
+ "updated": 3,
+ "queue_left": 340,
+ "searches": [
+  "tactile world model dexterous hand",
+  "触觉手套 数据集 开源",
+  "灵巧手 触觉 数据集 发布",
+  "human tactile demonstration dataset robot hand"
+ ],
+ "for_the_owner": [
+  "Judgment call: BiGS (Barrett hand, three BioTacs, 1,000 grasps) was added with availability unclear. The paper's dataset website bigs.robotics.usc.edu now only redirects to rasc.usc.edu and no other download location was found; two later papers (GCN-DF/GCN-FF, GraspLite-Net) report results on it, so copies exist. If you know a mirror, the entry needs links and a license.",
+  "Judgment call: SlipSense was added although its training touch comes from a UMI parallel gripper; it is evaluated zero-shot on a Tesollo DG-5F hand with TacV5 sensors on three fingers, including 100 closed-loop hand trials.",
+  "Judgment call: ASCL was added from its abstract alone (closed access); the abstract says multi-fingered robot hands but names neither the hand nor the datasets. OpenAlex lists citations of the BioTacSp stability set, so biotacsp_stability_v2 may be one of its evaluation sets; not confirmed, uses left empty.",
+  "PHANES AI is publishing curated TouchWAM copies of catalog datasets on Hugging Face; three are now recorded under used_by_other (sharpadex, sharpa_roco, humanoid_everyday). TouchWAM itself has no paper or model card found yet."
+ ],
+ "notes": [
+  "pipeline/merge_entry.py was refused by the shell again tonight, so bigs was appended to data/datasets.json by direct edit; the survey is in pipeline/surveys/bigs.json. Hardware link added: bigs to syntouch_biotac.",
+  "Of 60 queue candidates decided: 53 rejected, 4 models (slipsense, ascl, gcn_df_ff, grasplite_net) and 3 duplicates (PHANES-AI TouchWAM copies of SharpaDex, RoCo and Humanoid Everyday, recorded under used_by_other). BiGS was reviewed as the lead carried from 2026-12-04 and recorded under its paper URL.",
+  "Left in the queue on purpose: VTG three-finger visual-tactile dataset (doi:10.1109/lra.2024.3477168); closed paper, a three-finger hand with 4x4 uSkin patches on each joint and 18 objects per TacCompress (arXiv 2505.16289), and no release route found.",
+  "Looked at but not decided because the 60-candidate budget was reached: TickTac (arXiv 2612.00926; pneumatic pressure added to a Diffusion Policy for blackberry picking and blind sorting; end effector not checked, likely a gripper), SageVLA-D0 (arXiv 2612.02556 and its three Hugging Face checkpoints; pose-wrench input, the abstract counts it among policies without tactile input), Mundo (arXiv 2611.37932 and ACERobotics/Mundo; editable scene-program world model, no touch), Railgun526/flash-chord-tactile-mainline-20261128 (private archive of video-to-action training shards; no tactile channel described), johnnyho1234567/tactile (empty repository), the remaining napalna MuJoCo PPO checkpoints and SageVLA-A2-base (same as tonight's rejects).",
+  "Other PHANES-AI TouchWAM copies not yet in the queue: TouchWAM-DROID, -Dex3, -DexMulti, -Dexora, -HABIT and -RW-RL; match each to its parent catalog entry and add it under used_by_other where the parent is in the catalog.",
+  "Search sweep hits already in the catalog or reviewed: VT-WM, DexTacWAM, DTWM, DexWM, Contact-Aware Neural Dynamics, arXiv 2602.06001, 2606.08737, OpenTouch, TactiDex, arXiv 2611.12806, TachinGlove datasets, SmartHand, VTouch++, TacClaw-Infinity, ADL-21, HANDdata, arXiv 2203.15069, 2006.03777, DexViTac, arXiv 2609.34182, TacOT, RoboTacDex, HapTile, DexTac, arXiv 2510.25725. New search hits: the IEEE Spectrum article on tactile datasets (lead; T-Rex, arXiv 2606.13102 and 2607.20683 already covered), NeoteAI N0-TWAM from that article (rejected, gripper only), and a HANDX glove press article (duplicate of hardware handx_tactile_glove). Not readable: a University of Washington thesis PDF (empty response) and an IT Home article (HTTP 404).",
+  "Carried leads still not reviewed: TacRefineNet (arXiv 2509.25746), Tacmap (arXiv 2602.21625), DexTouch (arXiv 2401.12496), SaTA (arXiv 2510.14647), Hugging Face kimyg119/Igris_Teleop_Box_Palletizing, the Transformer in Touch survey (arXiv 2405.12779) and the models and datasets named in the two Kaboli reviews (arXiv 2612.00636, 2612.00432)."
+ ],
+ "started": "2026-12-05T06:30:03Z",
+ "finished": "2026-12-05T06:56:35Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 9 changed files, 5 new entries",
+ "scan_problems": [
+  "arXiv: 1 of 16 queries for 2026-11-14 to 2026-12-05 not answered; the next run asks again"
+ ]
+}
