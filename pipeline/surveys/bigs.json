@@ -1,0 +1,126 @@
+{
+ "id": "bigs",
+ "surveyed": "2026-12-05",
+ "entry": {
+  "id": "bigs",
+  "name": "BiGS",
+  "title": "BiGS: BioTac Grasp Stability Dataset",
+  "authors": "Yevgen Chebotar et al.",
+  "year": 2016,
+  "venue": "ICRA 2016 Workshop on Grasping and Manipulation Datasets",
+  "summary": "1,000 automated top grasps of one cylindrical object by a Barrett hand with three BioTac fingertips on a Barrett WAM arm, each 10 s at 300 Hz from finger closing to lift, labelled stable (54%) or failed (46%) by whether the object stayed in the hand through shaking motions.",
+  "embodiment": "robot",
+  "hand": "Barrett hand (three fingers) on a Barrett WAM arm",
+  "bimanual": false,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 57,
+   "sensors_per_hand": 3,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 300,
+   "note": "Per sample: raw BioTac electrode values (19-electrode array per sensor) and BioTac pressure values for the three fingertips, with finger strain gauges and finger joint angles from the hand.",
+   "maker": "SynTouch",
+   "model": "BioTac",
+   "principle": "resistive",
+   "range": null,
+   "calibrated": false
+  },
+  "modalities": [
+   "object_pose"
+  ],
+  "scale": {
+   "hours": 2.78,
+   "episodes": 1000,
+   "frames": 3000000,
+   "tasks": 1,
+   "objects": 1,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "1,000 grasps (54% stable, 46% failed) of one cylindrical object, 10 s each at 300 Hz, collected unattended over more than 20 h"
+  },
+  "availability": "unclear",
+  "access": "The paper names bigs.robotics.usc.edu as the dataset website; that address now shows only 'site has been moved to https://rasc.usc.edu' (checked 2026-12-05), and no current download location was found.",
+  "license": "not stated",
+  "caveats": [
+   "One object only (a cylindrical container) and one task (top grasp, lift, shake); the setup includes a bowl fixed to the table that rights the object after failed grasps.",
+   "Fingertips only, three fingers; no images.",
+   "Labels are binary, decided by a wrist force-torque sensor after shaking.",
+   "Download location not found on 2026-12-05: the dataset website named in the paper redirects to the lab's new site. Later papers (GCN-DF/GCN-FF, RCAR 2021; GraspLite-Net, 2026) report experiments on BiGS, so copies exist.",
+   "Not the same as the BioTacSp stability sets of Garcia-Garcia et al. (catalog id biotacsp_stability_v2), which use a Shadow hand."
+  ],
+  "links": {
+   "paper": "https://amolchanov86.github.io/pdf/chebotar16-ws-icra.pdf",
+   "project": "http://bigs.robotics.usc.edu"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "object",
+     "method": "optical_mocap",
+     "system": "VICON",
+     "note": "markers on the object; object pose included in each sample"
+    },
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Barrett hand finger joint angles and strain gauges; WAM joint angles and end-effector pose",
+     "note": "grasps generated and executed autonomously with a force grip controller, no teleoperation"
+    }
+   ],
+   "other": [
+    "wrist force-torque sensor",
+    "finger strain gauges"
+   ]
+  },
+  "sources": [
+   "https://amolchanov86.github.io/pdf/chebotar16-ws-icra.pdf (workshop paper: hand, sensors, protocol, size, modalities, dataset website)",
+   "http://bigs.robotics.usc.edu (now a redirect notice to https://rasc.usc.edu; read 2026-12-05)",
+   "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/RCAR52367.2021.9517085 (GCN-DF/GCN-FF abstract naming BiGS)",
+   "https://api.openalex.org/works/doi:10.1016/j.birob.2026.100308 (GraspLite-Net abstract naming BiGS)"
+  ],
+  "unconfirmed": [
+   "taxels_per_hand=57 is 3 BioTacs x 19 electrodes; the pressure channels are not counted.",
+   "frames=3,000,000 and hours=2.78 are 1,000 grasps x 10 s x 300 Hz; the paper states the per-grasp length and rate, not totals.",
+   "Whether BioTac temperature or AC pressure channels are included is not stated; the paper lists 'BioTac pressure sensor values'.",
+   "Data format and file layout were documented only on the old website, which was not reachable; files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": "Our goal is to provide a publicly accessible grasp-stability dataset collected using the BioTacs",
+  "url": "https://amolchanov86.github.io/pdf/chebotar16-ws-icra.pdf"
+ },
+ "download": {
+  "where": null,
+  "access": "none",
+  "format": null,
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": null
+ },
+ "channels": [
+  {"name": "BioTac electrodes (3 fingertips)", "kind": "tactile_grid", "shape": "(3, 19)", "rate_hz": 300, "unit": "raw", "frame": "per sensor", "note": "from the paper; files not opened"},
+  {"name": "BioTac pressure (3 fingertips)", "kind": "pressure_scalar", "shape": "(3,)", "rate_hz": 300, "unit": "raw", "frame": "per sensor", "note": "from the paper; files not opened"},
+  {"name": "finger joint angles and strain gauges", "kind": "joint_state", "shape": null, "rate_hz": null, "unit": "not stated", "frame": null, "note": "from the paper; files not opened"},
+  {"name": "arm joint angles and end-effector pose", "kind": "joint_state", "shape": null, "rate_hz": null, "unit": "not stated", "frame": null, "note": "from the paper; files not opened"},
+  {"name": "wrist force-torque", "kind": "wrench", "shape": "(6,)", "rate_hz": null, "unit": "not stated", "frame": "hand", "note": "from the paper; files not opened"},
+  {"name": "object pose (VICON)", "kind": "object_pose", "shape": null, "rate_hz": null, "unit": "not stated", "frame": "VICON", "note": "from the paper; files not opened"},
+  {"name": "grasp outcome", "kind": "contact_flag", "shape": "scalar", "rate_hz": null, "unit": "stable / failed", "frame": null, "note": "from the paper; files not opened"}
+ ],
+ "episode_index": {
+  "where": null,
+  "count": 1000,
+  "fields": ["grasp outcome"],
+  "tasks": ["top grasp, lift and shake"],
+  "scenes": []
+ }
+}

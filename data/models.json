@@ -5636,6 +5636,144 @@
     "The real-robot test used only the curved tip and a 4x4 flat pad; most results are in simulation."
    ],
    "checked": "2026-12-04"
+  },
+  {
+   "id": "slipsense",
+   "name": "SlipSense",
+   "title": "SlipSense: Multimodal Tactile Learning for Low-Latency and Generalized Slip Detection",
+   "authors": "Tong Jian et al.",
+   "year": 2026,
+   "venue": "CoRL 2026 (arXiv 2609.15910)",
+   "kind": "estimation",
+   "summary": "Slip detector for TacV5 sensors (32x32 piezoresistive array at 240 Hz plus a 3-axis accelerometer at 8 kHz) that fuses a CNN pressure encoder and an SSAST-Tiny vibration encoder by cross-attention with causal temporal prediction; trained only on UMI gripper data (96.7% macro F1 on 9 held-out objects), it runs zero-shot on a Tesollo DG-5F hand with sensors on thumb, index and middle (87.2% macro F1 in three-finger pinches) and caught slip in 100 of 100 closed-loop hand trials on 10 unseen objects.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Over 1.4 M frames on 37 objects from two TacV5 units on a UMI gripper, slip labelled by a Mark-10 motorized test stand; plus Tesollo DG-5F two- and three-finger pinch tests and 100 closed-loop trials; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The paper says 'Project page coming soon' with no URL and states no code or data release (arXiv HTML v1 read 2026-12-05)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2609.15910"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2609.15910 (abstract page; comments: accepted to CoRL 2026)",
+    "https://arxiv.org/html/2609.15910 (sensor, dataset, architecture, Tesollo results)"
+   ],
+   "unconfirmed": [
+    "Training touch comes from a parallel gripper; the hand data are evaluation only. Number of trials and objects in the offline Tesollo pinch tests is not stated.",
+    "Two-finger Tesollo pinch: 94.4% macro F1, 1.14% false-positive rate; three-finger: 87.2% macro F1, 3.12% false-positive rate."
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "ascl",
+   "name": "ASCL",
+   "title": "Adversarial Subgraph Contrastive Learning for Predicting Grasp Stability of Robotic Hands With Multimodal Signals",
+   "authors": "Junjie Liao et al.",
+   "year": 2025,
+   "venue": "IEEE T-ASE 2025",
+   "kind": "representation",
+   "summary": "Self-supervised graph contrastive method for multi-fingered robot hands that builds an instance graph from tactile and near-contact sensing nodes and learns features by maximising mutual information with semantic subgraphs and minimising it with noisy subgraphs; the abstract reports better grasp-stability prediction than prior methods with few labels and transfer to unseen objects, without naming the hand or datasets.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": null,
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Closed-access article; the abstract and Semantic Scholar record link no code or data (read 2026-12-05)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/tase.2025.3585040"
+   },
+   "sources": [
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/TASE.2025.3585040 (title, authors, abstract with Note to Practitioners)"
+   ],
+   "unconfirmed": [
+    "Full text not read: the robot hands, sensors, datasets and accuracy numbers are not in the abstract. OpenAlex lists citations of the BioTacSp stability set, HyperTaxel and Tactile-GAT, so biotacsp_stability_v2 may be one evaluation set; not confirmed."
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "gcn_df_ff",
+   "name": "GCN-DF / GCN-FF",
+   "title": "Tactile Grasp Stability Classification Based on Graph Convolutional Networks",
+   "authors": "Tingting Mi et al.",
+   "year": 2021,
+   "venue": "IEEE RCAR 2021",
+   "kind": "estimation",
+   "summary": "Two graph convolutional classifiers that predict grasp stability from multi-sensor tactile signals of a three-finger hand, one fusing the sensors at data level (GCN-DF) and one at feature level (GCN-FF); evaluated on the BiGS Barrett-hand BioTac set, where both beat SVM and LSTM baselines.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [
+    {
+     "id": "bigs",
+     "role": "training",
+     "note": "BioTac Grasp Stability (BiGS) dataset used to train and evaluate both variants; split and accuracy not in the abstract"
+    }
+   ],
+   "own_data": null,
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Closed-access article; the abstract links no code (Semantic Scholar record read 2026-12-05)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/rcar52367.2021.9517085"
+   },
+   "sources": [
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/RCAR52367.2021.9517085 (title, authors, abstract)"
+   ],
+   "unconfirmed": [
+    "Full text not read; accuracy numbers and graph construction details are not in the abstract."
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "id": "grasplite_net",
+   "name": "GraspLite-Net",
+   "title": "GraspLite-Net: A lightweight deep learning method for real-time robotic grasp stability prediction",
+   "authors": "Jingnan Wang et al.",
+   "year": 2026,
+   "venue": "Biomimetic Intelligence and Robotics 2026",
+   "kind": "estimation",
+   "summary": "Lightweight grasp-stability classifier on tactile time series alone, with a deformable patch segmentation module, multi-scale re-parameterized convolution blocks and attention-based multiple-instance pooling; evaluated on the BiGS Barrett-hand BioTac set, where the abstract reports higher accuracy and faster inference than baselines, and cross-dataset on SnapFitForceProfiles.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [
+    {
+     "id": "bigs",
+     "role": "training",
+     "note": "main experiments on BiGS; numbers not read (full text not reachable)"
+    }
+   ],
+   "own_data": null,
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The OpenAlex abstract states no code release; the open-access article page returned 403 to automated access (2026-12-05)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1016/j.birob.2026.100308"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.1016/j.birob.2026.100308 (abstract; CC BY-NC-ND open access)"
+   ],
+   "unconfirmed": [
+    "Full text not read; accuracy, inference time and BiGS split not known. SnapFitForceProfiles is not a hand dataset as far as its name shows; not checked."
+   ],
+   "checked": "2026-12-05"
   }
  ]
 }

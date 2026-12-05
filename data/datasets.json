@@ -3381,6 +3381,13 @@
      "note": "Unitree Dex3 hand pressure as a state-type sensor, 6.0% of the mix. The checkpoint's statistics list 3,892 trajectories over 120 tasks; the release's tactile G1 part has 4,064 episodes over 124 tasks.",
      "model": "ftp1"
     }
+   ],
+   "used_by_other": [
+    {
+     "name": "PHANES-AI/TouchWAM-HumanoidEveryday (Hugging Face dataset)",
+     "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-HumanoidEveryday",
+     "note": "third-party derived release (PHANES AI, created 2026-12-04) for TouchWAM pretraining: 8,916 curated G1 and H1 episodes (31.64 h) with base-frame end-effector poses and Dex3-1/Inspire hand-slot specs, depth and LiDAR stripped; raw tactile channels kept on disk; ungated, 7.9 GB, Apache-2.0; files not opened, and the upstream tactile shift (see integrity) was not checked in this copy"
+    }
    ]
   },
   {
@@ -8476,6 +8483,13 @@
      "note": "SharpaDex v1.0, 'nearly 300 hours' over 59 tasks, 98%/2% split by episode; 30,000 steps at batch 1,024 with contact-descriptor, deformation-change, fingertip-motion, masked wrist-feature and wrench-response objectives.",
      "model": "witac"
     }
+   ],
+   "used_by_other": [
+    {
+     "name": "PHANES-AI/TouchWAM-SharpaDex (Hugging Face dataset)",
+     "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-SharpaDex",
+     "note": "third-party derived release (PHANES AI, created 2026-12-05) for TouchWAM pretraining: 28,686 curated, QC-filtered episodes (295.88 h) re-exported as LeRobot with base-frame end-effector poses, a 24-slot hand mapping and tactile_deform in core/, raw tactile video in tactile_raw/; ungated, 279.2 GB, CC BY-NC 4.0; files not opened"
+    }
    ]
   },
   {
@@ -8810,7 +8824,14 @@
      "scale": true,
      "diversity": false
     }
-   }
+   },
+   "used_by_other": [
+    {
+     "name": "PHANES-AI/TouchWAM-RoCo (Hugging Face dataset)",
+     "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo",
+     "note": "third-party derived release (PHANES AI, created 2026-12-05) for TouchWAM pretraining: 3,181 curated, QC-filtered episodes (103.97 h) re-exported as LeRobot with base-frame end-effector poses, a 24-slot hand mapping and tactile_deform in core/, raw tactile video in tactile_raw/; ungated, 116.8 GB, CC BY 4.0 per the card; the card says its loader does not yet read tactile online; files not opened"
+    }
+   ]
   },
   {
    "id": "sparsh_skin",
@@ -13752,6 +13773,98 @@
      "diversity": false
     }
    }
+  },
+  {
+   "id": "bigs",
+   "name": "BiGS",
+   "title": "BiGS: BioTac Grasp Stability Dataset",
+   "authors": "Yevgen Chebotar et al.",
+   "year": 2016,
+   "venue": "ICRA 2016 Workshop on Grasping and Manipulation Datasets",
+   "summary": "1,000 automated top grasps of one cylindrical object by a Barrett hand with three BioTac fingertips on a Barrett WAM arm, each 10 s at 300 Hz from finger closing to lift, labelled stable (54%) or failed (46%) by whether the object stayed in the hand through shaking motions.",
+   "embodiment": "robot",
+   "hand": "Barrett hand (three fingers) on a Barrett WAM arm",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 57,
+    "sensors_per_hand": 3,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 300,
+    "note": "Per sample: raw BioTac electrode values (19-electrode array per sensor) and BioTac pressure values for the three fingertips, with finger strain gauges and finger joint angles from the hand.",
+    "maker": "SynTouch",
+    "model": "BioTac",
+    "principle": "resistive",
+    "range": null,
+    "calibrated": false
+   },
+   "modalities": [
+    "object_pose"
+   ],
+   "scale": {
+    "hours": 2.78,
+    "episodes": 1000,
+    "frames": 3000000,
+    "tasks": 1,
+    "objects": 1,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "1,000 grasps (54% stable, 46% failed) of one cylindrical object, 10 s each at 300 Hz, collected unattended over more than 20 h"
+   },
+   "availability": "unclear",
+   "access": "The paper names bigs.robotics.usc.edu as the dataset website; that address now shows only 'site has been moved to https://rasc.usc.edu' (checked 2026-12-05), and no current download location was found.",
+   "license": "not stated",
+   "caveats": [
+    "One object only (a cylindrical container) and one task (top grasp, lift, shake); the setup includes a bowl fixed to the table that rights the object after failed grasps.",
+    "Fingertips only, three fingers; no images.",
+    "Labels are binary, decided by a wrist force-torque sensor after shaking.",
+    "Download location not found on 2026-12-05: the dataset website named in the paper redirects to the lab's new site. Later papers (GCN-DF/GCN-FF, RCAR 2021; GraspLite-Net, 2026) report experiments on BiGS, so copies exist.",
+    "Not the same as the BioTacSp stability sets of Garcia-Garcia et al. (catalog id biotacsp_stability_v2), which use a Shadow hand."
+   ],
+   "links": {
+    "paper": "https://amolchanov86.github.io/pdf/chebotar16-ws-icra.pdf",
+    "project": "http://bigs.robotics.usc.edu"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "object",
+      "method": "optical_mocap",
+      "system": "VICON",
+      "note": "markers on the object; object pose included in each sample"
+     },
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Barrett hand finger joint angles and strain gauges; WAM joint angles and end-effector pose",
+      "note": "grasps generated and executed autonomously with a force grip controller, no teleoperation"
+     }
+    ],
+    "other": [
+     "wrist force-torque sensor",
+     "finger strain gauges"
+    ]
+   },
+   "sources": [
+    "https://amolchanov86.github.io/pdf/chebotar16-ws-icra.pdf (workshop paper: hand, sensors, protocol, size, modalities, dataset website)",
+    "http://bigs.robotics.usc.edu (now a redirect notice to https://rasc.usc.edu; read 2026-12-05)",
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/RCAR52367.2021.9517085 (GCN-DF/GCN-FF abstract naming BiGS)",
+    "https://api.openalex.org/works/doi:10.1016/j.birob.2026.100308 (GraspLite-Net abstract naming BiGS)"
+   ],
+   "unconfirmed": [
+    "taxels_per_hand=57 is 3 BioTacs x 19 electrodes; the pressure channels are not counted.",
+    "frames=3,000,000 and hours=2.78 are 1,000 grasps x 10 s x 300 Hz; the paper states the per-grasp length and rate, not totals.",
+    "Whether BioTac temperature or AC pressure channels are included is not stated; the paper lists 'BioTac pressure sensor values'.",
+    "Data format and file layout were documented only on the old website, which was not reachable; files not opened."
+   ]
   }
  ]
 }
