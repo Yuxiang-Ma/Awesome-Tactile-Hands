@@ -1,0 +1,30 @@
+{
+ "flow": "status",
+ "date": "2026-12-06",
+ "model": "claude-sonnet-5-5",
+ "reviewed": 54,
+ "updated": 1,
+ "searches": [
+  "One web search per deep-check entry (51 entries). The exact query strings were not kept after this session's context was compacted, so they are not listed here."
+ ],
+ "for_the_owner": [
+  "Script fix wanted (second night): 'nightly_tool.py gh' prints an empty README section (the header line with nothing under it) for the GitHub repositories read tonight. Likely cause, not tested: scripts/nightly_lib.py reads a body only when Content-Type matches text, html, json or xml. Reading raw.githubusercontent.com with the page command works.",
+  "Script fix still open (from 2026-12-05): scripts/watch.py counts Hugging Face front-end build files as data links. It did not fire tonight; the DexTacWAM collection page signal this time is a text-length change (1778 -> 1682) from relative-date wording.",
+  "TensorTouch weights were missed from 2026-12-02 because the release note said checkpoints were 'not checked' and the README was not read. Reading the README showed the Torch Hub entry points and the release in peasant98/DenseTact-Model. Other model entries whose release note says a check was skipped may hide the same gap; a search of data/models.json for 'not checked' would list them.",
+  "Unreachable source: https://zenodo.org/records/4607289 (cited by the public dataset adl21) returned no HTTP status in the scan and again when I fetched it at the end of the run. The entry was left as it is after one night; if it stays down, the availability line needs a second look.",
+  "No dataset became public tonight and no new gate appeared, so no viewer samples are wanted."
+ ],
+ "notes": [
+  "Signals: 5. Four are pairs on https://fact-1-0.github.io/ (egoforce and fact, phrase removed and phrase added). They are affiliation formatting ('† University of Michigan · Stanford University · Microsoft Research' became '† 1 University of Michigan 2 Stanford University 3 Microsoft Research'); 'Code (Coming Soon)' and the Data button are unchanged. The fifth is the DexTacWAM Hugging Face collection page text length. No edit for any of the five.",
+  "deep_check_tonight: 51 entries (11 datasets, 40 models). reviewed counts those plus egoforce, fact and dextacwam, the three entries with signals.",
+  "Changed: tensortouch (weights not_released -> released, weights link and sources added, two unconfirmed lines added). No availability change on any due dataset and no other release change on a due model.",
+  "checked was set to 2026-12-06 on the 40 due models and on fact and dextacwam. Dataset gate dates were left as they were.",
+  "Depth of check: every due entry got one web search. Project pages or repositories were read for dexscrew, fingereye, dex_blind_grasp, card, kinefuse, transdex, tensortouch and usdconvnet_dg. The other due models rest on a web search alone. For tensortouch I read the tensor-touch README and the DenseTact-Model README, repository metadata and 'models' release file list.",
+  "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run."
+ ],
+ "started": "2026-12-06T09:30:02Z",
+ "finished": "2026-12-06T09:45:49Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 12 changed files, 4 new entries"
+}
