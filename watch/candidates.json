@@ -1,442 +1,217 @@
 {
- "generated": "2026-12-05T06:44:41Z",
+ "generated": "2026-12-06T06:33:35Z",
  "log": [
-  "arXiv recent (2026-11-14 to 2026-12-05): 1 new; 1 of 16 queries not answered",
-  "arXiv backfill 2020-10 (2020-10-01 to 2021-01-01): 2 new",
-  "OpenAlex search recent (2026-11-05 to 2026-12-05): 21 new",
-  "OpenAlex search backfill 2020-04 (2020-04-01 to 2020-07-01): 16 new",
-  "OpenAlex citations of 165 catalog papers: 301 new",
-  "Hugging Face: 278 new from name searches, 218 new from publishers of catalog entries",
+  "arXiv recent (2026-11-15 to 2026-12-06): 1 new",
+  "arXiv backfill 2021-01 (2021-01-01 to 2021-04-01): 3 new",
+  "OpenAlex search recent (2026-11-06 to 2026-12-06): 21 new",
+  "OpenAlex search backfill 2020-07 (2020-07-01 to 2020-10-01): 14 new",
+  "OpenAlex citations of 169 catalog papers: 280 new",
+  "Hugging Face: 267 new from name searches, 211 new from publishers of catalog entries",
   "GitHub: 9 new"
  ],
- "problems": [
-  "arXiv: 1 of 16 queries for 2026-11-14 to 2026-12-05 not answered; the next run asks again"
- ],
+ "problems": [],
  "sources_failed": [],
- "new_tonight": 58,
+ "new_tonight": 60,
  "queued": 400,
- "dropped_low_score": 473,
+ "dropped_low_score": 431,
  "candidates": [
   {
-   "key": "doi:10.1109/tase.2025.3585040",
-   "title": "Adversarial Subgraph Contrastive Learning for Predicting Grasp Stability of Robotic Hands With Multimodal Signals",
-   "date": "2025-01-01",
-   "url": "https://doi.org/10.1109/tase.2025.3585040",
-   "authors": "Junjie Liao et al.",
-   "abstract": "Accurate prediction of grasp stability is crucial for reliable and precise operations with multi-fingered robotic hands. Traditional methods tend to oversimplify tactile information and pay equal attention to all regions of the data. This can obscure subtle yet critical variations and introduce noise, increasing the risk of stability assessment errors. To address these challenges, a novel self-supervised method, Adversarial Subgraph Contrastive Learning (ASCL), is proposed. It constructs an instance graph from the spatial distribution and features of perceptual nodes. It employs a bi-level adversarial strategy to enhance latent data representations by maximizing the mutual information between the instance graph and its semantic subgraphs, while minimizing it with its noisy subgraphs. To prevent trivial solutions and continuous relaxation of semantic subgraphs, node confidence and edge connection terms are incorporated to ensure stabilization. From an information-theoretic perspective, ASCL exhibits notable advantages on unlabeled or sparsely labeled data, well outperforming existing methods in empirical tests with robotic hands.",
-   "score": 9.0,
-   "hints": [
-    "hand"
-   ],
+   "key": "arxiv:2612.05631",
+   "title": "GuidedVTLA: Where Proactive Tactile Guidance Meets Reactive Tactile Refinement",
+   "date": "2026-12-03",
+   "url": "https://arxiv.org/abs/2612.05631",
+   "authors": "Shengqi Xu et al.",
+   "abstract": "Multi-stage contact-rich manipulation requires robots to dynamically adapt global execution strategies across contact stages while responding to local contact changes in real time. However, existing methods primarily use touch as reactive feedback, leaving its potential for contact-stage guidance underexplored. In this work, we view touch as a coin with two complementary sides: locally, it provides reactive feedback on instantaneous contact, while globally, its temporal dynamics offer proactive contact-stage guidance. By exploring the temporal dynamics of optical tactile sensing, we combine cumulative tactile motions and transient differences into a compact representation that captures complementary cues for contact stages and transitions and serves as shared guidance. Building on this shared guidance, we propose GuidedVTLA, a slow-fast Vision-Tactile-Language-Action (VTLA) model that integrates proactive tactile guidance with reactive tactile refinement. Specifically, the slow expert uses the shared proactive guidance to route a contact-aware Mixture-of-Experts for adaptive action generation, while the fast expert uses temporal tactile cues to refine the action chunk during execution, with the shared guidance modulating refinement strength. Furthermore, motivated by the concentration of action trajectory energy in low-frequency modes, we restrict refinement to a compact spectral subspace, reducing the prediction dimension and promoting temporally smooth refinement. Experimen",
+   "score": 8.0,
+   "hints": [],
    "found_by": [
-    "openalex cites dataset:biotacsp_stability_v2",
-    "openalex cites model:hypertaxel",
-    "openalex cites model:tactile_gat"
+    "openalex cites dataset:ftp1_sharpa",
+    "openalex cites dataset:trex",
+    "openalex cites model:touchworld"
    ],
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "doi:10.3389/frobt.2026.1735467",
-   "title": "Calibration-free per-finger force-feedback slip control for grasping by anthropomorphic hand with tri-axial tactile sensors",
-   "date": "2026-02-09",
-   "url": "https://doi.org/10.3389/frobt.2026.1735467",
-   "authors": "Dickson Chiu Yu Wong et al.",
-   "abstract": "This paper addresses the challenge of detecting and recovering from slip during robotic grasping of unknown objects, with the objective of establishing a robust no on-site or per-object calibration slip-recovery controller for an anthropomorphic hand. This hand is equipped with tri-axial piezoresistive tactile force sensors on each finger, and the proposed approach is validated through experimental analysis. The proposed methodology eliminates the need for object- or pose-specific calibration, explicit friction modelling, dense tactile arrays, line-of-sight vision, and a data-hungry learning process, enabling real-time implementation with minimal computation and integration effort. Using a commonly acquired online baseline from initial readings, slip is detected from relative changes between consecutive samples of the baseline-subtracted resultant tangential force, and object engagement is determined when the normal force reading deviates from a no-slip baseline beyond a preset threshold. Upon detecting slip, each finger increases its gripping force in closed-loop control until the slip stops, while enforcing motor-current protection in finger control to prevent actuator overload and object damage. Experiments were conducted on objects with different rigidity, weight, and surface textures, including an aluminium tube, a plastic water bottle, and a sponge. Additionally, the response time and variations in gripping force were evaluated. The results demonstrate rapid slip respon",
-   "score": 8.5,
+   "key": "arxiv:2612.00926",
+   "title": "TickTac: Long-Context Tactile Diffusion Policy",
+   "date": "2026-12-01",
+   "url": "https://arxiv.org/abs/2612.00926",
+   "authors": "Rahul Krishna et al.",
+   "abstract": "Touch lets humans regulate grip force, recognize what they hold and sense slip, yet most imitation learning policies for manipulation rely on vision and proprioception alone, and adding tactile signals to them does not help uniformly. We ask which capabilities pressure-based touch adds to an imitation learning policy, and through which mechanism. We present TickTac, a framework that adds low-dimensional pneumatic pressure sensing to a standard Diffusion Policy one feature at a time, and test each feature on a task that depends on it. First, closed-loop control of grip pressure raised the success rate of blackberry picking from 30% to 80%, with lower and more consistent grasp pressure. Second, a long-context pressure encoder let the policy sort objects without vision with 83.3% accuracy, against 36.7% without pressure. In sorting, pressure concatenated directly to the observations fell short of our encoder, which suggests that how pressure enters a policy matters as much as its presence.",
+   "score": 6.0,
    "hints": [
-    "hand",
-    "dataset"
+    "model"
    ],
    "found_by": [
-    "openalex cites model:usdconvnet_dg"
+    "openalex cites dataset:htac",
+    "openalex cites model:slipsense"
    ],
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-04"
   },
   {
-   "key": "arxiv:2110.07953",
-   "title": "Attention-based Estimation and Prediction of Human Intent to augment Haptic Glove aided Control of Robotic Hand",
-   "date": "2021-10-15",
-   "url": "https://arxiv.org/abs/2110.07953",
-   "authors": "Muneeb Ahmed et al.",
-   "abstract": "The letter focuses on Haptic Glove (HG) based control of a Robotic Hand (RH) executing in-hand manipulation of certain objects of interest. The high dimensional motion signals in HG and RH possess intrinsic variability of kinematics resulting in difficulty to establish a direct mapping of the motion signals from HG onto the RH. An estimation mechanism is proposed to quantify the motion signal acquired from the human controller in relation to the intended goal pose of the object being held by the robotic hand. A control algorithm is presented to transform the synthesized intent at the RH and allow relocation of the object to the expected goal pose. The lag in synthesis of the intent in the presence of communication delay leads to a requirement of predicting the estimated intent. We leverage an attention-based convolutional neural network encoder to predict the trajectory of intent for a certain lookahead to compensate for the delays. The proposed methodology is evaluated across objects of different shapes, mass, and materials. We present a comparative performance of the estimation and prediction mechanisms on 5G-driven real-world robotic setup against benchmark methodologies. The test-MSE in prediction of human intent is reported to yield ~ 97.3 -98.7% improvement of accuracy in comparison to LSTM-based benchmark",
-   "score": 8.5,
+   "key": "arxiv:2601.20321",
+   "title": "Tactile–Force Alignment in Vision–Language–Action Models for Force-Aware Manipulation",
+   "date": "2026-01-01",
+   "url": "https://arxiv.org/abs/2601.20321",
+   "authors": "Yuzhe Huang et al.",
+   "abstract": "Vision–language–action (VLA) models have recently emerged as powerful generalists for robotic manipulation. However, their reliance on visual modalities limits physical reasoning and precise force regulation in contact-rich tasks. Existing attempts to incorporate vision-based tactile sensing into VLA models typically treat tactile inputs as auxiliary visual tokens, thereby overlooking the underlying correlation between surface deformation and interaction dynamics. To bridge this gap, we propose a shift from tactile–vision alignment to tactile–force alignment. We introduce TaF-VLA, a force-aware VLA framework that integrates tactile representations grounded by physical force and pressure supervision into action generation. To support this, we develop an automated tactile–force acquisition device and construct the TaF-Dataset, containing over ten million synchronized tactile observations, six-axis force/torque measurements, and force maps. To achieve tactile–force alignment, we introduce the tactile–force adapter, which learns force-grounded tactile representations by aligning temporal tactile embeddings with discretized force and pressure codes. This mechanism ensures that the learned representations capture history-dependent, noise-insensitive physical dynamics rather than merely static visual textures. Finally, we integrate the pretrained adapter into a VLA backbone to condition action generation on force-grounded tactile feedback. Real-world experiments across contact-rich ",
+   "score": 6.0,
    "hints": [
-    "glove",
     "dataset",
     "model"
    ],
    "found_by": [
-    "openalex cites model:tacgnn"
+    "openalex cites model:pp_tac"
    ],
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "arxiv:2609.15910",
-   "title": "SlipSense: Multimodal Tactile Learning for Low-Latency and Generalized Slip Detection",
-   "date": "2026-09-14",
-   "url": "https://arxiv.org/abs/2609.15910",
-   "authors": "Tong Jian et al.",
-   "abstract": "Slip detection is fundamental to dexterous manipulation, yet existing systems often lack precise characterization of detection latency and cross-platform generalization. We present SlipSense, a multimodal tactile slip-detection framework built on TacV5, a compact sensor integrating a $32 \\times 32$ piezoresistive array operating at 240 Hz and a 3-axis MEMS accelerometer operating at 8 kHz. The piezoresistive array captures spatial pressure distributions, while the accelerometer captures friction-induced vibrations, providing complementary slip cues. The framework performs modality-specific encoding, intra-sensor fusion, and cross-modal attention with causal temporal prediction at 240 Hz. Experiments on a dataset of 1.4 million frames spanning 37 objects demonstrate the complementarity of the two modalities. SlipSense achieves 96.7% Macro F1 with a false-positive rate below 1.6%, detecting 76% of slip events within 23.1 ms. When trained solely on UMI data, SlipSense generalizes zero-shot to a Tesollo dexterous hand, transferring across unseen objects, distinct sensor units, and robotic platforms without retraining.",
-   "score": 7.0,
-   "hints": [
-    "hand",
-    "dataset"
-   ],
+   "key": "doi:10.3390/e23111537",
+   "title": "Target Classification Method of Tactile Perception Data with Deep Learning",
+   "date": "2021-11-18",
+   "url": "https://doi.org/10.3390/e23111537",
+   "authors": "Xingxing Zhang et al.",
+   "abstract": "In order to improve the accuracy of manipulator operation, it is necessary to install a tactile sensor on the manipulator to obtain tactile information and accurately classify a target. However, with the increase in the uncertainty and complexity of tactile sensing data characteristics, and the continuous development of tactile sensors, typical machine-learning algorithms often cannot solve the problem of target classification of pure tactile data. Here, we propose a new model by combining a convolutional neural network and a residual network, named ResNet10-v1. We optimized the convolutional kernel, hyperparameters, and loss function of the model, and further improved the accuracy of target classification through the K-means clustering method. We verified the feasibility and effectiveness of the proposed method through a large number of experiments. We expect to further improve the generalization ability of this method and provide an important reference for the research in the field of tactile perception classification.",
+   "score": 6.0,
+   "hints": [],
    "found_by": [
-    "openalex cites model:usdconvnet_dg"
+    "openalex cites dataset:stag",
+    "openalex cites model:gcn_df_ff"
    ],
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-04"
   },
   {
-   "key": "arxiv:2409.12735",
-   "title": "Fine Manipulation Using a Tactile Skin: Learning in Simulation and Sim-to-Real Transfer",
-   "date": "2024-10-14",
-   "url": "https://arxiv.org/abs/2409.12735",
-   "authors": "Ulf Kasolowsky et al.",
-   "abstract": "We want to enable fine manipulation with a multi-fingered robotic hand by using modern deep reinforcement learning methods. Key for fine manipulation is a spatially resolved tactile sensor. Here, we present a novel model of a tactile skin that can be used together with rigid-body (hence fast) physics simulators. The model considers the softness of the real fingertips such that a contact can spread across multiple taxels of the sensor depending on the contact geometry. We calibrate the model parameters to allow for an accurate simulation of the real-world sensor. For this, we present a self-contained calibration method without external tools or sensors. To demonstrate the validity of our approach, we learn two challenging fine manipulation tasks: Rolling a marble and a bolt between two fingers. We show in simulation experiments that tactile feedback is crucial for precise manipulation and reaching sub-taxel resolution of <1 mm (despite a taxel spacing of 4 mm). Moreover, we demonstrate that all policies successfully transfer from the simulation to the real robotic hand. Website: aidx-lab.org/skin/iros24",
-   "score": 7.0,
+   "key": "doi:10.1109/tmech.2025.3546938",
+   "title": "TempTrans-MIL: A General Approach to Enhancing Multimodal Tactile-Driven Robotic Manipulation Classification Tasks",
+   "date": "2025-03-21",
+   "url": "https://doi.org/10.1109/tmech.2025.3546938",
+   "authors": "Jingnan Wang et al.",
+   "abstract": "In tactile-driven robotic manipulation, handling high-dimensional, multimodal tactile time series data from different tactile sensors presents challenges in feature extraction, processing, and interpretation. This study tackles these challenges by proposing a robust method that effectively processes tactile time series data, without visual input. We propose the temporal transformer-based multiple instance learning (TempTrans-MIL) model, a deep learning approach for high-dimensional tactile time series data in robotic manipulation classification tasks. The model is an MIL-based framework treats each short-term multimodal tactile time series as a bag of instances. It uses an inception module-based encoder for instance-level temporal feature extraction, and an MIL module to integrate bag-level features using tokenized transformers with learnable wavelet positional encoding. Extensive experiments in robotic manipulation tasks, using both publicly available and our own collected dataset, demonstrate that our proposed TempTrans-MIL model significantly outperforms baselines. Our proposed model achieves a good balance between classification accuracy and computational efficiency, with accuracies of 88.50% for surface material recognition, 91.75% for grasp stability detection, and 99.31% for robotic palpation task, highlighting its superior performance across various tasks.",
+   "score": 5.5,
    "hints": [
-    "hand",
+    "dataset",
     "model"
    ],
    "found_by": [
-    "openalex cites model:tacgnn"
+    "openalex cites model:gcn_df_ff"
    ],
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "doi:10.1109/icra40945.2020.9196888",
-   "title": "Tactile Telerobots for Dull, Dirty, Dangerous, and Inaccessible Tasks",
-   "date": "2020-05-01",
-   "url": "https://doi.org/10.1109/icra40945.2020.9196888",
-   "authors": "Jeremy A. Fishel et al.",
-   "abstract": "The sense of touch, which is essential for human dexterity, is virtually absent from today's robotic hands. In this work we present progress in creating a highly-dexterous bimanual tactile telerobot, and evaluate its performance compared to bare human hands. The system, consisting of anthropomorphic robot hands, biomimetic tactile sensors, and advanced haptic gloves, enables a human operator to intuitively control and feel what the robotic hands are touching. Through carefully tuned tactile and kinematic mapping it was possible to intuitively perform dexterous operations, including pick and place tasks and even in-hand manipulation, a challenge for most autonomous robotic hands. Performance of the system was evaluated in standard measures of human and robotic dexterity such as the Box and Block test and other YCB benchmarks. This first-generation telerobot was found to have promising performance with the pilot able to do the same tasks in the telerobot between 1/4th to 1/12th the speed of their bare hands depending on the task complexity.",
-   "score": 7.0,
-   "hints": [
-    "glove",
-    "dataset"
-   ],
-   "found_by": [
-    "openalex backfill 2020-04"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "arxiv:2607.16146",
-   "title": "VTLoc: Learning-Based Tactile Contact Localization in Visual Point Clouds",
-   "date": "2026-07-20",
-   "url": "https://arxiv.org/abs/2607.16146",
-   "authors": "Zhiyuan Wu et al.",
-   "abstract": "Vision and touch are complementary modalities essential for robotic perception and manipulation. While vision provides global object context, touch offers precise local information at contact points. Integrating these modalities for contact localization, i.e., predicting the location of touch on an object’s surface, poses significant challenges due to the need for accurate spatial alignment between tactile data and visual geometry. To address this challenge, we propose VTLoc, a novel visual-tactile framework that localizes contact points from tactile readings using a 3D point cloud as visual input. VTLoc introduces two key components: a geometric multi-modal alignment module, which reconstructs a pseudo-point cloud from fused visual-tactile features and aligns it with the visual point cloud to enforce spatial consistencies across modalities; and an iterative localizing updater, which iteratively refines the predicted contact location using fused visual-tactile features. Evaluated on a new benchmark of 100 real-world objects, VTLoc improves single-touch contact localization by reducing local-to-global correspondence ambiguity.",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites model:hypertaxel"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.32604/cmc.2026.083466",
-   "title": "STR-CMFNet: A Visual-Tactile Spatio-Temporal Rectification and Cross-Modal Fusion Network for Slip Detection",
-   "date": "2026-01-01",
-   "url": "https://doi.org/10.32604/cmc.2026.083466",
-   "authors": "Hao Chu et al.",
-   "abstract": "In recent years, embodied intelligence has become an important research direction. Slip detection is a critical challenge in dexterous robotic manipulation, especially in manipulating deformable objects such as soft fruits. Visual–tactile fusion can provide rich sensory information, but it also introduces significant modality differences. We propose STR-CMFNet, a novel network framework for visual–tactile slip detection. The framework adopts a two-stage design. It consists of Spatio-Temporal Rectification (STR) and Cross-Modal Fusion (CMF). The STR applies temporal attention weights to recalibrate key-frame features. It also refines spatial feature maps. Based on the corrected features, the CMF module is further introduces. The global dependencies between visual and tactile features is modeled through a cross-attention mechanism to achieve effective cross-modal interactions and allows complementary information. Experiments are conducted on a public benchmark dataset and an extended fruit dataset. The results show that STR-CMFNet outperforms existing methods. In particular, while ViViT achieves a classification accuracy of 78.5%, the proposed method achieves 83.1% accuracy, showing a clear and consistent performance improvement. The ablation study further validates the effectiveness of each module. Overall, we provide a practical solution for stable robotic grasping of deformable objects, and demonstrate strong potential in complex interaction scenarios.",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites model:usdconvnet_dg"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.1109/tro.2026.3688100",
-   "title": "PS 3 N: Probabilistic Spiking Structured State-Space Networks for Event-Based Visual-Tactile Slip Detection",
-   "date": "2026-01-01",
-   "url": "https://doi.org/10.1109/tro.2026.3688100",
-   "authors": "Senlin Fang et al.",
-   "abstract": "Slip detection plays a critical role in robotic manipulation, enabling stable, and reliable grasp control. Event cameras produce sparse asynchronous event streams, which spiking neural networks (SNNs) can efficiently leverage for energy-efficient computation with high temporal precision. However, their recurrent neural network-like structure limits training speed and scalability on long sequences. To address this issue, we propose the Probabilistic Spiking Structured State-Space Network (PS3N), which reformulates SNN dynamics into linear time-invariant state-space equations. This enables efficient parallel training via a convolutional formulation inspired by Structured State Space Sequence (S4) models. We further introduce local decaying kernels for fast and scalable processing while preserving temporal precision. Moreover, Existing event-based slip detection studies often overlook challenging scenarios involving low-texture, reflective, or transparent materials under varying lighting conditions. To fill this gap, we present the event-based visual-tactile slip (EVTS) dataset, a real-world benchmark for event-based visual-tactile slip detection. EVTS covers 30 objects across common, metal, and transparent categories under diverse lighting conditions and motion patterns. Furthermore, we propose dynamic temporal multimodal fusion (DTMF), which adaptively weights modalities based on their time-varying reliability, allowing more reliable modalities to contribute more to the final ",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites model:usdconvnet_dg"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "openalex:W7134027273",
-   "title": "Study on the deployment and design of tactile sensors in dexterous manipulation",
-   "date": "2025-12-01",
-   "url": "https://openalex.org/W7134027273",
-   "authors": "Haoran Guo",
-   "abstract": "Tactile sensing is essential for enhancing humanoid perception and enabling learning-based dexterous manipulation by providing real-time force, slip, and grip feedback for human-like interaction. Yet large-scale adoption remains constrained by dual challenges in hardware and deployment strategy: commercial sensors emphasize single-modal resolution with expensive components and complex fabrication, while even low-cost options face prohibitive wiring, integration, and computational overhead for full-hand arrays in DRL settings. We address these issues by (1) introducing Bio-Skin, a cost-efficient multi-modal tactile sensor, and (2) systematically identifying sensor configurations that balance DRL performance with hardware efficiency. Bio-Skin employs single-axis Hall sensors for normal force, bar-shaped piezoresistors for 2D shear, and a thermistor-heater pair embedded in silicone for temperature sensing and thermostatic regulation, with a cross-reference scheme improving signal fidelity in complex electromagnetic environments. Its multilayer design enables rapid sequential fabrication, and after calibration it matches commercial signal-to-range ratio, sampling rate, and range at one-tenth the cost. We validate Bio-Skin on an Allegro hand for grasping and material recognition. For deployment, we study how sensor count and placement influence DRL performance: beginning with 92 sensors, we show that 21 retain over 93% performance. An active-learning pipeline using Gaussian Proces",
-   "score": 6.0,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:tacgnn"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.1088/1361-6501/ae1312",
-   "title": "Temporal cross-modal fusion method of tactile, 2D visual, and point cloud data for slip detection in robotic grasping",
-   "date": "2025-10-31",
-   "url": "https://doi.org/10.1088/1361-6501/ae1312",
-   "authors": "Kaichao Chen et al.",
-   "abstract": "Slip detection in robotic grasping constitutes a critical technology for ensuring stable manipulation. However, current methodologies predominantly rely on single sensing modalities while neglecting temporal correlations in multi-source data, resulting in limited generalization capabilities under complex scenarios. To address this limitation, this paper proposes a multi-modal visual-tactile fusion network for slip detection, which achieves cross-modal feature complementarity and robust slip state discrimination through coordinated temporal learning of 2D visual, point cloud, and tactile data features. To validate the method’s effectiveness, we constructed a visual-tactile dataset incorporating 2D visual, point cloud, and tactile information. The proposed model achieves a slip detection precision of 96.02% on this dataset. Furthermore, comparative experiments with baseline algorithms under varying illumination conditions demonstrate that our model maintains detection precisions of 90.52% and 85.74% in overexposed and dynamic lighting environments, respectively, outperforming baseline models. Additional robustness evaluations under occlusion environment and grasping postures confirm the model’s superior performance compared to single-modality approaches. Moreover, the proposed method demonstrates excellent performance in practical grasping experiments. These results substantiate that the proposed model can accurately determine object slip states even when confronted with missin",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites model:usdconvnet_dg"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "arxiv:2509.17812",
-   "title": "Tac2Motion: Contact-Aware Reinforcement Learning with Tactile Feedback for Robotic Hand Manipulation",
-   "date": "2025-09-22",
-   "url": "https://arxiv.org/abs/2509.17812",
-   "authors": "Yitaek Kim et al.",
-   "abstract": "This paper proposes Tac2Motion, a contact-aware reinforcement learning framework to facilitate the learning of contact-rich in-hand manipulation tasks, such as removing a lid. To this end, we propose tactile sensing-based reward shaping and incorporate the sensing into the observation space through embedding. The designed rewards encourage an agent to ensure firm grasping and smooth finger gaiting at the same time, leading to higher data efficiency and robust performance compared to the baseline. We verify the proposed framework on the opening a lid scenario, showing generalization of the trained policy into a couple of object types and various dynamics such as torsional friction. Lastly, the learned policy is demonstrated on the multi-fingered robot, Shadow Robot, showing that the control policy can be transferred to the real world. The video is available: https://youtu.be/poeJBPR7urQ.",
-   "score": 6.0,
+   "key": "doi:10.1109/lra.2024.3367271",
+   "title": "Tactile Object Property Recognition Using Geometrical Graph Edge Features and Multi-Thread Graph Convolutional Network",
+   "date": "2024-02-19",
+   "url": "https://doi.org/10.1109/lra.2024.3367271",
+   "authors": "Shardul Kulkarni et al.",
+   "abstract": "Performing dexterous tasks with a multi fingered robotic hand remains challenging. Tactile sensors provide touch states and object features for multifingered tasks, yet the variety in shapes, sizes, textures, deformabilities and masses of everyday objects makes the task conditions diverse. Despite these challenges, humans accomplish these difficult tasks by producing a sensory motor representation of their body. This combined tactile and proprioceptive representation enables humans to accommodate the diversity in daily objects. Referring to this concept, this paper presents a method for object property recognition using Graph Convolutional Networks (GCNs), leveraging robot hand proprioception and morphology with spatial embeddings derived from geometrical graph edge features acquired from real tactile sensor alignments on an Allegro Hand. Additionally, a Multi Thread GCN (MT GCN) architecture is introduced to process these edge features and basically multi modal data in a graph. Training data was acquired using a data glove, from tri axial tactile sensors distributed across the fingertips, finger phalanges, and palm of an Allegro Hand, producing a total of 1152 tactile measurements. MT GCN with proposed edge features, tactile features and joint angles achieved a high recognition rate, 86.08% for six classes of object property combinations from eight objects. The effect of variation in graph adjacency on MT GCN was examined. The proposed network showed clusters following the r",
+   "score": 5.5,
    "hints": [
     "model"
    ],
    "found_by": [
-    "openalex cites model:tacgnn",
-    "openalex cites model:tavi"
+    "openalex cites dataset:biotacsp_stability_v2",
+    "openalex cites model:gcn_df_ff"
    ],
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "doi:10.3389/frobt.2024.1407519",
-   "title": "Bridging vision and touch: advancing robotic interaction prediction with self-supervised multimodal learning",
-   "date": "2024-09-30",
-   "url": "https://doi.org/10.3389/frobt.2024.1407519",
-   "authors": "Luchen Li et al.",
-   "abstract": "Predicting the consequences of the agent's actions on its environment is a pivotal challenge in robotic learning, which plays a key role in developing higher cognitive skills for intelligent robots. While current methods have predominantly relied on vision and motion data to generate the predicted videos, more comprehensive sensory perception is required for complex physical interactions such as contact-rich manipulation or highly dynamic tasks. In this work, we investigate the interdependence between vision and tactile sensation in the scenario of dynamic robotic interaction. A multi-modal fusion mechanism is introduced to the action-conditioned video prediction model to forecast future scenes, which enriches the single-modality prototype with a compressed latent representation of multiple sensory inputs. Additionally, to accomplish the interactive setting, we built a robotic interaction system that is equipped with both web cameras and vision-based tactile sensors to collect the dataset of vision-tactile sequences and the corresponding robot action data. Finally, through a series of qualitative and quantitative comparative study of different prediction architecture and tasks, we present insightful analysis of the cross-modality influence between vision, tactile and action, revealing the asymmetrical impact that exists between the sensations when contributing to interpreting the environment information. This opens possibilities for more adaptive and efficient robotic control",
-   "score": 6.0,
+   "key": "doi:10.3389/frobt.2023.1038658",
+   "title": "Learning-based robotic grasping: A review",
+   "date": "2023-04-04",
+   "url": "https://doi.org/10.3389/frobt.2023.1038658",
+   "authors": "Zhen Xie et al.",
+   "abstract": "As personalization technology increasingly orchestrates individualized shopping or marketing experiences in industries such as logistics, fast-moving consumer goods, and food delivery, these sectors require flexible solutions that can automate object grasping for unknown or unseen objects without much modification or downtime. Most solutions in the market are based on traditional object recognition and are, therefore, not suitable for grasping unknown objects with varying shapes and textures. Adequate learning policies enable robotic grasping to accommodate high-mix and low-volume manufacturing scenarios. In this paper, we review the recent development of learning-based robotic grasping techniques from a corpus of over 150 papers. In addition to addressing the current achievements from researchers all over the world, we also point out the gaps and challenges faced in AI-enabled grasping, which hinder robotization in the aforementioned industries. In addition to 3D object segmentation and learning-based grasping benchmarks, we have also performed a comprehensive market survey regarding tactile sensors and robot skin. Furthermore, we reviewed the latest literature on how sensor feedback can be trained by a learning model to provide valid inputs for grasping stability. Finally, learning-based soft gripping is evaluated as soft grippers can accommodate objects of various sizes and shapes and can even handle fragile objects. In general, robotic grasping can achieve higher flexibil",
+   "score": 5.5,
    "hints": [
-    "dataset"
+    "dataset",
+    "model"
    ],
    "found_by": [
-    "openalex cites model:tacgnn"
+    "openalex cites dataset:biotacsp_stability_v2",
+    "openalex cites model:gcn_df_ff"
    ],
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "arxiv:2210.04026",
-   "title": "Enhancing Generalizable 6D Pose Tracking of an In-Hand Object With Tactile Sensing",
-   "date": "2023-11-30",
-   "url": "https://arxiv.org/abs/2210.04026",
-   "authors": "Yun Liu et al.",
-   "abstract": "When manipulating an object to accomplish complex tasks, humans rely on both vision and touch to keep track of the object's 6D pose. However, most existing object pose tracking systems in robotics rely exclusively on visual signals, which hinder a robot's ability to manipulate objects effectively. To address this limitation, we introduce TEG-Track, a tactile-enhanced 6D pose tracking system that can track previously unseen objects held in hand. From consecutive tactile signals, TEG-Track optimizes object velocities from marker flows when slippage does not occur, or regresses velocities using a slippage estimation network when slippage is detected. The estimated object velocities are integrated into a geometric-kinematic optimization scheme to enhance existing visual pose trackers. To evaluate our method and to facilitate future research, we construct a real-world dataset for visual-tactile in-hand object pose tracking. Experimental results demonstrate that TEG-Track consistently enhances state-of-the-art generalizable 6D pose trackers in synthetic and real-world scenarios.",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites model:tacgnn"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "arxiv:2011.06048",
-   "title": "Comparing Piezoresistive Substrates for Tactile Sensing in Dexterous Hands",
-   "url": "https://arxiv.org/abs/2011.06048",
-   "date": "2020-11-11",
-   "authors": "Rebecca Miles et al.",
-   "abstract": "While tactile skins have been shown to be useful for detecting collisions between a robotic arm and its environment, they have not been extensively used for improving robotic grasping and in-hand manipulation. We propose a novel sensor design for use in covering existing multi-fingered robot hands. We analyze the performance of four different piezoresistive materials using both fabric and anti-static foam substrates in benchtop experiments. We find that although the piezoresistive foam was designed as packing material and not for use as a sensing substrate, it performs comparably with fabrics specifically designed for this purpose. While these results demonstrate the potential of piezoresistive foams for tactile sensing applications, they do not fully characterize the efficacy of these sensors for use in robot manipulation. As such, we use a low density foam substrate to develop a scalable tactile skin that can be attached to the palm of a robotic hand. We demonstrate several robotic manipulation tasks using this sensor to show its ability to reliably detect and localize contact, as well as analyze contact patterns during grasping and transport tasks. Our project website provides details on all materials, software, and data used in the sensor development and analysis: https://sites.google.com/gcloud.utah.edu/piezoresistive-tactile-sensing/.",
-   "score": 6.0,
+   "key": "doi:10.1109/syscon47679.2020.9275927",
+   "title": "Teleoperated Grasping Using a Robotic Hand and a Haptic-Feedback Data Glove",
+   "date": "2020-08-24",
+   "url": "https://doi.org/10.1109/syscon47679.2020.9275927",
+   "authors": "Qi Zhu et al.",
+   "abstract": "This paper presents a new design of a tactile-enabled open-source tendon driven robotic hand. The upgraded hand, so-called `Ring Ada,' comprises of 3D-printed `rings' used to better control the compliant fingers. Experiments were conducted to enhance postural synergy-based teleoperated grasping using the new multi-finger robotic hand and haptic-feedback data glove for remote human operators.",
+   "score": 5.5,
    "hints": [
     "hand"
    ],
    "found_by": [
-    "arxiv backfill 2020-10"
+    "openalex backfill 2020-07"
    ],
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "arxiv:2506.15146",
-   "title": "TACT: Humanoid Whole-Body Contact Manipulation Through Deep Imitation Learning With Tactile Modality",
-   "date": "2025-06-16",
-   "url": "https://arxiv.org/abs/2506.15146",
-   "authors": "Masaki Murooka et al.",
-   "abstract": "Manipulation with whole-body contact by humanoid robots offers distinct advantages, including enhanced stability and reduced load. On the other hand, we need to address challenges such as the increased computational cost of motion generation and the difficulty of measuring broad-area contact. We therefore have developed a humanoid control system that allows a humanoid robot equipped with tactile sensors on its upper body to learn a policy for whole-body manipulation through imitation learning based on human teleoperation data. This policy, named tactile-modality extended ACT (TACT), has a feature to take multiple sensor modalities as input, including joint position, vision, and tactile measurements. Furthermore, by integrating this policy with retargeting and locomotion control based on a biped model, we demonstrate that the life-size humanoid robot RHP7 Kaleido is capable of achieving whole-body contact manipulation while maintaining balance and walking. Through detailed experimental verification, we show that inputting both vision and tactile modalities into the policy contributes to improving the robustness of manipulation involving broad and delicate contact.",
-   "score": 5.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:tacgnn"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.1109/tnnls.2020.2980892",
-   "title": "Lifelong Visual-Tactile Cross-Modal Learning for Robotic Material Perception",
-   "date": "2020-04-09",
-   "url": "https://doi.org/10.1109/tnnls.2020.2980892",
-   "authors": "Wendong Zheng et al.",
-   "abstract": "The material attribute of an object's surface is critical to enable robots to perform dexterous manipulations or actively interact with their surrounding objects. Tactile sensing has shown great advantages in capturing material properties of an object's surface. However, the conventional classification method based on tactile information may not be suitable to estimate or infer material properties, particularly during interacting with unfamiliar objects in unstructured environments. Moreover, it is difficult to intuitively obtain material properties from tactile data as the tactile signals about material properties are typically dynamic time sequences. In this article, a visual-tactile cross-modal learning framework is proposed for robotic material perception. In particular, we address visual-tactile cross-modal learning in the lifelong learning setting, which is beneficial to incrementally improve the ability of robotic cross-modal material perception. To this end, we proposed a novel lifelong cross-modal learning model. Experimental results on the three publicly available data sets demonstrate the effectiveness of the proposed method.",
-   "score": 5.5,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex backfill 2020-04"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "hf:datasets/tachin-tachintech/tacrich-manip",
-   "title": "Tachin-TachinTech/TacRich-Manip",
-   "url": "https://huggingface.co/datasets/Tachin-TachinTech/TacRich-Manip",
-   "date": "2026-08-12",
-   "authors": "Tachin-TachinTech",
-   "abstract": "task_categories:robotics license:apache-2.0 LeRobot robot-manipulation tactile multimodal real-robot contact-rich-manipulation",
-   "score": 5.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.1109/metroind4.0iot48571.2020.9138183",
-   "title": "Tactile sensing with gesture-controlled collaborative robot",
-   "date": "2020-06-01",
-   "url": "https://doi.org/10.1109/metroind4.0iot48571.2020.9138183",
-   "authors": "Francesca Sorgini et al.",
-   "abstract": "Sensors and human machine interfaces for collaborative robotics will allow smooth interaction in contexts ranging from industry to tele-medicine and rescue. This paper introduces a bidirectional communication system to achieve multisensory telepresence during the gestural control of an industrial robotic arm. Force and motion from the robot are converted in neuromorphic haptic stimuli delivered on the user's hand through a vibro-tactile glove. Untrained personnel participated in an experimental task benchmarking a pick-and-place operation. The robot end-effector was used to sequentially press six buttons, illuminated according to a random sequence, and comparing the tasks executed without and with tactile feedback. The results demonstrated the reliability of the hand tracking strategy developed for controlling the robotic arm, and the effectiveness of a neuronal spiking model for encoding hand displacement and exerted forces in order to promote a fluid embodiment of the haptic interface and control strategy. The main contribution of this paper is in presenting a robotic arm under gesture-based remote control with multisensory telepresence, demonstrating for the first time that a spiking haptic interface can be used to effectively deliver on the skin surface a sequence of stimuli emulating the neural code of the mechanoreceptors beneath.",
+   "key": "doi:10.1145/3388534.3407289",
+   "title": "HARVEST: High-Density Tactile Vest that Represents Fingers to Back",
+   "date": "2020-08-17",
+   "url": "https://doi.org/10.1145/3388534.3407289",
+   "authors": "Taha Moriyama et al.",
+   "abstract": "Human tactile perception becomes worse with age, especially the two-point discrimination threshold of fingertip is significantly degraded. We developed a device that transfers tactile sensation of the fingertip to the back using a tactile glove and a tactile vest, to restore the original tactile perception ability of the fingertip at the back. Contrary to our previous report in which 100 eccentric type vibrators were used for VR environment, we employed voice coil type vibrators, which has much higher response, and a sensing glove to use in a real environment. Pressure distribution and force applied to the thumb and index finger was measured at 2 mm interval, and presented on the back using 144 independently driven vibrators.",
    "score": 5.0,
    "hints": [
     "glove"
    ],
    "found_by": [
-    "openalex backfill 2020-04"
+    "openalex backfill 2020-07"
    ],
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "doi:10.1109/lra.2026.3752004",
-   "title": "Tactile-Guided Auxiliary Manipulation of Leafy Branches for Robotic Pruning",
-   "date": "2026-11-10",
-   "url": "https://doi.org/10.1109/lra.2026.3752004",
-   "authors": "Yuseung Jo et al.",
-   "abstract": "Robotic pruning in dense agricultural canopies is limited by visual detection of the target branch and by physical access to the intended cutting region. In manual pruning, obstructive branches are often pushed aside while the hand regulates contact using tactile cues associated with local pressure and deformation. Motivated by this interaction principle, this paper presents a tactile-guided framework for displacing and holding leafy branches using sparse capacitive feedback. A three-module capacitive tactile array mounted on the auxiliary manipulator provides normalized pressure- or indentation-sensitive intensity signals, which are converted into a contact-center surrogate, a tactile directional cue, and a rate-weighted moment cue for tactile-guided Cartesian control. The framework uses these tactile quantities as local control cues, without reconstructing full plant geometry or estimating a calibrated contact wrench. A four-condition comparison comprises 384 attempted manipulations on eight real leafy branches from two source plants. Marker-measured stem displacement and holding variation are evaluated alongside tactile-response exposure and actual arrival time. Paired comparisons identify condition- and branch-dependent effects of the motion corrections.",
-   "score": 4.5,
-   "hints": [],
-   "found_by": [
-    "openalex recent",
-    "openalex cites model:tacgnn"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.1016/j.birob.2026.100308",
-   "title": "GraspLite-Net: A lightweight deep learning method for real-time robotic grasp stability prediction",
-   "date": "2026-03-21",
-   "url": "https://doi.org/10.1016/j.birob.2026.100308",
-   "authors": "Jingnan Wang et al.",
-   "abstract": "With the rapid advancement of tactile sensing technologies, real-time prediction of robotic grasp stability has become increasingly critical for ensuring safe and reliable operation in automated industrial environments. Achieving accurate real-time predictions of grasp instability is essential for preventing failures during robotic manipulation tasks. Tactile signals serves as a primary source of contact information during grasping and provides detailed insight into the interaction forces and surface dynamics. However, tactile signals often exhibit complex and non-stationary temporal characteristics, posing significant challenges for efficient and robust modeling. To address these challenges while maintaining computational efficiency, we propose GraspLite-Net, a lightweight deep learning-based model that relies solely on tactile time-series data, without requiring visual input. Our proposed GraspLite-Net captures both local and global temporal dependencies while remaining suitable for real-time deployment and comprises three main components: (1) a deformable patch segmentation module that adaptively identifies informative temporal segments; (2) a multi-scale re-parameterized convolutional block for enhanced temporal feature extraction; and (3) an attention-based multiple-instance learning (MIL) pooling module for effective feature aggregation. We conduct extensive experiments on the BiGS dataset and show that GraspLite-Net surpasses baseline methods in both prediction accurac",
+   "key": "arxiv:2612.06044",
+   "title": "SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation",
+   "url": "https://arxiv.org/abs/2612.06044",
+   "date": "2026-12-03",
+   "authors": "Zhiyuan Zhang et al.",
+   "abstract": "Tactile sensing is crucial for contact-rich manipulation, yet conventional approaches rely on dedicated tactile encoders and explicit visuotactile fusion, often coupling policies to sensor-specific representations. We introduce SeeingTouch, a tactile-to-visual grounding framework that makes touch directly observable in the robot's visual environment. SeeingTouch converts heterogeneous tactile measurements into a canonical contact representation and renders them on a physical RGB display mounted on the gripper, allowing a vision-based policy to perceive touch through its cameras without dedicated tactile encoders or fusion modules. To encourage contact-aware visual representations, we further introduce action-conditioned predictive learning with tactile supervision, used exclusively during training without additional inference overhead. Across 1,400 real-world trials, SeeingTouch achieves 52.5% average success on six contact-rich tasks, increasing to 68.3% with predictive learning, compared with 49.2% for the strongest pretrained tactile-encoder baseline, while deploying only 14.9M versus 102.6M parameters. On two unseen tactile sensors, SeeingTouch-WAM achieves 65.0% average success without policy fine-tuning, compared with 7.5-21.3% for tactile-encoder baselines. These results highlight physical tactile-to-visual grounding as a lightweight and transferable alternative to conventional visuotactile fusion.",
    "score": 4.5,
    "hints": [
-    "dataset"
+    "model"
    ],
    "found_by": [
-    "openalex cites dataset:biotacsp_stability_v2"
+    "arxiv recent",
+    "openalex cites model:robot_synesthesia"
    ],
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "arxiv:2409.09870",
-   "title": "TransForce: Transferable Force Prediction for Vision-Based Tactile Sensors with Sequential Image Translation",
-   "date": "2025-05-19",
-   "url": "https://arxiv.org/abs/2409.09870",
-   "authors": "Zhuo Chen et al.",
-   "abstract": "Vision-based tactile sensors (VBTSs) provide highresolution tactile images crucial for robot in-hand manipulation. However, force sensing in VBTSs is underutilized due to the costly and time-intensive process of acquiring paired tactile images and force labels. In this study, we introduce a transferable force prediction model, TransForce, designed to leverage collected image-force paired data for new sensors under varying illumination colors and marker patterns while improving the accuracy of predicted forces, especially in the shear direction. Our model effectively achieves translation of tactile images from the source domain to the target domain, ensuring that the generated tactile images reflect the illumination colors and marker patterns of the new sensors while accurately aligning the elastomer deformation observed in existing sensors, which is beneficial to force prediction of new sensors. As such, a recurrent force prediction model trained with generated sequential tactile images and existing force labels is employed to estimate higher-accuracy forces for new sensors with lowest average errors of 0.69 N (5.8 % in full work range) in$x$-axis, 0.70 N(5.8%) in$y$-axis, and 1.11 N(6.9%) in$z$-axis compared with models trained with single images. The experimental results also reveal that pure marker modality is more helpful than the RGB modality in improving the accuracy of force in the shear direction, while the RGB modality show better performance in the normal direction.",
-   "score": 4.5,
-   "hints": [],
-   "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites model:anyrotate"
-   ],
-   "first_seen": "2026-12-03"
-  },
-  {
-   "key": "arxiv:2411.08533",
-   "title": "ACROSS: A Deformation-Based Cross-Modal Representation for Robotic Tactile Perception",
-   "date": "2025-05-19",
-   "url": "https://arxiv.org/abs/2411.08533",
-   "authors": "Wadhah Zai El Amri et al.",
-   "abstract": "Tactile perception is essential for human interaction with the environment and is becoming increasingly crucial in robotics. Tactile sensors like the BioTac mimic human fingertips and provide detailed interaction data. Despite its utility in applications like slip detection and object identification, this sensor is now deprecated, making many valuable datasets obsolete. However, recreating similar datasets with newer sensor technologies is both tedious and time-consuming. Therefore, adapting these existing datasets for use with new setups and modalities is crucial. In response, we introduce ACROSS, a novel framework for translating data between tactile sensors by exploiting sensor deformation information. We demonstrate the approach by translating BioTac signals into the DIGIT sensor. Our framework consists of first converting the input signals into 3D deformation meshes. We then transition from the 3D deformation mesh of one sensor to the mesh of another, and finally convert the generated 3D deformation mesh into the corresponding output space. We demonstrate our approach to the most challenging problem of going from a low-dimensional tactile representation to a high-dimensional one. In particular, we transfer the tactile signals of a BioTac sensor to DIGIT tactile images. Our approach enables the continued use of valuable datasets and data exchange between groups with different setups.",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites dataset:biotacsp_stability_v2"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "arxiv:2502.19638",
-   "title": "Sensor-Invariant Tactile Representation",
-   "date": "2025-05-01",
-   "url": "https://arxiv.org/abs/2502.19638",
-   "authors": "Gupta, Harsh et al.",
-   "abstract": "High-resolution tactile sensors have become critical for embodied perception and robotic manipulation. However, a key challenge in the field is the lack of transferability between sensors due to design and manufacturing variations, which result in significant differences in tactile signals. This limitation hinders the ability to transfer models or knowledge learned from one sensor to another. To address this, we introduce a novel method for extracting Sensor-Invariant Tactile Representations (SITR), enabling zero-shot transfer across optical tactile sensors. Our approach utilizes a transformer-based architecture trained on a diverse dataset of simulated sensor designs, allowing it to generalize to new sensors in the real world with minimal calibration. Experimental results demonstrate the method's effectiveness across various tactile sensing applications, facilitating data and model transferability for future advancements in the field.",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites dataset:tdex"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "arxiv:2504.12908",
-   "title": "Taccel: Scaling Up Vision-based Tactile Robotics via High-performance GPU Simulation",
+   "key": "doi:10.1109/tase.2025.3541339",
+   "title": "Multi-Branch Multi-Scale Channel Fusion Graph Convolutional Networks With Transfer Cost for Robotic Tactile Recognition Tasks",
    "date": "2025-01-01",
-   "url": "https://arxiv.org/abs/2504.12908",
-   "authors": "Yuyang Li et al.",
-   "abstract": "Tactile sensing is crucial for achieving human-level robotic capabilities in manipulation tasks. As a promising solution, Vision-Based Tactile Sensors (VBTSs) offer high spatial resolution and cost-effectiveness, but present unique challenges in robotics for their complex physical characteristics and visual signal processing requirements. The lack of efficient and accurate simulation tools for VBTSs has significantly limited the scale and scope of tactile robotics research. We present Taccel, a high-performance simulation platform that integrates IPC and ABD to model robots, tactile sensors, and objects with both accuracy and unprecedented speed, achieving an 18-fold acceleration over real-time across thousands of parallel environments. Unlike previous simulators that operate at sub-real-time speeds with limited parallelization, Taccel provides precise physics simulation and realistic tactile signals while supporting flexible robot-sensor configurations through user-friendly APIs. Through extensive validation in object recognition, robotic grasping, and articulated object manipulation, we demonstrate precise simulation and successful sim-to-real transfer. These capabilities position Taccel as a powerful tool for scaling up tactile robotics research and development, potentially transforming how robots interact with and understand their physical environment.",
-   "score": 4.5,
-   "hints": [],
-   "found_by": [
-    "openalex cites dataset:feelsight",
-    "openalex cites model:vitam"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "doi:10.1109/jsen.2024.3493117",
-   "title": "Grasp Stability Assessment Through Spatio-Temporal Attention Mechanism and Adaptive Gate Fusion",
-   "date": "2024-11-13",
-   "url": "https://doi.org/10.1109/jsen.2024.3493117",
-   "authors": "Song Li et al.",
-   "abstract": "In the field of robotic grasping and manipulation, accurately assessing the stability of handheld objects plays a critical role in achieving proficient manipulation. Methods relying solely on visual or tactile information for slip detection often have limited applicability across different scenarios. Relevant studies have shown that combining visual and tactile sensing can significantly improve grasping performance. This study proposes a novel deep neural network architecture, specifically adopting a spatiotemporal attention mechanism to fuse multilevel spatiotemporal features, effectively integrating deep high-level features with shallow low-level features. It extracts important slip features across temporal and spatial dimensions from both visual RGB image sequences and tactile image sequences, thereby facilitating stability prediction. The gating mechanism builds a resilient network architecture that adaptively fuses features with appropriate weights, maintaining highly accurate and robust predictive performance even when sensor signal quality degrades. Validation results from both public and custom datasets demonstrate that the proposed model is highly effective in accurately predicting grasp stability, even in the presence of missing, occluded, noisy, or corrupted visual or tactile sensor signals. The practicality of this approach extends to various downstream applications in robotics, including grasp force control, generation of grasping strategies, and proficient manip",
+   "url": "https://doi.org/10.1109/tase.2025.3541339",
+   "authors": "Yupo Zhang et al.",
+   "abstract": "Inadequate consideration of tactile sensor features in existing algorithms can lead to insufficient prediction accuracy for robotic tactile recognition tasks. In this paper, we propose a spatial-temporal information based adjacency matrix construction method called transfer cost. On this basis, we propose a multi-branch multi-scale channel fusion graph convolutional network (MSCF-LSTM-GCN). This network combines the advantages of long short-term memory networks (LSTM) with graph convolutional networks (GCN) to extract spatial-temporal features. It is the first LSTM-GCN network with a multi-branch structure that utilizes multi-feature scale and multi-channel fusion. This structure provides diverse perceptual ranges and information levels. We introduce shortcuts combined with the multi-branch structure to reduce the loss of information caused by multiple layers of transmission. The Einstein summation calculation method and the parameters of binarizing the adjacency matrix are optimized to enable the established dynamic tactile graph to participate in batch training. The proposed method improves both prediction accuracy and F1 score by over 1% on the tactile grasp stability prediction task. In the tactile object recognition task, the proposed method improves both prediction accuracy and F1 score by over 3%. Note to Practitioners—Robotic tactile perception is an important research area that can improve the flexibility, accuracy and stability of robots in robotic tactile recogniti",
    "score": 4.5,
    "hints": [
     "dataset"
    ],
    "found_by": [
-    "openalex cites model:rotateit"
+    "openalex cites model:gcn_df_ff"
    ],
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.1016/j.procs.2025.10.119",
+   "title": "Real-Time Robotic Grasp Stability Detection via DynConv-MIL: A Lightweight Deep Learning Approach",
+   "date": "2025-01-01",
+   "url": "https://doi.org/10.1016/j.procs.2025.10.119",
+   "authors": "Jingnan Wang et al.",
+   "abstract": "With the advancement of tactile sensing technologies, robotic grasp stability detection has become essential for ensuring reliable manipulation and operational safety in industrial automation. Accurately and efficiently detecting grasp instability is critical to prevent failures in real-time robotic tasks. To address the challenges of modeling complex, non-stationary temporal dynamics and detecting subtle variations in tactile signals while maintaining high accuracy and low inference time, we propose a Dynamic Multi-scale Convolutional Multiple Instance Learning framework (DynConv-MIL) for robotic grasp stability detection using only tactile time series data, without relying on visual input. DynConv-MIL integrates deformable patch embedding, multi-scale depthwise convolutions with structural re-parameterization, and an attention-based MIL pooling mechanism. Our model enable the model to capture both local and global temporal dependencies while preserving computational efficiency. Extensive experiments on benchmark datasets show that DynConv-MIL outperforms baseline models by achieving the highest detection accuracy and F1 score along with the lowest inference time, highlighting its suitability for real-time deployment in practical robotic applications.",
+   "score": 4.5,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "openalex cites model:gcn_df_ff"
+   ],
+   "first_seen": "2026-12-06"
   },
   {
    "key": "doi:10.1109/lra.2024.3477168",
@@ -455,503 +230,154 @@
    "first_seen": "2026-12-01"
   },
   {
-   "key": "doi:10.1126/scirobotics.adq1501",
-   "title": "The future lies in a pair of tactile hands",
-   "date": "2024-06-26",
-   "url": "https://doi.org/10.1126/scirobotics.adq1501",
-   "authors": "Nathan F. Lepora",
-   "abstract": "Advancing robot hand dexterity with optical tactile sensing raises questions about humanoid robotics.",
+   "key": "doi:10.1109/tie.2023.3323695",
+   "title": "Enhancing Robotic Tactile Exploration With Multireceptive Graph Convolutional Networks",
+   "date": "2023-11-02",
+   "url": "https://doi.org/10.1109/tie.2023.3323695",
+   "authors": "Junjie Liao et al.",
+   "abstract": "While robotic tactile sensors have been developed to help robots to perceive and interact effectively with their surrounding environment by mimicking the structure and function of human skin, most of them overlook the role of near-contact behavior and data structure modeling in robotic perception, which limits robotic exploration capabilities. To address this problem, this article presents a novel proximity-tactile fingertip (PT-TIP) sensor, and a new multireceptive graph convolutional network (MR-GCN) that seamlessly integrates near-contact behavior and tactile perception in rich sensory data. Moreover, MR-GCN utilizes two graph structures, including topology graph and affinity graph, to capture temporal and spatial connections and differences among sensing units on PT-TIP, and it learns a robust feature representation from different receptive fields with attention mechanisms. The performance of MR-GCN was evaluated in two common robotic tasks, namely, object recognition and grasp stability detection, and the results show that the presented method outperforms state-of-the-art work in both tasks.",
    "score": 4.5,
    "hints": [],
    "found_by": [
-    "openalex cites model:anyrotate",
-    "openalex cites model:rotateit"
+    "openalex cites dataset:biotacsp_stability_v2",
+    "openalex cites model:gcn_df_ff"
    ],
-   "first_seen": "2026-12-03"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "arxiv:2309.08860",
-   "title": "DenseTact-Mini: An Optical Tactile Sensor for Grasping Multi-Scale Objects From Flat Surfaces",
-   "date": "2024-05-13",
-   "url": "https://arxiv.org/abs/2309.08860",
-   "authors": "Won Kyung et al.",
-   "abstract": "Dexterous manipulation, especially of small daily objects, continues to pose complex challenges in robotics. This paper introduces the DenseTact-Mini, an optical tactile sensor with a soft, rounded, smooth gel surface and compact design equipped with a synthetic fingernail. We propose three distinct grasping strategies: tap grasping using adhesion forces such as electrostatic and van der Waals, fingernail grasping leveraging rolling/sliding contact between the object and fingernail, and fingertip grasping with two soft fingertips. Through comprehensive evaluations, the DenseTact-Mini demonstrates a lifting success rate exceeding 90.2% when grasping various objects, including items such as 1mm basil seeds, thin paperclips, and items larger than 15mm such as bearings. This work demonstrates the potential of soft optical tactile sensors for dexterous manipulation and grasping.",
+   "key": "arxiv:2306.14437",
+   "title": "A Self-supervised Contrastive Learning Method for Grasp Outcomes Prediction",
+   "date": "2023-07-17",
+   "url": "https://arxiv.org/abs/2306.14437",
+   "authors": "Chengliang Liu et al.",
+   "abstract": "In this paper, we probe the proficiency of contrastive learning techniques in forecast grasp outcomes, without supervision. Employing a dataset that’s open to the public, we establish the effectiveness of contrastive learning techniques in accurately predicting grasp outcomes. More precisely, an impressive accuracy of 81.83% is achieved by the dynamic-dictionary-based method combined with the momentum updating technique, using data from just one tactile sensor, surpassing other unsupervised techniques. Our findings underscore the promise held by contrastive learning techniques in the domain of robotic grasping, while emphasizing the critical role played by precise grasp prediction in securing stable grasps.",
    "score": 4.5,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "openalex cites model:gcn_df_ff"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:2101.08616",
+   "title": "Learning rich touch representations through cross-modal self-supervision",
+   "url": "https://arxiv.org/abs/2101.08616",
+   "date": "2021-01-21",
+   "authors": "Martina Zambelli et al.",
+   "abstract": "The sense of touch is fundamental in several manipulation tasks, but rarely used in robot manipulation. In this work we tackle the problem of learning rich touch features from cross-modal self-supervision. We evaluate them identifying objects and their properties in a few-shot classification setting. Two new datasets are introduced using a simulated anthropomorphic robotic hand equipped with tactile sensors on both synthetic and daily life objects. Several self-supervised learning methods are benchmarked on these datasets, by evaluating few-shot classification on unseen objects and poses. Our experiments indicate that cross-modal self-supervision effectively improves touch representation, and in turn has great potential to enhance robot manipulation skills.",
+   "score": 4.5,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "arxiv backfill 2021-01"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.20381/ruor-25341",
+   "title": "Teleoperated Grasping Using an Upgraded Haptic-Enabled Human-Like Robotic Hand and a CyberTouch Glove",
+   "date": "2020-09-28",
+   "url": "https://doi.org/10.20381/ruor-25341",
+   "authors": "Qi Zhu",
+   "abstract": "Grasping, the skill to hold objects and tools while doing in-hand manipulation, still is in many cases an unsolvable problem for robotics, but a natural act for humans. An efficient grasping requires not only human-like robotic hands with articulated fingers but also tactile, force, and kinesthetic sensors for the precise control of the forces and motions exerted during the manipulation. As a fully autonomous robotic dexterous manipulation is too difficult to develop for changing and unstructured environments, an alternative approach is to combine the low-level robot computer control with the higher-level perception and task planning abilities of a human operator equipped with an adequate human-computer interface (HCI). This thesis presents theoretical and experimental contributions to the development of an upgraded haptic-enabled anthropomorphic Ring Ada dexterous robotic hand and a biology-inspired synergistic real-time control system for teleoperated grasping of different objects using a CyberTouch HCI data glove. A fuzzy logic controller module was developed to efficiently control the underactuated Ring Ada’ robotic hand during grasping. A machine learning classification system was developed to recognize grasped objects. Experiments have convincingly demonstrated that our novel Ring Ada robotic hand equipped with kinematic position sensors and touch sensors is able to efficiently grasp different lightweight objects through teleoperation.",
+   "score": 4.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2020-07"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/intelligence-factory/umi-tactile-manipulation-primitives",
+   "title": "Intelligence-Factory/umi-tactile-manipulation-primitives",
+   "url": "https://huggingface.co/datasets/Intelligence-Factory/umi-tactile-manipulation-primitives",
+   "date": "2026-12-05",
+   "authors": "Intelligence-Factory",
+   "abstract": "task_categories:robotics license:other tactile touch-sensing manipulation imitation-learning umi mcap manipulation-primitives",
+   "score": 4.0,
    "hints": [],
    "found_by": [
-    "openalex cites model:rotateit",
-    "openalex cites model:tactofind"
+    "hf datasets 'tactile'"
    ],
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "doi:10.1109/icra57147.2024.10610365",
-   "title": "X-Tacformer : Spatio-tempral Attention Model for Tactile Recognition",
-   "date": "2024-05-13",
-   "url": "https://doi.org/10.1109/icra57147.2024.10610365",
-   "authors": "Jiarui Hu et al.",
-   "abstract": "Recently, tactile sensing has attracted great interests in robotics, especially for exploring unstructured objects. Sensor arrays play an important role in the exploration, which generates rich spatio-temporal information. In this work, we propose an efficient tactile recognition model, X-Tacformer. This model pays attention to both spatial and temporal features of tactile sequences from sensor arrays, which is verified by four public datasets, Ev-Objects, Ev-Containers, Augment8000 and BioTac-Dos. Comparative studies show that our model has resulted in a significant improvement of the recognition accuracy by 0.0223, 0.1416, 0.2735 and 0.1592 in these datasets. In order to verify its performances on dataset with rich spatio-temporal features, a self-designed dataset, ALU-Textures, was constructed with 10 fabrics from everyday textiles, aiming to extend the data collection action modes of current datasets by simulating human rubbing movements with the thumb and index fingers of an Allegro hand. Our model also demonstrates efficient salient feature learning capabilities on ALU-Textures, which is further augmented by tactile data augmentation methods.",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites dataset:biotacsp_stability_v2"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "doi:10.1109/sii58957.2024.10417155",
-   "title": "Action-Driven Tactile Object Exploration for Shape Reconstruction via Silver Nanowire Injected Sensors",
-   "date": "2024-01-08",
-   "url": "https://doi.org/10.1109/sii58957.2024.10417155",
-   "authors": "Tleukhan Mussin et al.",
-   "abstract": "We present an action-driven tactile exploration system using flexible touch sensors integrated into the fingertips of a robot hand. These sensors are made from foams injected with silver nanotubes that exhibit resistance changes under pressure to enable tactile perception. A microcontroller-based unit captures the resistance, with communication deployed using the Robot Operating System. Our approach is evaluated in tactile object exploration, where robotic finger movements estimate the coordinates of the points of contact upon collisions with an object. Through repeated grasps, a point cloud of the shape of an object is generated. Distinct finger movements, or affordances, are developed to collect new contact points to discriminate four different shapes, including cube, cylinder, pyramid, and sphere. We benchmark our approach on medium and large sets of objects.",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites model:ms_cnn"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "doi:10.1117/12.2684651",
-   "title": "Hardness recognition of robotic forearm based on visual–tactile fusion",
-   "date": "2023-06-26",
-   "url": "https://doi.org/10.1117/12.2684651",
-   "authors": "Jirong Zheng et al.",
-   "abstract": "Hardness recognition of objects can improve the grasping ability of robots. Controlled robots can obtain useful information in complex environments and have wide applications in industrial fields and special material measurement. Existing hardness recognition networks usually only consider tactile or visual information, for many fields where it is not possible to distinguish between areas that cannot be viewed directly or collected pressure information data and cannot be widely used. To address such issues, this paper proposes a multi-time scale convolutional neural network based on visual tactile fusion network (MTSCNN-VTF), which consists of two parts: Multi Time Scale Resnet Network (MTSRN) and Separable Multi Time Scale Resnet Network (SMTSRN) and extracts spatiotemporal feature vectors of data through a two-part network, The fused feature vector MTSCNN-VTF network is used to identify the hardness level of an object. The ablation study conducted on the STAG dataset in this article has verified the rationality of our method design. The comprehensive comparison with other advanced methods proves the effectiveness of the MTSCNN-VTF model.",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex cites dataset:stag"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "doi:10.1016/j.compag.2023.107985",
-   "title": "Deep learning with tactile sequences enables fruit recognition and force prediction for damage-free grasping",
-   "date": "2023-06-15",
-   "url": "https://doi.org/10.1016/j.compag.2023.107985",
-   "authors": "Renjun Huang et al.",
-   "abstract": "",
-   "score": 4.5,
+   "key": "hf:datasets/intelligence-factory/umi-tactile-pick-and-place",
+   "title": "Intelligence-Factory/umi-tactile-pick-and-place",
+   "url": "https://huggingface.co/datasets/Intelligence-Factory/umi-tactile-pick-and-place",
+   "date": "2026-12-05",
+   "authors": "Intelligence-Factory",
+   "abstract": "task_categories:robotics license:other tactile touch-sensing manipulation imitation-learning umi mcap pick-and-place kitting",
+   "score": 4.0,
    "hints": [],
    "found_by": [
-    "openalex cites dataset:stag",
-    "openalex cites model:ms_cnn"
+    "hf datasets 'tactile'"
    ],
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "doi:10.1109/rcar52367.2021.9517085",
-   "title": "Tactile Grasp Stability Classification Based on Graph Convolutional Networks",
-   "date": "2021-07-15",
-   "url": "https://doi.org/10.1109/rcar52367.2021.9517085",
-   "authors": "Tingting Mi et al.",
-   "abstract": "One of the challenges for robots to grasp unknown objects is to predict whether objects will fall at the beginning of grasping. Evaluating robotic grasp state accurately and efficiently is a significant step to address this issue. In this paper, based on the different fusion approaches of multi-sensor tactile signals, we propose two novel methods based on Graph Convolution Network (GCN) for robotic stability classification. Specifically, we propose two deep learning methods including GCN based on data-level fusion (GCN-DF) and GCN based on feature-level fusion (GCN-FF). We explore the optimal parameters for transforming sensor signals into a graph structure. Furthermore, we verify the effectiveness of the proposed methods on the BioTac Grasp Stability (BiGS) dataset. The experimental results prove that the proposed approaches achieve higher classification accuracy than Support Vector Machine (SVM) and Long Short-Term Memory (LSTM).",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
+   "key": "hf:datasets/intelligence-factory/umi-tactile-cable-insertion",
+   "title": "Intelligence-Factory/umi-tactile-cable-insertion",
+   "url": "https://huggingface.co/datasets/Intelligence-Factory/umi-tactile-cable-insertion",
+   "date": "2026-12-05",
+   "authors": "Intelligence-Factory",
+   "abstract": "task_categories:robotics license:other tactile touch-sensing manipulation imitation-learning umi mcap cable-insertion",
+   "score": 4.0,
+   "hints": [],
    "found_by": [
-    "openalex cites dataset:biotacsp_stability_v2"
+    "hf datasets 'tactile'"
    ],
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "arxiv:2103.16747",
-   "title": "Sim-to-Real for Robotic Tactile Sensing via Physics-Based Simulation and Learned Latent Projections",
-   "date": "2021-05-30",
-   "url": "https://arxiv.org/abs/2103.16747",
-   "authors": "Yashraj Narang et al.",
-   "abstract": "Tactile sensing is critical for robotic grasping and manipulation of objects under visual occlusion. However, in contrast to simulations of robot arms and cameras, current simulations of tactile sensors have limited accuracy, speed, and utility. In this work, we develop an efficient 3D finite element method (FEM) model of the SynTouch BioTac sensor using an open-access, GPU-based robotics simulator. Our simulations closely reproduce results from an experimentally-validated model in an industry-standard, CPU-based simulator, but at 75x the speed. We then learn latent representations for simulated BioTac deformations and real-world electrical output through self-supervision, as well as projections between the latent spaces using a small supervised dataset. Using these learned latent projections, we accurately synthesize real-world BioTac electrical output and estimate contact patches, both for unseen contact interactions. This work contributes an efficient, freely-accessible FEM model of the BioTac and comprises one of the first efforts to combine self-supervision, cross-modal transfer, and sim-to-real transfer for tactile sensors.",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
+   "key": "hf:datasets/intelligence-factory/umi-tactile-preview",
+   "title": "Intelligence-Factory/umi-tactile-preview",
+   "url": "https://huggingface.co/datasets/Intelligence-Factory/umi-tactile-preview",
+   "date": "2026-12-05",
+   "authors": "Intelligence-Factory",
+   "abstract": "task_categories:robotics license:other tactile touch-sensing manipulation imitation-learning umi mcap cable-insertion pick-and-place",
+   "score": 4.0,
+   "hints": [],
    "found_by": [
-    "openalex cites dataset:biotacsp_stability_v2"
+    "hf datasets 'tactile'"
    ],
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-06"
   },
   {
-   "key": "doi:10.1109/lra.2020.3012951",
-   "title": "End-to-End Tactile Feedback Loop: From Soft Sensor Skin Over Deep GRU-Autoencoders to Tactile Stimulation",
-   "date": "2020-07-29",
-   "url": "https://doi.org/10.1109/lra.2020.3012951",
-   "authors": "Andreas Geier et al.",
-   "abstract": "Tactile feedback is a key sensory channel that contributes to our ability to perform precise manipulations. In this regard, sensor skin provides robots with the sense of touch making them increasingly capable of dexterous object manipulation. However, in applications like teleoperation, the complex sensory input of an infinite number of different textures must be projected to the human user's skin in a meaningful manner. In addressing this issue, a deep gated recurrent unit-based autoencoder (GRU-AE) that captured the perceptual dimensions of tactile textures in latent space was deployed to implicitly understand unseen textures. The expression of unknown textures in this latent space allowed for the definition of a control law to effectively drive tactile displays and to convey tactile feedback in a psycho-physically meaningful manner. The approach was experimentally verified by evaluating the prediction performance of the GRU-AE on seen and unseen data that were gathered during active tactile exploration of objects commonly encountered in daily living. A user study on a custom-made tactile display was conducted in which real tactile perceptions in response to active tactile object exploration were compared to the emulated tactile feedback using the proposed tactile feedback loop. The results suggest that the deep GRU-AE for tactile display control offers an effective and intuitive method for efficient end-to-end tactile feedback during active tactile texture exploration.",
-   "score": 4.5,
+   "key": "hf:models/railgun526/flash-chord-tactile-route-b",
+   "title": "Railgun526/flash-chord-tactile-route-b",
+   "url": "https://huggingface.co/Railgun526/flash-chord-tactile-route-b",
+   "date": "2026-12-05",
+   "authors": "Railgun526",
+   "abstract": "wan2.2 robotics humanoid unitree-g1 video-to-action lora license:other",
+   "score": 4.0,
+   "hints": [],
+   "found_by": [
+    "hf models 'tactile'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.5281/zenodo.24842509",
+   "title": "Tactile Contact-Manifold Safety Filtering for Learned Manipulation Policies",
+   "date": "2026-12-04",
+   "url": "https://doi.org/10.5281/zenodo.24842509",
+   "authors": "Conor O'Neill et al.",
+   "abstract": "We study a contact-triggered tactile supervisory controller for a learned 20 Hz proprioceptive action-chunking insertion policy. Across 50 held-out known-grasp episodes (A1, spanning wider out-of-basin initial poses over a 550 ms horizon) with synchronous 1 kHz idealized tactile invariants, the unconstrained proprioceptive policy succeeds in 0%, the wrist force/torque-only QP in 88%, and TactAI in 86% (36/36 in-basin, 7/14 out-of-basin). With unknown grasp tilt and wrist-origin wrench sensing inside the capture basin (A2, 850 ms horizon), the wrist-only QP succeeds in 0% and TactAI in 100%, with 50/50 TactAI peaks at or below 15 N, reflecting both dual-pad in-hand tilt observability and hybrid supervision. TactAI filters the clipped Stage 1 policy axial reference and switches to analytical tactile-guided alignment laws during contact. Independent simulation benchmarks with scripted references evaluate delayed contour tracking (Benchmark B, isolating the energy tank) and dynamic slip suppression (Benchmark C, where the grip barrier is active).",
+   "score": 4.0,
    "hints": [
+    "dataset",
     "model"
    ],
    "found_by": [
-    "openalex cites model:ms_cnn"
+    "openalex recent"
    ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "doi:10.1002/admt.202000155",
-   "title": "Fully‐Textile Seam‐Line Sensors for Facile Textile Integration and Tunable Multi‐Modal Sensing of Pressure, Humidity, and Wetness",
-   "date": "2020-06-05",
-   "url": "https://doi.org/10.1002/admt.202000155",
-   "authors": "Talha Agcayazi et al.",
-   "abstract": "The unique potential of e‐textiles for unobtrusive and ubiquitous monitoring and their innovative interfacing with electronic devices has garnished great attention. Sensors are one of the few essential devices or components necessary for most functional e‐textile applications. Ideally, any e‐textile based sensor should be soft, easily integrated in textile manufacturing processes, and tunable for the desired applications. Here, an easy‐to‐manufacture, tunable, fully‐textile sensor system with capability of detecting pressure, humidity, or wetness is presented. Capacitive pressure sensors are formed via a traditional sewing process with two commercially available conductive sewing yarns (silver‐plated polyamide (silver) and stainless steel (SS)) with cotton knit, polyethylene‐terephthalate (PET) knit and elastomeric meltblown textile dielectrics. The relationship between the sensor's physical, mechanical, and electromechanical properties including hysteresis, sensitivity, response, and relaxation time is evaluated. In addition, the same sensor configuration is assessed for its humidity and wetness sensing performance. Results indicate that pressure, relative humidity (RH), and wetness sensing performance are easily tunable using different combinations of the conductive and dielectric textile materials. Finally, proof of concept deployment demonstrations as human‐machine interfaces within a pressure sensing mat and a smart glove capable of remotely controlling a drone are provi",
-   "score": 4.5,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2020-04"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.1126/sciadv.aaz8693",
-   "title": "Haptic-feedback smart glove as a creative human-machine interface (HMI) for virtual/augmented reality applications",
-   "date": "2020-05-08",
-   "url": "https://doi.org/10.1126/sciadv.aaz8693",
-   "authors": "Minglu Zhu et al.",
-   "abstract": "Human-machine interfaces (HMIs) experience increasing requirements for intuitive and effective manipulation. Current commercialized solutions of glove-based HMI are limited by either detectable motions or the huge cost on fabrication, energy, and computing power. We propose the haptic-feedback smart glove with triboelectric-based finger bending sensors, palm sliding sensor, and piezoelectric mechanical stimulators. The detection of multidirectional bending and sliding events is demonstrated in virtual space using the self-generated triboelectric signals for various degrees of freedom on human hand. We also perform haptic mechanical stimulation via piezoelectric chips to realize the augmented HMI. The smart glove achieves object recognition using machine learning technique, with an accuracy of 96%. Through the integrated demonstration of multidimensional manipulation, haptic feedback, and AI-based object recognition, our glove reveals its potential as a promising solution for low-cost and advanced human-machine interaction, which can benefit diversified areas, including entertainment, home healthcare, sports training, and medical industry.",
-   "score": 4.5,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2020-04",
-    "openalex cites dataset:stag"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "doi:10.20381/ruor-24438",
-   "title": "Object Identification and Pose Estimation Using Bio-Inspired Tactile-Enabled Multi-Joint Fingers for In-Hand Manipulation",
-   "date": "2020-02-24",
-   "url": "https://doi.org/10.20381/ruor-24438",
-   "authors": "Vinicius Prado da Fonseca",
-   "abstract": "In-hand manipulation is a major challenge that has to be addressed in order for robots to achieve human-like skills and manipulation abilities. A new generation of humanoid robots will need dexterous hands able to deal with uncertainties, especially when they are expected to operate in unstructured environments, such as homes and hospitals. Given the human ability to quickly obtain and understand tactile data, one promising direction in order to achieve enhanced robotic dexterous skills is to investigate and emulate human manipulation capabilities. In humans, a combination of somatosensory subsystems deals with everyday manipulation tasks. This thesis introduces a new approach for estimating the pose of a grasped object by combining tactile sensing data and visual frames of reference inspired by the human “Where” subsystem. While tactile sensing produces local data about objects during in-hand manipulation, a vision system generates egocentric and allocentric frames of reference. Object recognition in the early grasp phases in unstructured environments is also a fundamental ability for robots to achieve human-level manipulation skills. Humans developed a so-called “haptic glance” where non-exploratory manipulation perform fast object identification. Tactile sensors contribute useful information about the objects manipulated by robots, especially during in-hand operations. Drawing inspiration from the functionality of the “What” somatosensory pathway, the proposed solution use",
-   "score": 4.5,
-   "hints": [
-    "hand"
-   ],
-   "found_by": [
-    "openalex backfill 2020-01"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "doi:10.1016/j.ifacol.2020.12.2430",
-   "title": "Generalized Visual-Tactile Transformer Network for Slip Detection",
-   "date": "2020-01-01",
-   "url": "https://doi.org/10.1016/j.ifacol.2020.12.2430",
-   "authors": "Shaowei Cui et al.",
-   "abstract": "Slip detection plays a vital role in robotic dexterous grasping and manipulation, and it has long been a challenging problem in the robotic community. Different from traditional tactile perception-based methods, we propose a Generalized Visual-Tactile Transformer (GVT-Transformer) network to detect slip based on visual and tactile spatiotemporal sequences. The main novelty of GVT-Transformer is its ability to address unaligned vision and tactile data in various formats captured by various tactile sensors. Furthermore, we train and test our proposed network on a public and our visual-tactile grasping datasets. The experimental results show that our method is more suitable for sliding detection tasks than previous visual-tactile learning methods and more versatile.",
-   "score": 4.5,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "openalex backfill 2019-10",
-    "openalex backfill 2020-01"
-   ],
-   "first_seen": "2026-12-03"
-  },
-  {
-   "key": "arxiv:1908.02432",
-   "title": "DronePick: Object Picking and Delivery Teleoperation with the Drone Controlled by a Wearable Tactile Display",
-   "url": "https://arxiv.org/abs/1908.02432",
-   "date": "2019-08-07",
-   "authors": "Roman Ibrahimov et al.",
-   "abstract": "We report on the teleoperation system DronePick which provides remote object picking and delivery by a human-controlled quadcopter. The main novelty of the proposed system is that the human user continuously gets the visual and haptic feedback for accurate teleoperation. DronePick consists of a quadcopter equipped with a magnetic grabber, a tactile glove with finger motion tracking sensor, hand tracking system, and the Virtual Reality (VR) application. The human operator teleoperates the quadcopter by changing the position of the hand. The proposed vibrotactile patterns representing the location of the remote object relative to the quadcopter are delivered to the glove. It helps the operator to determine when the quadcopter is right above the object. When the \"pick\" command is sent by clasping the hand in the glove, the quadcopter decreases its altitude and the magnetic grabber attaches the target object. The whole scenario is in parallel simulated in VR. The air flow from the quadcopter and the relative positions of VR objects help the operator to determine the exact position of the delivered object to be picked. The experiments showed that the vibrotactile patterns were recognized by the users at the high recognition rates: the average 99% recognition rate and the average 2.36s recognition time. The real-life implementation of DronePick featuring object picking and delivering to the human was developed and tested.",
-   "score": 4.5,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "arxiv backfill 2019-07",
-    "openalex backfill 2019-07",
-    "openalex backfill 2019-10"
-   ],
-   "first_seen": "2026-11-29"
-  },
-  {
-   "key": "doi:10.1109/aim.2018.8452704",
-   "title": "Direction of Slip Detection for Adaptive Grasp Force Control with a Dexterous Robotic Hand",
-   "date": "2018-07-01",
-   "url": "https://doi.org/10.1109/aim.2018.8452704",
-   "authors": "Moaed A. Abd et al.",
-   "abstract": "A novel method of tactile communication among human-robot and robot-robot collaborative teams is developed for the purpose of adaptive grasp control of dexterous robotic hands. Neural networks are applied to the problem of classifying the direction objects slide against different tactile fingertip sensors in real-time. This ability to classify the direction that an object slides in a dexterous robotic hand was used for adaptive grasp synergy control to afford context dependent robotic reflexes in response to the direction of grasped object slip. Case studies with robot-robot and human-robot collaborative teams successfully demonstrated the feasibility; when object slip in the direction of gravity (towards the ground) was detected, the dexterous hand increased the grasp force to prevent dropping the object. When a human or robot applied an upward force to cause the grasped object to slip upward, the dexterous hand was programmed to release the object into the hand of the other team member. This method of adaptive grasp control using direction of slip detection can improve the efficiency of human-robot and robot-robot teams.",
-   "score": 4.5,
-   "hints": [
-    "hand"
-   ],
-   "found_by": [
-    "openalex backfill 2018-04",
-    "openalex backfill 2018-07"
-   ],
-   "first_seen": "2026-11-27"
-  },
-  {
-   "key": "doi:10.1109/eitec.2018.00007",
-   "title": "An End to End Tactile Cyber Physical System Design",
-   "date": "2018-04-01",
-   "url": "https://doi.org/10.1109/eitec.2018.00007",
-   "authors": "N. Arjun et al.",
-   "abstract": "We describe design and implementation of an end to end Tactile Cyber Physical System (TCPS). We begin with proposing a generic architecture for TCPSs. We then describe a typical system in which a robotic arm at one end of the network replicates the posture of a human hand at the other end with a tactile glove. For the human operator end, we design a tactile glove having Inertial Measurement Unit (IMU) sensors for motion capture and vibrotactile actuators for tactile feedback. On the teleoperator end, we use a PhantomX reactor robotic arm with force sensors and design an inverse kinematic engine for this. We also provide a mechanism for visual feedback using a USB camera on the teleoperator end. We describe in detail the hardware and software designs of the tactile glove and the controller board for the robot. We also detail the industrial design of the tactile glove. We perform detail experiments to characterize the tactile glove, robotic arm and round-trip delay of the TCPS implementation.",
-   "score": 4.5,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2018-01",
-    "openalex backfill 2018-04"
-   ],
-   "first_seen": "2026-11-26"
-  },
-  {
-   "key": "doi:10.1108/ir-12-2015-0226",
-   "title": "Robust dexterous telemanipulation following object-orientation commands",
-   "date": "2017-07-05",
-   "url": "https://doi.org/10.1108/ir-12-2015-0226",
-   "authors": "Andrés Montaño et al.",
-   "abstract": "Purpose This paper aims to present a procedure to change the orientation of a grasped object using dexterous manipulation. The manipulation is controlled by teleoperation in a very simple way, with the commands introduced by an operator using a keyboard. Design/methodology/approach The paper shows a teleoperation scheme, hand kinematics and a manipulation strategy to manipulate different objects using the Schunk Dexterous Hand (SDH2). A state machine is used to model the teleoperation actions and the system states. A virtual link is used to include the contact point on the hand kinematics of the SDH2. Findings Experiments were conducted to evaluate the proposed approach with different objects, varying the initial grasp configuration and the sequence of actions commanded by the operator. Originality/value The proposed approach uses a shared telemanipulation schema to perform dexterous manipulation; in this schema, the operator sends high-level commands and a local system uses this information, jointly with tactile measurements and the current status of the system, to generate proper setpoints for the low-level control of the fingers, which may be a commercial close one. The main contribution of this work is the mentioned local system, simple enough for practical applications and robust enough to avoid object falls.",
-   "score": 4.5,
-   "hints": [
-    "hand"
-   ],
-   "found_by": [
-    "openalex backfill 2017-07"
-   ],
-   "first_seen": "2026-11-24"
-  },
-  {
-   "key": "hf:datasets/phanes-ai/touchwam-roco",
-   "title": "PHANES-AI/TouchWAM-RoCo",
-   "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo",
-   "date": "2026-12-05",
-   "authors": "PHANES-AI",
-   "abstract": "task_categories:robotics license:cc-by-4.0 touchwam robotics lerobot real-robot tactile",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf datasets 'touch'"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "hf:datasets/phanes-ai/touchwam-sharpadex",
-   "title": "PHANES-AI/TouchWAM-SharpaDex",
-   "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-SharpaDex",
-   "date": "2026-12-05",
-   "authors": "PHANES-AI",
-   "abstract": "task_categories:robotics license:cc-by-nc-4.0 touchwam robotics lerobot real-robot tactile",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf datasets 'touch'"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "hf:datasets/phanes-ai/touchwam-humanoideveryday",
-   "title": "PHANES-AI/TouchWAM-HumanoidEveryday",
-   "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-HumanoidEveryday",
-   "date": "2026-12-04",
-   "authors": "PHANES-AI",
-   "abstract": "task_categories:robotics license:apache-2.0 touchwam robotics lerobot real-robot tactile",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf datasets 'touch'"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "hf:models/dongkkka/groot_n17_task1059_v3_no_tactile_15k",
-   "title": "Dongkkka/groot_n17_task1059_v3_no_tactile_15k",
-   "url": "https://huggingface.co/Dongkkka/groot_n17_task1059_v3_no_tactile_15k",
-   "date": "2026-12-04",
-   "authors": "Dongkkka",
-   "abstract": "safetensors Gr00tN1d7 robotics robotis-sh5 tactile catd groot license:apache-2.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "hf:models/dongkkka/act_task1059_v3_no_tactile_40k",
-   "title": "Dongkkka/act_task1059_v3_no_tactile_40k",
-   "url": "https://huggingface.co/Dongkkka/act_task1059_v3_no_tactile_40k",
-   "date": "2026-12-04",
-   "authors": "Dongkkka",
-   "abstract": "safetensors robotics robotis-sh5 tactile catd act license:apache-2.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "hf:models/internrobotics/roboatom-midtrain-27b",
-   "title": "InternRobotics/RoboAtom-Midtrain-27B",
-   "url": "https://huggingface.co/InternRobotics/RoboAtom-Midtrain-27B",
-   "date": "2026-12-04",
-   "authors": "InternRobotics",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text robotics midtraining conversational arxiv:2610.40207 base_model:Qwen/Qwen3.8-27B base_model:finetune:Qwen/Qwen3.8-27B license:apache-2.0 endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "hf:models/internrobotics/roboatom-midtrain-9b",
-   "title": "InternRobotics/RoboAtom-Midtrain-9B",
-   "url": "https://huggingface.co/InternRobotics/RoboAtom-Midtrain-9B",
-   "date": "2026-12-04",
-   "authors": "InternRobotics",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text robotics midtraining conversational arxiv:2610.40207 base_model:Qwen/Qwen3.5-9B base_model:finetune:Qwen/Qwen3.5-9B license:apache-2.0 endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-05"
-  },
-  {
-   "key": "hf:models/napalna/tactile-v16-find-blind",
-   "title": "napalna/tactile-v16-find-blind",
-   "url": "https://huggingface.co/napalna/tactile-v16-find-blind",
-   "date": "2026-12-03",
-   "authors": "napalna",
-   "abstract": "reinforcement-learning robotics tactile mujoco ppo",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "hf:models/napalna/tactile-v15-find-perception",
-   "title": "napalna/tactile-v15-find-perception",
-   "url": "https://huggingface.co/napalna/tactile-v15-find-perception",
-   "date": "2026-12-03",
-   "authors": "napalna",
-   "abstract": "reinforcement-learning robotics tactile mujoco ppo",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "hf:models/internrobotics/sagevla-a2-x2real-mobile",
-   "title": "InternRobotics/SageVLA-A2-X2Real-Mobile",
-   "url": "https://huggingface.co/InternRobotics/SageVLA-A2-X2Real-Mobile",
-   "date": "2026-12-03",
-   "authors": "InternRobotics",
-   "abstract": "safetensors robotics vision-language-action-model mobile-manipulation x2real arxiv:2612.06090 arxiv:2609.27449 base_model:InternRobotics/SageVLA-A2-base base_model:finetune:InternRobotics/SageVLA-A2-base license:cc-by-nc-sa-4.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "hf:models/internrobotics/sagevla-a2-x2real-desktop",
-   "title": "InternRobotics/SageVLA-A2-X2Real-Desktop",
-   "url": "https://huggingface.co/InternRobotics/SageVLA-A2-X2Real-Desktop",
-   "date": "2026-12-03",
-   "authors": "InternRobotics",
-   "abstract": "safetensors robotics vision-language-action-model manipulation x2real arxiv:2612.06090 arxiv:2609.27449 base_model:InternRobotics/SageVLA-A2-base base_model:finetune:InternRobotics/SageVLA-A2-base license:cc-by-nc-sa-4.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "hf:models/internrobotics/sagevla-a2-robodojo",
-   "title": "InternRobotics/SageVLA-A2-RoboDojo",
-   "url": "https://huggingface.co/InternRobotics/SageVLA-A2-RoboDojo",
-   "date": "2026-12-03",
-   "authors": "InternRobotics",
-   "abstract": "safetensors robotics vision-language-action-model manipulation robodojo arxiv:2612.06090 arxiv:2607.04434 base_model:InternRobotics/SageVLA-A2-base base_model:finetune:InternRobotics/SageVLA-A2-base license:cc-by-nc-sa-4.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "hf:models/internrobotics/sagevla-a2-wet-op",
-   "title": "InternRobotics/SageVLA-A2-WET-OP",
-   "url": "https://huggingface.co/InternRobotics/SageVLA-A2-WET-OP",
-   "date": "2026-12-03",
-   "authors": "InternRobotics",
-   "abstract": "safetensors robotics vision-language-action-model manipulation wet-lab wet-op-bench arxiv:2612.06090 base_model:InternRobotics/SageVLA-A2-base base_model:finetune:InternRobotics/SageVLA-A2-base license:cc-by-nc-sa-4.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
-   "key": "hf:models/napalna/tactile-v12-blind-pinch-lift-b",
-   "title": "napalna/tactile-v12-blind-pinch-lift-b",
-   "url": "https://huggingface.co/napalna/tactile-v12-blind-pinch-lift-b",
-   "date": "2026-12-02",
-   "authors": "napalna",
-   "abstract": "reinforcement-learning robotics tactile mujoco ppo",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-02"
-  },
-  {
-   "key": "hf:models/napalna/tactile-v10-blind-pinch-lift",
-   "title": "napalna/tactile-v10-blind-pinch-lift",
-   "url": "https://huggingface.co/napalna/tactile-v10-blind-pinch-lift",
-   "date": "2026-12-02",
-   "authors": "napalna",
-   "abstract": "reinforcement-learning robotics tactile mujoco ppo",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-02"
-  },
-  {
-   "key": "hf:models/napalna/tactile-v9-blind-claw-lift",
-   "title": "napalna/tactile-v9-blind-claw-lift",
-   "url": "https://huggingface.co/napalna/tactile-v9-blind-claw-lift",
-   "date": "2026-12-02",
-   "authors": "napalna",
-   "abstract": "reinforcement-learning robotics tactile mujoco ppo",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-06"
   },
   {
    "key": "hf:models/napalna/tactile-v8-blind-clamp-lift",
@@ -966,20 +392,6 @@
     "hf models 'tactile'"
    ],
    "first_seen": "2026-12-02"
-  },
-  {
-   "key": "hf:datasets/atoml1/xense_tactile",
-   "title": "AtomL1/xense_tactile",
-   "url": "https://huggingface.co/datasets/AtomL1/xense_tactile",
-   "date": "2026-12-02",
-   "authors": "AtomL1",
-   "abstract": "tactile-sensing robotics hdf5 sensor-data",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf datasets 'tactile'"
-   ],
-   "first_seen": "2026-12-03"
   },
   {
    "key": "hf:models/napalna/tactile-v14-perception-latent",
@@ -1078,22 +490,6 @@
     "hf publisher of a catalog entry"
    ],
    "first_seen": "2026-12-05"
-  },
-  {
-   "key": "arxiv:2612.00926",
-   "title": "TickTac: Long-Context Tactile Diffusion Policy",
-   "date": "2026-12-01",
-   "url": "https://arxiv.org/abs/2612.00926",
-   "authors": "Rahul Krishna et al.",
-   "abstract": "Touch lets humans regulate grip force, recognize what they hold and sense slip, yet most imitation learning policies for manipulation rely on vision and proprioception alone, and adding tactile signals to them does not help uniformly. We ask which capabilities pressure-based touch adds to an imitation learning policy, and through which mechanism. We present TickTac, a framework that adds low-dimensional pneumatic pressure sensing to a standard Diffusion Policy one feature at a time, and test each feature on a task that depends on it. First, closed-loop control of grip pressure raised the success rate of blackberry picking from 30% to 80%, with lower and more consistent grasp pressure. Second, a long-context pressure encoder let the policy sort objects without vision with 83.3% accuracy, against 36.7% without pressure. In sorting, pressure concatenated directly to the observations fell short of our encoder, which suggests that how pressure enters a policy matters as much as its presence.",
-   "score": 4.0,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites dataset:htac"
-   ],
-   "first_seen": "2026-12-04"
   },
   {
    "key": "hf:models/napalna/tactile-v4-lift-only",
@@ -5350,20 +4746,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "key": "doi:10.3390/e23111537",
-   "title": "Target Classification Method of Tactile Perception Data with Deep Learning",
-   "date": "2021-11-18",
-   "url": "https://doi.org/10.3390/e23111537",
-   "authors": "Xingxing Zhang et al.",
-   "abstract": "In order to improve the accuracy of manipulator operation, it is necessary to install a tactile sensor on the manipulator to obtain tactile information and accurately classify a target. However, with the increase in the uncertainty and complexity of tactile sensing data characteristics, and the continuous development of tactile sensors, typical machine-learning algorithms often cannot solve the problem of target classification of pure tactile data. Here, we propose a new model by combining a convolutional neural network and a residual network, named ResNet10-v1. We optimized the convolutional kernel, hyperparameters, and loss function of the model, and further improved the accuracy of target classification through the K-means clustering method. We verified the feasibility and effectiveness of the proposed method through a large number of experiments. We expect to further improve the generalization ability of this method and provide an important reference for the research in the field of tactile perception classification.",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "openalex cites dataset:stag"
-   ],
-   "first_seen": "2026-12-04"
-  },
-  {
    "key": "doi:10.1126/scirobotics.abc8134",
    "title": "Skin-inspired quadruple tactile sensors integrated on a robot hand enable object recognition",
    "date": "2020-12-16",
@@ -5392,6 +4774,54 @@
    "first_seen": "2026-12-04"
   },
   {
+   "key": "doi:10.1109/icce-taiwan49838.2020.9258288",
+   "title": "Manipulating Perceived Temperature in Virtual Reality through Interactive Audio",
+   "date": "2020-09-28",
+   "url": "https://doi.org/10.1109/icce-taiwan49838.2020.9258288",
+   "authors": "Jun-Cheng Jian et al.",
+   "abstract": "Sound can affect human emotions, behavior, and decisions. Furthermore, it can change human perception of direction, distance, size of physical objects, and many more. In this study, experiments were conducted to analyze the influence of Interactive Audio in a virtual reality (VR) environment on human perception of temperature. By experiments, we simulate camping scenes with some campfire in VR environments. The subjects wear VR head-mounted displays, headphones, haptic gloves covered with heating pads and an HTC VIVE mobile locator to feel the campfire temperature. The gloves warm up coupled with a computer-simulated fire sound if the subject's hand reaches the virtual fire. The subjects then categorized the fire's temperature from the experiment. Based on the experiment results, the effect of sound on human perception of temperature can be analyzed.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2020-07"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.1109/fleps49123.2020.9239536",
+   "title": "A Piezoelectric Force Sensing Glove For Acupuncture Quantification",
+   "date": "2020-08-16",
+   "url": "https://doi.org/10.1109/fleps49123.2020.9239536",
+   "authors": "Kaize Lin et al.",
+   "abstract": "Acupuncture is one of the most significant therapies of Chinese traditional medical science, and it is now globally utilized for treatment, e.g., pain management. Traditionally, there is no quantification means for storing masters' skills and examining trainee's learning effect, hence, strongly limiting the development of acupuncture. To address this issue, in this article, a piezoelectric glove based wearable stress sensing system is presented. Experimental results showcase that through the piezoelectric force sensing glove, key parameters (e.g., peak stress at needle) during performing acupuncture are detected and extracted, potentially improving the learning efficiency of trainees and therefore advancing the progress of acupuncture.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2020-07"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.1109/jsen.2020.3008159",
+   "title": "Highly Sensitive, Low Hysteretic and Flexible Strain Sensor Based on Ecoflex-AgNWs- MWCNTs Flexible Composite Materials",
+   "date": "2020-07-09",
+   "url": "https://doi.org/10.1109/jsen.2020.3008159",
+   "authors": "Yanlin Zhang et al.",
+   "abstract": "Strain sensors based on silver nanowires (AgNWs) have attracted much attention due to their wide application of electronic skin, smart textiles, and health monitoring. In this work, we report a flexible strain sensor based on an Ecoflex flexible substrate. AgNWs and Multi-walled carbon nanotubes (MWCNTs) doped as a conductive material. The excellent ductility and elongation at break in Ecoflex, as well as excellent heat resistance and impact resistance, can increase the test range and increase the sensing range of the sensor. AgNWs-based sensors enhance the sensitivity of the sensor to 118.19 while improving linearity and stability and reducing hysteresis. In addition, strain sensors can be utilized to monitor body movements such as finger flexion, leg movements, and so on. In this work, smart gloves are used to monitor finger movements using flexible strain sensors, which show its great potential for wearable electronics applications.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2020-07"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
    "key": "doi:10.23919/acc45564.2020.9147231",
    "title": "Design and Nonlinear Control of a Haptic Glove for Virtual Palpation",
    "date": "2020-07-01",
@@ -5403,7 +4833,8 @@
     "glove"
    ],
    "found_by": [
-    "openalex backfill 2020-04"
+    "openalex backfill 2020-04",
+    "openalex backfill 2020-07"
    ],
    "first_seen": "2026-12-05"
   },
@@ -5824,6 +5255,544 @@
     "openalex cites model:vitam"
    ],
    "first_seen": "2026-12-05"
+  },
+  {
+   "key": "doi:10.1109/lra.2025.3641115",
+   "title": "End-to-End Diffusion-Based 3D Object Reconstruction From Robotic Tactile Sensing",
+   "date": "2025-12-08",
+   "url": "https://doi.org/10.1109/lra.2025.3641115",
+   "authors": "Han Zhang et al.",
+   "abstract": "Tactile sensing is essential for robotic perception in scenarios where visual input is limited or unavailable. In this work, we propose a fully tactile-based 3D object reconstruction framework that recovers object shapes exclusively from contact observations. A robotic system comprising a robotic arm, a robotic hand, and tactile sensors captures high-resolution tactile images during multi-contact grasps. These images are processed using TouchVIT to extract depth features, which are mapped to local point clouds via a CNN-based encoder and registered in 3D space using forward kinematics. To reconstruct the global object shape, we introduce TouchDiffusion, a conditional diffusion model that iteratively denoises Gaussian noise guided by the observed tactile geometry. We further develop a simulation environment built on TACTO and TactileGym to support data generation and enable sim-to-real transfer. Our framework enables high-fidelity, vision-free reconstruction of complex 3D objects from sparse tactile inputs. Experiments in both simulated and real-world settings validate the effectiveness and generalizability of our method, outperforming existing tactile-only approaches.",
+   "score": 3.5,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "openalex cites dataset:feelsight"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:2504.05983",
+   "title": "Modular Soft Wearable Glove for Real-Time Gesture Recognition and Dynamic 3D Shape Reconstruction",
+   "date": "2025-10-19",
+   "url": "https://arxiv.org/abs/2504.05983",
+   "authors": "Huazhi Dong et al.",
+   "abstract": "With the increasing demand for human-computer interaction (HCI), flexible wearable gloves have emerged as a promising solution in virtual reality, medical rehabilitation, and industrial automation. However, the current technology still has problems like insufficient sensitivity and limited durability, which hinder its wide application. This paper presents a highly sensitive, modular, and flexible capacitive sensor based on line-shaped electrodes and liquid metal (EGaIn), integrated into a sensor module tailored to the human hand’s anatomy. The proposed system independently captures bending information from each finger joint, while additional measurements between adjacent fingers enable the recording of subtle variations in inter-finger spacing. This design enables accurate gesture recognition and dynamic hand morphological reconstruction of complex movements using point clouds. Experimental results demonstrate that our classifier based on Convolution Neural Network (CNN) and Multilayer Perceptron (MLP) achieves an accuracy of 99.15% across 30 gestures. Meanwhile, a transformer-based Deep Neural Network (DNN) accurately reconstructs dynamic hand shapes with an Average Distance (AD) of 2.076±3.231 mm, with the reconstruction accuracy at individual key points surpassing SOTA benchmarks by 9.7% to 64.9%. The proposed glove shows excellent accuracy, robustness and scalability in gesture recognition and hand reconstruction, making it a promising solution for next-generation HCI sys",
+   "score": 3.5,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "openalex cites dataset:senstextile"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.23919/mva65244.2025.11175125",
+   "title": "Modality Selection and Skill Segmentation via Cross-Modality Attention",
+   "date": "2025-07-26",
+   "url": "https://doi.org/10.23919/mva65244.2025.11175125",
+   "authors": "Jiawei Jiang et al.",
+   "abstract": "Incorporating additional sensory modalities such as tactile and audio into foundational robotic models poses significant challenges due to the curse of dimensionality. This work addresses this issue through modality selection. We propose a cross-modality attention (CMA) mechanism to identify and selectively utilize the modalities that are most informative for action generation at each timestep. Furthermore, we extend the application of CMA to segment primitive skills from expert demonstrations and leverage this segmentation to train a hierarchical policy capable of solving long-horizon, contact-rich manipulation tasks.",
+   "score": 3.5,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "openalex cites dataset:dexskills"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/liang-zx/dexhanddiff",
+   "title": "Liang-ZX/DexHandDiff",
+   "url": "https://huggingface.co/datasets/Liang-ZX/DexHandDiff",
+   "date": "2025-07-03",
+   "authors": "Liang-ZX",
+   "abstract": "language:en license:apache-2.0 dexterous manipulation robotics diffusion policy dexterous ha",
+   "score": 3.5,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "hf datasets 'dexhand'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:2403.05500",
+   "title": "Using Fiber Optic Bundles to Miniaturize Vision-Based Tactile Sensors",
+   "date": "2024-11-06",
+   "url": "https://arxiv.org/abs/2403.05500",
+   "authors": "Julia Di et al.",
+   "abstract": "Vision-based tactile sensors have recently become popular due to their combination of low cost, very high spatial resolution, and ease of integration using widely available miniature cameras. The associated field of view and focal length, however, are difficult to package in a human-sized finger. In this article we employ optical fiber bundles to achieve a form factor that, at 15 mm diameter, is smaller than an average human fingertip. The electronics and camera are also located remotely, further reducing package size. The sensor achieves a spatial resolution of 0.22 mm and a minimum force resolution 5 mN for normal and shear contact forces. With these attributes, the DIGIT Pinki sensor is suitable for applications such as robotic and teleoperated digital palpation. We demonstrate its utility for palpation of the prostate gland and show that it can achieve clinically relevant discrimination of prostate stiffness for phantom andex vivotissue.",
+   "score": 3.5,
+   "hints": [],
+   "found_by": [
+    "openalex cites model:rotateit"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.1109/iros58592.2024.10802003",
+   "title": "Stick Roller: Precise In-hand Stick Rolling with a Sample-Efficient Tactile Model",
+   "date": "2024-10-14",
+   "url": "https://doi.org/10.1109/iros58592.2024.10802003",
+   "authors": "Yipai Du et al.",
+   "abstract": "In-hand manipulation is challenging in robotics due to the intricate contact dynamics and high degrees of control freedom. Precise manipulation with high accuracy often requires tactile perception, which adds further complexity to the system. Despite the challenges in perception and control, the rolling stick problem is an essential and practical motion primitive with many demanding industrial applications. This work aims to learn the high-resolution tactile dynamics of the rolling stick. Specifically, we try manipulating a small stick using the Allegro hand equipped with the Digit vision-based tactile sensor. The learning framework includes an action filtering module, tactile perception module, and learning with uncertainty module, all designed to operate in low data regimes. With only 2.3% amount of data and 5.7% model complexity of previous similar work, our learned contact dynamics model achieves better grasp stability, sub-millimeter precision, and promising zero-shot generalizability across novel objects. The proposed framework demonstrates the potential for precise in-hand manipulation with tactile feedback on real hardware. The project source code is available at: https://github.com/duyipai/Allegro_Digit. A video presentation is available here.",
+   "score": 3.5,
+   "hints": [],
+   "found_by": [
+    "openalex cites model:rotateit"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:2408.13699",
+   "title": "SeeBelow: Sub-dermal 3D Reconstruction of Tumors with Surgical Robotic Palpation and Tactile Exploration",
+   "date": "2024-10-14",
+   "url": "https://arxiv.org/abs/2408.13699",
+   "authors": "Raghava Uppuluri et al.",
+   "abstract": "Surgical scene understanding in Robot-assisted Minimally Invasive Surgery (RMIS) is highly reliant on visual cues and lacks tactile perception. Force-modulated surgical palpation with tactile feedback is necessary for localization, geometry/depth estimation, and dexterous exploration of abnormal stiff inclusions in subsurface tissue layers. Prior works explored surface-level tissue abnormalities or single layered tissue-tumor embeddings with more than 300 palpations for dense 2D stiffness mapping. Our approach focuses on 3D reconstructions of sub-dermal tumor surface profiles in multi-layered tissue (skin-fat-muscle) using a visually-guided novel tactile navigation policy. A robotic palpation probe with triaxial force sensing was leveraged for tactile exploration of the phantom. From a surface mesh of the surgical region initialized from a depth camera, the policy explores a surgeon’s region of interest through palpation, sampled from bayesian optimization. Each palpation includes contour following using a contact-safe impedance controller to trace the sub-dermal tumor geometry, until the underlying tumor-tissue boundary is reached. Projections of these contour following palpation trajectories allows 3D reconstruction of the subdermal tumor surface profile in less than 100 palpations. Our approach generates high-fidelity 3D surface reconstructions of rigid tumor embeddings in tissue layers with isotropic elasticities, although soft tumor geometries are yet to be explored. For",
+   "score": 3.5,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "openalex cites dataset:feelsight"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.3390/s24061912",
+   "title": "Elastic Tactile Sensor Glove for Dexterous Teaching by Demonstration",
+   "date": "2024-03-16",
+   "url": "https://doi.org/10.3390/s24061912",
+   "authors": "Philipp Ruppel et al.",
+   "abstract": "We present a thin and elastic tactile sensor glove for teaching dexterous manipulation tasks to robots through human demonstration. The entire glove, including the sensor cells, base layer, and electrical connections, is made from soft and stretchable silicone rubber, adapting to deformations under bending and contact while preserving human dexterity. We develop a glove design with five fingers and a palm sensor, revise material formulations for reduced thickness, faster processing and lower cost, adapt manufacturing processes for reduced layer thickness, and design readout electronics for improved sensitivity and battery operation. We further address integration with a multi-camera system and motion reconstruction, wireless communication, and data processing to obtain multimodal reconstructions of human manipulation skills.",
+   "score": 3.5,
+   "hints": [],
+   "found_by": [
+    "openalex cites dataset:stag"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.1109/robio58561.2023.10354582",
+   "title": "Design and Development of ExoGlove for Obtaining Human Hand Data",
+   "date": "2023-12-04",
+   "url": "https://doi.org/10.1109/robio58561.2023.10354582",
+   "authors": "Prathamesh Sathe et al.",
+   "abstract": "Skill transfer from a human hand to a robot hand is extremely challenging. Currently, researchers typically use mapping of human hand postures onto the robot hand with the help of a data glove. This approach to skill transfer has yielded impressive results for grasping applications, but is difficult to implement for fine manipulation tasks. Humans use their sense of touch to handle various objects to perform fine manipulation tasks such as stitching, calligraphy, carving, and painting. Consequently, it is also important to measure the tactile data exerted by the human hand on the object while performing fine manipulation tasks. Previously we presented FingerTac - a wearable tactile sensor that can be worn interchangeably on human hands as well as on robot hands. FingerTac is capable of measuring 3-axis tactile data distributed at 20 sensing points around the user’s fingertip. In this paper we present ExoGlove (see Fig. 1), which is a combination of a mechanical exoskeleton and FingerTac. The mechanical joints of the ExoGlove are embedded with magnetic encoders which allow precise monitoring of joint angles between the human hand finger segments. As the ExoGlove is integrated with the FingerTac it allows roboticists to not only map the posture of the human hand to the robot hand but to also map the tactile data from the human hand while performing fine manipulation tasks. The sensor is able to measure angles with a mean absolute error of 2.76 degrees.",
+   "score": 3.5,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "openalex cites dataset:stag"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.1021/acsnano.2c04043",
+   "title": "Soft Modular Glove with Multimodal Sensing and Augmented Haptic Feedback Enabled by Materials’ Multifunctionalities",
+   "date": "2022-08-23",
+   "url": "https://doi.org/10.1021/acsnano.2c04043",
+   "authors": "Minglu Zhu et al.",
+   "abstract": "Immersive communications rely on smart perception based on diversified and augmented sensing and feedback technologies. However, the increasing of functional components also raises the issue of increased system complexity. Here, we propose a modular soft glove with multimodal sensing and feedback functions by exploring and utilizing the multiple properties of glove materials. With a single design of basic structure, the main functional unit possesses triboelectric-based sensing of static and dynamic contact, vibration, strain, and pneumatic actuation. Additionally, the same unit is also capable of offering pneumatic tactile haptic feedback and electroresistive thermal haptic feedback. Together with a machine learning algorithm, the proposed glove not only performs real-time detection of dexterous hand motion and direct feedback but also realizes intelligent object recognition and augmented feedback, which significantly enhance the communication and perception of more comprehensive information. In general, this glove utilizes a facile designed sensing and feedback device to achieve dual-way and multimodal communication among humans, machines, and the virtual world via smart perceptions.",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex cites dataset:stag"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:2204.07149",
+   "title": "An Integrated Design Pipeline for Tactile Sensing Robotic Manipulators",
+   "date": "2022-05-23",
+   "url": "https://arxiv.org/abs/2204.07149",
+   "authors": "Lara Zlokapa et al.",
+   "abstract": "Traditional robotic manipulator design methods require extensive, time-consuming, and manual trial and error to produce a viable design. During this process, engineers often spend their time redesigning or reshaping components as they discover better topologies for the robotic manipula-tor. Tactile sensors, while useful, often complicate the design due to their bulky form factor. We propose an integrated design pipeline to streamline the design and manufacturing of robotic manipulators with knitted, glove-like tactile sensors. The proposed pipeline allows a designer to assemble a collection of modular, open-source components by applying predefined graph grammar rules. The end result is an intuitive design paradigm that allows the creation of new virtual designs of manipulators in a matter of minutes. Our framework allows the designer to fine-tune the manipulator's shape through cage-based geometry deformation. Finally, the designer can select surfaces for adding tactile sensing. Once the manipulator design is finished, the program will automatically generate 3D printing and knitting files for manufacturing. We demonstrate the utility of this pipeline by creating four custom manipulators tested on real-world tasks: screwing in a wing nut, pouring water from a bottle, picking up an egg, and cutting paper with scissors.",
+   "score": 3.5,
+   "hints": [],
+   "found_by": [
+    "openalex cites dataset:senstextile"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:2108.05013",
+   "title": "Elastic Tactile Simulation Towards Tactile-Visual Perception",
+   "date": "2021-10-17",
+   "url": "https://arxiv.org/abs/2108.05013",
+   "authors": "Yikai Wang et al.",
+   "abstract": "Tactile sensing plays an important role in robotic perception and manipulation tasks. To overcome the real-world limitations of data collection, simulating tactile response in a virtual environment comes as a desirable direction of robotic research. In this paper, we propose Elastic Interaction of Particles (EIP) for tactile simulation, which is capable of reflecting the elastic property of the tactile sensor as well as characterizing the fine-grained physical interaction during contact. Specifically, EIP models the tactile sensor as a group of coordinated particles, and the elastic property is applied to regulate the deformation of particles during contact. With the tactile simulation by EIP, we further propose a tactile-visual perception network that enables information fusion between tactile data and visual images. The perception network is based on a global-to-local fusion mechanism where multi-scale tactile features are aggregated to the corresponding local region of the visual modality with the guidance of tactile positions and directions. The fusion method exhibits superiority regarding the 3D geometric reconstruction task. Our code for EIP is available at https://github.com/yikaiw/EIP.",
+   "score": 3.5,
+   "hints": [],
+   "found_by": [
+    "openalex cites dataset:stag"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "doi:10.1541/ieejsmas.141.284",
+   "title": "Identifying Handwork with Machine Learning Data Sets from Sensors Built into Gloves",
+   "date": "2021-07-31",
+   "url": "https://doi.org/10.1541/ieejsmas.141.284",
+   "authors": "Ryohei Matsui et al.",
+   "abstract": "To digitalize handwork that remains at manufacturing sites, we developed a glove with built-in sensors that capture fingertip pressure and work sounds. To create an identification model with small amounts of training data, we developed a handwork identification model based on machine learning, in which a hidden Malkov model (HMM) extracts features from time-series information of sensor data and a support vector machine (SVM) identifies the type of handwork. The developed gloves and model identify specific handwork every 0.01 seconds. We experimentally confirmed that our proposed model can distinguish two typical types of handwork—connector insertion and screw tightening with a pistol grip electric screwdriver—with 82% accuracy from only 20 seconds of training data for each. This technology can be applied to recording handwork evidence and automation of incorrect work detection.",
+   "score": 3.5,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "openalex cites dataset:stag"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:2102.03318",
+   "title": "Towards integrated tactile sensorimotor control in anthropomorphic soft robotic hands",
+   "url": "https://arxiv.org/abs/2102.03318",
+   "date": "2021-02-05",
+   "authors": "Nathan F. Lepora et al.",
+   "abstract": "In this work, we report on the integrated sensorimotor control of the Pisa/IIT SoftHand, an anthropomorphic soft robot hand designed around the principle of adaptive synergies, with the BRL tactile fingertip (TacTip), a soft biomimetic optical tactile sensor based on the human sense of touch. Our focus is how a sense of touch can be used to control an anthropomorphic hand with one degree of actuation, based on an integration that respects the hand's mechanical functionality. We consider: (i) closed-loop tactile control to establish a light contact on an unknown held object, based on the structural similarity with an undeformed tactile image; and (ii) controlling the estimated pose of an edge feature of a held object, using a convolutional neural network approach developed for controlling other sensors in the TacTip family. Overall, this gives a foundation to endow soft robotic hands with human-like touch, with implications for autonomous grasping, manipulation, human-robot interaction and prosthetics. Supplemental video: https://youtu.be/ndsxj659bkQ",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "arxiv backfill 2021-01"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "arxiv:1903.08248",
+   "title": "Computational Tactile Flow for Anthropomorphic Grippers",
+   "date": "2019-03-19",
+   "url": "https://arxiv.org/abs/1903.08248",
+   "authors": "Kanishka Ganguly et al.",
+   "abstract": "Grasping objects requires tight integration between visual and tactile feedback. However, there is an inherent difference in the scale at which both these input modalities operate. It is thus necessary to be able to analyze tactile feedback in isolation in order to gain information about the surface the end-effector is operating on, such that more fine-grained features may be extracted from the surroundings. For tactile perception of the robot, inspired by the concept of the tactile flow in humans, we present the computational tactile flow to improve the analysis of the tactile feedback in robots using a Shadow Dexterous Hand. In the computational tactile flow model, given a sequence of pressure values from the tactile sensors, we define a virtual surface for the pressure values and define the tactile flow as the optical flow of this surface. We provide case studies that demonstrate how the computational tactile flow maps reveal information on the direction of motion and 3D structure of the surface, and feedback regarding the action being performed by the robot.",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex cites dataset:biotacsp_stability_v2"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/phanes-ai/touchwam-robocoin",
+   "title": "PHANES-AI/TouchWAM-RoboCOIN",
+   "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoboCOIN",
+   "date": "2026-12-05",
+   "authors": "PHANES-AI",
+   "abstract": "task_categories:robotics license:apache-2.0 touchwam robotics lerobot real-robot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'touch'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/phanes-ai/touchwam-rw-rl",
+   "title": "PHANES-AI/TouchWAM-RW-RL",
+   "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RW-RL",
+   "date": "2026-12-05",
+   "authors": "PHANES-AI",
+   "abstract": "task_categories:robotics license:cc-by-4.0 touchwam robotics lerobot real-robot bimanual force",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'touch'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/eduolong/rbench-dexhand",
+   "title": "EDuoLong/Rbench-Dexhand",
+   "url": "https://huggingface.co/datasets/EDuoLong/Rbench-Dexhand",
+   "date": "2026-12-05",
+   "authors": "EDuoLong",
+   "abstract": "task_categories:robotics license:cc-by-nc-4.0 robotics dexterous-manipulation imitation-learning visuomotor-learning simulation isaac-sim mimicgen rbench sharpa-wave",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'dexhand'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:models/athulvroffical/touchlinelm",
+   "title": "athulvroffical/TouchlineLM",
+   "url": "https://huggingface.co/athulvroffical/TouchlineLM",
+   "date": "2026-12-05",
+   "authors": "athulvroffical",
+   "abstract": "football sports-analytics nanogpt custom-transformer pytorch kv-cache continuous-batching en license:apache-2.0",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf models 'touch'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/robotis/task_001066_sh5_tactile_thermal_calibration_mcap",
+   "title": "ROBOTIS/Task_001066_SH5_Tactile_Thermal_Calibration_MCAP",
+   "url": "https://huggingface.co/datasets/ROBOTIS/Task_001066_SH5_Tactile_Thermal_Calibration_MCAP",
+   "date": "2026-12-04",
+   "authors": "ROBOTIS",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'tactile'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/robotissw/task_001066_sh5_tactile_thermal_calibration_mcap",
+   "title": "RobotisSW/Task_001066_SH5_Tactile_Thermal_Calibration_MCAP",
+   "url": "https://huggingface.co/datasets/RobotisSW/Task_001066_SH5_Tactile_Thermal_Calibration_MCAP",
+   "date": "2026-12-04",
+   "authors": "RobotisSW",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'tactile'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/komokomo7/record_act_tactile_sciurus17_small-mountain_2026_1204_163548_10ep",
+   "title": "komokomo7/record_act_tactile_sciurus17_small-mountain_2026_1204_163548_10ep",
+   "url": "https://huggingface.co/datasets/komokomo7/record_act_tactile_sciurus17_small-mountain_2026_1204_163548_10ep",
+   "date": "2026-12-04",
+   "authors": "komokomo7",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'tactile'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_nohapticmid_20261204",
+   "title": "EVALHAP/eval_glass_haptic_nohapticmid_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_nohapticmid_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_nohaptic_hapticmid_20261204",
+   "title": "EVALHAP/eval_glass_nohaptic_hapticmid_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_nohaptic_hapticmid_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_forcetargets",
+   "title": "EVALHAP/eval_glass_haptic_forcetargets",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_forcetargets",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_visiondeg",
+   "title": "EVALHAP/eval_glass_haptic_visiondeg",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_visiondeg",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_base",
+   "title": "EVALHAP/eval_glass_haptic_base",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_base",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_forcetargets_20261204",
+   "title": "EVALHAP/eval_glass_haptic_forcetargets_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_forcetargets_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_visiondeg_20261204",
+   "title": "EVALHAP/eval_glass_haptic_visiondeg_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_visiondeg_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_base_20261204",
+   "title": "EVALHAP/eval_glass_haptic_base_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_base_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_nowrist_notouch_recovery_20261204",
+   "title": "EVALHAP/eval_glass_haptic_nowrist_notouch_recovery_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_nowrist_notouch_recovery_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_nowrist_recovery_touchoff_20261204",
+   "title": "EVALHAP/eval_glass_haptic_nowrist_recovery_touchoff_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_nowrist_recovery_touchoff_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_nowrist_recovery_20261204",
+   "title": "EVALHAP/eval_glass_haptic_nowrist_recovery_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_nowrist_recovery_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_notouch_20261204",
+   "title": "EVALHAP/eval_glass_haptic_notouch_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_notouch_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/evalhap/eval_glass_haptic_base_touchoff_20261204",
+   "title": "EVALHAP/eval_glass_haptic_base_touchoff_20261204",
+   "url": "https://huggingface.co/datasets/EVALHAP/eval_glass_haptic_base_touchoff_20261204",
+   "date": "2026-12-04",
+   "authors": "EVALHAP",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/taptic/eval_cardv2_haptic_base_20261204_pinch",
+   "title": "TAPTIC/eval_cardv2_haptic_base_20261204_pinch",
+   "url": "https://huggingface.co/datasets/TAPTIC/eval_cardv2_haptic_base_20261204_pinch",
+   "date": "2026-12-04",
+   "authors": "TAPTIC",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
+  },
+  {
+   "key": "hf:datasets/taptic/eval_cardv2_haptic_base_smooth3_20261204",
+   "title": "TAPTIC/eval_cardv2_haptic_base_smooth3_20261204",
+   "url": "https://huggingface.co/datasets/TAPTIC/eval_cardv2_haptic_base_smooth3_20261204",
+   "date": "2026-12-04",
+   "authors": "TAPTIC",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'haptic'"
+   ],
+   "first_seen": "2026-12-06"
   }
  ]
 }

@@ -2227,8 +2227,8 @@
    "embodiment": "both",
    "touch": "input",
    "uses": [],
-   "own_data": "60 human (TouchBridge-Cap glove) and 60 teleoperated robot demonstrations for each of 4 tasks (Flip Book, Screw Bulb, Apply Sauce, Grasp Egg Roll), with egocentric RealSense D455 and two wrist cameras; no release stated. The code repository ships one preprocessed human light-bulb demonstration for its demo script (examples/), not the task datasets.",
-   "dataset": null,
+   "own_data": "60 human (TouchBridge-Cap glove) and 60 teleoperated robot demonstrations for each of 4 tasks (Flip Book, Screw Bulb, Apply Sauce, Grasp Egg Roll), with egocentric RealSense D455 and two wrist cameras. The code repository ships one preprocessed human light-bulb demonstration for its demo script (examples/). A TouchBridge v1 export with different groups (Flip Book, Grasp Stick, Open Box, Screw Bulb; 535 trajectories) appeared on Hugging Face as GuZhang/TouchBridge_OXT (catalog touchbridge_oxt, found 2026-12-06); Apply Sauce and Grasp Egg Roll are not in it.",
+   "dataset": "touchbridge_oxt",
    "release": {
     "code": "released",
     "weights": "not_released",
@@ -2244,7 +2244,8 @@
     "https://arxiv.org/abs/2610.40349 (abstract via arXiv API; v1, 2026-10-29; v2 updated 2026-11-17)",
     "https://arxiv.org/html/2610.40349v1 (hardware, policy, tasks, demonstration counts)",
     "https://touchbridge2026.github.io/ (links, code button; read 2026-11-23)",
-    "https://github.com/touchbridge2026/TouchBridge (repository metadata, top-level listing, README.md, THIRD_PARTY.md; read 2026-11-23)"
+    "https://github.com/touchbridge2026/TouchBridge (repository metadata, top-level listing, README.md, THIRD_PARTY.md; read 2026-11-23)",
+    "https://huggingface.co/datasets/GuZhang/TouchBridge_OXT (README.md, groups.json, metadata.json; read 2026-12-06)"
    ],
    "unconfirmed": [
     "kind 'other': touch goes into the retargeting step only; the paper says tactile measurements 'are used only for retargeting, not as policy inputs'.",
@@ -5783,6 +5784,77 @@
     "Full text not read; accuracy, inference time and BiGS split not known. SnapFitForceProfiles is not a hand dataset as far as its name shows; not checked."
    ],
    "checked": "2026-12-05"
+  },
+  {
+   "id": "mt_gcn",
+   "name": "MT-GCN",
+   "title": "Tactile Object Property Recognition Using Geometrical Graph Edge Features and Multi-Thread Graph Convolutional Network",
+   "authors": "Shardul Kulkarni et al.",
+   "year": 2024,
+   "venue": "IEEE RA-L 9(4), 2024",
+   "kind": "estimation",
+   "summary": "Multi-Thread graph convolutional network that runs each node-feature modality (tri-axial taxel forces, hand proprioception) in its own GCN thread with geometric edge features from the real sensor layout on an Allegro Hand with distributed tri-axial sensors on fingertips, phalanges and palm (1,152 tactile measurements), and classifies object properties: 86.08% on 6 property classes from 8 objects.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Allegro Hand grasps of 8 objects with tri-axial tactile sensors on fingertips, phalanges and palm (1,152 measurements) and a data glove; counts of trials not in the abstract; no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Closed-access article; the abstract and the OpenAlex record link no code or data (read 2026-12-06)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/lra.2024.3367271"
+   },
+   "sources": [
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/LRA.2024.3367271 (title, authors, abstract)",
+    "https://api.openalex.org/works/doi:10.1109/LRA.2024.3367271 (abstract, Waseda affiliation, volume and pages, closed access)"
+   ],
+   "unconfirmed": [
+    "The sensors are described only as tri-axial; that they are uSkin (XELA) units as in the same group's earlier Allegro work is not stated in the abstract.",
+    "The abstract says training data came from 'a data glove' and the hand's tactile sensors; how the glove was used (teleoperation or labels) is not stated. Full text not read."
+   ],
+   "checked": "2026-12-06"
+  },
+  {
+   "id": "vtg_ms_gcn",
+   "name": "MS-GCN (VTG)",
+   "title": "VTG: A Visual-Tactile Dataset for Three-Finger Grasp",
+   "authors": "Tong Li et al.",
+   "year": 2024,
+   "venue": "IEEE RA-L 9(11), 2024",
+   "kind": "estimation",
+   "summary": "Multi-scale graph convolutional network that represents a three-fingered hand's tactile readings as a static graph over the sensor layout, combines graph topology features with the grasp mode, and predicts grasp stability (98.4% reported on VTG); paired with a grasp adjustment module that stabilises grasps on unknown objects about 0.4 s after contact.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [
+    {
+     "id": "vtg",
+     "role": "training",
+     "note": "trained and evaluated on VTG; split not in the abstract"
+    }
+   ],
+   "own_data": null,
+   "dataset": "vtg",
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Closed-access article; the abstract links no code, and a web search found no repository (2026-12-06)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/lra.2024.3477168"
+   },
+   "sources": [
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/LRA.2024.3477168 (title, abstract)",
+    "https://api.openalex.org/works/doi:10.1109/LRA.2024.3477168 (authors, volume, closed access)"
+   ],
+   "unconfirmed": [
+    "Full text not read; the hand model, sensor type and evaluation split are not in the abstract."
+   ],
+   "checked": "2026-12-06"
   }
  ]
 }
