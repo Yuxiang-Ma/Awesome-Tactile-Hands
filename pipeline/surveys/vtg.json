@@ -1,0 +1,120 @@
+{
+ "id": "vtg",
+ "surveyed": "2026-12-06",
+ "entry": {
+  "id": "vtg",
+  "name": "VTG",
+  "title": "VTG: A Visual-Tactile Dataset for Three-Finger Grasp",
+  "authors": "Tong Li et al.",
+  "year": 2024,
+  "venue": "IEEE RA-L 9(11), 2024",
+  "summary": "Visual-tactile grasping dataset for a three-fingered robot hand: three-view object point clouds, grasp modes, finger angles and tactile data at multiple contact locations over the whole grasp; the paper trains a multi-scale graph network (MS-GCN) on it for grasp-stability prediction (98.4% reported).",
+  "embodiment": "robot",
+  "hand": "three-fingered robot hand (model not named in the abstract)",
+  "bimanual": false,
+  "sensor": {
+   "type": "magnetic",
+   "taxels_per_hand": null,
+   "coverage": [
+    "phalanx"
+   ],
+   "rate_hz": null,
+   "note": "Abstract: tactile data at multiple spatial contact locations through the grasp. TacCompress (arXiv 2505.16289) describes VTG as a tri-finger manipulator with 4x4 uSkin arrays on each joint recording 3-axis force; joint count not given.",
+   "maker": "XELA Robotics",
+   "model": "uSkin 4x4",
+   "principle": "magnetic",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "depth"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": null,
+   "frames": null,
+   "tasks": 1,
+   "objects": 18,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "18 textured objects (per TacCompress); grasp and sample counts not found"
+  },
+  "availability": "unclear",
+  "access": "No download location found: the abstract names no release or URL, the article is closed access, and a web search for the dataset found no repository (2026-12-06).",
+  "license": "not stated",
+  "caveats": [
+   "Only the abstract and bibliographic records were read; the hand model, grasp counts and any release statement in the full text are unknown. Sensor and object details come from a later paper's description (TacCompress, arXiv 2505.16289), not from the VTG paper itself.",
+   "Not related to 3DA-VTG (github.com/Yiju1213/3DA-VTG), a simulated dual-GelSight handover dataset with a similar name.",
+   "The visual part is three-view object point clouds; whether RGB images are included is not stated."
+  ],
+  "links": {
+   "paper": "https://doi.org/10.1109/lra.2024.3477168"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "third_person",
+     "count": 3,
+     "model": null,
+     "type": "RGB-D",
+     "resolution": null,
+     "fps": null,
+     "mount": "static"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": true,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "finger angles of the three-fingered hand",
+     "note": "from the abstract"
+    }
+   ],
+   "other": []
+  },
+  "sources": [
+   "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/LRA.2024.3477168 (title, abstract)",
+   "https://api.openalex.org/works/doi:10.1109/LRA.2024.3477168 (authors, affiliations, volume, closed-access status)",
+   "https://github.com/Yiju1213/3DA-VTG (checked to rule out a link; README read 2026-12-06)",
+   "https://arxiv.org/html/2505.16289 (TacCompress related-work description of VTG: uSkin 4x4 arrays per joint, 3-axis force, RGB-D point clouds, 18 objects)"
+  ],
+  "unconfirmed": [
+   "Cameras: three static RGB-D views are inferred from 'three-view point clouds' and TacCompress's 'RGB-D point clouds'; camera models are not stated.",
+   "Sensor maker, model, 3-axis force and 18 objects are from TacCompress's summary of VTG, not confirmed in the VTG paper; coverage 'phalanx' is from 'on each joint'.",
+   "tasks=1 (grasping with stability adjustment) from the abstract.",
+   "Files not found or opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://doi.org/10.1109/lra.2024.3477168"
+ },
+ "download": {
+  "where": null,
+  "access": "none",
+  "format": null,
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": null
+ },
+ "channels": [
+  {"name": "uSkin 3-axis taxel forces", "kind": "tactile_grid", "shape": null, "rate_hz": null, "unit": "not stated", "frame": "4x4 array per joint", "note": "from the abstract and TacCompress's description; files not opened"},
+  {"name": "three-view object point clouds", "kind": "depth", "shape": null, "rate_hz": null, "unit": "not stated", "frame": null, "note": "from the abstract; files not opened"},
+  {"name": "finger angles", "kind": "joint_state", "shape": null, "rate_hz": null, "unit": "not stated", "frame": null, "note": "from the abstract; files not opened"},
+  {"name": "grasp mode", "kind": "other", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "from the abstract; files not opened"}
+ ],
+ "episode_index": {
+  "where": null,
+  "count": null,
+  "fields": ["grasp mode"],
+  "tasks": ["three-finger grasp"],
+  "scenes": []
+ }
+}

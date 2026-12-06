@@ -1,0 +1,162 @@
+{
+ "id": "touchbridge_oxt",
+ "surveyed": "2026-12-06",
+ "entry": {
+  "id": "touchbridge_oxt",
+  "name": "TouchBridge OXT",
+  "title": "TouchBridge OXT (TouchBridge v1 demonstrations in Open-X-Tactile format)",
+  "authors": "Haozhe Zhang, Gu Zhang et al.",
+  "year": 2026,
+  "venue": "Hugging Face dataset release for arXiv 2610.40349",
+  "summary": "535 trajectories (235,196 frames) of PaXini fingertip touch on both hands over four activities (turn a book page, grasp a stick, open a box, screw in a light bulb): five groups of human demonstrations recorded with TouchBridge-Cap gloves and expressed in Wuji robot-hand joint coordinates, and two groups of teleoperated demonstrations on Wuji hands, with egocentric RGB-D, wrist poses and task instructions, exported to Open-X-Tactile Zarr shards.",
+  "embodiment": "both",
+  "hand": "Human hands in TouchBridge-Cap gloves (retargeted to Wuji hand joint coordinates); Wuji dexterous hands x 2 on a Moz1 bimanual robot for teleoperation",
+  "bimanual": true,
+  "sensor": {
+   "type": "magnetic",
+   "taxels_per_hand": null,
+   "sensors_per_hand": 5,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": null,
+   "note": "Card: PaXini tactile arrays on the five fingertips of both hands; in teleop_flip_book only the right index fingertip array is exported, and in other groups at least one fingertip array is all zero for whole shards. Paper: Hall-effect arrays read at 90 Hz at capture, with matching taxel layouts on glove and robot.",
+   "maker": "PaXini",
+   "model": null,
+   "principle": "magnetic",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "egocentric",
+   "depth",
+   "hand_pose",
+   "robot_action",
+   "language"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": 535,
+   "frames": 235196,
+   "tasks": 4,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "535 trajectories, 235,196 frames, 88 Zarr shards in 7 groups (5 human, 2 teleoperated) over 4 activities; 410.7 GB"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo GuZhang/TouchBridge_OXT: one .tar.zst archive per Zarr v2 shard, grouped by data group, with archive sizes and SHA-256 sums in archive_manifest.json.",
+  "license": "not stated",
+  "caveats": [
+   "The release does not match the paper's task set: the paper trains on Flip Book, Screw Bulb, Apply Sauce and Grasp Egg Roll with 60 human and 60 teleoperated demonstrations each, while the release has Flip Book, Grasp Stick, Open Box and Screw Bulb with 40 to 107 trajectories per group.",
+   "Human groups store hand motion already converted to Wuji robot joint coordinates; in human_grasp_stick_retarget, human_open_box and human_screw_bulb the egocentric RGB is rendered in the robot domain while depth is the measured RealSense depth.",
+   "Some fingertip arrays are all zero for entire shards (for example 18 of 18 shards in human_flip_book have at least one all-zero fingertip); the card says the QC reports document this.",
+   "Fingertips only; the PaXini sensor model and taxel count are not stated on the card or in the paper.",
+   "No license is stated on the card; the TouchBridge code repository also has no LICENSE file."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2610.40349",
+   "project": "https://touchbridge2026.github.io/",
+   "data": "https://huggingface.co/datasets/GuZhang/TouchBridge_OXT",
+   "code": "https://github.com/touchbridge2026/TouchBridge"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": "Intel RealSense D455",
+     "type": "RGB-D",
+     "resolution": null,
+     "fps": null,
+     "mount": "head"
+    },
+    {
+     "role": "wrist",
+     "count": 2,
+     "model": null,
+     "type": "RGB",
+     "resolution": null,
+     "fps": null,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 2,
+   "depth": true,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "Manus glove inside TouchBridge-Cap (model not stated)",
+     "note": "human finger motion, stored after retargeting as Wuji robot joint coordinates"
+    },
+    {
+     "target": "wrist",
+     "method": "vision_estimate",
+     "system": "multi-face AprilTag fiducials on TouchBridge-Cap tracked in the egocentric video",
+     "note": "project page"
+    },
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Wuji hands on Moz1 (teleoperated groups)",
+     "note": "teleoperation device for the robot groups not checked"
+    }
+   ],
+   "other": [
+    "task instruction per trajectory"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/GuZhang/TouchBridge_OXT (README.md, file listing, 410.7 GB storage; read 2026-12-06)",
+   "https://huggingface.co/datasets/GuZhang/TouchBridge_OXT/resolve/main/groups.json (per-group tasks, counts, zero-array notes)",
+   "https://huggingface.co/datasets/GuZhang/TouchBridge_OXT/resolve/main/metadata.json (version 1.0.0, authors, sensor list)",
+   "https://touchbridge2026.github.io/ (hardware, AprilTag tracking; read 2026-12-06)",
+   "https://arxiv.org/html/2610.40349v1 (hardware, tasks, demonstration counts; read for the TouchBridge model entry 2026-11-23)"
+  ],
+  "unconfirmed": [
+   "tasks=4 counts distinct activities (flip book, grasp stick, open box, screw bulb); metadata.json lists 7 tasks, one per data group.",
+   "Frame rate in the release is not stated, so hours are not given; the 90 Hz tactile rate is the capture rate from the paper.",
+   "Wrist cameras and the D455 egocentric camera are from the paper and project page; which streams each group exports is not listed per group on the card.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://huggingface.co/datasets/GuZhang/TouchBridge_OXT"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/GuZhang/TouchBridge_OXT",
+  "access": "open",
+  "format": "TouchBridge_OXT/<group>/*.tar.zst, each one Zarr v2 shard (Open-X-Tactile layout)",
+  "total_size": "410.7 GB",
+  "per_episode": null,
+  "partial_fetch": "one shard archive at a time; sizes per archive in archive_manifest.json"
+ },
+ "channels": [
+  {"name": "PaXini fingertip tactile arrays (both hands)", "kind": "tactile_grid", "shape": null, "rate_hz": null, "unit": "not stated", "frame": "per fingertip", "note": "from the dataset card; files not opened"},
+  {"name": "egocentric RGB", "kind": "camera", "shape": null, "rate_hz": null, "unit": "RGB", "frame": "head camera; rendered in the robot domain in three human groups", "note": "from the dataset card and groups.json; files not opened"},
+  {"name": "egocentric depth", "kind": "depth", "shape": null, "rate_hz": null, "unit": "not stated", "frame": "RealSense", "note": "groups.json; files not opened"},
+  {"name": "camera and wrist poses", "kind": "hand_pose", "shape": null, "rate_hz": null, "unit": "not stated", "frame": "robot torso-base frame in teleop_screw_bulb; fixed high camera in teleop_flip_book", "note": "from the dataset card and groups.json; files not opened"},
+  {"name": "hand joint coordinates and indices", "kind": "joint_state", "shape": null, "rate_hz": null, "unit": "not stated", "frame": "Wuji robot joint space", "note": "from the dataset card; files not opened"},
+  {"name": "task instruction", "kind": "language", "shape": "string", "rate_hz": null, "unit": null, "frame": null, "note": "from the dataset card; files not opened"},
+  {"name": "timestamps", "kind": "other", "shape": "scalar", "rate_hz": null, "unit": "not stated", "frame": null, "note": "from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "groups.json and archive_manifest.json",
+  "count": 535,
+  "fields": ["data group", "shard", "trajectories", "frames"],
+  "tasks": [
+   "turn a single page of a book with the right index finger",
+   "grasp a stick",
+   "open a box",
+   "screw a light bulb into its socket until it lights up"
+  ],
+  "scenes": []
+ }
+}
