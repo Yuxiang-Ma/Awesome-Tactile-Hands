@@ -1,0 +1,149 @@
+{
+ "id": "mt_hoi",
+ "surveyed": "2026-12-07",
+ "entry": {
+  "id": "mt_hoi",
+  "name": "MT-HOI",
+  "title": "MT-HOI: An Egocentric Motion-Tactile Benchmark for Hand-Object Interaction",
+  "authors": "Weijin Lv et al.",
+  "year": 2026,
+  "venue": "arXiv 2612.07365",
+  "summary": "Meituan benchmark of people wearing tactile gloves with 783 taxels per hand (100 Hz) under a 28-camera OptiTrack rig and a head-worn four-fisheye camera cap, with MANO hands fitted to 23 glove markers and frame-level contact labels per hand-object pair; ~100 h, 1,800 episodes, 454 tasks, 219 objects, including simulated failures.",
+  "embodiment": "human",
+  "hand": "human hands in tactile gloves (maker not named)",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 783,
+   "coverage": [
+    "tip",
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": 100,
+   "note": "Per-taxel pressure on both hands over 15 sensing regions on the five fingers and palm, 1.5 mm pitch, 0.05 N/cm2 resolution, streamed over wired USB.",
+   "maker": null,
+   "model": null,
+   "principle": "unspecified",
+   "range": "0.2-30 N/cm2",
+   "calibrated": null
+  },
+  "modalities": [
+   "egocentric",
+   "hand_pose",
+   "object_pose",
+   "mocap",
+   "language"
+  ],
+  "scale": {
+   "hours": 100,
+   "episodes": 1800,
+   "frames": 43000000,
+   "tasks": 454,
+   "objects": 219,
+   "subjects": null,
+   "scenes": 4,
+   "scene_types": [
+    "kitchen",
+    "living room",
+    "study",
+    "toy area"
+   ],
+   "text": "~100 h, 43M frames, 1,800 episodes, 454 tasks, 219 objects; collection ongoing"
+  },
+  "availability": "not_released",
+  "access": "No download: the paper has no release statement, and the project page's Dataset and Code buttons link nowhere (2026-12-07).",
+  "license": "not stated",
+  "caveats": [
+   "The paper states 'Data collection is ongoing, and the dataset continues to expand'; the numbers above are from arXiv v1 (2026-12-04).",
+   "The tactile glove's maker and sensing principle are not named; the scenes are mock rooms inside a mocap stage.",
+   "No baselines are trained in the paper; pressure prediction from egocentric video is listed as a benchmark direction only.",
+   "The arXiv footer license (CC BY-NC-SA 4.0) covers the paper, not the data."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2612.07365",
+   "project": "https://gdwang08.github.io/mt-hoi/"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 4,
+     "model": null,
+     "type": "fisheye",
+     "resolution": "1600x1296",
+     "fps": 30,
+     "mount": "head"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "optical_mocap",
+     "system": "OptiTrack (Motive), 28 cameras, 120 Hz",
+     "note": "23 markers per glove, 21 used for a compensated MANO fit"
+    },
+    {
+     "target": "body",
+     "method": "optical_mocap",
+     "system": "OptiTrack suit, 32 markers",
+     "note": null
+    },
+    {
+     "target": "object",
+     "method": "optical_mocap",
+     "system": "OptiTrack, fixed markers on tracked objects",
+     "note": null
+    }
+   ],
+   "other": [
+    "head cap: front fisheye stereo pair (60 mm baseline) and side-facing pair, 140 degree rectified FOV",
+    "frame-level hand-object contact labels",
+    "event-level semantic annotations"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2612.07365",
+   "https://arxiv.org/html/2612.07365 (sensor, camera, mocap and scene details)",
+   "https://gdwang08.github.io/mt-hoi/ (28-camera rig, 140 degree FOV, Dataset/Code buttons without targets)"
+  ],
+  "unconfirmed": [
+   "Number of subjects not stated.",
+   "Front stereo pair runs at 30 Hz; the side pair's resolution and rate were not stated in the text read.",
+   "'language' stands for object names, interaction types and event-level annotations; no free-text instructions confirmed.",
+   "Files not found or opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://arxiv.org/abs/2612.07365"
+ },
+ "download": {
+  "where": null,
+  "access": "none",
+  "format": null,
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": null
+ },
+ "channels": [
+  {"name": "glove taxel pressure (left, right)", "kind": "tactile_grid", "shape": "(2, 783)", "rate_hz": 100, "unit": "N/cm2", "frame": "15 regions per hand", "note": "from the paper; files not opened"},
+  {"name": "egocentric fisheye views", "kind": "camera", "shape": "4 x 1600x1296", "rate_hz": 30, "unit": null, "frame": "head cap", "note": "from the paper; files not opened"},
+  {"name": "glove and body mocap markers", "kind": "hand_pose", "shape": null, "rate_hz": 120, "unit": "not stated", "frame": "mocap world", "note": "from the paper; files not opened"},
+  {"name": "MANO hand fit", "kind": "hand_pose", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "from the paper; files not opened"},
+  {"name": "object poses", "kind": "object_pose", "shape": null, "rate_hz": 120, "unit": "not stated", "frame": "mocap world", "note": "from the paper; files not opened"},
+  {"name": "contact labels per hand-object pair", "kind": "contact_flag", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "from the paper; files not opened"},
+  {"name": "event-level annotations", "kind": "language", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "from the paper; files not opened"}
+ ],
+ "episode_index": {
+  "where": null,
+  "count": 1800,
+  "fields": ["task", "object", "interaction type", "success or simulated failure"],
+  "tasks": [],
+  "scenes": ["kitchen", "living room", "study", "toy area"]
+ }
+}

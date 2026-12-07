@@ -5859,6 +5859,132 @@
     "Full text not read; the hand model, sensor type and evaluation split are not in the abstract."
    ],
    "checked": "2026-12-06"
+  },
+  {
+   "id": "touchwam",
+   "name": "TouchWAM",
+   "title": "TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models",
+   "authors": "Jianyi Zhou et al.",
+   "year": 2026,
+   "venue": "paper PDF on GitHub (no arXiv ID)",
+   "kind": "world_model",
+   "summary": "Three-stream world action model that couples a Wan2.2-TI2V-5B video DiT, an action DiT over an 80-D unified action and proprioception space and a tactile flow stream; a frozen unified tactile encoder maps gel images, deformation maps, pressure matrices and 3-axis force points onto 67 canonical hand regions, and the model predicts future video, actions and touch across dexterous hands (Sharpa Wave, Dex3-1, Inspire, XHAND1, LEAP) and grippers.",
+   "embodiment": "both",
+   "touch": "both",
+   "uses": [
+    {
+     "id": "sharpadex",
+     "role": "pretraining",
+     "note": "TouchWAM-SharpaDex: 28,686 curated episodes, 295.88 h of bimanual Sharpa Wave data with the tactile_deform stream, re-released as LeRobot under CC BY-NC 4.0."
+    },
+    {
+     "id": "sharpa_roco",
+     "role": "pretraining",
+     "note": "TouchWAM-RoCo: 3,181 curated episodes, 103.97 h of RoCo TaskBoardAssembly with tactile_deform video in core/; the bundled snapshot loads video and action only."
+    },
+    {
+     "id": "humanoid_everyday",
+     "role": "pretraining",
+     "note": "TouchWAM-HumanoidEveryday: 31.6 h of Unitree G1 (Dex3-1) and H1 (Inspire) episodes with tactile arrays."
+    }
+   ],
+   "own_data": "Project page: 529 h of measured touch (406 h robot, 123 h tactile gloves) plus 4,500 h of touch estimated from egocentric video with TouchAnything-v2; full pretraining mixture includes non-redistributable sets; 10 re-formatted subsets (1,106 h) released as PHANES-AI/TouchWAM-* on Hugging Face.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "released",
+    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-06). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Seen 2026-12-07."
+   },
+   "license": "Apache-2.0 (code and weights)",
+   "links": {
+    "paper": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+    "project": "https://touchwam.phanes-ai.com/",
+    "code": "https://github.com/PhanesAI/TouchWAM",
+    "weights": "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain"
+   },
+   "sources": [
+    "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain (model card, file list)",
+    "https://touchwam.phanes-ai.com/",
+    "https://github.com/PhanesAI/TouchWAM (README, repo metadata)",
+    "https://huggingface.co/collections/PHANES-AI/touchwam-datasets-6b14d259033bd05fdde3c6ca",
+    "https://huggingface.co/datasets/PHANES-AI/TouchWAM-SharpaDex (card)",
+    "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo (card)"
+   ],
+   "unconfirmed": [
+    "The paper PDF (assets/TouchWAM.pdf) exceeded the fetch size limit and was not read; facts come from the model card, README, project page and dataset cards.",
+    "The 123 h of tactile-glove data and the other tactile sources in the full pretraining mixture are not named on the pages read; they may include catalog datasets (EgoTouch and TouchScale are by overlapping authors), not confirmed.",
+    "Simulation benchmarks are Bench2Dex, DexJoCo, UniVTAC and HandsOn (README); which of them feed touch to the policy was not checked.",
+    "TouchAnything-v2, the contact estimator used to label egocentric video, is described on the project page; no separate paper or checkpoint for it was found in the pages read."
+   ],
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "touchhub",
+   "name": "TouchHub",
+   "title": "TouchHub: Tactile Retargeting from Human Gloves to Dexterous Hands without Retraining",
+   "authors": "Junhao Gong et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.07347",
+   "kind": "generation",
+   "summary": "Glove readings go in and a target robot hand's native taxel readings come out: taxel layouts of four human tactile gloves (Juqiao, Matrix, Crocket and one more) and five robot-hand skins are registered on a shared MANO surface, a self-supervised local transformer restores contact footprints and a monotone calibrator matches response scale; retargeted glove demonstrations co-trained with robot data raise closed-loop success on XHand 1 Pro and Sharpa W01 to 93.3% mean over six task-hand pairs (robot-only 50.8%).",
+   "embodiment": "both",
+   "touch": "both",
+   "uses": [],
+   "own_data": "Glove demonstrations (150 Juqiao episodes for light-bulb screwing, 132/131 Crocket episodes for paper-cup separation, 133/132 Matrix episodes for whiteboard wiping) and 44-84 robot demonstrations per task on XHand 1 Pro and Sharpa W01; no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Project page touchhub2027.github.io (anonymous authors) and the arXiv v1 page link no code, weights or data (read 2026-12-07)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.07347",
+    "project": "https://touchhub2027.github.io/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.07347",
+    "https://arxiv.org/html/2612.07347 (header, Figure 1 caption, references only)",
+    "https://touchhub2027.github.io/ (method, hands, gloves, success-rate table, demonstration counts)"
+   ],
+   "unconfirmed": [
+    "The arXiv HTML had no body text; hand and glove names come from the project page and the reference list. The fourth glove and the four integrated robot skins are not all named in the text read.",
+    "Robot demonstration counts per task are the numbers in the table headers (XHand 1 Pro: 79, 82, 84; Sharpa W01: 60, 44, 62)."
+   ],
+   "checked": "2026-12-07"
+  },
+  {
+   "id": "am_tec",
+   "name": "AM-TEC",
+   "title": "AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models",
+   "authors": "Shichao Fan et al.",
+   "year": 2026,
+   "venue": "AAAI 2027 (arXiv 2612.07450)",
+   "kind": "policy",
+   "summary": "Mixture-of-experts version of pi0.5 (its 18 PaliGemma FFNs upcycled) in which an always-on shared expert reads all image, language and tactile tokens and an expert-choice router sends motion-salient tokens to extra experts; fingertip tactile arrays of two BrainCo five-fingered hands on a TianGong 3.0 humanoid enter through an MLP tokenizer, and AM-TEC with touch reaches 62.5% average success on four real tasks against 37.5% for pi0.5 with touch.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "100 teleoperated demonstrations per task for Wipe Board, Plug Socket, Upright Bottle and Pick Screw on a TianGong 3.0 humanoid with two BrainCo dexterous hands; release not stated. Simulation results on UniVTAC (gripper-mounted visuo-tactile sensors) and CALVIN.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "arXiv v1 (2026-12-04) has no code link or release statement (read 2026-12-07)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.07450"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.07450",
+    "https://arxiv.org/html/2612.07450 (hardware appendix, real-world and UniVTAC results)"
+   ],
+   "unconfirmed": [
+    "The fingertip array size, taxel count and sampling rate of the BrainCo hands are not given in the text read.",
+    "Per-task success for Wipe Board and Upright Bottle is only in Figure 6, which was not read."
+   ],
+   "checked": "2026-12-07"
   }
  ]
 }
