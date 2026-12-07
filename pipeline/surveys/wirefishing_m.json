@@ -1,0 +1,148 @@
+{
+ "id": "wirefishing_m",
+ "surveyed": "2026-12-07",
+ "entry": {
+  "id": "wirefishing_m",
+  "name": "WireFishing-M",
+  "title": "WireFishing-M: A multimodal dataset for deformable cable insertion using tactile, visual, and proprioceptive sensing",
+  "authors": "Tianyu Zhou et al.",
+  "year": 2025,
+  "venue": "Data in Brief 63, 112136 (2025)",
+  "summary": "University of Florida recordings of an Allegro hand on a Franka Panda pushing seven kinds of cable through a transparent L-shaped PVC pipe, with DIGIT fingertip images, three camera views (front, bottom and an endoscope inside the pipe), joint angles, end-effector pose, estimated force and torque, and a success label per trial; over 3.9 million frames from randomized open-loop trials and 44,288 from hand-guided demonstrations.",
+  "embodiment": "robot",
+  "hand": "Allegro Hand (16 DoF) on Franka Emika Panda",
+  "bimanual": false,
+  "sensor": {
+   "type": "vision",
+   "taxels_per_hand": null,
+   "sensors_per_hand": null,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": null,
+   "note": "DIGIT images stored as grayscale JPEG in tactile_view/; Section 4.1 describes a 240x960 concatenated tactile image at 5 fps, Section 4.2 gives about 30 fps. The hand holds a fixed grip during insertion.",
+   "maker": "Meta (DIGIT, open hardware)",
+   "model": "DIGIT",
+   "principle": "optical",
+   "range": null,
+   "calibrated": false
+  },
+  "modalities": [
+   "rgb",
+   "multiview_rgb"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": null,
+   "frames": null,
+   "tasks": 1,
+   "objects": 7,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "Over 3.9 million frames from randomized trials and 44,288 frames from hand-guided demonstrations, 7 cable types, one cable-insertion task; per-cable trial counts are in Table 1 of the article"
+  },
+  "availability": "public",
+  "access": "Two ungated Harvard Dataverse records, WireFishing-M-1 (doi:10.7910/DVN/MUOJXI) and WireFishing-M-2 (doi:10.7910/DVN/XOPUXY), split into Cable_<n>_Human and Cable_<n>_Random folders of per-day 7z archives of about 0.6 to 2.3 GB each; one day folder alone holds about 158 GB.",
+  "license": "CC0 1.0",
+  "caveats": [
+   "The article is inconsistent on the tactile setup: Section 4.1 says DIGIT sensors are on the index, middle and thumb fingertips, Section 4.2 and the Dataverse description say one DIGIT sensor on one finger.",
+   "Tactile frame rate is given as 5 fps in Section 4.1 and about 30 fps in Section 4.2.",
+   "The hand keeps a fixed grip (fixed joint commands); all motion comes from the arm, either open-loop from randomized start poses or guided by a person holding the end effector.",
+   "Force and torque are Franka external estimates read from the robot state, not a force sensor.",
+   "Per-cable demonstration counts in Table 1 sum to 44,508, not the 44,288 in the text; the Cable 1 random count is printed as '~2900,000'.",
+   "Total size is not stated; the Dataverse API file listing was truncated before the end."
+  ],
+  "links": {
+   "paper": "https://doi.org/10.1016/j.dib.2025.112136",
+   "data": "https://doi.org/10.7910/DVN/MUOJXI"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "third_person",
+     "count": 1,
+     "model": "Orbbec Femto Mega",
+     "type": "RGB-D",
+     "resolution": "1280x720",
+     "fps": 5,
+     "mount": "static"
+    },
+    {
+     "role": "third_person",
+     "count": 1,
+     "model": "Microsoft Azure Kinect DK",
+     "type": "RGB-D",
+     "resolution": "1280x720",
+     "fps": 5,
+     "mount": "static"
+    },
+    {
+     "role": "third_person",
+     "count": 1,
+     "model": "USB endoscope with LED illumination",
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 5,
+     "mount": "static"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Franka joint angles and end-effector pose",
+     "note": "robot_data .npy columns 6-18; Allegro joint states not listed in the column layout"
+    }
+   ],
+   "other": [
+    "estimated end-effector force and torque from the Franka state (robot_data columns 0-5)",
+    "per-frame insertion outcome label (robot_data column 19)"
+   ]
+  },
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547867/ (Data in Brief article: setup, cameras, file layout, Table 1)",
+   "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/MUOJXI (license, authors, files, read 2026-12-07)",
+   "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/XOPUXY (license, authors, files, read 2026-12-07)"
+  ],
+  "unconfirmed": [
+   "Mapping of the global_view, local_view and inner_view folders to the front, bottom and endoscope cameras is not stated.",
+   "The 240x960 tactile image may be three 240x320 DIGIT images side by side, which would fit the three-fingertip description; not checked in the files.",
+   "Depth from the two RGB-D cameras is not described as recorded; depth set to false.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC0 1.0",
+  "redistribution": "allowed",
+  "quote": "CC0 1.0",
+  "url": "https://doi.org/10.7910/DVN/MUOJXI"
+ },
+ "download": {
+  "where": "https://doi.org/10.7910/DVN/MUOJXI",
+  "access": "open",
+  "format": "7z archives per day; inside each trial folder: global_view/, inner_view/, local_view/, tactile_view/ (jpg) and robot_data/ (.npy, 20 columns)",
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": "Dataverse per-file download; one archive (about 0.6 to 2.3 GB) holds one or a few trials"
+ },
+ "channels": [
+  {"name": "tactile_view/*.jpg", "kind": "tactile_image", "shape": "240x960 grayscale (Section 4.1)", "rate_hz": null, "unit": null, "frame": "DIGIT fingertip", "note": "5 fps in Section 4.1, about 30 fps in Section 4.2; from the article; files not opened"},
+  {"name": "global_view, local_view, inner_view", "kind": "camera", "shape": "1280x720 (two views), 640x480 (endoscope)", "rate_hz": 5, "unit": null, "frame": "static", "note": "from the article; folder-to-camera mapping not stated; files not opened"},
+  {"name": "robot_data .npy columns 0-5", "kind": "other", "shape": "(N, 6)", "rate_hz": 5, "unit": "not stated", "frame": "end effector", "note": "Franka-estimated force (0-2) and torque (3-5); from the article; files not opened"},
+  {"name": "robot_data .npy columns 6-11", "kind": "other", "shape": "(N, 6)", "rate_hz": 5, "unit": "not stated", "frame": "robot base", "note": "end-effector pose; from the article; files not opened"},
+  {"name": "robot_data .npy columns 12-18", "kind": "joint_state", "shape": "(N, 7)", "rate_hz": 5, "unit": "not stated", "frame": "Franka joints", "note": "from the article; files not opened"},
+  {"name": "robot_data .npy column 19", "kind": "other", "shape": "(N,)", "rate_hz": 5, "unit": null, "frame": null, "note": "insertion outcome label; from the article; files not opened"}
+ ],
+ "episode_index": {
+  "where": "Cable_<n>_Human and Cable_<n>_Random folders, one subfolder per recording day",
+  "count": null,
+  "fields": ["cable type", "human-guided or random", "date"],
+  "tasks": ["cable insertion through an L-shaped PVC pipe"],
+  "scenes": ["lab"]
+ }
+}

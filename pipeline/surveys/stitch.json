@@ -1,0 +1,141 @@
+{
+ "id": "stitch",
+ "surveyed": "2026-12-07",
+ "entry": {
+  "id": "stitch",
+  "name": "STITCH",
+  "title": "STITCH",
+  "authors": "anonymous (anon-submission-0518)",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (anonymous submission, paper not found)",
+  "summary": "16.3 h of bimanual tabletop manipulation over 76 tasks recorded with two tactile gloves (526 taxels per hand on palm and all five fingers, 120 Hz), a head and two wrist RGB-D cameras and three Vive trackers on one clock, with MANO hands at 120 Hz and automatic bimanual and per-hand language instructions.",
+  "embodiment": "human",
+  "hand": "human hands in tactile gloves (maker not named)",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 526,
+   "coverage": [
+    "tip",
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": 120,
+   "note": "Card: touch (N, 24, 31) float16 per hand, per-taxel pressure with each taxel's no-contact reading removed, dead taxels filled from neighbours, clipped at 0; a (24, 31) mask marks the 526 glove taxels; units not stated.",
+   "maker": null,
+   "model": null,
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "egocentric",
+   "wrist_rgb",
+   "depth",
+   "hand_pose",
+   "language"
+  ],
+  "scale": {
+   "hours": 16.3,
+   "episodes": 81,
+   "frames": null,
+   "tasks": 76,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "16.3 h, 76 tasks, 81 takes in 109 continuous parts; 14,733 bimanual instruction segments and 72,717 per-hand episodes"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo anon-submission-0518/STITCH (4.6 TB, one folder per task); the card gives hf download commands for all annotations or one task.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "Anonymous review release with no paper or project page found; the card refers to 'the paper' and an accompanying code release (hand_fit/) that were not located.",
+   "The repo was first created as anon-submission-0518/tactile_data (2026-10-26) and now resolves to STITCH; the same account hosts the T-WLA checkpoints, but no link between STITCH and T-WLA is stated.",
+   "Glove maker, sensing principle and pressure units are not stated; MANO is not included and has its own license.",
+   "All language annotations are automatic."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/anon-submission-0518/STITCH"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": null,
+     "type": "RGB-D",
+     "resolution": "1280x720",
+     "fps": 30,
+     "mount": "head"
+    },
+    {
+     "role": "wrist",
+     "count": 2,
+     "model": null,
+     "type": "RGB-D",
+     "resolution": "1280x720",
+     "fps": 30,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 2,
+   "depth": true,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "glove-based MANO fit, 120 Hz",
+     "note": "card gives MANO joint angles per glove; the glove's finger-sensing method is not stated"
+    },
+    {
+     "target": "wrist",
+     "method": "optical_tracker",
+     "system": "three Vive trackers (head, left, right)",
+     "note": "camera poses from refined per-take tracker-to-camera calibration"
+    }
+   ],
+   "other": []
+  },
+  "sources": [
+   "https://huggingface.co/datasets/anon-submission-0518/STITCH (README.md, API file tree)",
+   "https://huggingface.co/datasets/anon-submission-0518/tactile_data (resolves to the STITCH repo)"
+  ],
+  "unconfirmed": [
+    "episodes=81 counts takes (recordings); the card also lists 109 continuous parts and 72,717 per-hand episodes.",
+    "Coverage tip, phalanx and palm from 'palm and all five fingers'.",
+    "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "The data are released under CC BY 4.0.",
+  "url": "https://huggingface.co/datasets/anon-submission-0518/STITCH"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/anon-submission-0518/STITCH",
+  "access": "open",
+  "format": "per task/take/part folders: mkv video (H.264 RGB, FFV1 16-bit depth), npz streams, json annotations",
+  "total_size": "4.6 TB",
+  "per_episode": null,
+  "partial_fetch": "hf download with --include on one task folder or on annotations only"
+ },
+ "channels": [
+  {"name": "tactile/<side>.npz touch", "kind": "tactile_grid", "shape": "(N, 24, 31)", "rate_hz": 120, "unit": "not stated", "frame": "glove grid, 526 valid taxels", "note": "from the dataset card; files not opened"},
+  {"name": "hands/<side>.npz MANO", "kind": "hand_pose", "shape": "beta (10,), finger angles, T_world_wrist (N, 4, 4)", "rate_hz": 120, "unit": "rad, m", "frame": "tracker world", "note": "from the dataset card; files not opened"},
+  {"name": "cameras/<role>/rgb.mkv", "kind": "camera", "shape": "1280x720", "rate_hz": 30, "unit": null, "frame": "ego, left_wrist, right_wrist", "note": "from the dataset card; files not opened"},
+  {"name": "cameras/<role>/depth.mkv", "kind": "depth", "shape": "1280x720", "rate_hz": 30, "unit": "depth_scale m per unit", "frame": "ego, left_wrist, right_wrist", "note": "from the dataset card; files not opened"},
+  {"name": "trackers/<name>.npz", "kind": "body_pose", "shape": "(N, 4, 4)", "rate_hz": null, "unit": "m", "frame": "tracker world", "note": "head, left, right Vive trackers; from the dataset card; files not opened"},
+  {"name": "annotations/bimanual.json, left.json, right.json", "kind": "language", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "top-level task folders",
+  "count": 81,
+  "fields": ["task", "recording date and time", "duration", "frames per camera"],
+  "tasks": ["76 task folders, e.g. put_apples_into_a_plastic_bag, twist_bottle_caps_juice_carton_water_bottle, pipette_liquid_from_a_beaker_into_a_rack_of_small_tubes"],
+  "scenes": ["tabletop"]
+ }
+}

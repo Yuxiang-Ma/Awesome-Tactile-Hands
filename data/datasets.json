@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-06"
+  "last_updated": "2026-12-07"
  },
  "datasets": [
   {
@@ -3380,6 +3380,12 @@
      "url": "https://arxiv.org/abs/2606.13102",
      "note": "Unitree Dex3 hand pressure as a state-type sensor, 6.0% of the mix. The checkpoint's statistics list 3,892 trajectories over 120 tasks; the release's tactile G1 part has 4,064 episodes over 124 tasks.",
      "model": "ftp1"
+    },
+    {
+     "name": "TouchWAM, paper PDF on GitHub (no arXiv ID)",
+     "url": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+     "note": "TouchWAM-HumanoidEveryday: 31.6 h of Unitree G1 (Dex3-1) and H1 (Inspire) episodes with tactile arrays.",
+     "model": "touchwam"
     },
     {
      "name": "PHANES-AI/TouchWAM-HumanoidEveryday (Hugging Face dataset)",
@@ -8483,6 +8489,12 @@
    },
    "used_by": [
     {
+     "name": "TouchWAM, paper PDF on GitHub (no arXiv ID)",
+     "url": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+     "note": "TouchWAM-SharpaDex: 28,686 curated episodes, 295.88 h of bimanual Sharpa Wave data with the tactile_deform stream, re-released as LeRobot under CC BY-NC 4.0.",
+     "model": "touchwam"
+    },
+    {
      "name": "WiTac, arXiv 2611.21057",
      "url": "https://arxiv.org/abs/2611.21057",
      "note": "SharpaDex v1.0, 'nearly 300 hours' over 59 tasks, 98%/2% split by episode; 30,000 steps at batch 1,024 with contact-descriptor, deformation-change, fingertip-motion, masked wrist-feature and wrench-response objectives.",
@@ -8843,6 +8855,12 @@
     }
    ],
    "used_by": [
+    {
+     "name": "TouchWAM, paper PDF on GitHub (no arXiv ID)",
+     "url": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+     "note": "TouchWAM-RoCo: 3,181 curated episodes, 103.97 h of RoCo TaskBoardAssembly with tactile_deform video in core/; the bundled snapshot loads video and action only.",
+     "model": "touchwam"
+    },
     {
      "name": "PHANES-AI/TouchWAM-RoCo (Hugging Face dataset)",
      "url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo",
@@ -14178,6 +14196,406 @@
      "own": true
     }
    ]
+  },
+  {
+   "id": "mt_hoi",
+   "name": "MT-HOI",
+   "title": "MT-HOI: An Egocentric Motion-Tactile Benchmark for Hand-Object Interaction",
+   "authors": "Weijin Lv et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.07365",
+   "summary": "Meituan benchmark of people wearing tactile gloves with 783 taxels per hand (100 Hz) under a 28-camera OptiTrack rig and a head-worn four-fisheye camera cap, with MANO hands fitted to 23 glove markers and frame-level contact labels per hand-object pair; ~100 h, 1,800 episodes, 454 tasks, 219 objects, including simulated failures.",
+   "embodiment": "human",
+   "hand": "human hands in tactile gloves (maker not named)",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 783,
+    "coverage": [
+     "tip",
+     "phalanx",
+     "palm"
+    ],
+    "rate_hz": 100,
+    "note": "Per-taxel pressure on both hands over 15 sensing regions on the five fingers and palm, 1.5 mm pitch, 0.05 N/cm2 resolution, streamed over wired USB.",
+    "maker": null,
+    "model": null,
+    "principle": "unspecified",
+    "range": "0.2-30 N/cm2",
+    "calibrated": null
+   },
+   "modalities": [
+    "egocentric",
+    "hand_pose",
+    "object_pose",
+    "mocap",
+    "language"
+   ],
+   "scale": {
+    "hours": 100,
+    "episodes": 1800,
+    "frames": 43000000,
+    "tasks": 454,
+    "objects": 219,
+    "subjects": null,
+    "scenes": 4,
+    "scene_types": [
+     "kitchen",
+     "living room",
+     "study",
+     "toy area"
+    ],
+    "text": "~100 h, 43M frames, 1,800 episodes, 454 tasks, 219 objects; collection ongoing"
+   },
+   "availability": "not_released",
+   "access": "No download: the paper has no release statement, and the project page's Dataset and Code buttons link nowhere (2026-12-07).",
+   "license": "not stated",
+   "caveats": [
+    "The paper states 'Data collection is ongoing, and the dataset continues to expand'; the numbers above are from arXiv v1 (2026-12-04).",
+    "The tactile glove's maker and sensing principle are not named; the scenes are mock rooms inside a mocap stage.",
+    "No baselines are trained in the paper; pressure prediction from egocentric video is listed as a benchmark direction only.",
+    "The arXiv footer license (CC BY-NC-SA 4.0) covers the paper, not the data."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.07365",
+    "project": "https://gdwang08.github.io/mt-hoi/"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 4,
+      "model": null,
+      "type": "fisheye",
+      "resolution": "1600x1296",
+      "fps": 30,
+      "mount": "head"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "optical_mocap",
+      "system": "OptiTrack (Motive), 28 cameras, 120 Hz",
+      "note": "23 markers per glove, 21 used for a compensated MANO fit"
+     },
+     {
+      "target": "body",
+      "method": "optical_mocap",
+      "system": "OptiTrack suit, 32 markers",
+      "note": null
+     },
+     {
+      "target": "object",
+      "method": "optical_mocap",
+      "system": "OptiTrack, fixed markers on tracked objects",
+      "note": null
+     }
+    ],
+    "other": [
+     "head cap: front fisheye stereo pair (60 mm baseline) and side-facing pair, 140 degree rectified FOV",
+     "frame-level hand-object contact labels",
+     "event-level semantic annotations"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.07365",
+    "https://arxiv.org/html/2612.07365 (sensor, camera, mocap and scene details)",
+    "https://gdwang08.github.io/mt-hoi/ (28-camera rig, 140 degree FOV, Dataset/Code buttons without targets)"
+   ],
+   "unconfirmed": [
+    "Number of subjects not stated.",
+    "Front stereo pair runs at 30 Hz; the side pair's resolution and rate were not stated in the text read.",
+    "'language' stands for object names, interaction types and event-level annotations; no free-text instructions confirmed.",
+    "Files not found or opened."
+   ],
+   "rank": {
+    "n": 6,
+    "label": "Paper only",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "not released"
+    ]
+   },
+   "contents": {
+    "score": 4,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": true,
+     "diversity": true
+    }
+   }
+  },
+  {
+   "id": "stitch",
+   "name": "STITCH",
+   "title": "STITCH",
+   "authors": "anonymous (anon-submission-0518)",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (anonymous submission, paper not found)",
+   "summary": "16.3 h of bimanual tabletop manipulation over 76 tasks recorded with two tactile gloves (526 taxels per hand on palm and all five fingers, 120 Hz), a head and two wrist RGB-D cameras and three Vive trackers on one clock, with MANO hands at 120 Hz and automatic bimanual and per-hand language instructions.",
+   "embodiment": "human",
+   "hand": "human hands in tactile gloves (maker not named)",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 526,
+    "coverage": [
+     "tip",
+     "phalanx",
+     "palm"
+    ],
+    "rate_hz": 120,
+    "note": "Card: touch (N, 24, 31) float16 per hand, per-taxel pressure with each taxel's no-contact reading removed, dead taxels filled from neighbours, clipped at 0; a (24, 31) mask marks the 526 glove taxels; units not stated.",
+    "maker": null,
+    "model": null,
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "egocentric",
+    "wrist_rgb",
+    "depth",
+    "hand_pose",
+    "language"
+   ],
+   "scale": {
+    "hours": 16.3,
+    "episodes": 81,
+    "frames": null,
+    "tasks": 76,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "16.3 h, 76 tasks, 81 takes in 109 continuous parts; 14,733 bimanual instruction segments and 72,717 per-hand episodes"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face repo anon-submission-0518/STITCH (4.6 TB, one folder per task); the card gives hf download commands for all annotations or one task.",
+   "license": "CC BY 4.0",
+   "caveats": [
+    "Anonymous review release with no paper or project page found; the card refers to 'the paper' and an accompanying code release (hand_fit/) that were not located.",
+    "The repo was first created as anon-submission-0518/tactile_data (2026-10-26) and now resolves to STITCH; the same account hosts the T-WLA checkpoints, but no link between STITCH and T-WLA is stated.",
+    "Glove maker, sensing principle and pressure units are not stated; MANO is not included and has its own license.",
+    "All language annotations are automatic."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/anon-submission-0518/STITCH"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 1,
+      "model": null,
+      "type": "RGB-D",
+      "resolution": "1280x720",
+      "fps": 30,
+      "mount": "head"
+     },
+     {
+      "role": "wrist",
+      "count": 2,
+      "model": null,
+      "type": "RGB-D",
+      "resolution": "1280x720",
+      "fps": 30,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 2,
+    "depth": true,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "other",
+      "system": "glove-based MANO fit, 120 Hz",
+      "note": "card gives MANO joint angles per glove; the glove's finger-sensing method is not stated"
+     },
+     {
+      "target": "wrist",
+      "method": "optical_tracker",
+      "system": "three Vive trackers (head, left, right)",
+      "note": "camera poses from refined per-take tracker-to-camera calibration"
+     }
+    ],
+    "other": []
+   },
+   "sources": [
+    "https://huggingface.co/datasets/anon-submission-0518/STITCH (README.md, API file tree)",
+    "https://huggingface.co/datasets/anon-submission-0518/tactile_data (resolves to the STITCH repo)"
+   ],
+   "unconfirmed": [
+    "episodes=81 counts takes (recordings); the card also lists 109 continuous parts and 72,717 per-hand episodes.",
+    "Coverage tip, phalanx and palm from 'palm and all five fingers'.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 4,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": true,
+     "diversity": true
+    }
+   }
+  },
+  {
+   "id": "wirefishing_m",
+   "name": "WireFishing-M",
+   "title": "WireFishing-M: A multimodal dataset for deformable cable insertion using tactile, visual, and proprioceptive sensing",
+   "authors": "Tianyu Zhou et al.",
+   "year": 2025,
+   "venue": "Data in Brief 63, 112136 (2025)",
+   "summary": "University of Florida recordings of an Allegro hand on a Franka Panda pushing seven kinds of cable through a transparent L-shaped PVC pipe, with DIGIT fingertip images, three camera views (front, bottom and an endoscope inside the pipe), joint angles, end-effector pose, estimated force and torque, and a success label per trial; over 3.9 million frames from randomized open-loop trials and 44,288 from hand-guided demonstrations.",
+   "embodiment": "robot",
+   "hand": "Allegro Hand (16 DoF) on Franka Emika Panda",
+   "bimanual": false,
+   "sensor": {
+    "type": "vision",
+    "taxels_per_hand": null,
+    "sensors_per_hand": null,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": null,
+    "note": "DIGIT images stored as grayscale JPEG in tactile_view/; Section 4.1 describes a 240x960 concatenated tactile image at 5 fps, Section 4.2 gives about 30 fps. The hand holds a fixed grip during insertion.",
+    "maker": "Meta (DIGIT, open hardware)",
+    "model": "DIGIT",
+    "principle": "optical",
+    "range": null,
+    "calibrated": false
+   },
+   "modalities": [
+    "rgb",
+    "multiview_rgb"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": null,
+    "frames": null,
+    "tasks": 1,
+    "objects": 7,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "Over 3.9 million frames from randomized trials and 44,288 frames from hand-guided demonstrations, 7 cable types, one cable-insertion task; per-cable trial counts are in Table 1 of the article"
+   },
+   "availability": "public",
+   "access": "Two ungated Harvard Dataverse records, WireFishing-M-1 (doi:10.7910/DVN/MUOJXI) and WireFishing-M-2 (doi:10.7910/DVN/XOPUXY), split into Cable_<n>_Human and Cable_<n>_Random folders of per-day 7z archives of about 0.6 to 2.3 GB each; one day folder alone holds about 158 GB.",
+   "license": "CC0 1.0",
+   "caveats": [
+    "The article is inconsistent on the tactile setup: Section 4.1 says DIGIT sensors are on the index, middle and thumb fingertips, Section 4.2 and the Dataverse description say one DIGIT sensor on one finger.",
+    "Tactile frame rate is given as 5 fps in Section 4.1 and about 30 fps in Section 4.2.",
+    "The hand keeps a fixed grip (fixed joint commands); all motion comes from the arm, either open-loop from randomized start poses or guided by a person holding the end effector.",
+    "Force and torque are Franka external estimates read from the robot state, not a force sensor.",
+    "Per-cable demonstration counts in Table 1 sum to 44,508, not the 44,288 in the text; the Cable 1 random count is printed as '~2900,000'.",
+    "Total size is not stated; the Dataverse API file listing was truncated before the end."
+   ],
+   "links": {
+    "paper": "https://doi.org/10.1016/j.dib.2025.112136",
+    "data": "https://doi.org/10.7910/DVN/MUOJXI"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "Orbbec Femto Mega",
+      "type": "RGB-D",
+      "resolution": "1280x720",
+      "fps": 5,
+      "mount": "static"
+     },
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "Microsoft Azure Kinect DK",
+      "type": "RGB-D",
+      "resolution": "1280x720",
+      "fps": 5,
+      "mount": "static"
+     },
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "USB endoscope with LED illumination",
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 5,
+      "mount": "static"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Franka joint angles and end-effector pose",
+      "note": "robot_data .npy columns 6-18; Allegro joint states not listed in the column layout"
+     }
+    ],
+    "other": [
+     "estimated end-effector force and torque from the Franka state (robot_data columns 0-5)",
+     "per-frame insertion outcome label (robot_data column 19)"
+    ]
+   },
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547867/ (Data in Brief article: setup, cameras, file layout, Table 1)",
+    "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/MUOJXI (license, authors, files, read 2026-12-07)",
+    "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/XOPUXY (license, authors, files, read 2026-12-07)"
+   ],
+   "unconfirmed": [
+    "Mapping of the global_view, local_view and inner_view folders to the front, bottom and endoscope cameras is not stated.",
+    "The 240x960 tactile image may be three 240x320 DIGIT images side by side, which would fit the three-fingertip description; not checked in the files.",
+    "Depth from the two RGB-D cameras is not described as recorded; depth set to false.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
   }
  ]
 }
