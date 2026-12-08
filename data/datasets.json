@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-07"
+  "last_updated": "2026-12-08"
  },
  "datasets": [
   {
@@ -1246,7 +1246,8 @@
     "https://huggingface.co/datasets/HRDexDB/HRDexDB (README.md, metadata/*.parquet, full repo tree)",
     "https://huggingface.co/datasets/HRDexDB/HRDexDB raw files of human/apple/0, allegro_v5/apple/3, inspire_f1/apple/0, inspire_dftp/apple/0, robotiq_2f85/apple/0 and tactile/force files of 9 more robot sequences",
     "https://github.com/snuvclab/HRDexDB (README.md, hrdexdb/common.py, hrdexdb_contact_heatmaps/hrdexdb_io.py; README re-read 2026-11-01: per-subset sizes and Google Drive archive counts)",
-    "https://huggingface.co/datasets/HRDexDB/HRDexDB (README.md re-read 2026-11-01: news item of 2026-11-01, object_masses.json)"
+    "https://huggingface.co/datasets/HRDexDB/HRDexDB (README.md re-read 2026-11-01: news item of 2026-11-01, object_masses.json)",
+    "https://huggingface.co/datasets/HRDexDB/HRDexDB-preview-video and https://huggingface.co/datasets/HRDexDB/HRDexDB-glb (companion repos by the same publisher, no card: preview videos 23.0 GB and GLB scenes 142.9 GB per embodiment folder; top-level listings read 2026-12-08, files not opened)"
    ],
    "unconfirmed": [
     "episodes=2,703 counted from sequence folders in the HF tree (human 441, allegro_v5 453, inspire_f1 592, inspire_dftp 618, robotiq_2f85 599); metadata/episodes.parquet lists 2,104 (no Robotiq); paper: 3,215 trials (541 human, 539 Allegro, 743 Inspire F1, 791 Inspire DFTP, 601 Robotiq); GitHub README: 2.1K; HF card: 3.2K.",
@@ -3382,8 +3383,8 @@
      "model": "ftp1"
     },
     {
-     "name": "TouchWAM, paper PDF on GitHub (no arXiv ID)",
-     "url": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+     "name": "TouchWAM, arXiv 2612.09653",
+     "url": "https://arxiv.org/abs/2612.09653",
      "note": "TouchWAM-HumanoidEveryday: 31.6 h of Unitree G1 (Dex3-1) and H1 (Inspire) episodes with tactile arrays.",
      "model": "touchwam"
     },
@@ -8489,8 +8490,8 @@
    },
    "used_by": [
     {
-     "name": "TouchWAM, paper PDF on GitHub (no arXiv ID)",
-     "url": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+     "name": "TouchWAM, arXiv 2612.09653",
+     "url": "https://arxiv.org/abs/2612.09653",
      "note": "TouchWAM-SharpaDex: 28,686 curated episodes, 295.88 h of bimanual Sharpa Wave data with the tactile_deform stream, re-released as LeRobot under CC BY-NC 4.0.",
      "model": "touchwam"
     },
@@ -8856,8 +8857,8 @@
    ],
    "used_by": [
     {
-     "name": "TouchWAM, paper PDF on GitHub (no arXiv ID)",
-     "url": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+     "name": "TouchWAM, arXiv 2612.09653",
+     "url": "https://arxiv.org/abs/2612.09653",
      "note": "TouchWAM-RoCo: 3,181 curated episodes, 103.97 h of RoCo TaskBoardAssembly with tactile_deform video in core/; the bundled snapshot loads video and action only.",
      "model": "touchwam"
     },
@@ -14582,6 +14583,269 @@
     "failed": [],
     "why": [
      "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "feel_xhand",
+   "name": "FEEL_Xhand",
+   "title": "FEEL_Xhand (HSP-IIT Hugging Face dataset in Open-X-Tactile / FTP-1 format)",
+   "authors": "Gabriele Mario Caddeo et al. (IIT)",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (no paper)",
+   "summary": "Teleoperated demonstrations from IIT's Humanoid Sensing and Perception group of a right Robotera XHand on a Franka Panda, with 120 three-axis taxels on each of the five fingertips, a top-down RealSense D415 view and a hand-mounted D435i, over nine tasks from wiping a table and dosing with a pipette to unscrewing a bottle cap and inserting a credit card into a wallet; 702 episodes, 235,746 frames at 10 Hz.",
+   "embodiment": "robot",
+   "hand": "Robotera XHand (right, 12 DoF) on Franka Emika Panda",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 600,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 10,
+    "note": "right_tactile_data_taxels (T, 5, 10, 12, 3): finger x 10 columns around the fingertip x 12 rows along the finger x force xyz, raw XHand SDK values; right_tactile_data_fingertipforce (T, 5, 3) is the SDK's resultant force per fingertip. Recorded at about 80 Hz; each 10 Hz frame keeps the sample used in that frame's robot state, without averaging.",
+    "maker": "ROBOTERA",
+    "model": "XHAND 1 fingertip tactile sensors",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "rgb",
+    "wrist_rgb",
+    "language"
+   ],
+   "scale": {
+    "hours": 6.5,
+    "episodes": 702,
+    "frames": 235746,
+    "tasks": 9,
+    "objects": null,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "tabletop"
+    ],
+    "text": "702 episodes, 235,746 frames at 10 Hz (about 6.5 h), 9 tasks"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face repo HSP-IIT/FEEL_Xhand: one zip per task (1.2 to 2.5 GB, about 15.5 GB in all), each holding a zarr store in the Open-X-Tactile / FTP-1 layout.",
+   "license": "Apache-2.0",
+   "caveats": [
+    "No paper; the card names three IIT authors and says the data was converted from the LeRobot v3 dataset TAPTIC/midtrain_dataset, which returned HTTP 401 (private or removed) on 2026-12-08.",
+    "Unrelated to the FEEL glove dataset (ECCV 2026, entry feel) despite the name.",
+    "The card's tactile note says the grid orientation (which row is the tip), the units and the sign of the axes are not yet verified.",
+    "Tactile is downsampled from about 80 Hz to 10 Hz by taking one sample per frame.",
+    "The teleoperation device is not named on the card."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/HSP-IIT/FEEL_Xhand"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "Intel RealSense D415",
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 10,
+      "mount": "static"
+     },
+     {
+      "role": "wrist",
+      "count": 1,
+      "model": "Intel RealSense D435i",
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 10,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 1,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Franka Panda joints (7) and XHand joints (12)",
+      "note": "right_wrist_pose (T, 6) gives the XHand base in the Open-X-Tactile hand convention; the external view is rectified to top-down with four ArUco markers and has no camera pose"
+     },
+     {
+      "target": "fingers",
+      "method": "other",
+      "system": "teleoperation device not stated",
+      "note": "the card says teleoperated demonstrations"
+     }
+    ],
+    "other": [
+     "sub-task instruction per frame"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/HSP-IIT/FEEL_Xhand (README.md, file tree with sizes, supplementary_tactile_note.json; read 2026-12-08)",
+    "https://huggingface.co/datasets/amber2713/tactile-datasets-index (lead that named this dataset)"
+   ],
+   "unconfirmed": [
+    "hours=6.5 derived as 235,746 frames / 10 Hz = 23,575 s.",
+    "Total size 15.5 GB is the sum of the nine zip sizes in the Hugging Face file tree (the repo reports 14.5 GB used storage).",
+    "Camera models and 640x480 resolution are from the card's key table; the zarr stores were not opened, and depth is not listed as recorded.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "tacwam_pick_up_bottle",
+   "name": "TacWAM Pick-Up-Bottle",
+   "title": "tacwam-pick-up-bottle",
+   "authors": "SingleBicycle (Hugging Face account)",
+   "year": 2026,
+   "venue": "Hugging Face dataset (2026)",
+   "summary": "Glove-teleoperated single-arm demonstrations on a UFACTORY xArm6 with a BrainCo Revo2 hand, recording fingertip touch from both the operator's glove and the robot hand with a static head RGB-D camera and a wrist camera: 30 pick-up-bottle episodes and 32 success-only cap-grab trials from 2026-08-25 to 08-31, behind a Hugging Face gate; the predecessor of tacwam_wetlab on the same rig.",
+   "embodiment": "both",
+   "hand": "BrainCo Revo2 hand (6 motors) on a UFACTORY xArm6; operator tactile glove",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": null,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": null,
+    "note": "Card: 'fingertip tactile (operator glove + robot hand)'; the right thumb tip pad is dead in both sensing systems, the thumb middle pad works. Sensor maker, pad and taxel counts, array shapes and rates are not on the public card; files not opened (gated).",
+    "maker": null,
+    "model": null,
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "rgb",
+    "depth",
+    "wrist_rgb",
+    "robot_action"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": 62,
+    "frames": null,
+    "tasks": 2,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "62 episodes in three folders: itw08-25 (30 pick_up_bottle), itw08-26 (16 grab_cap_from_bottle, block 1) and itw08-31 (16 grab_cap_from_bottle, blocks 2-3)"
+   },
+   "availability": "gated",
+   "access": "Hugging Face SingleBicycle/tacwam-pick-up-bottle (5.6 GB); the files open after agreeing to share Hugging Face contact information (gate listed as manual approval).",
+   "gate": {
+    "kind": "hf_gate",
+    "approval": "manual",
+    "url": "https://huggingface.co/datasets/SingleBicycle/tacwam-pick-up-bottle",
+    "checked": "2026-12-08",
+    "note": "Hugging Face API reports gated: manual; the raw README returns HTTP 401, the card text is shown on the dataset page."
+   },
+   "license": "not stated",
+   "caveats": [
+    "No paper or project page; the publisher is a personal account. Same account and rig as tacwam_wetlab, whose card names this repository as its predecessor.",
+    "The tactile hardware is not named on this card; tacwam_wetlab's card names a Tujian EI-G012 glove on the robot hand, which is not confirmed for this repository.",
+    "Success-only delivery: failed or discarded trials are kept at the source and not uploaded; the card excludes two itw08-26 episodes from training and gives 47 as the training count, which does not match the 62 listed.",
+    "Data files are behind the gate and were not opened."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/SingleBicycle/tacwam-pick-up-bottle"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "robot_head",
+      "count": 1,
+      "model": null,
+      "type": "RGB-D",
+      "resolution": null,
+      "fps": null,
+      "mount": "static"
+     },
+     {
+      "role": "wrist",
+      "count": 1,
+      "model": null,
+      "type": "RGB",
+      "resolution": null,
+      "fps": null,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 1,
+    "depth": true,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "BrainCo Revo2 and xArm6",
+      "note": "HDF5 streams tcp_pos, tcp_quat, joint_pos, hand_pos; 6 hand motor commands in 0 to 1000"
+     },
+     {
+      "target": "fingers",
+      "method": "teleop_glove",
+      "system": "operator tactile glove (not named on the card)",
+      "note": "glove teleoperation"
+     }
+    ],
+    "other": [
+     "per-episode QC record"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/SingleBicycle/tacwam-pick-up-bottle (public card text via the dataset page, read 2026-12-08; repository metadata and top-level listing via the Hugging Face API)"
+   ],
+   "unconfirmed": [
+    "The card text was read through a page summarizer; the folder counts, streams and the dead thumb-tip pad were quoted from it, and pad counts and rates were reported as absent.",
+    "The head camera is described as a static table camera; the wrist camera as RGB(-D), so wrist depth is not confirmed.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 4,
+    "label": "Apply for access",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "download after an application: Hugging Face gate, manual approval",
      "files not opened yet"
     ]
    },

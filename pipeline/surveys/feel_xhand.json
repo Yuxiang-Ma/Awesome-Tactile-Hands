@@ -1,0 +1,153 @@
+{
+ "id": "feel_xhand",
+ "surveyed": "2026-12-08",
+ "entry": {
+  "id": "feel_xhand",
+  "name": "FEEL_Xhand",
+  "title": "FEEL_Xhand (HSP-IIT Hugging Face dataset in Open-X-Tactile / FTP-1 format)",
+  "authors": "Gabriele Mario Caddeo et al. (IIT)",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "Teleoperated demonstrations from IIT's Humanoid Sensing and Perception group of a right Robotera XHand on a Franka Panda, with 120 three-axis taxels on each of the five fingertips, a top-down RealSense D415 view and a hand-mounted D435i, over nine tasks from wiping a table and dosing with a pipette to unscrewing a bottle cap and inserting a credit card into a wallet; 702 episodes, 235,746 frames at 10 Hz.",
+  "embodiment": "robot",
+  "hand": "Robotera XHand (right, 12 DoF) on Franka Emika Panda",
+  "bimanual": false,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 600,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 10,
+   "note": "right_tactile_data_taxels (T, 5, 10, 12, 3): finger x 10 columns around the fingertip x 12 rows along the finger x force xyz, raw XHand SDK values; right_tactile_data_fingertipforce (T, 5, 3) is the SDK's resultant force per fingertip. Recorded at about 80 Hz; each 10 Hz frame keeps the sample used in that frame's robot state, without averaging.",
+   "maker": "ROBOTERA",
+   "model": "XHAND 1 fingertip tactile sensors",
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "rgb",
+   "wrist_rgb",
+   "language"
+  ],
+  "scale": {
+   "hours": 6.5,
+   "episodes": 702,
+   "frames": 235746,
+   "tasks": 9,
+   "objects": null,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "tabletop"
+   ],
+   "text": "702 episodes, 235,746 frames at 10 Hz (about 6.5 h), 9 tasks"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo HSP-IIT/FEEL_Xhand: one zip per task (1.2 to 2.5 GB, about 15.5 GB in all), each holding a zarr store in the Open-X-Tactile / FTP-1 layout.",
+  "license": "Apache-2.0",
+  "caveats": [
+   "No paper; the card names three IIT authors and says the data was converted from the LeRobot v3 dataset TAPTIC/midtrain_dataset, which returned HTTP 401 (private or removed) on 2026-12-08.",
+   "Unrelated to the FEEL glove dataset (ECCV 2026, entry feel) despite the name.",
+   "The card's tactile note says the grid orientation (which row is the tip), the units and the sign of the axes are not yet verified.",
+   "Tactile is downsampled from about 80 Hz to 10 Hz by taking one sample per frame.",
+   "The teleoperation device is not named on the card."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/HSP-IIT/FEEL_Xhand"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "third_person",
+     "count": 1,
+     "model": "Intel RealSense D415",
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 10,
+     "mount": "static"
+    },
+    {
+     "role": "wrist",
+     "count": 1,
+     "model": "Intel RealSense D435i",
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 10,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 1,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Franka Panda joints (7) and XHand joints (12)",
+     "note": "right_wrist_pose (T, 6) gives the XHand base in the Open-X-Tactile hand convention; the external view is rectified to top-down with four ArUco markers and has no camera pose"
+    },
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "teleoperation device not stated",
+     "note": "the card says teleoperated demonstrations"
+    }
+   ],
+   "other": [
+    "sub-task instruction per frame"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/HSP-IIT/FEEL_Xhand (README.md, file tree with sizes, supplementary_tactile_note.json; read 2026-12-08)",
+   "https://huggingface.co/datasets/amber2713/tactile-datasets-index (lead that named this dataset)"
+  ],
+  "unconfirmed": [
+   "hours=6.5 derived as 235,746 frames / 10 Hz = 23,575 s.",
+   "Total size 15.5 GB is the sum of the nine zip sizes in the Hugging Face file tree (the repo reports 14.5 GB used storage).",
+   "Camera models and 640x480 resolution are from the card's key table; the zarr stores were not opened, and depth is not listed as recorded.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "Apache-2.0",
+  "redistribution": "allowed",
+  "quote": "license: apache-2.0",
+  "url": "https://huggingface.co/datasets/HSP-IIT/FEEL_Xhand"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/HSP-IIT/FEEL_Xhand",
+  "access": "open",
+  "format": "FEEL_Xhand/<task>.zip, each holding <task>.zarr (Open-X-Tactile / FTP-1 zarr layout)",
+  "total_size": "15.5 GB",
+  "per_episode": null,
+  "partial_fetch": "per-task zip (1.2 to 2.5 GB); no per-episode files"
+ },
+ "channels": [
+  {"name": "camera_main_rgb", "kind": "camera", "shape": "(480, 640, 3)", "rate_hz": 10, "unit": "RGB", "frame": "Intel RealSense D415, rectified to a top-down table view with four ArUco markers", "note": "from the dataset card; files not opened"},
+  {"name": "right_wrist_camera_rgb", "kind": "camera", "shape": "(480, 640, 3)", "rate_hz": 10, "unit": "RGB", "frame": "Intel RealSense D435i mounted on the XHand", "note": "from the dataset card; files not opened"},
+  {"name": "right_wrist_pose", "kind": "hand_pose", "shape": "(6,)", "rate_hz": 10, "unit": "m, rotation vector", "frame": "XHand base (right_hand_link) in the Panda base re-expressed as z forward, x right, y down", "note": "from the dataset card; files not opened"},
+  {"name": "right_arm_joints", "kind": "joint_state", "shape": "(7,)", "rate_hz": 10, "unit": "rad", "frame": "Panda joints", "note": "from the dataset card; files not opened"},
+  {"name": "right_hand_joints / right_hand_joints_idx", "kind": "joint_state", "shape": "(12,)", "rate_hz": 10, "unit": "rad", "frame": "XHand joints with their FTP-1 hand joint slots", "note": "from the dataset card; files not opened"},
+  {"name": "right_tactile_data_fingertipforce", "kind": "force_vector", "shape": "(5, 3)", "rate_hz": 10, "unit": "raw SDK value", "frame": "per fingertip, thumb to little", "note": "XHand SDK resultant force (calc_force); from the dataset card; files not opened"},
+  {"name": "right_tactile_data_taxels", "kind": "tactile_grid", "shape": "(5, 10, 12, 3)", "rate_hz": 10, "unit": "raw SDK value (raw_force), not verified", "frame": "finger x 10 columns around the tip x 12 rows along the finger x xyz", "note": "sampled from a ~80 Hz stream; orientation and sign not verified per the card's tactile note; files not opened"},
+  {"name": "sub_task_instruction", "kind": "language", "shape": "string", "rate_hz": 10, "unit": null, "frame": null, "note": "from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "one zarr store per task, inside FEEL_Xhand/<task>.zip",
+  "count": 702,
+  "fields": ["task", "sub-task instruction"],
+  "tasks": [
+   "wiping_table: clean the table by wiping the surface (50 episodes)",
+   "dosing_pipette: transfer liquid into a glass with a pipette (50)",
+   "grasp_plastic_glass: gently grasp a plastic glass and move it (102)",
+   "split_cups: pick one cup from a stack (100)",
+   "insert_game_object_cylinder: put an elliptical cylinder in its hole (100)",
+   "fruit_in_the_basket: put fruits in a basket one by one (100)",
+   "clearing_table: put objects into a box (50)",
+   "unscrew_the_bottle: unscrew a bottle cap (50)",
+   "insert_credit_card: insert a credit card in a wallet (100)"
+  ],
+  "scenes": ["tabletop"]
+ }
+}
