@@ -3942,31 +3942,36 @@
    "title": "DexFIT: Force Informed Transfer for Dexterous Manipulation using Kinematically Isomorphic Tactile Glove",
    "authors": "Jaesung Lee et al.",
    "year": 2026,
-   "venue": "IROS 2026 (doi 10.1109/IROS61738.2026.11777583)",
+   "venue": "IROS 2026 (arXiv 2612.10136, doi 10.1109/IROS61738.2026.11777583)",
    "kind": "policy",
-   "summary": "Vision-free Diffusion Policy trained on joint positions, kinesthetic signals and touch recorded through a 16-DoF glove whose joints match the robot hand, with fingertip sensors whose readings become extra grasp commands during collection; at deployment an adaptive force module reads the robot hand's onboard tactile sensors; on light-bulb screwing it reaches 100% completion in its best configuration, with 36.8% shorter task time.",
+   "summary": "Vision-free Diffusion Policy trained on joint positions, kinesthetic signals and touch recorded through a 16-DoF potentiometer glove whose joints match the robot hand, with 21 barometric taxels on thumb, index and middle fingertips whose readings become extra flexion commands during collection; at deployment an adaptive force module reads the robot hand's 60 onboard taxels; on light-bulb screwing it reaches 100% completion in its best configuration, with 36.8% shorter task time.",
    "embodiment": "both",
    "touch": "input",
    "uses": [],
-   "own_data": "Light-bulb screwing demonstrations collected with the glove; size and release not stated in the abstract.",
+   "own_data": "Light-bulb rotation demonstrations collected with the glove, 10 per condition (40 in a scaling test), per the project page; no data release stated.",
    "dataset": null,
    "release": {
     "code": "not_released",
     "weights": "not_released",
-    "note": "Read from the abstract only: the IEEE page did not load and one search found no preprint or project page (2026-11-27). No release is mentioned in the abstract."
+    "note": "The project page's Code link points to github.com/JayLee00/Dex-FIT, which holds only the project page (index.html, static/, empty README; last push 2026-07-17). No weights or data link. Seen 2026-12-08."
    },
    "license": "not stated",
    "links": {
-    "paper": "https://doi.org/10.1109/iros61738.2026.11777583"
+    "paper": "https://arxiv.org/abs/2612.10136",
+    "project": "https://jaylee00.github.io/Dex-FIT/"
    },
    "sources": [
-    "OpenAlex abstract for doi:10.1109/iros61738.2026.11777583 (via the discovery queue, 2026-11-27)"
+    "OpenAlex abstract for doi:10.1109/iros61738.2026.11777583 (via the discovery queue, 2026-11-27)",
+    "https://arxiv.org/abs/2612.10136 (arXiv metadata and abstract, v1 2026-12-07)",
+    "https://jaylee00.github.io/Dex-FIT/ (glove and hand specifications, demonstration counts; read 2026-12-08)",
+    "https://github.com/JayLee00/Dex-FIT (repo metadata)"
    ],
    "unconfirmed": [
-    "The robot hand is not named in the abstract; its 16 DoF match an Allegro hand, which is not confirmed.",
-    "Tactile sensor makers, taxel counts and the number of demonstrations are not in the abstract; the paper body was not read."
+    "The robot hand is not named on the project page; it is described as a 16-DoF hand with 60 barometric taxels (15 per finger, 250 Hz), 12 three-axis kinesthetic sensors and EtherCAT at 1 kHz. Authors are at KIST; the hand maker is not confirmed.",
+    "The project page gives a 34.5% task-time reduction and 16% energy reduction; the arXiv abstract gives 36.8% and 16.7%.",
+    "The arXiv paper body was not read; facts beyond the abstract come from the project page."
    ],
-   "checked": "2026-12-04"
+   "checked": "2026-12-08"
   },
   {
    "id": "taptactouch",
@@ -5866,7 +5871,7 @@
    "title": "TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models",
    "authors": "Jianyi Zhou et al.",
    "year": 2026,
-   "venue": "paper PDF on GitHub (no arXiv ID)",
+   "venue": "arXiv 2612.09653",
    "kind": "world_model",
    "summary": "Three-stream world action model that couples a Wan2.2-TI2V-5B video DiT, an action DiT over an 80-D unified action and proprioception space and a tactile flow stream; a frozen unified tactile encoder maps gel images, deformation maps, pressure matrices and 3-axis force points onto 67 canonical hand regions, and the model predicts future video, actions and touch across dexterous hands (Sharpa Wave, Dex3-1, Inspire, XHAND1, LEAP) and grippers.",
    "embodiment": "both",
@@ -5897,7 +5902,7 @@
    },
    "license": "Apache-2.0 (code and weights)",
    "links": {
-    "paper": "https://github.com/PhanesAI/TouchWAM/blob/main/assets/TouchWAM.pdf",
+    "paper": "https://arxiv.org/abs/2612.09653",
     "project": "https://touchwam.phanes-ai.com/",
     "code": "https://github.com/PhanesAI/TouchWAM",
     "weights": "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain"
@@ -5908,10 +5913,13 @@
     "https://github.com/PhanesAI/TouchWAM (README, repo metadata)",
     "https://huggingface.co/collections/PHANES-AI/touchwam-datasets-6b14d259033bd05fdde3c6ca",
     "https://huggingface.co/datasets/PHANES-AI/TouchWAM-SharpaDex (card)",
-    "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo (card)"
+    "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo (card)",
+    "https://arxiv.org/abs/2612.09653 (arXiv metadata and abstract, v1 2026-12-06)"
    ],
    "unconfirmed": [
-    "The paper PDF (assets/TouchWAM.pdf) exceeded the fetch size limit and was not read; facts come from the model card, README, project page and dataset cards.",
+    "The paper (arXiv 2612.09653, also assets/TouchWAM.pdf on GitHub) was read only through its abstract; other facts come from the model card, README, project page and dataset cards.",
+    "The arXiv abstract gives 8,048 h of unified pretraining data; the project page gives 529 h of measured touch plus 4,500 h estimated from egocentric video. How the two totals relate was not checked.",
+    "Abstract results: HandsOn Core-50 43.0% (best baseline 29.1%), Bench2Dex 69.3% (65.4%), UniVTAC 93.0% (90.3%), DexJoCo 80.4% (65.3%), ten real-world tasks 60.1% (45.8%).",
     "The 123 h of tactile-glove data and the other tactile sources in the full pretraining mixture are not named on the pages read; they may include catalog datasets (EgoTouch and TouchScale are by overlapping authors), not confirmed.",
     "Simulation benchmarks are Bench2Dex, DexJoCo, UniVTAC and HandsOn (README); which of them feed touch to the policy was not checked.",
     "TouchAnything-v2, the contact estimator used to label egocentric video, is described on the project page; no separate paper or checkpoint for it was found in the pages read."
