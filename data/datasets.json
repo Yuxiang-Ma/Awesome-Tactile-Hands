@@ -14860,6 +14860,113 @@
      "diversity": false
     }
    }
+  },
+  {
+   "id": "eagle_shoal_grasp",
+   "name": "Multimodal Grasp Data Set (Eagle Shoal)",
+   "title": "Multimodal grasp data set: A novel visual-tactile data set for robotic manipulation",
+   "authors": "Tao Wang et al.",
+   "year": 2019,
+   "venue": "International Journal of Advanced Robotic Systems 2019",
+   "summary": "2,550 grasp recordings by Intel's Eagle Shoal dexterous robot hand on a UR5 over 10 household objects (Cheez, coffee cup, cola, crisps, latte, scrub, sugar, tomato, water, yellow), each with a tactile file, hand joint positions, a label file and front and left RealSense images, plus RGB and depth video for 1,650 of them; built for tactile slip detection.",
+   "embodiment": "robot",
+   "hand": "Intel Eagle Shoal robot hand on a UR5 arm",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": null,
+    "coverage": [],
+    "rate_hz": null,
+    "note": "One tactile.txt per grasp; the README does not describe the sensors, their layout, rate or units, and the paper could not be read (publisher page returned 403).",
+    "maker": "Intel Labs China",
+    "model": "Eagle Shoal robot hand (built-in tactile sensors)",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "multiview_rgb",
+    "depth"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": 2550,
+    "frames": null,
+    "tasks": 1,
+    "objects": 10,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "lab tabletop"
+    ],
+    "text": "2,550 grasp sets (1,650 with video) over 10 objects, grasped from the right and from the top"
+   },
+   "availability": "public",
+   "access": "GitHub repo tsinghua-rll/Visual-Tactile_Dataset, no login: dataset/<object>/<condition>/<right|top>/<trial>/ folders with tactile.txt, pos.txt, label.txt and JPEG frames, plus mp4 videos for 1,650 sets.",
+   "license": "CDLA-Permissive-1.0",
+   "caveats": [
+    "Published 2019; the repository was last pushed on 2019-08-25.",
+    "The README does not document the tactile sensors, the columns of tactile.txt or pos.txt, or the label values; the paper (open access on SAGE) returned HTTP 403 and was not read.",
+    "The README says video compression introduced errors into the recovered depth videos (front_depth0.mp4); 16-bit depth is packed into the three colour channels of front_depth.mp4.",
+    "Condition folder names such as 50_50, 100_432 and 150_814 are not explained in the README.",
+    "One task (grasping, used for slip detection in the paper's abstract); the folder tree shows no in-hand manipulation."
+   ],
+   "links": {
+    "paper": "https://doi.org/10.1177/1729881418821571",
+    "data": "https://github.com/tsinghua-rll/Visual-Tactile_Dataset"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "Intel RealSense (front)",
+      "type": "RGB-D",
+      "resolution": null,
+      "fps": null,
+      "mount": "static"
+     },
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "Intel RealSense (left)",
+      "type": "RGB",
+      "resolution": null,
+      "fps": null,
+      "mount": "static"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": true,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Eagle Shoal hand joint positions (pos.txt)",
+      "note": "file content not documented; read from the file name"
+     }
+    ],
+    "other": [
+     "per-grasp label file (label.txt)",
+     "camera-to-UR5 transfer matrices for the front and left cameras (experiment_description/fore_mat.txt, left_mat.txt)"
+    ]
+   },
+   "sources": [
+    "https://github.com/tsinghua-rll/Visual-Tactile_Dataset (repo metadata, README.md, license)",
+    "https://github.com/tsinghua-rll/Visual-Tactile_Dataset/tree/master/dataset (README.md: 2,550 sets, 1,650 with video, file types)",
+    "https://github.com/tsinghua-rll/Visual-Tactile_Dataset/tree/master/experiment_description (README.md, camera matrices, UR5 frame)",
+    "https://github.com/tsinghua-rll/Visual-Tactile_Dataset/tree/master/dataset/Cheez/100_50/top/0 (file listing of one grasp)",
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1177/1729881418821571 (title, authors, abstract)",
+    "https://www.mdpi.com/2673-4591/6/1/56 (Prado da Fonseca 2021, which led here; uses this dataset)"
+   ],
+   "unconfirmed": [
+    "Two later surveys (arXiv 2203.11544 and 2405.12779), seen only as search-result summaries, describe 16 piezoresistive tactile channels, 8 hand motor joints, 400 steps over 24 s per grasp and two RealSense SR300 cameras; none of this was confirmed from the paper or the files.",
+    "Number of fingers of the Eagle Shoal hand not confirmed; the abstract calls it a dexterous robot hand.",
+    "Object names are the 10 folder names under dataset/ (Cheez, Coffeecup, Cola, Crisp, Latte, Scrub, Suger, Tomato, Water, Yellow).",
+    "scenes=1 assumed from a single UR5 workcell with two fixed cameras.",
+    "Repository size 39,866,016 KB (about 38 GB) from the GitHub API; not checked whether files are stored in Git LFS.",
+    "Files not opened."
+   ]
   }
  ]
 }

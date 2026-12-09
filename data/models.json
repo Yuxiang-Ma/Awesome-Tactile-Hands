@@ -5995,6 +5995,43 @@
     "Per-task success for Wipe Board and Upright Bottle is only in Figure 6, which was not read."
    ],
    "checked": "2026-12-07"
+  },
+  {
+   "id": "vitacdex",
+   "name": "ViTacDex",
+   "title": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
+   "authors": "Max Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.12760",
+   "kind": "policy",
+   "summary": "Goal-conditioned axis-angle in-hand reorientation on a 16-DoF Allegro Hand (UR5) with four vision-based fingertip sensors (modified DigiTac): a student policy distilled in IsaacGym takes proprioception, per-finger contact, contact pose and force decoded from the tactile images, a wrist RealSense D405 partial point cloud and intermittent object pose; on 10 real objects vision plus touch gives the highest or tied-highest cumulative success on 9 (e.g. Rubik's cube 2.81 against 1.69 vision only and 1.63 touch only).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated rollouts on over 200 objects (YCB, ContactDB, Google Scanned Objects, primitives) for the policy; real fingertip images tapped and sheared against an ATI F/T sensor for the tactile perception models, not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page he-relier.github.io/ViTacDex shows 'Paper (coming soon)', 'Video (coming soon)' and no code link; the arXiv v1 HTML states no release (read 2026-12-09)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.12760",
+    "project": "https://he-relier.github.io/ViTacDex/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.12760 (abstract page)",
+    "https://arxiv.org/html/2612.12760 (hardware, tactile features, Table II and Table III; first 100,000 characters read)",
+    "https://he-relier.github.io/ViTacDex/ (read 2026-12-09)"
+   ],
+   "unconfirmed": [
+    "Sensor naming differs within the paper: 'vision-based TacTip tactile sensors' in the introduction, 'a modified version of the DigiTac sensor' in the setup; tactile image resolution not found in the text read (appendix G not read).",
+    "The paper gives 14, 8 and 10 real objects in different sections; Table III reports 10.",
+    "'9 of 10 objects' is counted from Table III cumulative success averages: vision only scores 3.69 against 3.38 on the container, and ties vision plus touch at 1.75 on the thin box.",
+    "Policy training uses simulated touch; recorded touch enters only at real deployment."
+   ],
+   "checked": "2026-12-09"
   }
  ]
 }
