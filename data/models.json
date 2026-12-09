@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Tactile hand models",
   "scope": "Models trained or evaluated on touch recorded across a hand, with the catalog datasets each one uses and whether its code and weights are released.",
-  "last_updated": "2026-12-08"
+  "last_updated": "2026-12-09"
  },
  "models": [
   {
@@ -4277,7 +4277,7 @@
    "release": {
     "code": "announced",
     "weights": "not_released",
-    "note": "The project page tacbpm.github.io displays disabled 'Paper (Soon)' and 'Code (Soon)' buttons and a code icon titled 'Code release pending', with no checkpoint link; its line 'Code will be released upon paper acceptance' is inside an HTML comment and is not displayed (read 2026-11-30). The arXiv v1 text has no release statement (read 2026-11-28)."
+    "note": "The project page tacbpm.github.io displays disabled 'Paper (Soon)' and 'Code (Soon)' buttons and a code icon titled 'Code release pending', with no checkpoint link; its line 'Code will be released upon paper acceptance' is inside an HTML comment and is not displayed (read 2026-11-30). The arXiv v1 text has no release statement (read 2026-11-28). Page read again 2026-12-09: both buttons still say 'Soon', its BibTeX is marked 'Manuscript in preparation', and the page repo tacbpm/tacbpm.github.io (pushed 2026-12-09) links no code or weights."
    },
    "license": "not stated",
    "links": {
@@ -4293,7 +4293,7 @@
     "SharpaWave tactile sensor type and taxel count are not stated; the policy sees per-fingertip contact magnitude and position only.",
     "Training touch is simulated; recorded touch enters at real deployment."
    ],
-   "checked": "2026-12-06"
+   "checked": "2026-12-09"
   },
   {
    "id": "motus2",
@@ -5900,7 +5900,7 @@
    "release": {
     "code": "released",
     "weights": "released",
-    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-06). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Seen 2026-12-07."
+    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-08). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated, Apache-2.0 on the card) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
    },
    "license": "Apache-2.0 (code and weights)",
    "links": {
@@ -5913,6 +5913,8 @@
     "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain (model card, file list)",
     "https://touchwam.phanes-ai.com/",
     "https://github.com/PhanesAI/TouchWAM (README, repo metadata)",
+    "https://github.com/PhanesAI/TouchAnything_v2 (README, repo metadata)",
+    "https://huggingface.co/PHANES-AI/TouchAnything-v2 (model card, file list)",
     "https://huggingface.co/collections/PHANES-AI/touchwam-datasets-6b14d259033bd05fdde3c6ca",
     "https://huggingface.co/datasets/PHANES-AI/TouchWAM-SharpaDex (card)",
     "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo (card)",
@@ -5924,9 +5926,9 @@
     "Abstract results: HandsOn Core-50 43.0% (best baseline 29.1%), Bench2Dex 69.3% (65.4%), UniVTAC 93.0% (90.3%), DexJoCo 80.4% (65.3%), ten real-world tasks 60.1% (45.8%).",
     "The 123 h of tactile-glove data and the other tactile sources in the full pretraining mixture are not named on the pages read; they may include catalog datasets (EgoTouch and TouchScale are by overlapping authors), not confirmed.",
     "Simulation benchmarks are Bench2Dex, DexJoCo, UniVTAC and HandsOn (README); which of them feed touch to the policy was not checked.",
-    "TouchAnything-v2, the contact estimator used to label egocentric video, is described on the project page; no separate paper or checkpoint for it was found in the pages read."
+    "TouchAnything-v2, the contact estimator used to label egocentric video, is described on the project page; no separate paper for it was found. Its code repository and checkpoint appeared on 2026-12-08 (README and model card read, weights and code not opened); it predicts palmar MANO contact from RGB video, so it is not catalogued as its own entry."
    ],
-   "checked": "2026-12-08"
+   "checked": "2026-12-09"
   },
   {
    "id": "touchhub",
@@ -5995,6 +5997,43 @@
     "Per-task success for Wipe Board and Upright Bottle is only in Figure 6, which was not read."
    ],
    "checked": "2026-12-07"
+  },
+  {
+   "id": "vitacdex",
+   "name": "ViTacDex",
+   "title": "ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation",
+   "authors": "Max Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.12760",
+   "kind": "policy",
+   "summary": "Goal-conditioned axis-angle in-hand reorientation on a 16-DoF Allegro Hand (UR5) with four vision-based fingertip sensors (modified DigiTac): a student policy distilled in IsaacGym takes proprioception, per-finger contact, contact pose and force decoded from the tactile images, a wrist RealSense D405 partial point cloud and intermittent object pose; on 10 real objects vision plus touch gives the highest or tied-highest cumulative success on 9 (e.g. Rubik's cube 2.81 against 1.69 vision only and 1.63 touch only).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated rollouts on over 200 objects (YCB, ContactDB, Google Scanned Objects, primitives) for the policy; real fingertip images tapped and sheared against an ATI F/T sensor for the tactile perception models, not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page he-relier.github.io/ViTacDex shows 'Paper (coming soon)', 'Video (coming soon)' and no code link; the arXiv v1 HTML states no release (read 2026-12-09)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.12760",
+    "project": "https://he-relier.github.io/ViTacDex/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.12760 (abstract page)",
+    "https://arxiv.org/html/2612.12760 (hardware, tactile features, Table II and Table III; first 100,000 characters read)",
+    "https://he-relier.github.io/ViTacDex/ (read 2026-12-09)"
+   ],
+   "unconfirmed": [
+    "Sensor naming differs within the paper: 'vision-based TacTip tactile sensors' in the introduction, 'a modified version of the DigiTac sensor' in the setup; tactile image resolution not found in the text read (appendix G not read).",
+    "The paper gives 14, 8 and 10 real objects in different sections; Table III reports 10.",
+    "'9 of 10 objects' is counted from Table III cumulative success averages: vision only scores 3.69 against 3.38 on the container, and ties vision plus touch at 1.75 on the thin box.",
+    "Policy training uses simulated touch; recorded touch enters only at real deployment."
+   ],
+   "checked": "2026-12-09"
   }
  ]
 }
