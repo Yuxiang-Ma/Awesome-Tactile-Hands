@@ -1,0 +1,45 @@
+{
+ "flow": "status",
+ "date": "2026-12-09",
+ "model": "claude-sonnet-5-5",
+ "reviewed": 14,
+ "updated": 1,
+ "searches": [
+  "TACROSS human touch system heterogeneous tactile sensors dataset release",
+  "HiMoDex Hierarchical Multimodal World Representations Bimanual Dexterous Manipulation dataset code",
+  "TipDex-VTLA tactile dexterous dataset code release",
+  "ExoBridge bare hand to hand-worn exoskeleton mapping dataset code",
+  "Kaiwu multimodal manipulation dataset download release",
+  "DexUMI dataset release tactile dexterous hand data",
+  "VICON Visual-Inertial-Contact hand-object tracking manipulation dataset release",
+  "Paxini OmniSharing dataset full release Hugging Face",
+  "clinician bathing demonstrations robot-assisted bathing dataset release",
+  "BiGS BioTac Grasp Stability dataset download"
+ ],
+ "for_the_owner": [
+  "Script fix wanted (fifth night): 'nightly_tool.py gh' prints an empty README section for the repositories read tonight (TouchWAM, TouchAnything_v2, tacbpm.github.io). Likely cause, not tested: scripts/nightly_lib.py reads a body only when Content-Type matches text, html, json or xml.",
+  "Script fix still open (from 2026-12-05): scripts/watch.py counts Hugging Face front-end build files as data links. It fired again tonight on DexTacWAM (one priority 1 and one priority 3 signal).",
+  "Script fix wanted: 'nightly_tool.py hf <owner>/<name>' queries the datasets namespace and returns HTTP 401 for model repos; only the full https://huggingface.co/<owner>/<name> URL reaches a model.",
+  "Judgment call: TouchAnything-v2 (video-to-hand contact estimate on the MANO palm) has public code and weights but is camera-based contact estimation, so it was not added as a model entry. It is recorded in TouchWAM's release note and sources.",
+  "No dataset became public tonight and no new gate appeared, so no viewer samples are wanted."
+ ],
+ "notes": [
+  "Signals: 6. DexTacWAM links_added and links_removed are Hugging Face build files (collection lists the same 8 datasets and 1 encoder as before; no edit). SharpaDex page_text changed by 1 character (no edit). TacBPM page_text grew by 45 characters: the page still shows 'Paper (Soon)' and 'Code (Soon)' and its BibTeX says 'Manuscript in preparation', so the release status is unchanged. TouchWAM gh_readme led to the one update: the README now links the TouchAnything_v2 repository and its Hugging Face checkpoint. TouchWAM links_removed is the assets/TouchWAM.pdf link on the project page; the README on GitHub still carries the paper, so no edit.",
+  "deep_check_tonight: 53 entries (12 datasets, 41 models). Tonight's pass was narrower than that list: one web search for each of 10 datasets (TACROSS, HiMoDex, TipDex-VTLA, ExoBridge, Kaiwu, DexUMI, VICON, PX OmniSharing, Clinician Bathing, BiGS), the VICON GitHub repo (still a README-only placeholder 'release upon publication', last push 2026-09-16) and the TacBPM page. No release, gate or availability change was found for any of them.",
+  "Not searched tonight: datasets rss_dual_arm_tactile and tacwam_wetlab, and the 40 other due models. Their checked dates were left as they were, so they come back in the next rotation.",
+  "checked was set to 2026-12-09 on TouchWAM and TacBPM only, the two models whose status was read tonight.",
+  "TACROSS, HiMoDex, TipDex-VTLA, ExoBridge and VICON still state a planned release in their papers or repositories (search snippets only; papers not re-read).",
+  "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run."
+ ],
+ "started": "2026-12-09T09:30:01Z",
+ "finished": "2026-12-09T09:48:34Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 11 changed files, 2 new entries",
+ "sources_failed": [
+  "arXiv"
+ ],
+ "scan_problems": [
+  "arXiv: 60 links not checked tonight (no answer, 429 or a 5xx); their last fingerprints are kept"
+ ]
+}
