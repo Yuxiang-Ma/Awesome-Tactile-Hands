@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "datasets": [
   {
@@ -8490,6 +8490,12 @@
    },
    "used_by": [
     {
+     "name": "DaP (Dataset as Policy), arXiv 2612.14378",
+     "url": "https://arxiv.org/abs/2612.14378",
+     "note": "All 28,993 teleoperated demonstrations (59 tasks, 300 h) segmented at 1 N fingertip-force thresholds into 211,647 contact snippets (56,904 grasp, 99,320 manipulation, 55,423 release) linked into a graph; no network is trained on them. The pi0.5 baseline is fine-tuned on all 59 tasks.",
+     "model": "dap"
+    },
+    {
      "name": "TouchWAM, arXiv 2612.09653",
      "url": "https://arxiv.org/abs/2612.09653",
      "note": "TouchWAM-SharpaDex: 28,686 curated episodes, 295.88 h of bimanual Sharpa Wave data with the tactile_deform stream, re-released as LeRobot under CC BY-NC 4.0.",
@@ -14870,7 +14876,7 @@
    "venue": "International Journal of Advanced Robotic Systems 2019",
    "summary": "2,550 grasp recordings by Intel's Eagle Shoal dexterous robot hand on a UR5 over 10 household objects (Cheez, coffee cup, cola, crisps, latte, scrub, sugar, tomato, water, yellow), each with a tactile file, hand joint positions, a label file and front and left RealSense images, plus RGB and depth video for 1,650 of them; built for tactile slip detection.",
    "embodiment": "robot",
-   "hand": "Intel Eagle Shoal robot hand on a UR5 arm",
+   "hand": "Intel Eagle Shoal robot hand (palm and three fingers, 2 DoF each) on a UR5 arm",
    "bimanual": false,
    "sensor": {
     "type": "unspecified",
@@ -14952,6 +14958,7 @@
     ]
    },
    "sources": [
+    "https://doi.org/10.1109/icra.2019.8793842 (Eagle Shoal hand paper, ICRA 2019; abstract via OpenAlex)",
     "https://github.com/tsinghua-rll/Visual-Tactile_Dataset (repo metadata, README.md, license)",
     "https://github.com/tsinghua-rll/Visual-Tactile_Dataset/tree/master/dataset (README.md: 2,550 sets, 1,650 with video, file types)",
     "https://github.com/tsinghua-rll/Visual-Tactile_Dataset/tree/master/experiment_description (README.md, camera matrices, UR5 frame)",
@@ -14961,7 +14968,7 @@
    ],
    "unconfirmed": [
     "Two later surveys (arXiv 2203.11544 and 2405.12779), seen only as search-result summaries, describe 16 piezoresistive tactile channels, 8 hand motor joints, 400 steps over 24 s per grasp and two RealSense SR300 cameras; none of this was confirmed from the paper or the files.",
-    "Number of fingers of the Eagle Shoal hand not confirmed; the abstract calls it a dexterous robot hand.",
+    "Hand layout (one palm and three fingers, 2 DoF each, fully actuated, embedded tactile sensors) is from the abstract of the hand's ICRA 2019 paper (doi 10.1109/icra.2019.8793842, read via OpenAlex 2026-12-10); the full text was not read.",
     "Object names are the 10 folder names under dataset/ (Cheez, Coffeecup, Cola, Crisp, Latte, Scrub, Suger, Tomato, Water, Yellow).",
     "scenes=1 assumed from a single UR5 workcell with two fixed cameras.",
     "Repository size 39,866,016 KB (about 38 GB) from the GitHub API; not checked whether files are stored in Git LFS.",
@@ -14985,6 +14992,242 @@
      "video": true,
      "hand_pose": true,
      "scale": true,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "deux_laundry_tactile",
+   "name": "DEUX laundry folding (tactile)",
+   "title": "deux_folding_laundry_tactile_v3 (261207_08 train, 261208_valid)",
+   "authors": "Jungwook Lee (Hugging Face account woozziam)",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (no paper)",
+   "summary": "Teleoperated hoodie folding by a DEUX dual-arm robot (two 7-joint arms, two hands with 7 motors each), with a 127-point three-axis PaXini PX6AX-GEN3 array on the thumb and index fingertip of each hand, an egocentric 1280x720 camera and four hand cameras: 75 episodes, 76,119 frames at 30 fps in a 50-episode train set and a 25-episode validation set recorded on 2026-12-07 and 2026-12-08.",
+   "embodiment": "robot",
+   "hand": "DEUX hands x 2 (7 motors each) on two 7-joint arms",
+   "bimanual": true,
+   "sensor": {
+    "type": "magnetic",
+    "taxels_per_hand": 254,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 50,
+    "note": "Per hand: thumb then index sensor, 127 points x (fx, fy, fz) raw counts = 762 values; plus a resultant (Fx, Fy, Fz) in N per sensor. The 50 Hz stream is kept in tactile/chunk-000/episode_*.parquet; the 30 fps LeRobot frames attach the latest sample at or before each frame time, without interpolation.",
+    "maker": "PaXini Tech",
+    "model": "PX6AX-GEN3-DP-M2826-Omega",
+    "principle": "magnetic",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "egocentric",
+    "wrist_rgb",
+    "robot_action",
+    "language"
+   ],
+   "scale": {
+    "hours": 0.7,
+    "episodes": 75,
+    "frames": 76119,
+    "tasks": 1,
+    "objects": null,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "75 episodes (50 train, 25 validation), 76,119 frames at 30 fps (about 0.7 h), one task: fold the laundry (a hoodie)"
+   },
+   "availability": "public",
+   "access": "Two ungated Hugging Face repos in LeRobot v3.0: woozziam/deux_folding_laundry_tactile_v3_261207_08 (train, 1.9 GB) and woozziam/deux_folding_laundry_tactile_v3_261208_valid (validation, 1.2 GB).",
+   "license": "not stated",
+   "caveats": [
+    "No paper, project page or license; the card is in Korean and names the robot as DEUX unit 1 (deux001). The conversion tool it links, github.com/xyz-wook/DEUXLerobot, returned HTTP 404 on 2026-12-10.",
+    "Tactile values are raw counts: no zero offset, no per-point conversion to N, and the left hand is not mirrored (card). Points below 2 counts read 0, and some left-thumb points read 2 with the hand open.",
+    "Touch covers only the thumb and index fingertip of each hand; the other fingers carry no sensor in the data.",
+    "The card says a GR00T copy (LeRobot v2.1 with modality.json) exists under names with _gr00t_ in place of _v3_; it was not listed on the account page on 2026-12-10.",
+    "The teleoperation device is not named on the card.",
+    "The validation set was recorded on the day after the start of the training set and continues it (card)."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 1,
+      "model": null,
+      "type": "RGB",
+      "resolution": "1280x720",
+      "fps": 30,
+      "mount": "robot"
+     },
+     {
+      "role": "wrist",
+      "count": 4,
+      "model": null,
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 30,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 4,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "DEUX arm joints (7 per arm) and hand motors (7 per hand)",
+      "note": "observation.state and action (28 values, rad); action is the last target sent to the hardware; arm joint torques (14, Nm, motor estimate incl. gravity) also recorded"
+     },
+     {
+      "target": "fingers",
+      "method": "other",
+      "system": "teleoperation device not stated",
+      "note": "the card says teleoperated"
+     }
+    ],
+    "other": [
+     "arm joint torque estimates",
+     "per-sensor tactile sample age in ms"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08 (README, file tree via API, meta/info.json; read 2026-12-10)",
+    "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261208_valid (README, file tree via API; read 2026-12-10)",
+    "https://huggingface.co/woozziam (account page: list of DEUX datasets and models)",
+    "https://www.paxini.com/en/ax/gen3 (sensor family, via the catalog hardware entry paxini_px6ax)"
+   ],
+   "unconfirmed": [
+    "hours = 76,119 frames / 30 fps = 2,537 s, about 0.7 h (train 46,564 frames, validation 29,555 frames, from the cards).",
+    "taxels_per_hand = 2 sensors x 127 points, from the card's column description.",
+    "The card names the robot only as DEUX. Press listings (humanoid.guide, hellot.net) describe DEUX as a dual-arm robot by the Korean company XYZ with three-finger hands; no maker page or paper was read, so the maker and finger count are not stated here.",
+    "Hand cameras: the card names left_hand_grasp, left_hand_side, right_hand_grasp and right_hand_side views; their mount is assumed to be on the hand or wrist from the names.",
+    "principle magnetic is from the PaXini PX6AX product family entry; the card does not state the sensing principle.",
+    "Files not opened; meta/tactile.json and meta/tactile_qc.jsonl not read."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "gradtac",
+   "name": "GradTac BioTac SP dataset",
+   "title": "GradTac: Spatio-Temporal Gradient Based Tactile Sensing",
+   "authors": "Kanishka Ganguly et al.",
+   "year": 2022,
+   "venue": "Frontiers in Robotics and AI 9:898075, 2022 (arXiv 2203.07290)",
+   "summary": "Raw 24-electrode BioTac SP readings at 100 Hz from the fingertips of a Shadow Dexterous Hand on a UR-10: indenter presses of 1, 2 and 5 mm probes at different forces, strokes across the sensor in eight directions, longitudinal slip of objects held in the hand and rotational slip of a cylinder on a constant-speed turntable, with ground-truth slip timestamps.",
+   "embodiment": "robot",
+   "hand": "Shadow Dexterous Hand on a UR-10, one BioTac SP on each of the five fingertips",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 120,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 100,
+    "note": "24 electrode values per BioTac SP with timestamps; the paper uses only the 24 electrodes and does not list the fluid pressure or temperature channels in the dataset description.",
+    "maker": "SynTouch",
+    "model": "BioTac SP",
+    "principle": "resistive",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [],
+   "scale": {
+    "hours": null,
+    "episodes": null,
+    "frames": null,
+    "tasks": 4,
+    "objects": null,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "Four recording types (indentation at several forces, eight stroke directions, longitudinal slip of a labelled object list, rotational slip on a turntable); trial and object counts not stated"
+   },
+   "availability": "announced",
+   "access": "No download link in the arXiv or Frontiers versions; the paper says the dataset is released in NumPy and CSV, and the Data Availability Statement says the raw data will be made available by the authors (ROS bags on request).",
+   "license": "not stated",
+   "caveats": [
+    "Published in 2022 with a release promise but no hosted copy found on 2026-12-10 (arXiv v1, Frontiers article and PMC copy read).",
+    "Most recordings press probes or slide contacts across one fingertip sensor; only the slip recordings involve an object held by the hand.",
+    "Trial counts, object list and file layout are not given in the paper.",
+    "Fingertips only; BioTac SP electrodes give raw impedance values with no force calibration in the dataset."
+   ],
+   "links": {
+    "paper": "https://doi.org/10.3389/frobt.2022.898075"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Shadow Dexterous Hand on a UR-10",
+      "note": "whether joint states are part of the released files is not stated"
+     }
+    ],
+    "other": [
+     "ground-truth slip timestamps",
+     "constant-speed turntable for rotational slip"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2203.07290 (arXiv metadata and abstract)",
+    "https://arxiv.org/html/2203.07290 (hardware, dataset section, 100 Hz rate)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247208 (Frontiers article: Data Availability Statement, dataset section 4, hardware section 5.1)"
+   ],
+   "unconfirmed": [
+    "taxels_per_hand = 5 sensors x 24 electrodes; the paper says one BioTac SP is fitted to each of the five fingertips, but not whether all five were recorded in every experiment.",
+    "tasks = 4 counts the four recording types listed in the dataset section.",
+    "Indenter probe sizes (1, 2, 5 mm) are from the arXiv HTML; the force experiments use the 2 mm probe.",
+    "Files not seen; nothing was downloaded."
+   ],
+   "rank": {
+    "n": 6,
+    "label": "Paper only",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "release announced"
+    ]
+   },
+   "contents": {
+    "score": 1,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": false,
+     "hand_pose": true,
+     "scale": false,
      "diversity": false
     }
    }

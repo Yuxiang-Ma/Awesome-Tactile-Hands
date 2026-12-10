@@ -1,0 +1,114 @@
+{
+ "id": "gradtac",
+ "surveyed": "2026-12-10",
+ "entry": {
+  "id": "gradtac",
+  "name": "GradTac BioTac SP dataset",
+  "title": "GradTac: Spatio-Temporal Gradient Based Tactile Sensing",
+  "authors": "Kanishka Ganguly et al.",
+  "year": 2022,
+  "venue": "Frontiers in Robotics and AI 9:898075, 2022 (arXiv 2203.07290)",
+  "summary": "Raw 24-electrode BioTac SP readings at 100 Hz from the fingertips of a Shadow Dexterous Hand on a UR-10: indenter presses of 1, 2 and 5 mm probes at different forces, strokes across the sensor in eight directions, longitudinal slip of objects held in the hand and rotational slip of a cylinder on a constant-speed turntable, with ground-truth slip timestamps.",
+  "embodiment": "robot",
+  "hand": "Shadow Dexterous Hand on a UR-10, one BioTac SP on each of the five fingertips",
+  "bimanual": false,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 120,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 100,
+   "note": "24 electrode values per BioTac SP with timestamps; the paper uses only the 24 electrodes and does not list the fluid pressure or temperature channels in the dataset description.",
+   "maker": "SynTouch",
+   "model": "BioTac SP",
+   "principle": "resistive",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [],
+  "scale": {
+   "hours": null,
+   "episodes": null,
+   "frames": null,
+   "tasks": 4,
+   "objects": null,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "Four recording types (indentation at several forces, eight stroke directions, longitudinal slip of a labelled object list, rotational slip on a turntable); trial and object counts not stated"
+  },
+  "availability": "announced",
+  "access": "No download link in the arXiv or Frontiers versions; the paper says the dataset is released in NumPy and CSV, and the Data Availability Statement says the raw data will be made available by the authors (ROS bags on request).",
+  "license": "not stated",
+  "caveats": [
+   "Published in 2022 with a release promise but no hosted copy found on 2026-12-10 (arXiv v1, Frontiers article and PMC copy read).",
+   "Most recordings press probes or slide contacts across one fingertip sensor; only the slip recordings involve an object held by the hand.",
+   "Trial counts, object list and file layout are not given in the paper.",
+   "Fingertips only; BioTac SP electrodes give raw impedance values with no force calibration in the dataset."
+  ],
+  "links": {
+   "paper": "https://doi.org/10.3389/frobt.2022.898075"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Shadow Dexterous Hand on a UR-10",
+     "note": "whether joint states are part of the released files is not stated"
+    }
+   ],
+   "other": [
+    "ground-truth slip timestamps",
+    "constant-speed turntable for rotational slip"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2203.07290 (arXiv metadata and abstract)",
+   "https://arxiv.org/html/2203.07290 (hardware, dataset section, 100 Hz rate)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247208 (Frontiers article: Data Availability Statement, dataset section 4, hardware section 5.1)"
+  ],
+  "unconfirmed": [
+   "taxels_per_hand = 5 sensors x 24 electrodes; the paper says one BioTac SP is fitted to each of the five fingertips, but not whether all five were recorded in every experiment.",
+   "tasks = 4 counts the four recording types listed in the dataset section.",
+   "Indenter probe sizes (1, 2, 5 mm) are from the arXiv HTML; the force experiments use the 2 mm probe.",
+   "Files not seen; nothing was downloaded."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": "The raw data supporting the conclusion of this article will be made available by the authors, without undue reservation.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247208"
+ },
+ "download": {
+  "where": null,
+  "access": "request",
+  "format": "NumPy and CSV per the paper; ROS bags on request",
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": null
+ },
+ "channels": [
+  {"name": "BioTac SP electrodes", "kind": "tactile_grid", "shape": "(24,) per sensor", "rate_hz": 100, "unit": "raw", "frame": "per fingertip sensor", "note": "with timestamps; from the paper; files not seen"},
+  {"name": "slip ground truth", "kind": "contact_flag", "shape": "timestamps", "rate_hz": null, "unit": null, "frame": null, "note": "slip event times for the longitudinal and rotational slip recordings; from the paper"}
+ ],
+ "episode_index": {
+  "where": null,
+  "count": null,
+  "fields": ["recording type", "probe size", "force", "direction", "object"],
+  "tasks": [
+   "indentation with 1, 2 and 5 mm probes at different forces",
+   "strokes across the sensor in 8 directions",
+   "longitudinal slip of held objects",
+   "rotational slip of a cylinder on a turntable"
+  ],
+  "scenes": ["lab"]
+ }
+}

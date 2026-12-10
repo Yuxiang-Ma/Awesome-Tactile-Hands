@@ -2,86 +2,120 @@
  "runs": {
   "discovery": {
    "flow": "discovery",
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "model": "claude-opus-5-5",
-   "reviewed": 61,
+   "reviewed": 63,
    "added": {
-    "datasets": 1,
-    "models": 1,
-    "hardware": 0
+    "datasets": 2,
+    "models": 3,
+    "hardware": 1
    },
-   "updated": 0,
-   "queue_left": 340,
+   "updated": 1,
+   "queue_left": 342,
    "searches": [
-    "tactile pretraining dexterous policy human glove",
     "电子皮肤 灵巧手 数据集",
     "tactile hand dataset ModelScope OR OpenDataLab",
-    "egocentric video tactile glove dataset"
+    "egocentric video tactile glove dataset",
+    "tactile foundation model multi-finger hand open source"
    ],
    "for_the_owner": [
-    "Viewer samples wanted: Multimodal Grasp Data Set (Eagle Shoal), public on GitHub tsinghua-rll/Visual-Tactile_Dataset (CDLA-Permissive-1.0). One grasp folder (for example dataset/Cheez/100_50/top/0) holds tactile.txt, pos.txt and label.txt; opening one would settle the tactile channel count, rate and units, which the README does not give and the paper (SAGE, HTTP 403) could not be read for. https://github.com/tsinghua-rll/Visual-Tactile_Dataset",
-    "Judgment call: TouchAnything v2 (PHANES-AI, code MIT on GitHub PhanesAI/TouchAnything_v2, weights on Hugging Face) predicts palmar MANO contact and intensity from video and lists OpenTouch, TouchScale, EgoTouch and HRDexDB among its training sources, but has no paper; it was set to 'later' under the 'named model, from a paper' rule. Add it now if a code-and-weights release is enough. https://huggingface.co/PHANES-AI/TouchAnything-v2",
-    "Judgment call: Owlsnet/RevoHuman-ContactCast-20 was rejected because it releases only rendered overlay videos (touch drawn as a heatmap, no tactile arrays). Its card describes a larger RevoHuman glove dataset (20 tasks including long-horizon L3 and L4, devices Revohuman_2 to Revohuman_5, DV3 glove model) that is not public; say if the overlays should instead be linked from brainco_revohuman or revohuman_comar_oxt. https://huggingface.co/datasets/Owlsnet/RevoHuman-ContactCast-20"
+    "Viewer samples wanted: DEUX laundry folding (tactile) is public and ungated on Hugging Face in LeRobot v3.0 (woozziam/deux_folding_laundry_tactile_v3_261207_08 and _261208_valid). Opening one episode would confirm the tactile array shape (127 points x 3 axes per finger per the card), units and whether the values are calibrated; calibrated is null for now. The uploader is a personal account and the card names no lab or paper. https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08",
+    "Judgment call: GradTac was added as a dataset with availability 'announced' and access 'request'. Most of its data are indenter and stroke tests on the BioTac SP; only the slip sets involve objects held in the Shadow Hand, and the Data Availability Statement promises a release that has not been found. Say if it should be cut back to the model entry only. https://doi.org/10.3389/frobt.2022.898075"
    ],
    "notes": [
-    "pipeline/merge_entry.py was refused by the shell again tonight (twice), so eagle_shoal_grasp was appended to data/datasets.json by direct edit in the shape the script writes; the survey is pipeline/surveys/eagle_shoal_grasp.json. build_readme.py --validate passes.",
-    "Of 60 queue candidates decided (items 0 to 59): 57 rejected (including the RevoHuman overlays), 1 model (vitacdex), 1 later (TouchAnything v2) and 1 lead (doi:10.3390/i3s2021dresden-10091). The lead's Data Availability Statement pointed to GitHub tsinghua-rll/Visual-Tactile_Dataset, which settled the 2026-12-01 'later' record for doi:10.1177/1729881418821571; that record is now 'dataset' (eagle_shoal_grasp) and the repo key gh:tsinghua-rll/visual-tactile_dataset was recorded too. One search hit was recorded, for 61 decisions on candidates and hits.",
-    "Eagle Shoal grasp data: two later surveys (arXiv 2203.11544, 2405.12779), seen only as search-result summaries, describe 16 piezoresistive tactile channels, 8 motor joints and 400 steps over 24 s per grasp; these are in the entry's unconfirmed list, not in its fields. No hardware entry was added for the Eagle Shoal hand: no maker page or readable paper describes it.",
-    "ViTacDex: no catalog dataset is used; touch in training is simulated and recorded fingertip images enter at deployment, as for AnyRotate by the same group. The paper names the sensor both TacTip and 'a modified DigiTac'. No hardware link was made: hardware entries link datasets only.",
-    "HumanoidDojo (arXiv 2612.11989) has a HumanoidDojo-Tac track on Dex3-1 and Wuji hands, but its tactile maps are computed from MuJoCo contact depth; rejected as no recorded touch.",
-    "Search sweep: no new in-scope hits. FreeTacMan's Hugging Face data page was recorded as a duplicate of its earlier gripper rejection. All other hits were already catalogued or reviewed (TactAlign, H-Tac/TTP, UniTacHand, TouchWorld, Spark-0, OpenTouch, EgoTouch, TouchSight, TouchScale, Glove2Hand HandSense, FEEL, Dex-MPTD, STAG, WireFishing-M, Ti3D-contact, the Mendeley e-skin data and the e-skin press pages). Queries 7 to 9 repeated last night's sweep again, so the rotation may need a look.",
-    "Carried leads still not reviewed: TacRefineNet (arXiv 2509.25746), Tacmap (arXiv 2602.21625), DexTouch (arXiv 2401.12496), SaTA (arXiv 2510.14647), Hugging Face kimyg119/Igris_Teleop_Box_Palletizing, the Transformer in Touch survey (arXiv 2405.12779), the models and datasets named in the two Kaboli reviews (arXiv 2612.00636, 2612.00432), the PHANES-AI TouchWAM copies (-DROID, -Dex3, -DexMulti, -Dexora, -HABIT, -RW-RL), and the closed-access visual-tactile dataset review (doi:10.1109/mlmc69743.2026.11686803)."
+    "pipeline/merge_entry.py was refused by the shell again, so deux_laundry_tactile and gradtac were appended to data/datasets.json by direct edit in the shape the script writes; the surveys are in pipeline/surveys/. The eagle_shoal_grasp survey and entry got the same hand-field change. build_readme.py --validate passes.",
+    "58 queue candidates were decided: 3 dataset records (the two DEUX repos, both mapped to deux_laundry_tactile, and gradtac), 2 models (tact, dap), 1 hardware (eagle_shoal_hand), 4 leads and 48 rejects. Five search hits were recorded (3 duplicates, 2 rejects), for 63 decisions. The model gradtac came with the GradTac dataset and has no queue key of its own.",
+    "Left undecided in the queue: doi:10.1109/icpr56361.2022.9955646 (grasp verification with 3D multimodal nets; the IEEE page returned HTTP 202 with no content, may use the Eagle Shoal data) and doi:10.1038/s41378-026-01190-8 (Nature page blocked by a script challenge).",
+    "Leads recorded, not opened tonight: the reviews doi:10.1109/tmrb.2022.3215749, doi:10.1177/17298806221095974, doi:10.1002/aisy.202100074 and the book chapter doi:10.1002/9781394399222.ch4. All cite eagle_shoal_grasp; the datasets they name were not checked.",
+    "paxini_px6ax in data/hardware.json gained a dataset link to deux_laundry_tactile (role tactile sensor). BioTac SP and the Shadow Dexterous Hand have no hardware entries, so GradTac is not linked to hardware.",
+    "TACT and DaP are from the same first author with a Sharpa Robotics affiliation. DaP names the SharpaWave hand and uses SharpaDex v1.0; TACT does not name its 22-DoF hand, so no SharpaWave link was made and the point is in its unconfirmed list.",
+    "Touch in the Loop (arXiv 2612.13532, Hugging Face bl9cksheep/touchatlas and touchcompass) shares the name TouchAtlas with the catalog model touchatlas (arXiv 2611.37083) but is a separate gripper-only work; rejected.",
+    "Search sweep: no new in-scope hits. Query 11 returned press on LingBot-Touch (already catalogued) and Meta's 2024 Sparsh, Digit 360 and Digit Plexus announcement, whose hand-related items are already catalogued. Queries 8 to 10 repeated last night's sweep again."
    ],
-   "started": "2026-12-09T06:30:02Z",
-   "finished": "2026-12-09T06:41:52Z",
+   "started": "2026-12-10T06:30:01Z",
+   "finished": "2026-12-10T06:44:48Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 8 changed files, 2 new entries"
+   "guard": "nightly guard passed: 11 changed files, 5 new entries"
   },
   "status": {
    "flow": "status",
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "model": "claude-sonnet-5-5",
-   "reviewed": 14,
+   "reviewed": 61,
    "updated": 1,
    "searches": [
-    "TACROSS human touch system heterogeneous tactile sensors dataset release",
-    "HiMoDex Hierarchical Multimodal World Representations Bimanual Dexterous Manipulation dataset code",
-    "TipDex-VTLA tactile dexterous dataset code release",
-    "ExoBridge bare hand to hand-worn exoskeleton mapping dataset code",
-    "Kaiwu multimodal manipulation dataset download release",
-    "DexUMI dataset release tactile dexterous hand data",
-    "VICON Visual-Inertial-Contact hand-object tracking manipulation dataset release",
-    "Paxini OmniSharing dataset full release Hugging Face",
-    "clinician bathing demonstrations robot-assisted bathing dataset release",
-    "BiGS BioTac Grasp Stability dataset download"
+    "Making Sense AAAI 2027 workshop oral multimodal sensing",
+    "Humanoid Visual-Tactile-Action Dataset download",
+    "Dex-MPTD TacCompress dataset release",
+    "DexViTac dataset release",
+    "HiMoDex dataset code release",
+    "Kaiwu multimodal manipulation dataset ScienceDB",
+    "PaXini OmniSharing DB full release",
+    "TACROSS dataset download",
+    "VICON Visual-Inertial-Contact dataset release",
+    "Cooperative Bimanual Dexterous Grasp dataset release",
+    "AdaDexGrasp code",
+    "AM-TEC code",
+    "BAT-WAM code weights",
+    "CARD retargeting code github Vid-HACO checkpoints",
+    "DexFLEX contact-aware foundation controller code",
+    "DexMove code dataset release",
+    "DexTacHIL-RL code",
+    "FBI visuotactile shortcut policy code",
+    "GIFT glove-inferred force transfer code",
+    "RoboSpan code dataset",
+    "HyperTaxel code",
+    "M-TaSA code",
+    "MT-GCN tactile object property recognition code",
+    "OmniVTLA ObjTac code dataset release",
+    "ReDex code",
+    "Human-taught sensory-control synergy code data",
+    "TacForcing code release",
+    "TacHOI code",
+    "TACTFUL code",
+    "TACTFUL full title code",
+    "TapTacTouch code",
+    "TapTacTouch full title code",
+    "USDConvNet code",
+    "TMA tactile-driven motor adaptation code",
+    "TouchTwin code dataset",
+    "UniDex-ViTac code",
+    "WiTac code weights",
+    "VT-WM code weights",
+    "DTWM weights",
+    "EgoPressureDiff checkpoints",
+    "HACo weights",
+    "PP-Tac weights",
+    "TransDex weights",
+    "TouchBridge checkpoints",
+    "ViTacFormer checkpoints",
+    "Text2Touch checkpoints",
+    "Robot Synesthesia checkpoints",
+    "contact neural dynamics checkpoints",
+    "TactileGCN weights",
+    "UnsupervisedGloveAction code weights"
    ],
    "for_the_owner": [
-    "Script fix wanted (fifth night): 'nightly_tool.py gh' prints an empty README section for the repositories read tonight (TouchWAM, TouchAnything_v2, tacbpm.github.io). Likely cause, not tested: scripts/nightly_lib.py reads a body only when Content-Type matches text, html, json or xml.",
+    "Judgment call: the T-WLA project page now shows an 'AAAI Making Sense 2027 Oral' banner with no link, and one web search found no such event page. The venue field stays at 'arXiv 2610.28814', as was done for DexMani. T-WLA's tactile editor weights are still not linked.",
+    "Script fix wanted (sixth night): 'nightly_tool.py gh' printed an empty README section again (AureleoPKU/DeCAL tonight). Likely cause, not tested: scripts/nightly_lib.py reads a body only when Content-Type matches text, html, json or xml.",
     "Script fix still open (from 2026-12-05): scripts/watch.py counts Hugging Face front-end build files as data links. It fired again tonight on DexTacWAM (one priority 1 and one priority 3 signal).",
-    "Script fix wanted: 'nightly_tool.py hf <owner>/<name>' queries the datasets namespace and returns HTTP 401 for model repos; only the full https://huggingface.co/<owner>/<name> URL reaches a model.",
-    "Judgment call: TouchAnything-v2 (video-to-hand contact estimate on the MANO palm) has public code and weights but is camera-based contact estimation, so it was not added as a model entry. It is recorded in TouchWAM's release note and sources.",
+    "Correction to the earlier script note: 'nightly_tool.py hf <owner>/<name>' returns HTTP 401 for model repos because it defaults to datasets, and adding --model reaches them. No script change is required.",
     "No dataset became public tonight and no new gate appeared, so no viewer samples are wanted."
    ],
    "notes": [
-    "Signals: 6. DexTacWAM links_added and links_removed are Hugging Face build files (collection lists the same 8 datasets and 1 encoder as before; no edit). SharpaDex page_text changed by 1 character (no edit). TacBPM page_text grew by 45 characters: the page still shows 'Paper (Soon)' and 'Code (Soon)' and its BibTeX says 'Manuscript in preparation', so the release status is unchanged. TouchWAM gh_readme led to the one update: the README now links the TouchAnything_v2 repository and its Hugging Face checkpoint. TouchWAM links_removed is the assets/TouchWAM.pdf link on the project page; the README on GitHub still carries the paper, so no edit.",
-    "deep_check_tonight: 53 entries (12 datasets, 41 models). Tonight's pass was narrower than that list: one web search for each of 10 datasets (TACROSS, HiMoDex, TipDex-VTLA, ExoBridge, Kaiwu, DexUMI, VICON, PX OmniSharing, Clinician Bathing, BiGS), the VICON GitHub repo (still a README-only placeholder 'release upon publication', last push 2026-09-16) and the TacBPM page. No release, gate or availability change was found for any of them.",
-    "Not searched tonight: datasets rss_dual_arm_tactile and tacwam_wetlab, and the 40 other due models. Their checked dates were left as they were, so they come back in the next rotation.",
-    "checked was set to 2026-12-09 on TouchWAM and TacBPM only, the two models whose status was read tonight.",
-    "TACROSS, HiMoDex, TipDex-VTLA, ExoBridge and VICON still state a planned release in their papers or repositories (search snippets only; papers not re-read).",
+    "One entry changed: CARD (arXiv v1 to v2). Vid-HACO training datasets 12 to 11 in the caveat, and v2 adds hardware replay on Wuji Hand 2 and Unitree Dex3-1. The summary's 77.7%, 4/30 and 25/30 figures are unchanged in v2. Read: first 100,000 of 131,331 characters of the v2 HTML. huggingface.co/boootaooo/Vid-HACO still returns 401 and github.com/Bottle101/Vid-HACO 404.",
+    "Signals with no edit: DexTacWAM links added and removed are Hugging Face build files. The Talos datasets page now also links the wire-nuts sample (already catalogued as talos_electrician_wirenuts); it also lists an egocentric stereo wiring sample with camera and IMU only, which has no touch and is out of scope. TipDex-VTLA README commit of 2026-12-09 clarifies the introduction; still no training code, HF dataset and model unchanged. TouchScale arXiv v4 still gives 500 h, and the HF repo was last modified 2026-10-23. DexHLM page shows a title only. TouchWAM README and page agree with the entry. SharpaDex is public, so its priority 3 signal was not reviewed.",
+    "deep_check_tonight: all 54 entries (12 datasets, 42 models) were looked at; no release, gate or availability change was found. rss_dual_arm_tactile (260.0 GB, last modified 2026-11-25) and tacwam_wetlab (176.7 GB, last modified 2026-11-05) are still manual-gated on Hugging Face. DexViTac's HF repo still holds only a README.",
+    "Depth of the model check varies. For models with a GitHub repo, repository metadata was read and showed no push since the previous check; of those READMEs only DeCAL's was re-read. Project pages were read for several others. For arXiv-only entries (including AdaDexGrasp, AM-TEC, BAT-WAM, DexTacHIL-RL, HMF, HyperTaxel, M-TaSA, MT-GCN, ReDex, SCS, TacHOI, TACTFUL, TapTacTouch, USDConvNet-DG) it was one or two web searches read as result summaries; papers were not re-read. Authors' Hugging Face organizations were not listed account by account.",
+    "checked was set to 2026-12-10 on 45 models: the 42 in deep_check_tonight plus tipdex_vtla, touchwam and twla.",
     "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run."
    ],
-   "started": "2026-12-09T09:30:01Z",
-   "finished": "2026-12-09T09:48:34Z",
+   "started": "2026-12-10T09:30:02Z",
+   "finished": "2026-12-10T09:43:56Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 11 changed files, 2 new entries",
-   "sources_failed": [
-    "arXiv"
-   ],
-   "scan_problems": [
-    "arXiv: 60 links not checked tonight (no answer, 429 or a 5xx); their last fingerprints are kept"
-   ]
+   "guard": "nightly guard passed: 14 changed files, 5 new entries"
   }
  }
 }
