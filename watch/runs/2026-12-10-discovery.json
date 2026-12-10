@@ -1,0 +1,38 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-10",
+ "model": "claude-opus-5-5",
+ "reviewed": 63,
+ "added": {
+  "datasets": 2,
+  "models": 3,
+  "hardware": 1
+ },
+ "updated": 1,
+ "queue_left": 342,
+ "searches": [
+  "电子皮肤 灵巧手 数据集",
+  "tactile hand dataset ModelScope OR OpenDataLab",
+  "egocentric video tactile glove dataset",
+  "tactile foundation model multi-finger hand open source"
+ ],
+ "for_the_owner": [
+  "Viewer samples wanted: DEUX laundry folding (tactile) is public and ungated on Hugging Face in LeRobot v3.0 (woozziam/deux_folding_laundry_tactile_v3_261207_08 and _261208_valid). Opening one episode would confirm the tactile array shape (127 points x 3 axes per finger per the card), units and whether the values are calibrated; calibrated is null for now. The uploader is a personal account and the card names no lab or paper. https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08",
+  "Judgment call: GradTac was added as a dataset with availability 'announced' and access 'request'. Most of its data are indenter and stroke tests on the BioTac SP; only the slip sets involve objects held in the Shadow Hand, and the Data Availability Statement promises a release that has not been found. Say if it should be cut back to the model entry only. https://doi.org/10.3389/frobt.2022.898075"
+ ],
+ "notes": [
+  "pipeline/merge_entry.py was refused by the shell again, so deux_laundry_tactile and gradtac were appended to data/datasets.json by direct edit in the shape the script writes; the surveys are in pipeline/surveys/. The eagle_shoal_grasp survey and entry got the same hand-field change. build_readme.py --validate passes.",
+  "58 queue candidates were decided: 3 dataset records (the two DEUX repos, both mapped to deux_laundry_tactile, and gradtac), 2 models (tact, dap), 1 hardware (eagle_shoal_hand), 4 leads and 48 rejects. Five search hits were recorded (3 duplicates, 2 rejects), for 63 decisions. The model gradtac came with the GradTac dataset and has no queue key of its own.",
+  "Left undecided in the queue: doi:10.1109/icpr56361.2022.9955646 (grasp verification with 3D multimodal nets; the IEEE page returned HTTP 202 with no content, may use the Eagle Shoal data) and doi:10.1038/s41378-026-01190-8 (Nature page blocked by a script challenge).",
+  "Leads recorded, not opened tonight: the reviews doi:10.1109/tmrb.2022.3215749, doi:10.1177/17298806221095974, doi:10.1002/aisy.202100074 and the book chapter doi:10.1002/9781394399222.ch4. All cite eagle_shoal_grasp; the datasets they name were not checked.",
+  "paxini_px6ax in data/hardware.json gained a dataset link to deux_laundry_tactile (role tactile sensor). BioTac SP and the Shadow Dexterous Hand have no hardware entries, so GradTac is not linked to hardware.",
+  "TACT and DaP are from the same first author with a Sharpa Robotics affiliation. DaP names the SharpaWave hand and uses SharpaDex v1.0; TACT does not name its 22-DoF hand, so no SharpaWave link was made and the point is in its unconfirmed list.",
+  "Touch in the Loop (arXiv 2612.13532, Hugging Face bl9cksheep/touchatlas and touchcompass) shares the name TouchAtlas with the catalog model touchatlas (arXiv 2611.37083) but is a separate gripper-only work; rejected.",
+  "Search sweep: no new in-scope hits. Query 11 returned press on LingBot-Touch (already catalogued) and Meta's 2024 Sparsh, Digit 360 and Digit Plexus announcement, whose hand-related items are already catalogued. Queries 8 to 10 repeated last night's sweep again."
+ ],
+ "started": "2026-12-10T06:30:01Z",
+ "finished": "2026-12-10T06:44:48Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 11 changed files, 5 new entries"
+}

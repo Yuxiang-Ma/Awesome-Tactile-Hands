@@ -1,0 +1,154 @@
+{
+ "id": "deux_laundry_tactile",
+ "surveyed": "2026-12-10",
+ "entry": {
+  "id": "deux_laundry_tactile",
+  "name": "DEUX laundry folding (tactile)",
+  "title": "deux_folding_laundry_tactile_v3 (261207_08 train, 261208_valid)",
+  "authors": "Jungwook Lee (Hugging Face account woozziam)",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "Teleoperated hoodie folding by a DEUX dual-arm robot (two 7-joint arms, two hands with 7 motors each), with a 127-point three-axis PaXini PX6AX-GEN3 array on the thumb and index fingertip of each hand, an egocentric 1280x720 camera and four hand cameras: 75 episodes, 76,119 frames at 30 fps in a 50-episode train set and a 25-episode validation set recorded on 2026-12-07 and 2026-12-08.",
+  "embodiment": "robot",
+  "hand": "DEUX hands x 2 (7 motors each) on two 7-joint arms",
+  "bimanual": true,
+  "sensor": {
+   "type": "magnetic",
+   "taxels_per_hand": 254,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 50,
+   "note": "Per hand: thumb then index sensor, 127 points x (fx, fy, fz) raw counts = 762 values; plus a resultant (Fx, Fy, Fz) in N per sensor. The 50 Hz stream is kept in tactile/chunk-000/episode_*.parquet; the 30 fps LeRobot frames attach the latest sample at or before each frame time, without interpolation.",
+   "maker": "PaXini Tech",
+   "model": "PX6AX-GEN3-DP-M2826-Omega",
+   "principle": "magnetic",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "egocentric",
+   "wrist_rgb",
+   "robot_action",
+   "language"
+  ],
+  "scale": {
+   "hours": 0.7,
+   "episodes": 75,
+   "frames": 76119,
+   "tasks": 1,
+   "objects": null,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "75 episodes (50 train, 25 validation), 76,119 frames at 30 fps (about 0.7 h), one task: fold the laundry (a hoodie)"
+  },
+  "availability": "public",
+  "access": "Two ungated Hugging Face repos in LeRobot v3.0: woozziam/deux_folding_laundry_tactile_v3_261207_08 (train, 1.9 GB) and woozziam/deux_folding_laundry_tactile_v3_261208_valid (validation, 1.2 GB).",
+  "license": "not stated",
+  "caveats": [
+   "No paper, project page or license; the card is in Korean and names the robot as DEUX unit 1 (deux001). The conversion tool it links, github.com/xyz-wook/DEUXLerobot, returned HTTP 404 on 2026-12-10.",
+   "Tactile values are raw counts: no zero offset, no per-point conversion to N, and the left hand is not mirrored (card). Points below 2 counts read 0, and some left-thumb points read 2 with the hand open.",
+   "Touch covers only the thumb and index fingertip of each hand; the other fingers carry no sensor in the data.",
+   "The card says a GR00T copy (LeRobot v2.1 with modality.json) exists under names with _gr00t_ in place of _v3_; it was not listed on the account page on 2026-12-10.",
+   "The teleoperation device is not named on the card.",
+   "The validation set was recorded on the day after the start of the training set and continues it (card)."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": null,
+     "type": "RGB",
+     "resolution": "1280x720",
+     "fps": 30,
+     "mount": "robot"
+    },
+    {
+     "role": "wrist",
+     "count": 4,
+     "model": null,
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 30,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 4,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "DEUX arm joints (7 per arm) and hand motors (7 per hand)",
+     "note": "observation.state and action (28 values, rad); action is the last target sent to the hardware; arm joint torques (14, Nm, motor estimate incl. gravity) also recorded"
+    },
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "teleoperation device not stated",
+     "note": "the card says teleoperated"
+    }
+   ],
+   "other": [
+    "arm joint torque estimates",
+    "per-sensor tactile sample age in ms"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08 (README, file tree via API, meta/info.json; read 2026-12-10)",
+   "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261208_valid (README, file tree via API; read 2026-12-10)",
+   "https://huggingface.co/woozziam (account page: list of DEUX datasets and models)",
+   "https://www.paxini.com/en/ax/gen3 (sensor family, via the catalog hardware entry paxini_px6ax)"
+  ],
+  "unconfirmed": [
+   "hours = 76,119 frames / 30 fps = 2,537 s, about 0.7 h (train 46,564 frames, validation 29,555 frames, from the cards).",
+   "taxels_per_hand = 2 sensors x 127 points, from the card's column description.",
+   "The card names the robot only as DEUX. Press listings (humanoid.guide, hellot.net) describe DEUX as a dual-arm robot by the Korean company XYZ with three-finger hands; no maker page or paper was read, so the maker and finger count are not stated here.",
+   "Hand cameras: the card names left_hand_grasp, left_hand_side, right_hand_grasp and right_hand_side views; their mount is assumed to be on the hand or wrist from the names.",
+   "principle magnetic is from the PaXini PX6AX product family entry; the card does not state the sensing principle.",
+   "Files not opened; meta/tactile.json and meta/tactile_qc.jsonl not read."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/woozziam/deux_folding_laundry_tactile_v3_261207_08",
+  "access": "open",
+  "format": "LeRobot v3.0 (data/*/*.parquet, AV1 videos, meta/), plus tactile/chunk-000/episode_*.parquet with the 50 Hz tactile stream",
+  "total_size": "3.1 GB (1.9 GB train + 1.2 GB validation, Hugging Face storage)",
+  "per_episode": null,
+  "partial_fetch": "per-file download of the parquet chunks and videos; not tested"
+ },
+ "channels": [
+  {"name": "observation.images.ego", "kind": "camera", "shape": "(720, 1280, 3)", "rate_hz": 30, "unit": "RGB", "frame": "egocentric robot camera", "note": "AV1; from meta/info.json; files not opened"},
+  {"name": "observation.images.left_hand_grasp / left_hand_side / right_hand_grasp / right_hand_side", "kind": "camera", "shape": "(480, 640, 3)", "rate_hz": 30, "unit": "RGB", "frame": "four hand cameras", "note": "AV1; from meta/info.json; files not opened"},
+  {"name": "observation.state", "kind": "joint_state", "shape": "(28,)", "rate_hz": 30, "unit": "rad", "frame": "left arm 7, right arm 7, left hand 7, right hand 7", "note": "from the dataset card; files not opened"},
+  {"name": "action", "kind": "action", "shape": "(28,)", "rate_hz": 30, "unit": "rad", "frame": "same order as observation.state", "note": "last target before the hardware (card); files not opened"},
+  {"name": "observation.arm_effort", "kind": "other", "shape": "(14,)", "rate_hz": 30, "unit": "Nm", "frame": "arm joints", "note": "motor-estimated joint torque including gravity (card); files not opened"},
+  {"name": "observation.tactile.left / observation.tactile.right", "kind": "tactile_grid", "shape": "(762,)", "rate_hz": 30, "unit": "raw count", "frame": "thumb 127 points x (fx, fy, fz), then index 127 points x (fx, fy, fz)", "note": "latest 50 Hz sample at or before each frame; from the dataset card; files not opened"},
+  {"name": "observation.tactile_resultant", "kind": "force_vector", "shape": "(12,)", "rate_hz": 30, "unit": "N", "frame": "left thumb, left index, right thumb, right index x (Fx, Fy, Fz)", "note": "from the dataset card; files not opened"},
+  {"name": "observation.tactile_age_ms", "kind": "other", "shape": "(4,)", "rate_hz": 30, "unit": "ms", "frame": "per sensor", "note": "how far the attached tactile sample precedes the frame time; max 39.7 ms (train) and 35.9 ms (validation) per the cards"},
+  {"name": "tactile/chunk-000/episode_*.parquet", "kind": "tactile_grid", "shape": null, "rate_hz": 50, "unit": "raw count", "frame": "per sensor, time_s from the episode's first frame", "note": "outside the LeRobot standard; layout in meta/tactile.json (not read)"},
+  {"name": "task", "kind": "language", "shape": "string", "rate_hz": null, "unit": null, "frame": null, "note": "single task sentence 'Fold the laundry'"}
+ ],
+ "episode_index": {
+  "where": "meta/episodes in each LeRobot repo",
+  "count": 75,
+  "fields": ["task"],
+  "tasks": [
+   "Fold the laundry (hoodie)"
+  ],
+  "scenes": ["lab"]
+ }
+}

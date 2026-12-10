@@ -6034,6 +6034,116 @@
     "Policy training uses simulated touch; recorded touch enters only at real deployment."
    ],
    "checked": "2026-12-09"
+  },
+  {
+   "id": "tact",
+   "name": "TACT",
+   "title": "TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands",
+   "authors": "Jingliang Li et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.14276",
+   "kind": "policy",
+   "summary": "Grip-force control for a flow-matching hand policy: each demonstration's initial noise is indexed by its grip-force quantile along a fixed axis, and at run time fingertip tactile forces steer that noise coordinate in closed loop (with interpolation between five action chunks); on a 22-DoF hand with a six-axis tactile sensor per fingertip it succeeds in 81.3% of 80 real trials (steel-ball pouring, blind cup with 0, 200 or 300 g) against at most 51.3% for the baselines, and keeps a stable grasp in 85.7% of Isaac Lab episodes.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Scripted-expert two- and three-finger box grasps in Isaac Lab (count not stated) and real-hand demonstrations for steel-ball pouring and blind cup (count and collection method not stated); no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Project page jingliangli.com/TACT links only the paper and BibTeX; the arXiv v1 HTML has no release statement (read 2026-12-10)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.14276",
+    "project": "https://jingliangli.com/TACT/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.14276 (arXiv metadata and abstract, v1 2026-12-09)",
+    "https://arxiv.org/html/2612.14276 (hand, sensing, inputs, real-robot results)",
+    "https://jingliangli.com/TACT/ (method, tasks, success rates)"
+   ],
+   "unconfirmed": [
+    "The hand is not named in the text read; the authors list Sharpa Robotics as an affiliation and the hand has 22 DoF like the SharpaWave, not confirmed.",
+    "Touch enters a controller that steers the policy's initial noise, not the policy network; a separate tactile-input flow-matching baseline is compared.",
+    "Pooled real-robot counts from the paper: TACT 65/80, force-conditioned flow matching 41/80, standard flow matching 30/80; steel-ball pouring 80% against 45% and 20%."
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "dap",
+   "name": "DaP (Dataset as Policy)",
+   "title": "Dataset as Policy: Generalizing Dexterity through Agentic Composition",
+   "authors": "Jingliang Li et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.14378",
+   "kind": "policy",
+   "summary": "A coding agent (Claude Opus 5.5) plans a path through a graph of 211,647 contact snippets cut from SharpaDex v1.0 at fingertip-force changes, fits each snippet to a new object with stereo vision and scales each finger's closing until its six-axis fingertip sensor reads a minimum force; on a Sharpa North robot with two 22-DoF SharpaWave hands it succeeds in 40 of 50 real trials (cap unscrewing on three unseen bottles, pick and place under flashing light, an eight-stage salt task) against 9 for a coding agent without snippets and 0 for pi0.5 fine-tuned on SharpaDex.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [
+    {
+     "id": "sharpadex",
+     "role": "training",
+     "note": "All 28,993 teleoperated demonstrations (59 tasks, 300 h) segmented at 1 N fingertip-force thresholds into 211,647 contact snippets (56,904 grasp, 99,320 manipulation, 55,423 release) linked into a graph; no network is trained on them. The pi0.5 baseline is fine-tuned on all 59 tasks."
+    }
+   ],
+   "own_data": "50 verified DaP executions of an apple-and-lemon placing task saved in the SharpaDex format and used to fine-tune pi0.5 (9 of 10 trials after fine-tuning); no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Project page jingliangli.com/DaP links the paper, the SharpaDex v1.0 dataset on Hugging Face and BibTeX, with no code; the arXiv v1 HTML has no release statement (read 2026-12-10). No weights apply beyond the commercial language model."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.14378",
+    "project": "https://jingliangli.com/DaP/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.14378 (arXiv metadata and abstract, v1 2026-12-09)",
+    "https://arxiv.org/html/2612.14378 (dataset use, snippet counts, sensing, agent, real-robot table)",
+    "https://jingliangli.com/DaP/ (robot, tasks, baselines, data engine)"
+   ],
+   "unconfirmed": [
+    "The arXiv HTML renders numbers with doubled digits (for example '5959 tasks'); counts were read as 59 tasks, 300 h and 22 DoF, matching the project page.",
+    "DaP trains no network; it is catalogued as a policy because it outputs hand motions from touch and vision at run time."
+   ],
+   "checked": "2026-12-10"
+  },
+  {
+   "id": "gradtac",
+   "name": "GradTac",
+   "title": "GradTac: Spatio-Temporal Gradient Based Tactile Sensing",
+   "authors": "Kanishka Ganguly et al.",
+   "year": 2022,
+   "venue": "Frontiers in Robotics and AI 9:898075, 2022 (arXiv 2203.07290)",
+   "kind": "estimation",
+   "summary": "Converts the 24 electrode readings of a BioTac SP into spatio-temporal surfaces and tracks contact contours across them, giving touch location, relative force, linear and rotational slip and edge tracking, evaluated on a Shadow Dexterous Hand with a BioTac SP on each fingertip.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": null,
+   "dataset": "gradtac",
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv v1 and the Frontiers article (PMC copy) give no code link (read 2026-12-10). The method is an algorithm without trained weights."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.3389/frobt.2022.898075"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2203.07290 (arXiv metadata and abstract)",
+    "https://arxiv.org/html/2203.07290 (method, hardware, dataset)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247208 (Frontiers article)"
+   ],
+   "unconfirmed": [
+    "Quantitative results were not read; the summary lists the tasks named in the abstract."
+   ],
+   "checked": "2026-12-10"
   }
  ]
 }
