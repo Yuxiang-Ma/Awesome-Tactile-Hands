@@ -1,0 +1,36 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-11",
+ "model": "claude-opus-5-5",
+ "reviewed": 59,
+ "added": {
+  "datasets": 1,
+  "models": 1,
+  "hardware": 0
+ },
+ "updated": 0,
+ "queue_left": 342,
+ "searches": [
+  "tactile hand dataset ModelScope OR OpenDataLab",
+  "egocentric video tactile glove dataset",
+  "tactile foundation model multi-finger hand open source",
+  "tactile glove dataset dexterous manipulation"
+ ],
+ "for_the_owner": [
+  "Viewer samples wanted: EPFL Multimodal Manipulation Learning Database (epfl_mml) is open on Zenodo under CC BY 4.0 as ROS bags (795.9 MB zip). Opening one bag would give the /tekscan/frame shape, rate and units, which the record does not state; taxels_per_hand and rate_hz are null until then. https://zenodo.org/records/6372438",
+  "Judgment call: the RA-L 2024 paper behind audiotactile_esn uses the same EPFL hardware as epfl_mml but different container fillings and does not cite the Zenodo record, so the model's dataset field is null and the two entries are not linked. Say if they should be linked. https://doi.org/10.1109/LRA.2023.3340614"
+ ],
+ "notes": [
+  "pipeline/merge_entry.py was refused by the shell again, so epfl_mml was appended to data/datasets.json by direct edit in the shape the script writes; the survey is pipeline/surveys/epfl_mml.json. audiotactile_esn was appended to data/models.json.",
+  "58 queue candidates were decided: 1 dataset (epfl_mml), 2 leads and 55 rejects, of which 46 are woozziam repos (Galaxea R1 Lite grippers, or DEUX recordings and GR00T checkpoints without tactile channels). meta/info.json was opened for 4 of the decided repos (deux_breadbag_barcodescan_gr00t_261112_diagonal, deux_bread_barcode_scan_with_variance_v21_261023, deux_demo, depth_png_roi_dist) and for 260413_r1lite_lerobot_v3, which stays in the queue; the other repos in the same series were rejected by name and upload series, and each reason says so. The model audiotactile_esn came from reviewing epfl_mml and has its own key doi:10.1109/lra.2023.3340614, for 59 decisions.",
+  "Left undecided in the queue again: doi:10.1109/icpr56361.2022.9955646 (3D-MNN grasp-failure classification on a visual-tactile dataset; OpenAlex links it to eagle_shoal_grasp, but no readable full text was found) and doi:10.1109/lra.2021.3138545 (multifingered grasping by multimodal RL with binary fingertip contact, Liang et al. RA-L 2022; the hand is not named on the two project pages, the IEEE PDF returned HTTP 418 and the Hamburg dissertation HTTP 500). Both may be in scope as models. doi:10.1038/s41378-026-01190-8 was not opened tonight.",
+  "Leads recorded, not opened: the TSMC 2026 survey doi:10.1109/tsmc.2026.3737410 and the review arXiv 2612.13773. Both cite at least 10 catalog entries each according to OpenAlex; their reference lists were not checked for missing items.",
+  "Woozziam repos still in the queue (about 10, from 260413_r1lite_lerobot_v3_clean_sliced down to r1lite_gr00t_past, plus 251204_diffusion and 251203_act_ensemble) follow the same R1 Lite pattern; the dataset 260413_r1lite_lerobot_v3 was opened tonight and has parallel grippers and no tactile feature.",
+  "Search sweep: no new hits. Every result was already catalogued (opentouch, dexvitac, dex_mptd, feel, glove2hand_handsense, touchscale, touchanything, tactidex, htac, spark_0, paxini_omnisharing, lingbot_touch, sparsh_skin, ftp1_sharpa) or already decided in watch/reviewed.json (Ti3D-contact records, T3, TacViT, press items). Queries 9 to 11 repeated the 2026-12-10 sweep."
+ ],
+ "started": "2026-12-11T06:30:02Z",
+ "finished": "2026-12-11T06:41:08Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 8 changed files, 2 new entries"
+}

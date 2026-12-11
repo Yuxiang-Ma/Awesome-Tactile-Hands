@@ -1,0 +1,123 @@
+{
+ "id": "epfl_mml",
+ "surveyed": "2026-12-11",
+ "entry": {
+  "id": "epfl_mml",
+  "name": "EPFL Multimodal Manipulation Learning Database",
+  "title": "Multimodal Sensory Learning for Object Manipulation",
+  "authors": "Ahalya Prabhakar et al.",
+  "year": 2021,
+  "venue": "Zenodo dataset (doi:10.5281/zenodo.6372438; no paper linked)",
+  "summary": "A Kuka IIWA 7 with an Allegro hand covered in Tekscan tactile skin holds a plastic container filled with nothing, vitamins, gummies, cornflakes or rice and shakes it vertically or rotates it: 300 ROS bags (10 conditions x 30 trials) with Tekscan frames, audio from a microphone on the hand, and IIWA and Allegro joint states.",
+  "embodiment": "robot",
+  "hand": "Allegro Hand (right) on a Kuka IIWA 7",
+  "bimanual": false,
+  "sensor": {
+   "type": "piezoresistive",
+   "taxels_per_hand": null,
+   "coverage": [
+    "tip",
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": null,
+   "note": "One Tekscan frame per message on /tekscan/frame (force/pressure measurements on the hand, per the record); cell count, layout and rate are not given on the Zenodo record.",
+   "maker": "Tekscan",
+   "model": null,
+   "principle": "piezoresistive",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "audio",
+   "robot_action"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": 300,
+   "frames": null,
+   "tasks": 2,
+   "objects": 1,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "300 trials: 2 motions (vertical shaking, rotation) x 5 container fillings (empty, vitamins, gummies, cornflakes, rice) x 30 trials, recorded on 2021-08-25, 2021-08-26 and 2021-09-13"
+  },
+  "availability": "public",
+  "access": "Open Zenodo record with two zip files of the same 300 ROS bags (795.9 MB each): annotated_bags_mml.zip with descriptive file names, numbered_bags_mml.zip with 000-299.bag and annotations.csv.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "The Zenodo record links no paper and no code. The same EPFL LASA group's RA-L 2024 paper (doi:10.1109/LRA.2023.3340614) uses the same IIWA, Allegro, Tekscan and microphone setup but reports a different recording (water, slurry, rice and gummies in a bottle) and does not cite this record.",
+   "The hand holds the container while the arm moves it; the fingers do not change the grasp during a trial (per the record's motion description).",
+   "One container; the five classes differ only in what is inside it.",
+   "The Tekscan sensor model, cell count, sample rate and units are not stated on the record."
+  ],
+  "links": {
+   "data": "https://zenodo.org/records/6372438"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Allegro Hand joint states and Kuka IIWA 7 joint states and end-effector pose",
+     "note": "/allegro_hand_right/joint_states, /iiwa/joint_states, /iiwa/eePose"
+    }
+   ],
+   "other": [
+    "audio from a microphone attached to the hand",
+    "trial information with motion type, speed and phase start/stop times"
+   ]
+  },
+  "sources": [
+   "https://zenodo.org/records/6372438 (record page: files, sizes, license; read 2026-12-11)",
+   "https://zenodo.org/api/records/6372438 (full description with ROS topics, motions, materials, dates)",
+   "https://infoscience.epfl.ch/record/308916 (RA-L 2024 author version by the same group: hardware of the related setup)"
+  ],
+  "unconfirmed": [
+   "Coverage tip, phalanx and palm is taken from the RA-L 2024 paper by the same group, which describes the Tekscan skin on the Allegro hand as 1050 cells of 4.6 x 4.6 mm over the palm and fingers sampled at about 100 Hz; the Zenodo record says only 'Tekscan tactile skin sensor' on the hand, so the cell count and rate are left null here.",
+   "type and principle piezoresistive follow the catalog's class for Tekscan sensors (hardware entry tekscan_grip); the record does not state the principle.",
+   "tasks = 2 counts the two motion types; objects = 1 counts the single container.",
+   "modalities robot_action: the bags include /iiwa/TorqueController/command, the arm controller command; no hand command topic is listed.",
+   "Files not opened; nothing was downloaded."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "Creative Commons Attribution 4.0 International",
+  "url": "https://zenodo.org/records/6372438"
+ },
+ "download": {
+  "where": "https://zenodo.org/records/6372438",
+  "access": "open",
+  "format": "ROS bag files (one per trial) in a zip; numbered copy has annotations.csv",
+  "total_size": "795.9 MB per zip (two zips with identical data, 1.6 GB together)",
+  "per_episode": null,
+  "partial_fetch": "none; each zip holds all 300 bags"
+ },
+ "channels": [
+  {"name": "/tekscan/frame", "kind": "tactile_grid", "shape": null, "rate_hz": null, "unit": "not stated", "frame": "Tekscan skin on the Allegro hand", "note": "force/pressure measurements on the hand; from the Zenodo description; files not opened"},
+  {"name": "/audio/audio, /audio/audio_info", "kind": "audio", "shape": null, "rate_hz": null, "unit": null, "frame": "microphone attached to the hand", "note": "from the Zenodo description; files not opened"},
+  {"name": "/allegro_hand_right/joint_states", "kind": "joint_state", "shape": null, "rate_hz": null, "unit": null, "frame": "Allegro Hand (right)", "note": "from the Zenodo description; files not opened"},
+  {"name": "/iiwa/joint_states", "kind": "joint_state", "shape": null, "rate_hz": null, "unit": null, "frame": "Kuka IIWA 7", "note": "from the Zenodo description; files not opened"},
+  {"name": "/iiwa/eePose", "kind": "other", "shape": null, "rate_hz": null, "unit": null, "frame": "IIWA end effector", "note": "end-effector pose; from the Zenodo description; files not opened"},
+  {"name": "/iiwa/TorqueController/command", "kind": "action", "shape": null, "rate_hz": null, "unit": null, "frame": "IIWA joints", "note": "arm torque controller command; from the Zenodo description; files not opened"},
+  {"name": "/trialInfo", "kind": "other", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "motion type, speed, start/stop of trial phases; from the Zenodo description"}
+ ],
+ "episode_index": {
+  "where": "numbered_bags_mml.zip: annotations.csv (columns Bagfile name, Year, Month, Day, Motion/Movement, Material, Trial ID); annotated_bags_mml.zip: file names date_motion_material_trialID.bag",
+  "count": 300,
+  "fields": ["date", "motion", "material", "trial id"],
+  "tasks": [
+   "vertical shaking of the container",
+   "rotation of the container"
+  ],
+  "scenes": ["lab"]
+ }
+}
