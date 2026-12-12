@@ -15338,6 +15338,115 @@
      "diversity": false
     }
    }
+  },
+  {
+   "id": "wuji_grasp_pilot",
+   "name": "Wuji multimodal grasp pilot",
+   "title": "wuji-multimodal-grasp-dataset: time-synchronized Wuji tactile glove and ZED Mini stereo RGB grasp recordings in an extended OakInk-Image layout",
+   "authors": "Lindsey648 (GitHub user)",
+   "year": 2026,
+   "venue": "GitHub repository (no paper)",
+   "summary": "One participant wearing a right-hand Wuji tactile glove (24x31 pressure grid, 534 active cells, 120 Hz) filmed by a ZED Mini stereo camera (2 x 672x376, 30 fps) in 4 laboratory grasp trials (155 s): pinching a test tube, placing it in a rack, removing an alcohol-lamp cap and pinching the cap.",
+   "embodiment": "human",
+   "hand": "Wuji tactile glove, right hand (firmware 0.11.1)",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 534,
+    "coverage": [
+     "tip",
+     "palm"
+    ],
+    "rate_hz": 120,
+    "note": "Per camera frame in wuji_synced.npz: tactile (744,) = 24x31 row-major grid of normalized, unitless pressure, -1 where no sensor and NaN where missing; the nearest 120 Hz glove sample within 10 ms of each 30 fps camera frame. Full-rate samples are kept in raw/tactile.jsonl.",
+    "maker": "Wuji Technology",
+    "model": "Wuji tactile glove (firmware 0.11.1)",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": false
+   },
+   "modalities": [
+    "rgb",
+    "hand_pose",
+    "imu"
+   ],
+   "scale": {
+    "hours": 0.04,
+    "episodes": 4,
+    "frames": 4647,
+    "tasks": 4,
+    "objects": 4,
+    "subjects": 1,
+    "scenes": 1,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "4 trials, 4,647 synchronized stereo frames (about 155 s) recorded on 2026-12-11; only a 9 MB sample (4 sequences x 4 frames) is in the repository"
+   },
+   "availability": "partial",
+   "access": "The GitHub repo Lindsey648/wuji-multimodal-grasp-dataset holds the capture, synchronization and export code and a 9 MB sample in examples/sample_dataset (4 sequences x 4 frames x 2 cameras); the full set (about 4 GB with PNG images) is built locally and no download is given.",
+   "license": "not stated",
+   "caveats": [
+    "Pilot by a single GitHub user, one participant and one take per task; no paper, no train/test split, repo created 2026-12-12.",
+    "The README says no license has been chosen yet (it suggests MIT for code and CC BY-NC 4.0 for data as options).",
+    "Only the sample of 4 frames per sequence is public; the README gives no host for the full recordings.",
+    "Tactile values are normalized and unitless; no force calibration is given.",
+    "Hand joints and the 21-joint skeleton are in the glove wrist frame only: there is no glove-to-camera transform, no MANO parameters and no object 6D poses or meshes. Joint angles use a participant-calibrated URDF that is not in the public sample.",
+    "Wrist orientation comes from the glove IMU; wrist translation is a fixed visualization offset, not measured.",
+    "Exported in an extended OakInk-Image layout that the official oikit loader cannot read; a custom loader is included. Some frames are flagged corrupted_rgb from USB transfer errors."
+   ],
+   "links": {
+    "data": "https://github.com/Lindsey648/wuji-multimodal-grasp-dataset/tree/main/examples",
+    "code": "https://github.com/Lindsey648/wuji-multimodal-grasp-dataset"
+   },
+   "image": "https://raw.githubusercontent.com/Lindsey648/wuji-multimodal-grasp-dataset/main/docs/images/sample_frame_tube_pinch.png",
+   "setup": {
+    "cameras": [
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "Stereolabs ZED Mini",
+      "type": "stereo",
+      "resolution": "2 x 672x376",
+      "fps": 30,
+      "mount": "static"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "magnetic",
+      "system": "Wuji glove hand tracking",
+      "note": "5x5 joint angles with confidence and a 21-joint skeleton at about 119 Hz, computed on the host from a participant-calibrated URDF; in the glove wrist frame"
+     },
+     {
+      "target": "wrist",
+      "method": "imu",
+      "system": "Wuji glove palm IMU (tf topic)",
+      "note": "orientation only at about 790 Hz; raw palm IMU at about 800 Hz"
+     }
+    ],
+    "other": [
+     "double-tap phase labels per frame (pre_tap, open_double_tap, action, close_double_tap, post_tap)",
+     "per-stream sync error and validity flags",
+     "OakInk object codes and intents (TUB001, RCK001, LMP001, CAP001)"
+    ]
+   },
+   "sources": [
+    "https://github.com/Lindsey648/wuji-multimodal-grasp-dataset (README.md, dataset/README.md, GitHub API)"
+   ],
+   "unconfirmed": [
+    "hours=0.04 from the README's 'about 155 s'; frames 4,647 and per-trial durations from the README.",
+    "objects=4 counted from the README's object list (test tube, rack, alcohol lamp, cap).",
+    "Camera role and mount inferred from the README (a ZED Mini read over USB on a laptop); mount not stated.",
+    "Glove matched to the catalog hardware entry wuji_glove; the README gives 744 cells with 534 active, the maker page 526 active points.",
+    "Tracking method 'magnetic' from the maker page (five fingertip EMF receivers); the README only says joint angles and skeleton are host-computed from a calibrated URDF.",
+    "Coverage tip and palm from the maker page; the README does not map the grid to hand regions (tactile_layout.json not opened).",
+    "Files not opened."
+   ],
+   "thumb": "assets/thumbs/wuji_grasp_pilot.jpg"
   }
  ]
 }

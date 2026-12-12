@@ -1,0 +1,37 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-12",
+ "model": "claude-opus-5-5",
+ "reviewed": 61,
+ "added": {
+  "datasets": 1,
+  "models": 0,
+  "hardware": 0
+ },
+ "updated": 1,
+ "queue_left": 340,
+ "searches": [
+  "egocentric video tactile glove dataset",
+  "tactile foundation model multi-finger hand open source",
+  "tactile glove dataset dexterous manipulation",
+  "full-hand tactile dataset release Hugging Face"
+ ],
+ "for_the_owner": [
+  "Judgment call: wuji_grasp_pilot is a one-day pilot by a single GitHub user (1 participant, 4 trials, 155 s), and only 4 frames per sequence (9 MB) are public. The README says no license has been chosen. It was added as partial because it is a tactile glove recording of hand manipulation with a sample out, as the Galafinger samples were. Say if pilots this small should stay out. https://github.com/Lindsey648/wuji-multimodal-grasp-dataset",
+  "Judgment call: doi:10.1109/icpr56361.2022.9955646 (Gohil et al., ICPR 2022, 3D-MNN grasp-failure classifiers) is marked later. OpenAlex links it to eagle_shoal_grasp, but the abstract only says 'a visual-tactile dataset' and the paper is closed access, with no arXiv copy or code found. If you can read it and it uses the Eagle Shoal data, it fits as a model. https://doi.org/10.1109/icpr56361.2022.9955646"
+ ],
+ "notes": [
+  "pipeline/merge_entry.py was refused by the shell again, so wuji_grasp_pilot was appended to data/datasets.json by direct edit in the shape the script writes (no rank or contents fields, which publish derives). The survey is pipeline/surveys/wuji_grasp_pilot.json. The hardware entry wuji_glove now lists it in datasets.",
+  "60 queue candidates were decided: 1 dataset (wuji_grasp_pilot), 1 later (ICPR 2022 3D-MNN), 1 duplicate (ActionSense NeurIPS DOI) and 57 rejects. Most rejects were Hugging Face repos found as publishers of catalog entries: woozziam R1 Lite (9), BeingBeyond (16, including 9 PND Adam-U sets), InternRobotics (9), robbyant (4) and others. None of them have a tactile channel.",
+  "meta/info.json was opened for woozziam/260413_r1lite_lerobot_v3 (no tactile feature; its sliced, clean and annotated copies were rejected with it) and for BeingBeyond/PND_Adam-U_pick-bottle (MyDexHand, 31-dim joints, 2 RGB cameras, no tactile; the other 8 PND sets were rejected by series, and each reason says so).",
+  "doi:10.1109/lra.2021.3138545 (Liang et al., multifingered grasping by multimodal RL), left undecided on 2026-12-11, was rejected tonight. The paper has no named model and no released data, and the RL policy is trained in simulation with binary fingertip contact. This follows the precedent arxiv:2610.23438.",
+  "doi:10.1038/s41378-026-01190-8 was rejected from the abstract. The Nature page redirected to a login, so the full text was not opened.",
+  "Search sweep: one re-review. hf:datasets/humanarchive/ha-multi-samples (a 'later' from 2026-10-28) still returns HTTP 401 and stays later with tonight's date. Every other hit was already catalogued (opentouch, egotouch, touchscale, touchsight, glove2hand_handsense, feel, lingbot_touch, ftp1_sharpa, sparsh_skin, tactidex, paxini_omnisharing, humantouch, spark_0, htac, dexmani, stag, ht_bench) or already decided in watch/reviewed.json (T3, FoundationTactile, carsonk10/tactile_data_full, allenbi21/tactilefusion). TwinTouch-20H is recorded as the own_data of the touchsight model.",
+  "Still in the queue from the woozziam series: 251204_diffusion and 251203_act_ensemble (noted on 2026-12-11)."
+ ],
+ "started": "2026-12-12T06:30:02Z",
+ "finished": "2026-12-12T06:39:10Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 9 changed files, 1 new entries"
+}
