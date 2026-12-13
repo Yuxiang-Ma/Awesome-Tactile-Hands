@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-12"
+  "last_updated": "2026-12-13"
  },
  "datasets": [
   {
@@ -11258,8 +11258,8 @@
     "kind": "purchase",
     "approval": "not stated",
     "url": "https://datarade.ai/data-products/egocentric-data-electrician-installing-two-ceiling-lights-talos-dataworks",
-    "checked": "2026-11-02",
-    "note": "The one-episode sample is public; the card says the full 25-step dataset is available from Talos Dataworks on Datarade or through talosdataworks.com. No price is stated on the card."
+    "checked": "2026-12-13",
+    "note": "The one-episode sample is public; the card says the full 25-step dataset is available from Talos Dataworks on Datarade or through talosdataworks.com. No price is stated on the card. The Datarade listing (read 2026-12-13) shows '$10 / purchase' in its licence table, marks monthly, yearly and usage-based licences 'Not available', offers 'Request detailed pricing', and says 'Not an openly licensed dataset: use is governed by the agreement under which Talos Dataworks supplies it'. Delivery is listed as compressed file, Google Cloud Storage or S3 bucket, on demand. The listing was not checked against 2026-11-02, so when the price appeared is unknown."
    },
    "license": "CC BY-NC 4.0",
    "caveats": [
@@ -11319,7 +11319,8 @@
    },
    "sources": [
     "https://huggingface.co/datasets/talosdataworks/electrician-wire-nuts-tactile-glove-hand-pose-sample (README.md, Hugging Face API metadata and top-level listing)",
-    "https://huggingface.co/api/datasets?author=talosdataworks (two datasets listed)"
+    "https://huggingface.co/api/datasets?author=talosdataworks (two datasets listed)",
+    "https://datarade.ai/data-products/egocentric-data-electrician-installing-two-ceiling-lights-talos-dataworks (listing: price, licence wording, delivery; read 2026-12-13)"
    ],
    "unconfirmed": [
     "hours = 62 s / 3600, from the card's stated duration.",
@@ -15463,6 +15464,113 @@
     "flags": {
      "calibrated": false,
      "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "crisp_fruit_picking",
+   "name": "CRISP Fruit-Picking Teleoperated Dataset",
+   "title": "CRISP Fruit-Picking Teleoperated Dataset (BlueBerry, Avocado, Banana)",
+   "authors": "Claudio Coppola (Queen Mary University of London)",
+   "year": 2022,
+   "venue": "Zenodo (3 records, version 0.1; no paper linked)",
+   "summary": "Teleoperated demonstrations of picking blueberries, avocados and bananas with a dexterous robot hand, recorded as RGB, tactile and kinematic streams and published as three Zenodo records (one per fruit), each split into single-fruit and clutter scenes (87.6 GB of zip files in total).",
+   "embodiment": "robot",
+   "hand": "teleoperated dexterous robot hand (model not stated)",
+   "bimanual": null,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": null,
+    "coverage": [],
+    "rate_hz": null,
+    "note": "The Zenodo records list 'Tactile' as one of three modalities and say nothing about the sensor, its layout, rate or units; files not opened.",
+    "maker": null,
+    "model": null,
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "rgb"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": null,
+    "frames": null,
+    "tasks": 1,
+    "objects": 3,
+    "subjects": null,
+    "scenes": 2,
+    "scene_types": [],
+    "text": "3 fruits (blueberry, avocado, banana), each in a single.zip and a clutter.zip; 87.6 GB in total; demonstration count not published"
+   },
+   "availability": "public",
+   "access": "Three open Zenodo records, no login: 10.5281/zenodo.6450413 (BlueBerry, 17.8 GB), 10.5281/zenodo.6450435 (Avocado, 30.2 GB) and 10.5281/zenodo.6450439 (Banana, 39.6 GB), each with clutter.zip and single.zip.",
+   "license": "CC BY 4.0",
+   "caveats": [
+    "The Zenodo records are the only documentation: a two-sentence description, the modality list 'RGB - Tactile - Kinematic' and two zip files per fruit. No paper, README, robot hand, tactile sensor, camera or teleoperation interface is named.",
+    "Demonstration count, durations, file format and rates are not published; Zenodo's preview of single.zip reports 'Too many files inside the ZIP file', so the archive layout was not seen.",
+    "Each fruit is a whole-zip download of 7.3 to 24.9 GB; there is no per-demonstration download.",
+    "Version 0.1, published 6-8 April 2022 and not updated since."
+   ],
+   "links": {
+    "data": "https://doi.org/10.5281/zenodo.6450412"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": null,
+    "depth": null,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": null,
+      "note": "'Kinematic' modality in the Zenodo description; content not documented"
+     },
+     {
+      "target": "fingers",
+      "method": "other",
+      "system": null,
+      "note": "teleoperated; the operator interface is not named"
+     }
+    ],
+    "other": []
+   },
+   "sources": [
+    "https://zenodo.org/records/6450413 (BlueBerry record page: description, files, license)",
+    "https://zenodo.org/records/6450435 (Avocado record page)",
+    "https://zenodo.org/records/6450439 (Banana record page)",
+    "https://zenodo.org/api/records/6450413 (record metadata: creators, file sizes in bytes, version)",
+    "https://zenodo.org/api/records?q=%22CRISP%20Fruit-Picking%22 (search: the three records above)",
+    "https://zenodo.org/records/6450413/preview/single.zip (preview refused: too many files)"
+   ],
+   "unconfirmed": [
+    "objects=3 counts fruit types from the record titles; whether real or artificial fruit was used, and how many items, is not stated.",
+    "scenes=2 counts the single and clutter zips per fruit; what the two conditions contain is inferred from the file names.",
+    "tasks=1 (fruit picking) from the description; sub-tasks not stated.",
+    "Total 87.6 GB is the sum of the six zip sizes shown on the three record pages (17.8 + 30.2 + 39.6 GB).",
+    "The creator's affiliation (Queen Mary University of London) matches the ARQ-CRISP group of the catalog's DexSkills entry and Coppola's RO-MAN 2022 teleoperation paper (Leap Motion tracking with vibrotactile feedback); neither source ties that hand or interface to these records, so hand and interface are left unnamed.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 1,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": false,
      "hand_pose": true,
      "scale": false,
      "diversity": false

@@ -1,0 +1,116 @@
+{
+ "id": "crisp_fruit_picking",
+ "surveyed": "2026-12-13",
+ "entry": {
+  "id": "crisp_fruit_picking",
+  "name": "CRISP Fruit-Picking Teleoperated Dataset",
+  "title": "CRISP Fruit-Picking Teleoperated Dataset (BlueBerry, Avocado, Banana)",
+  "authors": "Claudio Coppola (Queen Mary University of London)",
+  "year": 2022,
+  "venue": "Zenodo (3 records, version 0.1; no paper linked)",
+  "summary": "Teleoperated demonstrations of picking blueberries, avocados and bananas with a dexterous robot hand, recorded as RGB, tactile and kinematic streams and published as three Zenodo records (one per fruit), each split into single-fruit and clutter scenes (87.6 GB of zip files in total).",
+  "embodiment": "robot",
+  "hand": "teleoperated dexterous robot hand (model not stated)",
+  "bimanual": null,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": null,
+   "coverage": [],
+   "rate_hz": null,
+   "note": "The Zenodo records list 'Tactile' as one of three modalities and say nothing about the sensor, its layout, rate or units; files not opened.",
+   "maker": null,
+   "model": null,
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "rgb"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": null,
+   "frames": null,
+   "tasks": 1,
+   "objects": 3,
+   "subjects": null,
+   "scenes": 2,
+   "scene_types": [],
+   "text": "3 fruits (blueberry, avocado, banana), each in a single.zip and a clutter.zip; 87.6 GB in total; demonstration count not published"
+  },
+  "availability": "public",
+  "access": "Three open Zenodo records, no login: 10.5281/zenodo.6450413 (BlueBerry, 17.8 GB), 10.5281/zenodo.6450435 (Avocado, 30.2 GB) and 10.5281/zenodo.6450439 (Banana, 39.6 GB), each with clutter.zip and single.zip.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "The Zenodo records are the only documentation: a two-sentence description, the modality list 'RGB - Tactile - Kinematic' and two zip files per fruit. No paper, README, robot hand, tactile sensor, camera or teleoperation interface is named.",
+   "Demonstration count, durations, file format and rates are not published; Zenodo's preview of single.zip reports 'Too many files inside the ZIP file', so the archive layout was not seen.",
+   "Each fruit is a whole-zip download of 7.3 to 24.9 GB; there is no per-demonstration download.",
+   "Version 0.1, published 6-8 April 2022 and not updated since."
+  ],
+  "links": {
+   "data": "https://doi.org/10.5281/zenodo.6450412"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": null,
+   "depth": null,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": null,
+     "note": "'Kinematic' modality in the Zenodo description; content not documented"
+    },
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": null,
+     "note": "teleoperated; the operator interface is not named"
+    }
+   ],
+   "other": []
+  },
+  "sources": [
+   "https://zenodo.org/records/6450413 (BlueBerry record page: description, files, license)",
+   "https://zenodo.org/records/6450435 (Avocado record page)",
+   "https://zenodo.org/records/6450439 (Banana record page)",
+   "https://zenodo.org/api/records/6450413 (record metadata: creators, file sizes in bytes, version)",
+   "https://zenodo.org/api/records?q=%22CRISP%20Fruit-Picking%22 (search: the three records above)",
+   "https://zenodo.org/records/6450413/preview/single.zip (preview refused: too many files)"
+  ],
+  "unconfirmed": [
+   "objects=3 counts fruit types from the record titles; whether real or artificial fruit was used, and how many items, is not stated.",
+   "scenes=2 counts the single and clutter zips per fruit; what the two conditions contain is inferred from the file names.",
+   "tasks=1 (fruit picking) from the description; sub-tasks not stated.",
+   "Total 87.6 GB is the sum of the six zip sizes shown on the three record pages (17.8 + 30.2 + 39.6 GB).",
+   "The creator's affiliation (Queen Mary University of London) matches the ARQ-CRISP group of the catalog's DexSkills entry and Coppola's RO-MAN 2022 teleoperation paper (Leap Motion tracking with vibrotactile feedback); neither source ties that hand or interface to these records, so hand and interface are left unnamed.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "Rights: License Creative Commons Attribution 4.0 International",
+  "url": "https://zenodo.org/records/6450413"
+ },
+ "download": {
+  "where": "https://doi.org/10.5281/zenodo.6450412",
+  "access": "open",
+  "format": "zip archives (layout not documented)",
+  "total_size": "87.6 GB (BlueBerry 17.8 GB, Avocado 30.2 GB, Banana 39.6 GB)",
+  "per_episode": null,
+  "partial_fetch": "none known; HTTP range requests on the zip central directory might list members, not tried"
+ },
+ "channels": [
+  {"name": "RGB", "kind": "camera", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "modality named in the Zenodo description; files not opened"},
+  {"name": "Tactile", "kind": "other", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "modality named in the Zenodo description; sensor and layout not stated; files not opened"},
+  {"name": "Kinematic", "kind": "joint_state", "shape": null, "rate_hz": null, "unit": null, "frame": null, "note": "modality named in the Zenodo description; files not opened"}
+ ],
+ "episode_index": {
+  "where": null,
+  "count": null,
+  "fields": [],
+  "tasks": ["fruit picking"],
+  "scenes": ["single", "clutter"]
+ }
+}
