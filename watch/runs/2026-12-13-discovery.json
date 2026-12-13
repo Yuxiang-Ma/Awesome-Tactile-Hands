@@ -1,0 +1,35 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-13",
+ "model": "claude-opus-5-5",
+ "reviewed": 62,
+ "added": {
+  "datasets": 1,
+  "models": 0,
+  "hardware": 0
+ },
+ "updated": 0,
+ "queue_left": 340,
+ "searches": [
+  "tactile foundation model multi-finger hand open source",
+  "tactile glove dataset dexterous manipulation",
+  "full-hand tactile dataset release Hugging Face",
+  "visuo-tactile dexterous hand dataset 2026"
+ ],
+ "for_the_owner": [
+  "Judgment call: crisp_fruit_picking was added as public from three Zenodo records (BlueBerry, Avocado, Banana; 87.6 GB, CC BY 4.0) whose only description is 'teleoperated dexterous hand' with RGB, tactile and kinematic modalities. No paper, hand, sensor or demonstration count is given. Opening one zip, or asking the ARQ group at Queen Mary, would fill the hand and sensor fields. Say if records this thin should stay out. https://doi.org/10.5281/zenodo.6450412",
+  "Judgment call: doi:10.1016/j.rcim.2025.103152 (VTLG, vision-tactile-language grasp generation, RCIM 2025) is marked later. It has no indexed abstract and no open copy, so it is unclear whether it uses a gripper or a multi-finger hand. If you can read it and it uses hand touch, it fits as a model."
+ ],
+ "notes": [
+  "pipeline/merge_entry.py was refused by the shell again, so crisp_fruit_picking was appended to data/datasets.json by direct edit in the shape the script writes (no rank or contents fields, which publish derives). The survey is pipeline/surveys/crisp_fruit_picking.json. No hardware entry was added because the hand is not named.",
+  "60 queue candidates were decided: 3 dataset records merged into crisp_fruit_picking, 1 later (VTLG) and 56 rejects. 41 of the rejects were Hugging Face repos found as publishers of catalog entries (InternRobotics, OpenGraphLabs simulation, BeingBeyond Being-H0, woozziam, Motus, HSP-IIT, TianxingChen and others); none of them name a tactile channel. HSP-IIT/HannesImitation (Hannes prosthetic hand, 450 vision-only grasp demos) and LejuRobotics/kuavo_data_challenge (top level shows only sim/) were opened before rejecting.",
+  "The CRISP creator's QMUL affiliation matches DexSkills (ARQ-CRISP) and Coppola's RO-MAN 2022 Leap Motion teleoperation paper. No source ties that setup to the Zenodo records, so the entry leaves the hand and interface unnamed and records the link only under unconfirmed.",
+  "Search sweep: all hits were already catalogued (lingbot_touch, sparsh_skin, tactidex, paxini_omnisharing, stag, dexmani, spark_0/humantouch, htac (DeskTask-Tac), opentouch, ht_bench, dexvitac, deco50, hrdexdb, vtdexmanip and others) or already decided in watch/reviewed.json (T3, FreeTacMan, LET-Dex, carsonk10/tactile_data_full, arXiv 2604.00744, 2606.13102, 2611.12806). Two later items were checked again: DEXHAND-70K/dexhand-70k-review-sample and humanarchive/HA-Multi-Samples both still return HTTP 401 and stay later with tonight's date.",
+  "Next in the queue: hf:datasets/kingchou007/adpatac-dex was opened but not decided (budget reached). It is an empty dataset repo (README with an MIT license only, 255.1 MB storage) by the author of the catalogued model adaptac_dex; it is likely a duplicate with no usable link."
+ ],
+ "started": "2026-12-13T06:30:01Z",
+ "finished": "2026-12-13T06:39:51Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 7 changed files, 1 new entries"
+}
