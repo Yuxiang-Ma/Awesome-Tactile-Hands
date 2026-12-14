@@ -6181,6 +6181,80 @@
     "Tekscan cell count (1050), cell size (4.6 x 4.6 mm), about 100 Hz and the conversion of 0-255 values to N by a factor of 0.007 are from Section III-A."
    ],
    "checked": "2026-12-11"
+  },
+  {
+   "id": "touch_dexterity",
+   "name": "Touch Dexterity",
+   "title": "Rotating without Seeing: Towards In-hand Dexterity through Touch",
+   "authors": "Zhao-Heng Yin et al.",
+   "year": 2023,
+   "venue": "RSS 2023 (arXiv 2303.10880)",
+   "kind": "policy",
+   "summary": "In-hand object rotation policy for a 16-DoF Allegro hand that takes binary touch (contact or no contact) from 16 force-sensing resistors covering one side of the palm, finger links and fingertips, plus proprioception and no vision; trained with RL on diverse objects in simulation and run on the real hand on objects not seen in training.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "None beyond simulation: the policy is trained with RL in simulation and deployed directly on the real Allegro hand.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "The project page touchdexterity.github.io links github.com/YingYuan0414/in-hand-rotation (MIT, last push 2024-07-31), the Robot Synesthesia repository, whose README says 'We also provide code for training PS (Rotating Without Seeing)' and cites the RSS 2023 paper. The README offers no checkpoint download; teacher checkpoints appear only as placeholders. Checked 2026-12-14."
+   },
+   "license": "MIT",
+   "links": {
+    "paper": "https://arxiv.org/abs/2303.10880",
+    "project": "https://touchdexterity.github.io",
+    "code": "https://github.com/YingYuan0414/in-hand-rotation"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2303.10880 (abstract via arXiv API, v4 2023-03-27)",
+    "https://touchdexterity.github.io (hardware: Allegro hand with 16 FSR sensors; venue RSS 2023; code link)",
+    "https://github.com/YingYuan0414/in-hand-rotation (repository metadata, README: PS training code, citation block)"
+   ],
+   "unconfirmed": [
+    "Paper body not read; sensor layout and the binary thresholding are from the abstract and project page. FSR model not named.",
+    "The released training code is the PS baseline inside the later Robot Synesthesia repository, not a standalone release by the Touch Dexterity authors; whether it reproduces the RSS 2023 setup exactly is not stated."
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "vtaco",
+   "name": "VTacO",
+   "title": "Visual-Tactile Sensing for In-Hand Object Reconstruction",
+   "authors": "Wenqiang Xu et al.",
+   "year": 2023,
+   "venue": "CVPR 2023 (arXiv 2303.14498)",
+   "kind": "estimation",
+   "summary": "Reconstructs the geometry of a rigid or deformable object held in the hand (a winding-number field) from a depth point cloud fused with DIGIT tactile images at estimated fingertip sensor poses; the VTacOH variant also reconstructs the hand. Trained on simulated MANO-hand grasps with simulated DIGIT images and tested qualitatively on a real human hand with two DIGIT sensors attached.",
+   "embodiment": "human",
+   "touch": "input",
+   "uses": [],
+   "own_data": "VT-Sim: simulated hand-object interaction with simulated DIGIT images on a MANO hand (YCB and AKB objects, rigid and deformable), released as huggingface.co/datasets/robotflow/vtaco (313.2 GB, no license on the card); the touch is simulated, so it is not a catalog dataset. Real-world tests: 3 box, 3 bottle and 3 lock objects not seen in training, depth from a fixed RealSense L515 and two DIGIT sensors on the hand; not released.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "github.com/jeffsonyu/VTacO (MIT, created 2023-03-20, last push 2024-04-20) holds train.py, configs/ and src/; the README links only the robotflow/vtaco dataset and gives no checkpoint download (model_best.pt is the output path of training). Checked 2026-12-14."
+   },
+   "license": "MIT",
+   "links": {
+    "paper": "https://arxiv.org/abs/2303.14498",
+    "project": "https://sites.google.com/view/vtaco/",
+    "code": "https://github.com/jeffsonyu/VTacO"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2303.14498 (abstract via arXiv API, v1 2023-03-25)",
+    "https://arxiv.org/pdf/2303.14498 (pages 7-8: Tables 1-3, Section 5.6 real-world experiment, Fig. 7)",
+    "https://sites.google.com/view/vtaco/ (code and dataset links)",
+    "https://github.com/jeffsonyu/VTacO (repository metadata and README)",
+    "https://huggingface.co/datasets/robotflow/vtaco (dataset card and size)"
+   ],
+   "unconfirmed": [
+    "Section 5.6 says 'we attach two DIGIT sensors to the hand and detect the sensor poses according to markers attached to the tips'; Fig. 7 shows a human hand. Real-world results are qualitative only (box and bottle in Fig. 7, lock in the supplementary, not read).",
+    "The number and placement of simulated DIGIT sensors in VT-Sim was not read."
+   ],
+   "checked": "2026-12-14"
   }
  ]
 }
