@@ -1,0 +1,37 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-14",
+ "model": "claude-opus-5-5",
+ "reviewed": 61,
+ "added": {
+  "datasets": 0,
+  "models": 2,
+  "hardware": 0
+ },
+ "updated": 1,
+ "queue_left": 340,
+ "searches": [
+  "tactile glove dataset dexterous manipulation",
+  "full-hand tactile dataset release Hugging Face",
+  "visuo-tactile dexterous hand dataset 2026",
+  "tactile world model dexterous hand"
+ ],
+ "for_the_owner": [
+  "Judgment call: Coppola and Jamone, Master of Puppets (ICDL 2022, https://doi.org/10.1109/ICDL53763.2022.9962193) describes a public pick-and-place dataset of three objects in single and cluttered scenes with a tactile three-fingered robot hand. That matches the three CRISP Zenodo records (single.zip and clutter.zip per fruit), but the paper is closed access and the records do not cite it, so crisp_fruit_picking only notes it under unconfirmed. If you can read the paper and it gives the Zenodo DOI, the entry can take the paper link, the hand (likely an Allegro with three fingers) and the tactile sensor.",
+  "Judgment call: arXiv 2503.17501 (shear-based grasp control on a Pisa/IIT SoftHand with five microTac fingertips, Bristol) was rejected as an unnamed controller, as arXiv 2407.07885 (ReSkin in-hand translation) was on 2026-11-01. The catalog does hold some unnamed models under a catalog label (audiotactile_esn). Say if unnamed hand-touch controllers like these should be added."
+ ],
+ "notes": [
+  "60 queue candidates were decided: 2 models added (touch_dexterity, vtaco), 3 duplicates (Master of Puppets -> crisp_fruit_picking, Proo48/TouchWAM-Pretrain -> touchwam, kingchou007/adpatac-dex -> adaptac_dex), 1 lead (Kaboli review) and 54 rejects. Most rejects were glove-named haptic displays and health or gesture gloves from the 2022 OpenAlex backfill, and Hugging Face repos found as publishers of catalog entries (TianxingChen, LejuRobotics Kuavo, USC-PSI-Lab).",
+  "Touch Dexterity has no repository of its own; its project page links YingYuan0414/in-hand-rotation, the Robot Synesthesia repository, which includes training code for the 'PS (Rotating Without Seeing)' policy. Both models link the same repository.",
+  "VTacO was first marked reject from the abstract, then opened: Section 5.6 attaches two real DIGIT sensors to a human hand for qualitative tests, so it was added as an estimation model. Its VT-Sim data on Hugging Face (robotflow/vtaco, 313.2 GB) is simulated touch and was not added as a dataset. A follow-up, Active-VTacO (github.com/StCzzZ/Active-VTacO, linked from the VTacO page), was not reviewed; the next run can check whether it uses a robot hand.",
+  "The woozziam pi0.5 and GR00T N1.7 checkpoints fine-tuned on deux_laundry_tactile were rejected as retrained existing methods with no card or paper; deux_laundry_tactile's used_by_other was not edited.",
+  "Kaboli's narrative review (doi:10.31224/8987) was read in full to page 21. The hand-touch items it names are catalogued (tdex, sparsh_skin, text2touch, ftp1, vitacformer, retouch, omnivtla) or were already rejected (ViTacWorld, Tac-DINO, ReSkin in-hand translation).",
+  "Search sweep: all hits were catalogued (tactidex, paxini_omnisharing via AdvDex, dexmani, spark_0, htac, stag, opentouch, ht_bench, dexvitac, deco50, hrdexdb, vtdexmanip, dextacwam, dtwm, vt_wm, contact_neural_dynamics) or already decided (arXiv 2611.12806, Dream-Tac, DexWM, Dexterous World Models, FreeTacMan, carsonk10/tactile_data_full, HA-Multi-Samples, DEXHAND-70K). AllenBi21/TactileFusion still returns HTTP 401 and stays later with tonight's date.",
+  "pipeline/merge_entry.py was not needed: no dataset was added. The CRISP survey file got the same unconfirmed line as the catalog entry."
+ ],
+ "started": "2026-12-14T06:30:01Z",
+ "finished": "2026-12-14T06:44:22Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 8 changed files, 2 new entries"
+}
