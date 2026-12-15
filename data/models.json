@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Tactile hand models",
   "scope": "Models trained or evaluated on touch recorded across a hand, with the catalog datasets each one uses and whether its code and weights are released.",
-  "last_updated": "2026-12-14"
+  "last_updated": "2026-12-15"
  },
  "models": [
   {
@@ -1856,7 +1856,7 @@
    "release": {
     "code": "not_released",
     "weights": "not_released",
-    "note": "Project page dex-flex.github.io links only the paper PDF and BibTeX, and the arXiv v1 text has no code or weights statement (read 2026-10-28)."
+    "note": "Project page dex-flex.github.io links only the paper PDF and BibTeX, and the arXiv v1 text has no code or weights statement (read 2026-10-28). Re-checked 2026-12-15: the project page still links only the PDF and BibTeX, and a web search for the name with code found no repository."
    },
    "license": "not stated",
    "links": {
@@ -1873,7 +1873,7 @@
     "Simulated data collection also used a 22-DoF Sharpa hand; whether one controller covers both hands was not read in detail.",
     "Policy-learning results (three tasks, 50 demonstrations each): 46.7% average success against 13.3% for direct joint-action prediction."
    ],
-   "checked": "2026-12-11"
+   "checked": "2026-12-15"
   },
   {
    "id": "occludex",
@@ -2236,7 +2236,7 @@
    "release": {
     "code": "released",
     "weights": "not_released",
-    "note": "GitHub touchbridge2026/TouchBridge (created 2026-11-17, one push, 8 stars; project page 'Code' button now links to it, earlier 'Coming soon' with no target): README describes the human-to-robot pipeline (preprocessing, SAM2/SAM3 masks, ProPainter inpainting, tactile-conditioned retargeting, whole-body IK, rendering and Zarr export), a CPU light-bulb demo, the TouchBridge-Cap glove parts in hardware/, and the MOZ and dual Wuji robot model in assets/robot. 'Weights are not included in this repository': the weight table lists only SAM2.1, SAM3, ProPainter, RAFT and flow-completion checkpoints from their own sources, and no GR00T policy checkpoint is mentioned. Demo not run."
+    "note": "GitHub touchbridge2026/TouchBridge (created 2026-11-17, one push, 8 stars; project page 'Code' button now links to it, earlier 'Coming soon' with no target): README describes the human-to-robot pipeline (preprocessing, SAM2/SAM3 masks, ProPainter inpainting, tactile-conditioned retargeting, whole-body IK, rendering and Zarr export), a CPU light-bulb demo, the TouchBridge-Cap glove parts in hardware/, and the MOZ and dual Wuji robot model in assets/robot. 'Weights are not included in this repository': the weight table lists only SAM2.1, SAM3, ProPainter, RAFT and flow-completion checkpoints from their own sources, and no GR00T policy checkpoint is mentioned. Demo not run. Re-checked 2026-12-15: last push 2026-12-14 (15 stars); the top level now has a training/ folder holding only __init__.py and actions.py (camera-anchored action construction, paper Sec. III-C Eq. 7); the README text read still says weights are not included, and no GR00T checkpoint or fine-tuning script is listed."
    },
    "license": "not stated",
    "links": {
@@ -2257,9 +2257,10 @@
     "Wuji hand DoF is given only as 'high-DoF' (20 or more); the arm model is not named.",
     "Re-checked 2026-11-02: the project page shows a Code button with no target link; a web search for the name found no repository.",
     "License: the repository has no LICENSE file in its top-level listing and the GitHub API reports none; THIRD_PARTY.md covers only SAM2, SAM3 and ProPainter (the last under the non-commercial S-Lab License 1.0). The licence of TouchBridge's own code is therefore 'not stated'.",
-    "arXiv v2 (2026-11-17) was not diffed against v1; the v2 abstract read on 2026-11-23 gives the same headline results as the summary (72.5% against 77.5%, collection 7.0x faster, +25.0 and +42.5 points over DexPilot and UniDex)."
+    "arXiv v2 (2026-11-17) was not diffed against v1; the v2 abstract read on 2026-11-23 gives the same headline results as the summary (72.5% against 77.5%, collection 7.0x faster, +25.0 and +42.5 points over DexPilot and UniDex).",
+    "Re-checked 2026-12-15: only the first 5,000 characters of the 11,846-character README were read (offset reads are not supported by the tool), so the sections after the weights table were not read; the repository license field is still empty."
    ],
-   "checked": "2026-12-12"
+   "checked": "2026-12-15"
   },
   {
    "id": "touch_jepa",
@@ -3255,7 +3256,7 @@
    "release": {
     "code": "announced",
     "weights": "not_released",
-    "note": "The page 88runaway.github.io/tacforcing, given as 'Project Website' in arXiv v1 and listing the authors, shows 'Code · Coming soon' (read 2026-11-28; its repository was last pushed 2026-08-28). arXiv v2 links the anonymous page tacforcing-review.pages.dev instead, which has no code or model link, and v2 has no release statement. Weights are not mentioned."
+    "note": "The page 88runaway.github.io/tacforcing, given as 'Project Website' in arXiv v1 and listing the authors, shows 'Code · Coming soon' (read 2026-11-28; its repository was last pushed 2026-08-28). arXiv v2 links the anonymous page tacforcing-review.pages.dev instead, which has no code or model link, and v2 has no release statement. Weights are not mentioned. Re-checked 2026-12-15: the 88runaway.github.io page still shows 'Code · Coming soon', and a web search for the name with code found no repository."
    },
    "license": "not stated",
    "links": {
@@ -3273,7 +3274,7 @@
     "The tactile encoder is initialised from the catalog model FTP-1; whether the ftp1_sharpa data itself enters TacForcing's training is not stated, so no uses link was made.",
     "The fingertip sensor is not named; the paper says it produces deformation maps. The Sharpa North arm and hand are not described."
    ],
-   "checked": "2026-12-12"
+   "checked": "2026-12-15"
   },
   {
    "id": "3dtouch",
@@ -5897,6 +5898,16 @@
      "id": "humanoid_everyday",
      "role": "pretraining",
      "note": "TouchWAM-HumanoidEveryday: 31.6 h of Unitree G1 (Dex3-1) and H1 (Inspire) episodes with tactile arrays."
+    },
+    {
+     "id": "touchscale",
+     "role": "pretraining",
+     "note": "TouchWAM-TouchScale (gated, CC BY-NC 4.0): 13,317 curated Phase-2 glove episodes, 83.38 h at 30 Hz, normal force from 1,760 taxels in 30 regions; depth and raw HDF5 omitted (dataset card; files not opened)."
+    },
+    {
+     "id": "humantouch",
+     "role": "pretraining",
+     "note": "TouchWAM-Xspark-HumanTouch (gated, CC BY-NC 4.0): 5,807 curated episodes, 39.20 h at 60 Hz from 360-taxel-per-hand piezoresistive gloves in 10 task buckets (dataset card; files not opened)."
     }
    ],
    "own_data": "Project page: 529 h of measured touch (406 h robot, 123 h tactile gloves) plus 4,500 h of touch estimated from egocentric video with TouchAnything-v2; full pretraining mixture includes non-redistributable sets; 10 re-formatted subsets (1,106 h) released as PHANES-AI/TouchWAM-* on Hugging Face.",
@@ -5922,6 +5933,8 @@
     "https://huggingface.co/collections/PHANES-AI/touchwam-datasets-6b14d259033bd05fdde3c6ca",
     "https://huggingface.co/datasets/PHANES-AI/TouchWAM-SharpaDex (card)",
     "https://huggingface.co/datasets/PHANES-AI/TouchWAM-RoCo (card)",
+    "https://huggingface.co/datasets/PHANES-AI/TouchWAM-TouchScale (card)",
+    "https://huggingface.co/datasets/PHANES-AI/TouchWAM-Xspark-HumanTouch (card)",
     "https://arxiv.org/abs/2612.09653 (arXiv metadata and abstract, v1 2026-12-06)"
    ],
    "unconfirmed": [
@@ -6256,6 +6269,117 @@
     "The number and placement of simulated DIGIT sensors in VT-Sim was not read."
    ],
    "checked": "2026-12-14"
+  },
+  {
+   "id": "posefusion",
+   "name": "PoseFusion",
+   "title": "PoseFusion: Robust Object-in-Hand Pose Estimation with SelectLSTM",
+   "authors": "Yuyang Tu et al.",
+   "year": 2023,
+   "venue": "arXiv 2304.04523",
+   "kind": "estimation",
+   "summary": "Estimates the 6D pose of an object held by a Shadow Dexterous Hand with three estimators (a graph network over 5 BioTac fingertips with 19 electrodes each plus fingertip poses, a ResNet18 on cropped RGB-D, and a fused head) and a SelectLSTM that picks one of the three poses per frame to avoid modality collapse.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [
+    {
+     "id": "objectinhand",
+     "role": "training",
+     "note": "Trained and tested on its own ObjectInHand data with a 60/40 split over 7 YCB objects; SelectLSTM reaches 0.4 to 1.4 cm position error per object (Table I)."
+    }
+   ],
+   "own_data": null,
+   "dataset": "objectinhand",
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "The project page says 'All data and codes are available'; github.com/elevenjiang1/ObjectInHand-Dataset holds DataExtraction/ and SelectLSTM/ (no license, last push 2023-06-21). No checkpoint link was seen on the project page. Checked 2026-12-15."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2304.04523",
+    "project": "https://elevenjiang1.github.io/ObjectInHand-Dataset/",
+    "code": "https://github.com/elevenjiang1/ObjectInHand-Dataset"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2304.04523 (abstract page)",
+    "https://arxiv.org/pdf/2304.04523 (v1 PDF, Sections III-V, Table I, Fig. 4-5)",
+    "https://elevenjiang1.github.io/ObjectInHand-Dataset/ (project page)",
+    "https://github.com/elevenjiang1/ObjectInHand-Dataset (repository metadata and top-level listing)"
+   ],
+   "unconfirmed": [
+    "Contents of SelectLSTM/ were not opened; whether it includes the tactile graph estimator and training scripts is not confirmed.",
+    "Venue not found; the arXiv comment field is empty."
+   ],
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "dextouch",
+   "name": "DexTouch",
+   "title": "DexTouch: Learning to Seek and Manipulate Objects With Tactile Dexterity",
+   "authors": "Kang-Won Lee et al.",
+   "year": 2024,
+   "venue": "IEEE RA-L 2024 (arXiv 2401.12496)",
+   "kind": "policy",
+   "summary": "Blind search-and-manipulate policy for an Allegro hand on a UR5e that takes binary touch from 16 sensors on one side of the hand, without vision; trained with RL in simulation and transferred to the real hand for daily-life tasks with randomly placed objects in the dark.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "None beyond simulation: the policy is trained with RL in simulation and run on the real Allegro hand.",
+   "dataset": null,
+   "release": {
+    "code": "announced",
+    "weights": "not_released",
+    "note": "The project page lee-kangwon.github.io/dextouch shows a 'Code (Comming Soon)' button that links back to the project page; no repository or checkpoint seen. Checked 2026-12-15."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2401.12496",
+    "project": "https://lee-kangwon.github.io/dextouch/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2401.12496 (abstract page, comments: RA-L, DOI 10.1109/LRA.2024.3478571)",
+    "https://lee-kangwon.github.io/dextouch/ (hardware: UR5e and Allegro hand with 16 touch sensors; code button)"
+   ],
+   "unconfirmed": [
+    "Paper body not read; sensor model and exact placement are not named on the pages read beyond 'binary tactile sensors ... on one side of the robot hand' and '16 attached touch sensors'.",
+    "Task list and success rates not read."
+   ],
+   "checked": "2026-12-15"
+  },
+  {
+   "id": "dexmemer",
+   "name": "DexMemer",
+   "title": "DexMem: Powering Dexterity with Visual and Tactile Memory",
+   "authors": "Haiyang Sun et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.21537",
+   "kind": "policy",
+   "summary": "Dexterous policy that adds memory by feeding visual history together with per-finger fingertip force sampled at 1 to 5 Hz (rendered as images or text) or contact-interval summaries with peak force; evaluated on the 18-task simulated DexMemArena benchmark (Revo2, Allegro, Inspire, LEAP) and on seven physical tasks with a Wuji Hand 2 on Marvin M6S arms.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "DexMemArena: 720 simulated demonstration episodes (10 per task and embodiment, 18 tasks, 4 hands) in Isaac Lab, simulated touch, so not a catalog dataset; physical evaluation on seven tasks with 30 trials each. Code and benchmark announced.",
+   "dataset": null,
+   "release": {
+    "code": "announced",
+    "weights": "not_released",
+    "note": "Paper (v1, 2026-12-14): 'We plan to release the code and benchmark.' No project page or repository link given. Checked 2026-12-15."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.21537"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.21537 (arXiv API metadata and abstract, v1 2026-12-14)",
+    "https://arxiv.org/html/2612.21537 (hands, tactile inputs, release statement)"
+   ],
+   "unconfirmed": [
+    "The paper does not name the tactile sensors of the physical Wuji Hand 2; the catalog's wuji_hand hardware entry is the fingertip tactile version, not confirmed to be the one used.",
+    "Number of real-robot demonstrations used for the physical tasks is not stated.",
+    "Abstract results: 34.6% average success in simulation and 37.1% on seven physical tasks (best of five baselines 30.7% and 32.4%)."
+   ],
+   "checked": "2026-12-15"
   }
  ]
 }

@@ -1,0 +1,143 @@
+{
+ "id": "objectinhand",
+ "surveyed": "2026-12-15",
+ "entry": {
+  "id": "objectinhand",
+  "name": "ObjectInHand",
+  "title": "PoseFusion: Robust Object-in-Hand Pose Estimation with SelectLSTM",
+  "authors": "Yuyang Tu et al.",
+  "year": 2023,
+  "venue": "arXiv 2304.04523",
+  "summary": "In-hand manipulation of 7 YCB objects by a teleoperated Shadow Dexterous Hand on a PR2 with a BioTac on each of the 5 fingertips (19 electrodes each), recorded with RGB-D from a RealSense D435, hand link poses and 6D object pose from a Polhemus Liberty magnetic tracker, in 4 grasping styles and 7 scenarios (object in front, on, under or behind the hand, close, far, dim light).",
+  "embodiment": "robot",
+  "hand": "Shadow Dexterous Hand on a PR2 (5 fingertips with BioTac)",
+  "bimanual": false,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 95,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": null,
+   "note": "19 analog electrode values per BioTac per frame, plus estimated contact points and finger contact flags from post-processing.",
+   "maker": "SynTouch",
+   "model": "BioTac",
+   "principle": "resistive",
+   "range": null
+  },
+  "modalities": [
+   "rgb",
+   "depth",
+   "object_pose",
+   "robot_action"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": null,
+   "frames": null,
+   "tasks": 1,
+   "objects": 7,
+   "subjects": null,
+   "scenes": 7,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "7 YCB objects, 4 grasping styles, 7 scenarios; frame and sequence counts not published as totals"
+  },
+  "availability": "public",
+  "access": "Google Drive folder linked from the project page, one folder per object (cracker, sugar, mustard, pear, cleanser, spatula, cup); extraction code on GitHub.",
+  "license": "not stated",
+  "caveats": [
+   "Fingertip touch only: 5 BioTac sensors, no palm or phalanx sensing.",
+   "Teleoperated with TeachNet from a RealSense SR300 view of the operator's hand; operator hand data is not described as part of the release.",
+   "Ground-truth object pose comes from a Polhemus Liberty sensor attached to the bottom of each object; the paper notes the sensor wire may affect manipulation.",
+   "No license on the project page or the GitHub repository (checked 2026-12-15).",
+   "A second Drive folder holds a fine-tuning set with Shadow Hand masks and contact labels generated in PyBullet."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2304.04523",
+   "project": "https://elevenjiang1.github.io/ObjectInHand-Dataset/",
+   "data": "https://drive.google.com/drive/folders/15-xEcJt1EQ4qDDvfApL3PypsA4JlMyn-",
+   "code": "https://github.com/elevenjiang1/ObjectInHand-Dataset"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "third_person",
+     "count": 1,
+     "model": "Intel RealSense D435",
+     "type": "RGB-D",
+     "resolution": "640x480",
+     "fps": null,
+     "mount": "static"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": true,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Shadow Hand joint states and link poses (ROS TF)",
+     "note": "6D poses of all Shadow Hand links including the BioTac sensors"
+    },
+    {
+     "target": "fingers",
+     "method": "vision_estimate",
+     "system": "TeachNet vision-based teleoperation (Intel RealSense SR300)",
+     "note": "operator's bare hand seen by a depth camera drives the Shadow Hand"
+    },
+    {
+     "target": "object",
+     "method": "magnetic",
+     "system": "Polhemus Liberty",
+     "note": "6D sensor on the bottom of the object; about 0.76 mm and 0.15 degree static accuracy"
+    }
+   ],
+   "other": []
+  },
+  "sources": [
+   "https://arxiv.org/abs/2304.04523 (abstract page)",
+   "https://arxiv.org/pdf/2304.04523 (v1 PDF, pages 1-8: setup, Section III dataset, Fig. 2, Fig. 5)",
+   "https://elevenjiang1.github.io/ObjectInHand-Dataset/ (project page, Drive and GitHub links)",
+   "https://drive.google.com/drive/folders/15-xEcJt1EQ4qDDvfApL3PypsA4JlMyn- (folder listing: 7 object folders, dated Aug 2022)",
+   "https://github.com/elevenjiang1/ObjectInHand-Dataset (repository metadata: DataExtraction/, SelectLSTM/, no license, README empty)"
+  ],
+  "unconfirmed": [
+   "taxels_per_hand=95 is 5 BioTac sensors x 19 electrodes.",
+   "Fig. 2(c) plots roughly 3,000 to 6,500 image frames per object; no total is stated, so frames is left null.",
+   "The BioTac variant is not named beyond 'Syntouch BioTac'; 19 electrodes matches the original BioTac.",
+   "Sampling rates of camera and BioTac streams are not stated.",
+   "Venue not found; the arXiv comment field is empty. Files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": "We upload all our dataset in GoogleDrive , and example code for data extraction can be available from github .",
+  "url": "https://elevenjiang1.github.io/ObjectInHand-Dataset/"
+ },
+ "download": {
+  "where": "https://drive.google.com/drive/folders/15-xEcJt1EQ4qDDvfApL3PypsA4JlMyn-",
+  "access": "open",
+  "format": "not stated; one Drive folder per object",
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": "per-object folders on Google Drive"
+ },
+ "channels": [
+  {"name": "BioTac electrodes", "kind": "tactile_grid", "shape": "(5, 19)", "rate_hz": null, "unit": "not stated", "frame": "per fingertip sensor", "note": "from the paper; files not opened"},
+  {"name": "RGB", "kind": "camera", "shape": "640x480", "rate_hz": null, "unit": null, "frame": "RealSense D435", "note": "from the paper; files not opened"},
+  {"name": "depth", "kind": "depth", "shape": "640x480", "rate_hz": null, "unit": "not stated", "frame": "RealSense D435", "note": "from the paper; files not opened"},
+  {"name": "hand link poses", "kind": "joint_state", "shape": "not stated", "rate_hz": null, "unit": null, "frame": "ROS TF", "note": "from the paper; files not opened"},
+  {"name": "object 6D pose", "kind": "object_pose", "shape": "(7,)", "rate_hz": null, "unit": null, "frame": "camera frame after ICP calibration", "note": "from the paper; files not opened"},
+  {"name": "contact points and occlusion rate", "kind": "other", "shape": "not stated", "rate_hz": null, "unit": null, "frame": null, "note": "post-processed labels per frame, from the paper; files not opened"}
+ ],
+ "episode_index": {
+  "where": "Drive folder per object",
+  "count": null,
+  "fields": ["object", "scenario"],
+  "tasks": ["teleoperated in-hand manipulation"],
+  "scenes": ["front", "upper", "under", "back", "close", "far", "dim"]
+ }
+}
