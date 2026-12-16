@@ -1,0 +1,158 @@
+{
+ "id": "comar",
+ "surveyed": "2026-12-16",
+ "entry": {
+  "id": "comar",
+  "name": "CoMaR",
+  "title": "CoMaR: Collecting Contact Map Representation for Cross-Embodiment Dexterous Manipulation",
+  "authors": "Jia Zuo et al. (BrainCo)",
+  "year": 2026,
+  "venue": "arXiv 2612.22294",
+  "summary": "About 100 h of bimanual human demonstrations (about 18,000 episodes, 104 household tasks) recorded with BrainCo RevoHuman exoskeleton gloves carrying 241 taxels per hand on the finger surfaces (normal force in N at about 215 Hz) and 21 joint encoders per hand, plus a head-mounted stereo fisheye camera, two wrist cameras and three HTC Vive trackers, with subtask segments per episode.",
+  "embodiment": "human",
+  "hand": "BrainCo RevoHuman exoskeleton tactile gloves (card: PTV1 full-finger tactile gloves), both hands",
+  "bimanual": true,
+  "sensor": {
+   "type": "piezoresistive",
+   "taxels_per_hand": 241,
+   "coverage": [
+    "tip",
+    "phalanx"
+   ],
+   "rate_hz": 215,
+   "note": "Card and FORMAT.md: /revohuman/pair/tactile_left and _right, TactileArray data[241] float32 in N at about 215 Hz; points grouped by finger (thumb 0-56 on DIP and PIP links, index 57-105, middle 106-154, ring 155-203, little 204-240 on DIP, PIP and MCP links). Paper: 14 wrap-around tactile rings per hand, 0-20 N at 0.01 N resolution, normal force only, palm not instrumented.",
+   "maker": "BrainCo (强脑科技)",
+   "model": "RevoHuman tactile glove (PTV1)",
+   "principle": "piezoresistive",
+   "range": "0-20 N, 0.01 N resolution (paper)",
+   "calibrated": true
+  },
+  "modalities": [
+   "egocentric",
+   "wrist_rgb",
+   "hand_pose",
+   "imu",
+   "language"
+  ],
+  "scale": {
+   "hours": 100,
+   "episodes": 18000,
+   "frames": null,
+   "tasks": 104,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [],
+   "text": "about 100 h, about 18,000 demonstrations, 104 household tasks (paper); 99 tasks listed on Hugging Face on 2026-12-16, upload in progress"
+  },
+  "availability": "partial",
+  "access": "Ungated Hugging Face repo BrainCoTech/BrainCo-CoMaR-RevoHuman (one MCAP file plus a JSON annotation per episode, median about 100 MB, 1.3 TB stored on 2026-12-16; episode index in revohuman/episodes.parquet); the card says the 100 h release is still being uploaded.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "Upload in progress: the card says the release of about 100 hours is in progress and episodes are uploaded continuously; on 2026-12-16 the card's task table listed 99 tasks against 104 in the paper, and the latest uploads were dated 2026-12-14.",
+   "Normal force only: the paper says shear is not measured and the palm is not instrumented.",
+   "Same glove system as brainco_revohuman and revohuman_comar_oxt, which hold separate small demo recordings in other formats.",
+   "The project page named in the paper (zuozuojia.github.io/comar) returned 404 on 2026-12-16.",
+   "Subject count, object count and frame count not stated in the paper or card."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2612.22294",
+   "data": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": null,
+     "type": "stereo",
+     "resolution": "1920x1200",
+     "fps": 30,
+     "mount": "head"
+    },
+    {
+     "role": "wrist",
+     "count": 2,
+     "model": null,
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 30,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 2,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "exoskeleton",
+     "system": "RevoHuman lateral exoskeleton with 21 joint encoders per hand",
+     "note": "42 joint positions in rad at 200 Hz (card)"
+    },
+    {
+     "target": "wrist",
+     "method": "optical_tracker",
+     "system": "HTC Vive trackers on each glove and on the head ring",
+     "note": "pose at 125 Hz and IMU at 250 Hz per tracker; palm poses also given in the left head-camera frame (card)"
+    }
+   ],
+   "other": [
+    "per-episode instruction, success criterion and timed subtask segments (JSON)",
+    "hand URDF, meshes and tactile layout embedded in each MCAP"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2612.22294 (abstract, 2026-12-14)",
+   "https://arxiv.org/html/2612.22294v1 (hardware, release link, scale)",
+   "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman (README.md, FORMAT.md, API file tree, commit history)"
+  ],
+  "unconfirmed": [
+   "hours=100 and episodes=18000 are the paper's approximate figures ('approximately 100 h', 'approximately 18,000 demonstrations'); the uploaded episode count was not counted.",
+   "Sensing principle piezoresistive comes from the RevoHuman project page as recorded for revohuman_comar_oxt (thin-film piezoresistive); the CoMaR paper was not checked for the principle.",
+   "Coverage tip and phalanx from the card's layout (DIP, PIP and MCP links) and the paper's 'palmar and lateral finger surfaces'; fingertip pads are not named separately.",
+   "calibrated=true because the card gives taxel values in N; the calibration procedure was not read.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "The dataset is released under the Creative Commons Attribution 4.0 International license",
+  "url": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman",
+  "access": "open",
+  "format": "revohuman/<task>/episode_NNNNNN/ with one MCAP (ROS 2 CDR, schemas embedded) and one JSON annotation; revohuman/episodes.parquet index; hand_model/ and head_model/ URDFs",
+  "total_size": "1.3 TB (stored on 2026-12-16, upload in progress)",
+  "per_episode": "about 100 MB (median, per the card)",
+  "partial_fetch": "one episode folder at a time; each MCAP is self-contained"
+ },
+ "channels": [
+  {"name": "/revohuman/pair/tactile_left, /revohuman/pair/tactile_right", "kind": "tactile_grid", "shape": "(241,)", "rate_hz": 215, "unit": "N", "frame": "revohuman_pair; layout in tactile-flat.json", "note": "from the dataset card; files not opened"},
+  {"name": "/revohuman/pair/joint_states", "kind": "joint_state", "shape": "(42,)", "rate_hz": 200, "unit": "rad", "frame": "revohuman_pair", "note": "21 joints per hand; from the dataset card; files not opened"},
+  {"name": "/tracker/{left,right,head}/pose_world", "kind": "hand_pose", "shape": "PoseStamped", "rate_hz": 125, "unit": "m, rad", "frame": "world", "note": "HTC Vive trackers; from the dataset card; files not opened"},
+  {"name": "/eef/{left,right}/pose_world, /eef/{left,right}/pose_cam", "kind": "hand_pose", "shape": "PoseStamped", "rate_hz": 125, "unit": "m, rad", "frame": "world; head_cam_left_optical", "note": "palm link poses; from the dataset card; files not opened"},
+  {"name": "/tracker/{left,right,head}/imu", "kind": "imu", "shape": "Imu (no orientation)", "rate_hz": 250, "unit": "m/s^2, rad/s", "frame": "tracker IMU frames", "note": "from the dataset card; files not opened"},
+  {"name": "/ego_e6/{left,right}/image_raw/h264", "kind": "camera", "shape": "1920x1200", "rate_hz": 30, "unit": "H.264 fisheye", "frame": "head_cam_{left,right}_optical", "note": "camera_info topics with equidistant distortion; from the dataset card; files not opened"},
+  {"name": "/camera/rgb1/image_raw/compressed, /camera/rgb2/image_raw/compressed", "kind": "camera", "shape": "640x480", "rate_hz": 30, "unit": "JPEG", "frame": "camera_left_link, camera_right_link", "note": "rgb1 left wrist, rgb2 right wrist; from the dataset card; files not opened"},
+  {"name": "/tf, /tf_static", "kind": "other", "shape": "TFMessage", "rate_hz": 375, "unit": "m, rad", "frame": null, "note": "3 x 125 Hz; from the dataset card; files not opened"},
+  {"name": "episode_NNNNNN.json segments", "kind": "language", "shape": "list of {start_s, end_s, frame_range, subtask_id, skill, hand, text}", "rate_hz": null, "unit": null, "frame": null, "note": "from FORMAT.md; files not opened"}
+ ],
+ "episode_index": {
+  "where": "revohuman/episodes.parquet",
+  "count": null,
+  "fields": ["task", "instruction", "success", "duration_s", "ego_frame_count", "segments", "needs_review"],
+  "tasks": [
+   "align_spines_of_row_of_books", "assemble_toy_airplane", "carry_laundry_basket_with_both_hands",
+   "clear_obstacle_retrieve_object_and_restore", "clip_clothespin_onto_towel_edge", "cut_clay_along_line_with_knife",
+   "cut_tape_and_open_box", "disassemble_toy_airplane", "distribute_capsules_into_four_bowls", "drive_screw_with_screwdriver",
+   "fasten_backpack_buckle", "flatten_clay_with_rolling_pin", "flip_bottle_cap_in_fingers_180", "flip_inverted_cup_upright",
+   "flip_pillow_and_align_long_edge", "hold_two_blocks_and_place_in_separate_slots", "hold_two_pens_and_release_one",
+   "insert_key_into_lock", "insert_straw_into_cup_lid", "press_blocks_together", "press_cap_onto_pen",
+   "regrasp_pen_into_writing_grip", "reposition_remote_in_hand_for_button_press", "squeeze_paste_from_tube",
+   "take_book_from_shelf_to_table", "tighten_pump_head_and_orient_nozzle", "unfasten_backpack_buckle"
+  ],
+  "scenes": []
+ }
+}

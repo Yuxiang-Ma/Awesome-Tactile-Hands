@@ -1,0 +1,38 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-16",
+ "model": "claude-opus-5-5",
+ "reviewed": 60,
+ "added": {
+  "datasets": 1,
+  "models": 2,
+  "hardware": 0
+ },
+ "updated": 2,
+ "queue_left": 341,
+ "searches": [
+  "visuo-tactile dexterous hand dataset 2026",
+  "tactile world model dexterous hand",
+  "触觉手套 数据集 开源",
+  "灵巧手 触觉 数据集 发布"
+ ],
+ "for_the_owner": [
+  "Viewer samples wanted: comar (ungated Hugging Face BrainCoTech/BrainCo-CoMaR-RevoHuman, one self-contained MCAP of about 100 MB per episode, CC BY 4.0) https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman. The upload is still running; it is marked partial until the card stops saying the release is in progress.",
+  "Judgment call: ADG-Net (IEEE TCYB 2025, doi 10.1109/TCYB.2024.3518975) was set to later. The abstract describes simulated 3-D fingertip tactile forces for a dexterous hand, but the full text is paywalled and no preprint was found; someone with IEEE access can decide whether it runs on a real tactile hand.",
+  "Judgment call: AMSA (IFAC-PapersOnLine, doi 10.1016/j.ifacol.2025.12.482) cites ObjectInHand and FeelSight, but ScienceDirect returned 403, so it is left in the queue undecided. If it trains on either dataset it is a model or a uses."
+ ],
+ "notes": [
+  "59 queue candidates were decided (queue positions 0-59 except AMSA at 10): 1 dataset (comar), 2 models (fastgrasp, mat), 1 later (ADG-Net) and 55 rejects, plus 1 search hit rejected. Most rejects were haptic-display gloves, sensor materials and medical papers from the 2020-2023 OpenAlex backfill.",
+  "CoMaR is the paper behind the RevoHuman gloves already in the catalog as brainco_revohuman and revohuman_comar_oxt (small demo releases). Its 100 h release is a separate repo, so it was added as a new entry, and the two older entries got caveats pointing to it. The paper says the palm is not instrumented, while revohuman_comar_oxt lists palm coverage from the RevoHuman project page; this was left unchanged for a person to reconcile.",
+  "pipeline/merge_entry.py was refused by the session's shell again (two attempts). The comar entry was appended to data/datasets.json by hand with the same content as pipeline/surveys/comar.json. The episode_index task list in the survey holds 27 of the 99 task names seen on the card.",
+  "RAPID Hand (NeurIPS 2025) was rejected: no data in SYSU-RoboticsLab/RAPID-Hand. If a hardware entry for tactile robot hands without catalog data is wanted, it is a candidate.",
+  "A hardware entry for the BrainCo RevoHuman glove (PTV1) could now be written from the CoMaR paper and card and linked to comar, brainco_revohuman and revohuman_comar_oxt; not done tonight.",
+  "Search sweep: hits were catalogued (dexvitac, ht_bench, deco50, hrdexdb, vtdexmanip, dextacwam, dtwm, vt_wm, opentouch, tactidex, lingbot_touch, tachin entries, dex_mptd, adl21, stag) or already decided (DEXHAND-70K later, still HTTP 401 tonight; Dream-Tac, VTouch++, TacClaw-Infinity, DexWM, Dexterous World Models, SmartHand, HANDdata, SenseNet, Touch100k). New: the Sina article on the HANDX glove by 手智创新 (no open data, rejected). The IT之家 and Jiemian article links returned 404.",
+  "Not reviewed again: the University of Washington ResearchWorks PDF from query 3 (https://digital.lib.washington.edu/researchworks/bitstreams/ef366644-db07-45ea-867f-da91fc839049/download), which failed last night as well."
+ ],
+ "started": "2026-12-16T06:30:02Z",
+ "finished": "2026-12-16T06:41:47Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 8 changed files, 3 new entries"
+}
