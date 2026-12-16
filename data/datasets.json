@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-15"
+  "last_updated": "2026-12-16"
  },
  "datasets": [
   {
@@ -13151,6 +13151,7 @@
    "license": "not stated",
    "caveats": [
     "Vendor demo with no paper; the card and preview page state no license.",
+    "The RevoHuman glove system is described in the CoMaR paper (arXiv 2612.22294, 2026-12-14), whose 100 h release (entry comar) documents its MCAP topics, tactile layout and units in FORMAT.md; whether this demo uses the same topics was not checked.",
     "Raw MCAP only; topic names, tactile layout and units are not documented on the card.",
     "Glove maker is inferred from the BrainCo branding of the preview page; the repo owner is Owlsnet and the recorder is not named.",
     "The 2026-12-01 commit removed the samples uploaded on 2026-11-10 and replaced them; earlier links may break.",
@@ -13291,7 +13292,7 @@
    "caveats": [
     "Same glove system and maker as brainco_revohuman (Owlsnet/BrainCo-Dexterous-Demo), but different recordings and tasks; this entry covers the GitHub release data-20260925 and its Open-X-Tactile export.",
     "Very small: 7 trajectories, about 3.4 min; the card says more data is being collected.",
-    "No paper yet: the project page's Paper and Code buttons are placeholders.",
+    "The glove system now has a paper, CoMaR (arXiv 2612.22294, 2026-12-14), whose 100 h release is the separate entry comar; this release itself has no paper, and the RevoHuman project page's Paper and Code buttons were placeholders when read on 2026-12-03.",
     "Neither the Hugging Face card nor the GitHub repository states a license.",
     "Taxel forces saturate at 255 mN per the card."
    ],
@@ -15729,6 +15730,140 @@
      "own": true
     }
    ]
+  },
+  {
+   "id": "comar",
+   "name": "CoMaR",
+   "title": "CoMaR: Collecting Contact Map Representation for Cross-Embodiment Dexterous Manipulation",
+   "authors": "Jia Zuo et al. (BrainCo)",
+   "year": 2026,
+   "venue": "arXiv 2612.22294",
+   "summary": "About 100 h of bimanual human demonstrations (about 18,000 episodes, 104 household tasks) recorded with BrainCo RevoHuman exoskeleton gloves carrying 241 taxels per hand on the finger surfaces (normal force in N at about 215 Hz) and 21 joint encoders per hand, plus a head-mounted stereo fisheye camera, two wrist cameras and three HTC Vive trackers, with subtask segments per episode.",
+   "embodiment": "human",
+   "hand": "BrainCo RevoHuman exoskeleton tactile gloves (card: PTV1 full-finger tactile gloves), both hands",
+   "bimanual": true,
+   "sensor": {
+    "type": "piezoresistive",
+    "taxels_per_hand": 241,
+    "coverage": [
+     "tip",
+     "phalanx"
+    ],
+    "rate_hz": 215,
+    "note": "Card and FORMAT.md: /revohuman/pair/tactile_left and _right, TactileArray data[241] float32 in N at about 215 Hz; points grouped by finger (thumb 0-56 on DIP and PIP links, index 57-105, middle 106-154, ring 155-203, little 204-240 on DIP, PIP and MCP links). Paper: 14 wrap-around tactile rings per hand, 0-20 N at 0.01 N resolution, normal force only, palm not instrumented.",
+    "maker": "BrainCo (强脑科技)",
+    "model": "RevoHuman tactile glove (PTV1)",
+    "principle": "piezoresistive",
+    "range": "0-20 N, 0.01 N resolution (paper)",
+    "calibrated": true
+   },
+   "modalities": [
+    "egocentric",
+    "wrist_rgb",
+    "hand_pose",
+    "imu",
+    "language"
+   ],
+   "scale": {
+    "hours": 100,
+    "episodes": 18000,
+    "frames": null,
+    "tasks": 104,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [],
+    "text": "about 100 h, about 18,000 demonstrations, 104 household tasks (paper); 99 tasks listed on Hugging Face on 2026-12-16, upload in progress"
+   },
+   "availability": "partial",
+   "access": "Ungated Hugging Face repo BrainCoTech/BrainCo-CoMaR-RevoHuman (one MCAP file plus a JSON annotation per episode, median about 100 MB, 1.3 TB stored on 2026-12-16; episode index in revohuman/episodes.parquet); the card says the 100 h release is still being uploaded.",
+   "license": "CC BY 4.0",
+   "caveats": [
+    "Upload in progress: the card says the release of about 100 hours is in progress and episodes are uploaded continuously; on 2026-12-16 the card's task table listed 99 tasks against 104 in the paper, and the latest uploads were dated 2026-12-14.",
+    "Normal force only: the paper says shear is not measured and the palm is not instrumented.",
+    "Same glove system as brainco_revohuman and revohuman_comar_oxt, which hold separate small demo recordings in other formats.",
+    "The project page named in the paper (zuozuojia.github.io/comar) returned 404 on 2026-12-16.",
+    "Subject count, object count and frame count not stated in the paper or card."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.22294",
+    "data": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 1,
+      "model": null,
+      "type": "stereo",
+      "resolution": "1920x1200",
+      "fps": 30,
+      "mount": "head"
+     },
+     {
+      "role": "wrist",
+      "count": 2,
+      "model": null,
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 30,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 2,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "exoskeleton",
+      "system": "RevoHuman lateral exoskeleton with 21 joint encoders per hand",
+      "note": "42 joint positions in rad at 200 Hz (card)"
+     },
+     {
+      "target": "wrist",
+      "method": "optical_tracker",
+      "system": "HTC Vive trackers on each glove and on the head ring",
+      "note": "pose at 125 Hz and IMU at 250 Hz per tracker; palm poses also given in the left head-camera frame (card)"
+     }
+    ],
+    "other": [
+     "per-episode instruction, success criterion and timed subtask segments (JSON)",
+     "hand URDF, meshes and tactile layout embedded in each MCAP"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.22294 (abstract, 2026-12-14)",
+    "https://arxiv.org/html/2612.22294v1 (hardware, release link, scale)",
+    "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman (README.md, FORMAT.md, API file tree, commit history)"
+   ],
+   "unconfirmed": [
+    "hours=100 and episodes=18000 are the paper's approximate figures ('approximately 100 h', 'approximately 18,000 demonstrations'); the uploaded episode count was not counted.",
+    "Sensing principle piezoresistive comes from the RevoHuman project page as recorded for revohuman_comar_oxt (thin-film piezoresistive); the CoMaR paper was not checked for the principle.",
+    "Coverage tip and phalanx from the card's layout (DIP, PIP and MCP links) and the paper's 'palmar and lateral finger surfaces'; fingertip pads are not named separately.",
+    "calibrated=true because the card gives taxel values in N; the calibration procedure was not read.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 5,
+    "label": "Sample only",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "only a sample or part released",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 5,
+    "of": 5,
+    "flags": {
+     "calibrated": true,
+     "video": true,
+     "hand_pose": true,
+     "scale": true,
+     "diversity": true
+    }
+   }
   }
  ]
 }

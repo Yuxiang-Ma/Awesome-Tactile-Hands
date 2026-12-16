@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Tactile hand models",
   "scope": "Models trained or evaluated on touch recorded across a hand, with the catalog datasets each one uses and whether its code and weights are released.",
-  "last_updated": "2026-12-15"
+  "last_updated": "2026-12-16"
  },
  "models": [
   {
@@ -557,7 +557,7 @@
     "https://huggingface.co/api/datasets?author=youngw"
    ],
    "unconfirmed": [],
-   "checked": "2026-12-08"
+   "checked": "2026-12-16"
   },
   {
    "id": "tactiskill",
@@ -3873,7 +3873,7 @@
     "The tactile array maker and the meaning of the 5x10x4 input shape are not stated.",
     "Diffusion Policy with the same interface reaches 63.75%; state-as-action supervision 51.25%."
    ],
-   "checked": "2026-12-06"
+   "checked": "2026-12-16"
   },
   {
    "id": "tacot",
@@ -3906,7 +3906,7 @@
     "On human-only out-of-distribution configurations TacOT reaches 73/60/40/53% against 60/47/27/33% for action-guided OT.",
     "XHand tactile sensor model and taxel count are not stated."
    ],
-   "checked": "2026-12-06"
+   "checked": "2026-12-16"
   },
   {
    "id": "dextac",
@@ -4967,25 +4967,29 @@
    "own_data": "Simulated RL rollouts only; real-world evaluation of 10 trials per task, no demonstrations.",
    "dataset": null,
    "release": {
-    "code": "not_released",
+    "code": "released",
     "weights": "not_released",
-    "note": "The project page adept-dexterity.github.io shows a 'Code' label but no repository link was found on it, and the arXiv HTML (v2) states no release (read 2026-12-02)."
+    "note": "The project page now links github.com/NVlabs/Dex (pushed 2026-12-15, 193 stars). Its README lists 'ADEPT: Pre-train reposing, post-train an FMB insertion teacher and distill a perceptive student', with a tutorial for Rizon-Sharpa FMB insertion and TacMap tactile images for the visuotactile student. The tutorial calls these 'maintained dex-rl/program-environment recipes, not established reproductions of the paper's runs', and the README says the real-robot path is not in the repository. No pretrained checkpoint is offered: checkpoints are outputs of the user's own training runs. Robot models, objects and insertion datasets come from the separate Hugging Face dataset nvidia/dex-assets (ungated, 8.7 GB, no license on the card). Read 2026-12-16."
    },
-   "license": "not stated",
+   "license": "NVIDIA License (non-commercial, research or evaluation only, NVIDIA processors only)",
    "links": {
     "paper": "https://arxiv.org/abs/2608.19182",
-    "project": "https://adept-dexterity.github.io/"
+    "project": "https://adept-dexterity.github.io/",
+    "code": "https://github.com/NVlabs/Dex"
    },
    "sources": [
     "https://arxiv.org/abs/2608.19182 (abstract page)",
     "https://arxiv.org/html/2608.19182 (hardware, Table 4; first 100,000 characters read)",
-    "https://adept-dexterity.github.io/ (venue CoRL 2026, pipeline; read 2026-12-02)"
+    "https://adept-dexterity.github.io/ (venue CoRL 2026, pipeline; code link; read 2026-12-16)",
+    "https://github.com/NVlabs/Dex (README, LICENSE, docs/manual/tutorial-adept.md; read 2026-12-16)",
+    "https://huggingface.co/datasets/nvidia/dex-assets (file listing)"
    ],
    "unconfirmed": [
     "The fingertip sensors are described only as 'a vision-based tactile sensor' on each Sharpa fingertip; maker and model are not named in the pages read, and the hand is called a '22 DoF Sharpa five-fingered hand', not Sharpa Wave.",
-    "Policy training uses simulated touch; recorded touch enters only at real deployment. The KUKA-Allegro student has no touch."
+    "Policy training uses simulated touch; recorded touch enters only at real deployment. The KUKA-Allegro student has no touch.",
+    "The released code covers Rizon-Sharpa FMB insertion and Kuka-Allegro insertion in simulation; the repository does not say which source revision produced the paper's runs, and dish-rack placement from the paper is not a maintained recipe."
    ],
-   "checked": "2026-12-12"
+   "checked": "2026-12-16"
   },
   {
    "id": "text2touch",
@@ -5193,7 +5197,7 @@
     "The Xela sensors are described as a custom version; thumbs are not used. Tactile streams at 70 Hz per the project page.",
     "TTE without compliance reaches 82%; success with the timing constraint is 92% for the full system."
    ],
-   "checked": "2026-12-05"
+   "checked": "2026-12-16"
   },
   {
    "id": "tensortouch",
@@ -6127,7 +6131,7 @@
     "The arXiv HTML renders numbers with doubled digits (for example '5959 tasks'); counts were read as 59 tasks, 300 h and 22 DoF, matching the project page.",
     "DaP trains no network; it is catalogued as a policy because it outputs hand motions from touch and vision at run time."
    ],
-   "checked": "2026-12-13"
+   "checked": "2026-12-16"
   },
   {
    "id": "gradtac",
@@ -6380,6 +6384,78 @@
     "Abstract results: 34.6% average success in simulation and 37.1% on seven physical tasks (best of five baselines 30.7% and 32.4%)."
    ],
    "checked": "2026-12-15"
+  },
+  {
+   "id": "fastgrasp",
+   "name": "FastGrasp",
+   "title": "FastGrasp: Learning-based Whole-Body Control Method for Fast Dexterous Grasping with Mobile Manipulators",
+   "authors": "Heng Tao et al.",
+   "year": 2026,
+   "venue": "arXiv 2604.12879",
+   "kind": "policy",
+   "summary": "Whole-body PPO policy for a mobile manipulator with a 16-DoF LEAP Hand that takes binary contact states from nine resistive thin-film pressure sensors on the fingers and palm, together with joint state, object point cloud and a CVAE-generated grasp, to grasp while the base moves; trained in Isaac Sim and run on the real robot with tactile-triggered grasp tightening.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "None beyond simulation: the policy is trained with RL in Isaac Sim (grasp candidates generated following BODex, objects from RealDex and DexGraspAnything) and run on the real hand.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "released",
+    "note": "github.com/taoheng-star/FastGrasp (linked from the project page) holds the training code (envs/, mdp/, tasks/, Cvae_grasp_gen/) and a checkpoint best_agent.pt at the top level; README empty; last push 2026-09-27. Checked 2026-12-16."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2604.12879",
+    "project": "https://taoheng-star.github.io/fastgrasp-page/",
+    "code": "https://github.com/taoheng-star/FastGrasp",
+    "weights": "https://github.com/taoheng-star/FastGrasp"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2604.12879 (arXiv API metadata and abstract, v2 2026-09-27)",
+    "https://arxiv.org/html/2604.12879v2 (hand, tactile sensors, policy inputs, sim-to-real)",
+    "https://taoheng-star.github.io/fastgrasp-page/ (code link)",
+    "https://github.com/taoheng-star/FastGrasp (repo metadata and top-level files)"
+   ],
+   "unconfirmed": [
+    "Sensor maker and the split of the nine sensors between fingertips, phalanges and palm are not stated.",
+    "How touch is simulated in Isaac Sim is not described in the paper.",
+    "That best_agent.pt is the policy checkpoint behind the paper's results is inferred from its name; the file was not opened."
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "mat",
+   "name": "MAT",
+   "title": "MAT: Multi-Fingered Adaptive Tactile Grasping via Deep Reinforcement Learning",
+   "authors": "Bohan Wu et al.",
+   "year": 2019,
+   "venue": "CoRL 2019 (arXiv 1909.04787)",
+   "kind": "policy",
+   "summary": "Closed-loop regrasping policy for a three-finger Barrett Hand BH-282 that takes readings from its 96 capacitive tactile cells (24 on each finger and 24 on the palm) to recover from a coarse initial hand placement; trained with maximum-entropy RL entirely in simulation and run on the real hand on a Staubli TX60 arm.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "None beyond simulation: MAT is trained in simulation and tested in simulation and on the real hand without real-world training.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv abstract page and the paper link no code or weights; the paper points only to a video page. Checked 2026-12-16."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/1909.04787"
+   },
+   "sources": [
+    "https://arxiv.org/abs/1909.04787 (abstract page, comments: CoRL 2019 oral)",
+    "https://ar5iv.labs.arxiv.org/html/1909.04787 (hand, tactile cells, sim-to-real statement)"
+   ],
+   "unconfirmed": [
+    "Tactile sensor maker not named in the paper; the cells are the Barrett Hand's built-in capacitive pads.",
+    "Task set and success rates not read."
+   ],
+   "checked": "2026-12-16"
   }
  ]
 }
