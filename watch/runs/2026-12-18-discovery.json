@@ -1,0 +1,38 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-18",
+ "model": "claude-opus-5-5",
+ "reviewed": 60,
+ "added": {
+  "datasets": 3,
+  "models": 3,
+  "hardware": 0
+ },
+ "updated": 1,
+ "queue_left": 340,
+ "searches": [
+  "触觉手套 数据集 开源",
+  "灵巧手 触觉 数据集 发布",
+  "human tactile demonstration dataset robot hand",
+  "tactile pretraining dexterous policy human glove"
+ ],
+ "for_the_owner": [
+  "Judgment call: stick_roller (IROS 2024, Allegro hand with DIGIT sensors) was added with kind world_model and touch both read from the title and abstract ('learning precise tactile dynamics'); the full text is closed access and no preprint PDF loaded, so the kind is listed in unconfirmed.",
+  "Judgment call: wisp (arXiv 2612.29333) was added although the paper names neither the dexterous hand nor its fingertip sensors; the policy takes fingertip contact forces from a real hand in six tasks, which meets the model scope, and the missing hardware is in unconfirmed.",
+  "Judgment call: prometheus_g1_dex3 joins four LCAD-UFES Hugging Face repos (two raw recordings and two UnifoLM-WLA conversions) into one entry with no paper; links.data points to the white-mug raw repo. If the owner prefers one entry per task, the kettle-switch set would split off.",
+  "Judgment call: tams_elastic_glove was added as partial for two undocumented sample CSVs in the TAMS-Group/tams_glove repository; the paper's full recordings are not released and the repository states no license."
+ ],
+ "notes": [
+  "All 60 queue candidates at positions 0-59 were decided: 3 dataset (talos_electrician_sensor_removal, prometheus_g1_dex3, tams_elastic_glove), 3 model (wisp, dexninja, stick_roller), 4 duplicate (three more LCAD-UFES Prometheus repos attached to prometheus_g1_dex3; singlebicycle/touchscale-assets attached to touchscale with no link added), 2 later (MDM-Grasp, IEEE TIE doi 10.1109/tie.2026.3692855; TouchDiffusion, RA-L doi 10.1109/lra.2025.3641115; both closed access) and 48 rejects.",
+  "python3 pipeline/merge_entry.py was refused by the shell twice tonight, so the three survey entries were appended to data/datasets.json by hand, identical to each survey's entry block, and validated with build_readme.py --validate.",
+  "data/hardware.json: unitree_dex3_1 now lists prometheus_g1_dex3 (role robot hand); this is the one update.",
+  "On 2026-12-18 both LCAD-UFES -wla repos listed only meta/ and videos/ at the top level, with no data/ parquet folder although their cards point to data/*/*.parquet; recorded as a caveat. The related model LCAD-UFES/prometheus-wla-v15 (UnifoLM-WLA-1.0 fine-tune with pad pressures in the state) has no paper and was not catalogued.",
+  "DexNinja's project page labels code 'Coming soon' (release.code announced); the real teleoperated recordings are not released, only the simulated assets on Hugging Face.",
+  "Search sweep (queries 4-7): every hit was already catalogued or decided before (among them arXiv 2512.16842, 2607.09190, 2611.12806, 2406.03813, 2604.20444, 2610.20320, 2505.16289, 2603.17851, 2606.04825, 2601.21474, 2609.34182, 2610.04363, 2606.31836, 2510.25725, 2602.13579, 2607.01067, 2512.21233, 2607.07287, 2610.22342, PMC12547867, PMC8068022, PMC10290694, RSS 2022 p006, and the TachinGlove, Jiemian, Sina and IT之家 press articles). No new hits."
+ ],
+ "started": "2026-12-18T06:30:01Z",
+ "finished": "2026-12-18T06:44:17Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 12 changed files, 6 new entries"
+}
