@@ -1,0 +1,162 @@
+{
+ "id": "talos_electrician_sensor_removal",
+ "surveyed": "2026-12-18",
+ "entry": {
+  "id": "talos_electrician_sensor_removal",
+  "name": "Talos electrician sensor-removal sample",
+  "title": "Electrician removing a sensor from a glass office wall: head-mounted stereo egocentric video + depth, tactile sensor gloves on both hands (24 IMUs, 20 force pads in newtons) and 3D hand pose in MANO joint order (4:20, 1 episode)",
+  "authors": "Talos Dataworks",
+  "year": 2026,
+  "venue": "Hugging Face dataset (free sample of a commercial dataset)",
+  "summary": "One continuous 259.5 s take, recorded 16 December 2026 in an office in Utah, of an electrician opening a stepladder against a glass wall, cutting and unscrewing a sensor off the top of the wall and taking its housing apart, with Talos gloves on both hands (10 force pads and 12 IMUs each, 200 Hz) and a head-mounted Luxonis OAK-D Pro W with stereo-derived depth.",
+  "embodiment": "human",
+  "hand": "Talos glove x 2",
+  "bimanual": true,
+  "sensor": {
+   "type": "piezoresistive",
+   "taxels_per_hand": 10,
+   "coverage": [
+    "tip",
+    "palm"
+   ],
+   "rate_hz": 200,
+   "note": "10 force pads per hand: conductance in microsiemens (observation.hand.<side>.pads) and force in newtons from each pad's own load-cell curve (observation.hand.<side>.pad_force) at 30 Hz in the LeRobot frames; raw 12-bit ADC counts at 200 Hz in the talos/ sidecar. Readings below 0.5 N are reported as 0.",
+   "maker": "Talos Dataworks",
+   "model": "Talos glove",
+   "principle": "piezoresistive",
+   "range": null,
+   "calibrated": true
+  },
+  "modalities": [
+   "egocentric",
+   "depth",
+   "hand_pose",
+   "imu"
+  ],
+  "scale": {
+   "hours": 0.072,
+   "episodes": 1,
+   "frames": 7786,
+   "tasks": 1,
+   "objects": null,
+   "subjects": 1,
+   "scenes": 1,
+   "scene_types": [
+    "office"
+   ],
+   "text": "Sample: 1 episode, 259.5 s, 7,786 frames per stream at 30 fps"
+  },
+  "availability": "partial",
+  "access": "Hugging Face talosdataworks/electrician-sensor-removal-two-hand-tactile-glove-sample, ungated, 1.5 GB (LeRobot v2.1 parquet, AV1 and lossless HEVC depth videos, plus a talos/ folder of raw sensor streams and an imu/ folder); the seller's other samples point to talosdataworks.com/datasets for full recordings.",
+  "gate": {
+   "kind": "purchase",
+   "approval": "not stated",
+   "url": "https://talosdataworks.com/datasets",
+   "checked": "2026-12-18",
+   "note": "This card does not describe a full dataset or a price; the purchase route is the one stated on the seller's earlier sample cards (talos_electrician_conduit)."
+  },
+  "license": "CC BY-NC 4.0",
+  "caveats": [
+   "Four minutes from one electrician on one job; the first 75 seconds of the take (carrying the closed ladder in from another room) are not included. Audio is not included and nothing in the video is blurred.",
+   "Pad force RMS errors per the card range from 0.9 N (left P4) to 2.3 N (left P2); several palm pads never pass 0.5 N in this episode.",
+   "Hand pose comes from the glove IMUs; against hand-marked points the card gives fingertips 10 mm median (20 mm worst) and the thumb tip 15 mm median (41 mm worst). Wrist positions exist on 58.3% of frames for the left hand and 72.8% for the right.",
+   "Depth is stored as 12-bit logarithmic codes (about 1.5 mm per code at 1 m) and covers about 61% of a typical frame; LeRobot's loader turns it into 8-bit RGB, so the card reads it with PyAV.",
+   "The card lists changes from the 3 November samples: new wrist pose source codes, different forearm and hand tag IDs, and calibrated glove IMU values.",
+   "Other samples from the same seller are catalogued as talos_electrician_wirenuts and talos_electrician_conduit."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/talosdataworks/electrician-sensor-removal-two-hand-tactile-glove-sample",
+   "project": "https://talosdataworks.com/datasets"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": "Luxonis OAK-D Pro W (colour)",
+     "type": "RGB",
+     "resolution": "2016x1520",
+     "fps": 30,
+     "mount": "head"
+    },
+    {
+     "role": "egocentric",
+     "count": 1,
+     "model": "Luxonis OAK-D Pro W (global-shutter stereo pair)",
+     "type": "stereo",
+     "resolution": "640x400",
+     "fps": 30,
+     "mount": "head"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": true,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "imu",
+     "system": "Talos glove, 12 six-axis IMUs per hand",
+     "note": "21-joint 3D hand pose in MANO joint order, 21 joint angles and MANO-layout axis-angle rotations for 15 finger joints"
+    },
+    {
+     "target": "wrist",
+     "method": "other",
+     "system": "tags on the back of the hand and forearm, glove outline, seen by the head camera",
+     "note": "wrist position in camera coordinates with a per-frame source code (hand tag, forearm tag, glove outline, carried, none)"
+    },
+    {
+     "target": "body",
+     "method": "imu",
+     "system": "OAK-D Pro W IMU",
+     "note": "about 400 Hz raw, 30 Hz in the LeRobot frames"
+    }
+   ],
+   "other": [
+    "raw glove IMU and pad streams at 200 Hz in a talos/ sidecar folder",
+    "showcase.mp4 at half size with hand skeletons and pad forces drawn on it"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/talosdataworks/electrician-sensor-removal-two-hand-tactile-glove-sample (README.md, Hugging Face API metadata and top-level listing)"
+  ],
+  "unconfirmed": [
+   "hours = 259.5 s / 3600, from the card's stated duration.",
+   "Coverage tip and palm and the piezoresistive principle carried over from the seller's conduit sample card (talos_electrician_conduit); this card does not name the pad positions or the pad type.",
+   "The card's 'Accuracy' and 'Force' sections were read in summary; peak pad forces in this episode were not found on the card.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY-NC 4.0",
+  "redistribution": "allowed",
+  "quote": "license: cc-by-nc-4.0",
+  "url": "https://huggingface.co/datasets/talosdataworks/electrician-sensor-removal-two-hand-tactile-glove-sample"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/talosdataworks/electrician-sensor-removal-two-hand-tactile-glove-sample",
+  "access": "open",
+  "format": "LeRobot v2.1 parquet + AV1 / lossless 12-bit HEVC depth mp4, plus talos/ sidecar parquet and imu/ jsonl",
+  "total_size": "1.5 GB",
+  "per_episode": "1.5 GB (one episode)",
+  "partial_fetch": "per-stream parquet and mp4 files"
+ },
+ "channels": [
+  {"name": "observation.images.colour", "kind": "camera", "shape": "2016x1520", "rate_hz": 30, "unit": "AV1", "frame": "head, wide-angle", "note": "from the dataset card; files not opened"},
+  {"name": "observation.images.left / right", "kind": "camera", "shape": "640x400", "rate_hz": 30, "unit": "AV1", "frame": "head stereo pair", "note": "from the dataset card; files not opened"},
+  {"name": "observation.images.depth", "kind": "depth", "shape": "504x380", "rate_hz": 30, "unit": "12-bit logarithmic codes (HEVC lossless)", "frame": "colour camera axis, quarter size", "note": "stereo-derived; from the dataset card; files not opened"},
+  {"name": "observation.images.depth confidence", "kind": "other", "shape": "504x380", "rate_hz": 30, "unit": "AV1", "frame": "colour camera axis, quarter size", "note": "from the dataset card; files not opened"},
+  {"name": "observation.hand.left/right.pads", "kind": "pressure_scalar", "shape": "(10,) per hand", "rate_hz": 30, "unit": "microsiemens", "frame": "per pad", "note": "200 Hz raw ADC counts in talos/; from the dataset card; files not opened"},
+  {"name": "observation.hand.left/right.pad_force", "kind": "pressure_scalar", "shape": "(10,) per hand", "rate_hz": 30, "unit": "N (per-pad load-cell curve)", "frame": "per pad", "note": "from the dataset card; files not opened"},
+  {"name": "observation.hand.left/right.imu", "kind": "imu", "shape": "12 boards x 6 per hand", "rate_hz": 30, "unit": "m/s2, rad/s", "frame": "each board's own axes", "note": "200 Hz raw in talos/; from the dataset card; files not opened"},
+  {"name": "hand pose (keypoints_3d, joint_angles, joint_rotations, palm_up, wrist_position, wrist_rotation, keypoints_cam, keypoints_2d, wrist_pose_source)", "kind": "hand_pose", "shape": "21 joints per hand", "rate_hz": 30, "unit": "m, rad, px", "frame": "hand frame and colour camera frame, MANO joint order", "note": "from the dataset card; files not opened"},
+  {"name": "observation.hand.left/right.valid", "kind": "other", "shape": "per board and pads", "rate_hz": 30, "unit": "flag", "frame": null, "note": "from the dataset card; files not opened"},
+  {"name": "observation.imu", "kind": "imu", "shape": "(6,)", "rate_hz": 30, "unit": "m/s2, rad/s", "frame": "head camera", "note": "about 400 Hz in imu/ and talos/; from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "meta/",
+  "count": 1,
+  "fields": [],
+  "tasks": [],
+  "scenes": null
+ }
+}

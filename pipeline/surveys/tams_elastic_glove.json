@@ -1,0 +1,122 @@
+{
+ "id": "tams_elastic_glove",
+ "surveyed": "2026-12-18",
+ "entry": {
+  "id": "tams_elastic_glove",
+  "name": "TAMS elastic tactile glove",
+  "title": "Elastic Tactile Sensor Glove for Dexterous Teaching by Demonstration",
+  "authors": "Philipp Ruppel et al.",
+  "year": 2024,
+  "venue": "Sensors 24(6):1912 (2024)",
+  "summary": "A glove made entirely of stretchable silicone rubber with 102 capacitive tactile cells (3x3 fingertip matrices, three-cell phalanx strips, a 30-cell palm matrix) worn during tool handling and bottle-lid turning, with hand pose reconstructed from a six-camera frame; two sample recordings (bottle.csv, tweezers.csv) are in the TAMS-Group/tams_glove repository.",
+  "embodiment": "human",
+  "hand": "TAMS silicone tactile glove (one hand)",
+  "bimanual": false,
+  "sensor": {
+   "type": "capacitive",
+   "taxels_per_hand": 102,
+   "coverage": [
+    "tip",
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": null,
+   "note": "102 force-sensitive variable capacitors per glove, read as complex impedance; a per-cell least-squares linear fit against a force-torque sensor maps readings to newtons. Column layout of the sample CSVs not documented.",
+   "maker": "custom (TAMS, Universitat Hamburg)",
+   "model": "elastic tactile sensor glove",
+   "principle": "capacitive",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "multiview_rgb",
+   "hand_pose"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": 2,
+   "frames": null,
+   "tasks": 2,
+   "objects": 2,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "Two sample recordings (bottle, tweezers) in the repository; the paper's other tool-handling demonstrations are not released"
+  },
+  "availability": "partial",
+  "access": "The GitHub repo TAMS-Group/tams_glove holds CAD, PCB, ROS and readout code and a data/ folder with bottle.csv and tweezers.csv; the paper's Data Availability Statement calls these sample data.",
+  "license": "not stated",
+  "caveats": [
+    "Only sample data: two CSV files, with no README describing columns, rates or units; the repository has one commit (2024-03-15) and no license file.",
+    "The paper gives 102 cells but its per-region layout (30 palm cells, five 3x3 fingertips, three-cell phalanx strips) does not add up to 102 as written.",
+    "The paper gives no glove sampling rate. Force calibration is a per-cell linear fit against a force-torque sensor (Pearson 99.1%); whether the CSVs hold raw or calibrated values is not stated.",
+    "Hand pose comes from 21 2D landmarks per camera (MediaPipe or SSD, the paper cites both) fused by trajectory optimization across six 5 MP cameras on a 2 m frame; whether the samples include pose is not stated."
+  ],
+  "links": {
+   "paper": "https://doi.org/10.3390/s24061912",
+   "data": "https://github.com/TAMS-Group/tams_glove/tree/master/data",
+   "code": "https://github.com/TAMS-Group/tams_glove"
+  },
+  "image": "https://mdpi-res.com/sensors/sensors-24-01912/article_deploy/html/images/sensors-24-01912-g001-550.jpg",
+  "setup": {
+   "cameras": [
+    {
+     "role": "third_person",
+     "count": 6,
+     "model": "custom cameras with onsemi MT9P001 5 MP sensors",
+     "type": "RGB",
+     "resolution": null,
+     "fps": null,
+     "mount": "static"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "vision_estimate",
+     "system": "21 2D hand landmarks per camera fused by trajectory optimization",
+     "note": "3D joint angles and 6D wrist pose"
+    }
+   ],
+   "other": []
+  },
+  "sources": [
+   "https://www.mdpi.com/1424-8220/24/6/1912 (full text: cells, principle, calibration, cameras, Data Availability Statement)",
+   "https://github.com/TAMS-Group/tams_glove (GitHub API metadata, top-level listing, data/ listing)"
+  ],
+  "unconfirmed": [
+   "episodes = 2 and objects = 2 count the two CSV files in data/ (bottle, tweezers); their contents were not opened.",
+   "That the tweezers file is one of the paper's tool-handling scenarios is inferred from its name; the paper does not mention tweezers.",
+   "scene_types lab: the six-camera frame is a lab rig; not stated as such.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://github.com/TAMS-Group/tams_glove"
+ },
+ "download": {
+  "where": "https://github.com/TAMS-Group/tams_glove/tree/master/data",
+  "access": "open",
+  "format": "CSV",
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": "single files from the GitHub repository"
+ },
+ "channels": [
+  {"name": "bottle.csv, tweezers.csv", "kind": "other", "shape": "not documented", "rate_hz": null, "unit": "not documented", "frame": null, "note": "columns not described in the repository; files not opened"}
+ ],
+ "episode_index": {
+  "where": "data/ file listing",
+  "count": 2,
+  "fields": [],
+  "tasks": ["bottle", "tweezers"],
+  "scenes": null
+ }
+}
