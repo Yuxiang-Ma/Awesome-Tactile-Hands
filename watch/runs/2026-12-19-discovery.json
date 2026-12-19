@@ -1,0 +1,38 @@
+{
+ "flow": "discovery",
+ "date": "2026-12-19",
+ "model": "claude-opus-5-5",
+ "reviewed": 60,
+ "added": {
+  "datasets": 2,
+  "models": 0,
+  "hardware": 0
+ },
+ "updated": 2,
+ "queue_left": 340,
+ "searches": [
+  "灵巧手 触觉 数据集 发布",
+  "human tactile demonstration dataset robot hand",
+  "tactile pretraining dexterous policy human glove",
+  "电子皮肤 灵巧手 数据集"
+ ],
+ "for_the_owner": [
+  "Judgment call: the 10 new LCAD-UFES cafe repos (five raw recordings and their UnifoLM-WLA copies) with full 108-value touch were folded into prometheus_g1_dex3, which now spans 14 repos, 256 episodes and 4 tasks. The 12 other repos published the same day (apple-on-black-x, pick-white-mug-v1/v2, mug-under-strainer-v1/v2, pick-apple, raw and -wla) were rejected because their cards say the pressure vector is truncated to 33 values and unusable as touch. If the owner prefers one entry per recording site, the cafe sets would split off.",
+  "Judgment call: paxini_paper_bag is a one-person Hugging Face release created on 2026-12-19 with no paper. It meets scope as a human-hand glove with 340 taxels, but each episode is a single squeeze for classification and no manipulation task.",
+  "Judgment call: ctu_deformable_grasp was added for the Barrett Hand touch channels. Three of its four grippers have no touch, and scale.episodes is null because the paper and wiki give 23,820 measurements across all grippers without a Barrett Hand count.",
+  "Viewer samples wanted: paxini_paper_bag and ctu_deformable_grasp are both public and have no viewer samples."
+ ],
+ "notes": [
+  "All 60 queue candidates at positions 0-59 were decided: 2 dataset (ctu_deformable_grasp, paxini_paper_bag), 11 duplicate (10 LCAD-UFES cafe repos attached to prometheus_g1_dex3; the JSME ROBOMECH 2024 companion abstract added as a source to mt_gcn), 1 lead (Jessica Yin thesis, openalex:W7135362385, which names only OSMO and the already rejected arxiv:2407.07885) and 46 rejects (among them 12 LCAD-UFES repos with truncated pressure).",
+  "python3 pipeline/merge_entry.py was refused by the shell again tonight, for all three survey files. The prometheus_g1_dex3 update and the two new entries were written into data/datasets.json by hand to match each survey's entry block; rank, contents, viewer and thumb were not touched.",
+  "data/hardware.json: paxini_px6ax now lists paxini_paper_bag (role tactile sensor). No Barrett Hand hardware entry exists and none was added for ctu_deformable_grasp.",
+  "data/models.json: mt_gcn gained one source (doi 10.1299/jsmermd.2024.1a1-o07); no field values changed, so it is not counted as an update.",
+  "Not catalogued: YiChuLau/paxini-tacnet-91hz (pure NumPy bread classifier for paxini_paper_bag) and LCAD-UFES/prometheus-wla-v15 have no paper.",
+  "Search sweep (queries 5-8): every hit was already catalogued (TachinGlove, TactiDex, Dex-MPTD, DexViTac, DexTac, UVTA, RoboTacDex, gist_vta, TactAlign, htac/ttp, touchworld, spark_0, unitachand, tacot, touchhub, adl21, stag, wirefishing_m) or decided before (VTouch++, TacClaw-Infinity, HapTile, SmartHand, MimicTouch, Mendeley 3tncp8yp7r, HANDdata, ST-MNIST, arXiv 2404.19448 and press articles on news.qq, wrc, eastmoney and dfcfw). No new hits."
+ ],
+ "started": "2026-12-19T06:30:02Z",
+ "finished": "2026-12-19T06:46:01Z",
+ "ok": true,
+ "review_exit": 0,
+ "guard": "nightly guard passed: 11 changed files, 2 new entries"
+}

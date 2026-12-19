@@ -1,0 +1,117 @@
+{
+ "id": "paxini_paper_bag",
+ "surveyed": "2026-12-19",
+ "entry": {
+  "id": "paxini_paper_bag",
+  "name": "PaXini Paper Bag Challenge",
+  "title": "PaXini GEN4 Paper Bag Challenge Tactile Dataset (91 Hz, 340 Taxels)",
+  "authors": "YiChuLau (Hugging Face user)",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "391 single squeezes of bread and decoy specimens by two people wearing a glove with four PaXini PX-6AX GEN4 fingertip sensors (thumb, index, middle and little tips, 85 three-axis taxels each, about 91 Hz), labelled with 7 classes from 94 specimens for blindfolded bread-type recognition.",
+  "embodiment": "human",
+  "hand": "human hand in a fabric glove with 4 PaXini fingertip sensors",
+  "bimanual": false,
+  "sensor": {
+   "type": "magnetic",
+   "taxels_per_hand": 340,
+   "sensors_per_hand": 4,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 91,
+   "note": "Per episode npz: tactile_taxels (T, 4, 85, 3) int16 raw fx, fy, fz in LSB for Thumb-Tip, Index-Tip, Middle-Tip, Little-Tip; resultant_wrench (T, 4, 3) in N; contact_metrics (T, 4, 3) = area mm2, peak kPa, shear N; optional aruco_uv (T, 4, 2) fingertip image coordinates.",
+   "maker": "PaXini Tech",
+   "model": "PX-6AX GEN4 High-Speed fingertip",
+   "principle": "magnetic",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [],
+  "scale": {
+   "hours": null,
+   "episodes": 391,
+   "frames": null,
+   "tasks": 1,
+   "objects": 94,
+   "subjects": 2,
+   "scenes": null,
+   "scene_types": [],
+   "text": "391 squeeze episodes of 94 specimens in 7 classes (locked split: 286 train from 75 specimens, 105 test from 19 unseen specimens), 2 collectors with their own gloves"
+  },
+  "availability": "public",
+  "access": "Hugging Face YiChuLau/paxini-paper-bag-tactile-91hz, ungated: data/train.jsonl and data/test.jsonl (28 physics features and 6x64 waveforms per episode) plus paper_bag_joint_391.zip (4.4 MB) with the raw per-episode npz files.",
+  "license": "MIT",
+  "caveats": [
+    "No paper; a one-person release created on 2026-12-19, with collection code, glove build notes and a 3D-printable exoskeleton design in GitHub yichulau/paxini-grip (MIT).",
+    "Fingertips only: four sensors (no ring finger in the card's list), no phalanx or palm touch.",
+    "Each episode is one short squeeze of a held specimen (the README describes a 1.5 s squeeze at 2-6 N), not a manipulation task. In the challenge setup the hand reaches into an opaque paper bag; whether the bag was used during recording is not stated.",
+    "Classes are unbalanced (15 to 101 episodes); stale_baguette and water_bottle have no test episodes.",
+    "The GitHub README's verified setup lists 2-4 fingertips of 85 taxels, so some episodes may have fewer live sensors; files not opened.",
+    "The companion classifier YiChuLau/paxini-tacnet-91hz (pure NumPy) has no paper and is not catalogued."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz",
+   "code": "https://github.com/yichulau/paxini-grip"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "ArUco tags on the fingertips (optional)",
+     "note": "aruco_uv (T, 4, 2) holds fingertip image coordinates when present; the README mentions an optional RGB or wrist camera for keyframes and labelling, and no video is released"
+    }
+   ],
+   "other": [
+    "per-fingertip resultant force (Fx, Fy, Fz) in N, contact area, peak pressure and shear",
+    "two collectors, each with their own glove"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+   "https://github.com/yichulau/paxini-grip (GitHub API metadata and the README as rendered on the repository page, 2026-12-19)"
+  ],
+  "unconfirmed": [
+   "sensor.type and principle magnetic from the catalog's PX-6AX hardware entry (vendor 'Hall array'); the card does not name the principle.",
+   "objects = 94 counts specimens in the locked split (75 train + 19 test); the card gives class counts, not a specimen list.",
+   "bimanual false: the card and README describe one glove per collector; which hand wears it is not stated.",
+   "Episode length and frame counts are not published; the 1.5 s squeeze is the README's description of the challenge, not a measured duration.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "MIT",
+  "redistribution": "allowed",
+  "quote": "license: mit",
+  "url": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz",
+  "access": "open",
+  "format": "JSONL feature splits + zip of per-episode .npz",
+  "total_size": "about 5 MB (Hugging Face storage figure)",
+  "per_episode": "about 11 KB (4.4 MB zip / 391 episodes), derived",
+  "partial_fetch": "the JSONL splits load without the zip; raw episodes come only in the one 4.4 MB zip"
+ },
+ "channels": [
+  {"name": "tactile_taxels", "kind": "tactile_grid", "shape": "(T, 4, 85, 3)", "rate_hz": 91, "unit": "raw LSB (int16)", "frame": "per fingertip sensor: Thumb, Index, Middle, Little tips", "note": "from the dataset card; files not opened"},
+  {"name": "resultant_wrench", "kind": "force_vector", "shape": "(T, 4, 3)", "rate_hz": 91, "unit": "N", "frame": "per fingertip", "note": "from the dataset card; files not opened"},
+  {"name": "contact_metrics", "kind": "other", "shape": "(T, 4, 3)", "rate_hz": 91, "unit": "mm2, kPa, N", "frame": "per fingertip: area, peak pressure, shear", "note": "from the dataset card; files not opened"},
+  {"name": "aruco_uv", "kind": "other", "shape": "(T, 4, 2)", "rate_hz": 91, "unit": "image coordinates", "frame": "fingertip ArUco tags", "note": "optional; from the dataset card; files not opened"},
+  {"name": "timestamps_s", "kind": "other", "shape": "(T,)", "rate_hz": 91, "unit": "s", "frame": "episode-relative", "note": "from the dataset card; files not opened"},
+  {"name": "data/train.jsonl, data/test.jsonl", "kind": "other", "shape": "28 features + 6 x 64 waveforms per episode", "rate_hz": null, "unit": null, "frame": null, "note": "derived features with object_label; from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "merged_manifest.json and benchmark_split.json in paper_bag_joint_391.zip; data/*.jsonl",
+  "count": 391,
+  "fields": ["object_label", "specimen split"],
+  "tasks": [
+   "squeeze one specimen (classes: flaky_croissant, fresh_soft_bun, fake_foam, raw_dough, pretzel, stale_baguette, water_bottle)"
+  ],
+  "scenes": null
+ }
+}
