@@ -1,0 +1,121 @@
+{
+ "id": "ctu_deformable_grasp",
+ "surveyed": "2026-12-19",
+ "entry": {
+  "id": "ctu_deformable_grasp",
+  "name": "CTU single-grasp deformable objects",
+  "title": "Single-grasp deformable object discrimination: the effect of gripper morphology, sensing modalities, and action parameters",
+  "authors": "Michal Pliska et al.",
+  "year": 2024,
+  "venue": "IEEE T-RO 40, 2024 (arXiv 2204.06343)",
+  "summary": "Single squeeze grasps of 9 ordinary deformable objects and 20 polyurethane foam blocks by four grippers at two to four closing speeds; on the Barrett Hand each grasp records 96 pressure cells (24 per fingertip, 24 on the palm), 3 fingertip torques and 8 joint angles, within 23,820 measurements across the Barrett Hand, qb SoftHand, Robotiq 2F-85 and OnRobot RG6.",
+  "embodiment": "robot",
+  "hand": "Barrett Hand (3 fingers); also qb SoftHand, Robotiq 2F-85 and OnRobot RG6, without touch",
+  "bimanual": false,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 96,
+   "sensors_per_hand": 4,
+   "coverage": [
+    "tip",
+    "palm"
+   ],
+   "rate_hz": 25,
+   "note": "Barrett Hand only: 96 pressure-sensitive cells (24 on each of the three fingertips, 24 on the palm), logged at 200 Hz with tactile updates at about 25 Hz, plus 3 fingertip torque sensors and 8 joint encoders. The qb SoftHand (10 Hz), Robotiq 2F-85 (100 Hz) and OnRobot RG6 (15 Hz) record only position and motor current.",
+   "maker": "Barrett Technology",
+   "model": "Barrett Hand built-in tactile pads",
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [],
+  "scale": {
+   "hours": null,
+   "episodes": null,
+   "frames": null,
+   "tasks": 1,
+   "objects": 29,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [],
+   "text": "23,820 measurements over 4 grippers and 29 objects (9 ordinary, 20 polyurethane foams); Barrett Hand: 2 finger configurations x 2 joint velocities; the Barrett Hand's share of the measurements is not stated"
+  },
+  "availability": "public",
+  "access": "Public OSF project osf.io/zetg3, organised by gripper, object set and action parameters, with the collection and processing code and interactive visualisation tools.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "Only the Barrett Hand has touch; the qb SoftHand and the two parallel-jaw grippers record position and motor current only.",
+   "Each measurement is one close-and-squeeze of a static object for stiffness-based classification, not a manipulation task.",
+   "Tactile cells update at about 25 Hz although the logs are written at 200 Hz.",
+   "Tactile units and the cell layout are not given on the OSF wiki; the paper text read does not state them either.",
+   "No cameras: the data are proprioceptive and tactile time series only.",
+   "The OSF file listing was read only in part (folders Wiki images, code-data-collection-and-processing and Data_Visualization_Interactive_Tools seen); data files not opened."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2204.06343",
+   "data": "https://osf.io/zetg3/"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Barrett Hand 8 joint encoders and 3 fingertip torque sensors",
+     "note": "qb SoftHand, Robotiq 2F-85 and OnRobot RG6: gripper position and motor current"
+    }
+   ],
+   "other": [
+    "Barrett Hand finger configurations: opposing (a1) and lateral (a2); joint velocities 0.6 and 1.2 rad/s",
+    "foam set comes with reference density (kg/m3) and CV40 elasticity (kPa) from the mattress maker"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2204.06343 (arXiv API metadata and abstract, v3)",
+   "https://arxiv.org/html/2204.06343v3 (methods: grippers, sensors, rates, objects, dataset link)",
+   "https://api.osf.io/v2/nodes/zetg3/ (OSF project metadata, public, license id)",
+   "https://api.osf.io/v2/licenses/563c1cf88c5e4a3877f9e96a/ (CC-By Attribution 4.0 International)",
+   "https://api.osf.io/v2/wikis/6p2y4/content/ (OSF wiki: folder structure, 23,820 measurements, rates, object list)",
+   "https://api.osf.io/v2/nodes/zetg3/files/osfstorage/ (top-level folder listing, partly read)"
+  ],
+  "unconfirmed": [
+   "objects = 29 from the paper (9 ordinary + 20 foams); the wiki names only 7 of the 9 ordinary objects.",
+   "scale.episodes left null: the 23,820 measurements cover all four grippers and the Barrett Hand share is not stated.",
+   "sensor.type unspecified: the paper and wiki call them pressure-sensitive cells and do not name the principle.",
+   "sensors_per_hand = 4 counts the three fingertip pads and the palm pad.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "OSF node license: CC-By Attribution 4.0 International",
+  "url": "https://api.osf.io/v2/nodes/zetg3/"
+ },
+ "download": {
+  "where": "https://osf.io/zetg3/",
+  "access": "open",
+  "format": "per-gripper data files with scripts (format not stated on the wiki)",
+  "total_size": null,
+  "per_episode": null,
+  "partial_fetch": "OSF serves files one by one"
+ },
+ "channels": [
+  {"name": "Barrett Hand tactile", "kind": "tactile_grid", "shape": "(96,)", "rate_hz": 25, "unit": "not stated", "frame": "24 cells on each of 3 fingertips + 24 on the palm", "note": "logged at 200 Hz; from the paper and OSF wiki; files not opened"},
+  {"name": "Barrett Hand fingertip torque", "kind": "other", "shape": "(3,)", "rate_hz": 200, "unit": "not stated", "frame": "one per finger", "note": "from the paper and OSF wiki; files not opened"},
+  {"name": "Barrett Hand joints", "kind": "joint_state", "shape": "(8,)", "rate_hz": 200, "unit": "not stated", "frame": "encoders", "note": "from the paper and OSF wiki; files not opened"},
+  {"name": "qb SoftHand motor position and current", "kind": "joint_state", "shape": "(2,)", "rate_hz": 10, "unit": "not stated", "frame": "single motor", "note": "no touch; from the paper; files not opened"},
+  {"name": "Robotiq 2F-85 / OnRobot RG6 position and current", "kind": "joint_state", "shape": "(2,)", "rate_hz": 100, "unit": "not stated", "frame": "jaw gap", "note": "100 Hz Robotiq, 15 Hz OnRobot; no touch; from the paper; files not opened"}
+ ],
+ "episode_index": {
+  "where": "folder tree: gripper / object set / action parameters",
+  "count": 23820,
+  "fields": ["gripper", "object", "action parameters"],
+  "tasks": [
+   "single grasp and squeeze of one object"
+  ],
+  "scenes": null
+ }
+}

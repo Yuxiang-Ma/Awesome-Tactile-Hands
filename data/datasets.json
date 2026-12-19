@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-18"
+  "last_updated": "2026-12-19"
  },
  "datasets": [
   {
@@ -16017,11 +16017,11 @@
   {
    "id": "prometheus_g1_dex3",
    "name": "Prometheus G1 Dex3 tactile teleoperation",
-   "title": "Prometheus G1 Dex3: VR-teleoperated Unitree G1 humanoid with Dex3-1 hand touch, kettle switch and white mug tasks (raw LeRobot recordings and UnifoLM-WLA conversions)",
+   "title": "Prometheus G1 Dex3: VR-teleoperated Unitree G1 humanoid with Dex3-1 hand touch, kettle switch and coffee-table mug tasks (raw LeRobot recordings and UnifoLM-WLA conversions)",
    "authors": "LCAD-UFES (Miguel Luis Vitoria Pereira)",
    "year": 2026,
    "venue": "Hugging Face datasets (no paper)",
-   "summary": "57 VR-teleoperated episodes (24,968 frames at 30 fps) of the LCAD/UFES Unitree G1 humanoid with two Dex3-1 hands, recording all 9 pads x 12 sensors of hand pressure per hand while the right hand presses an unplugged kettle's power switch (25 episodes) or the robot picks up a white mug from 13 table positions (32 episodes).",
+   "summary": "256 VR-teleoperated episodes (82,438 frames at 30 fps) of the LCAD/UFES Unitree G1 humanoid with two Dex3-1 hands, recording all 9 pads x 12 sensors of hand pressure per hand while the robot presses an unplugged kettle's power switch (25 episodes), picks up a white mug (107), places a held mug on an X mark (50) or places it under a coffee dripper (74).",
    "embodiment": "robot",
    "hand": "Unitree Dex3-1 (7 DoF, three fingers) x 2 on Unitree G1",
    "bimanual": true,
@@ -16050,28 +16050,31 @@
     "language"
    ],
    "scale": {
-    "hours": 0.23,
-    "episodes": 57,
-    "frames": 24968,
-    "tasks": 2,
-    "objects": 2,
+    "hours": 0.76,
+    "episodes": 256,
+    "frames": 82438,
+    "tasks": 4,
+    "objects": 3,
     "subjects": null,
     "scenes": null,
     "scene_types": [
      "lab"
     ],
-    "text": "57 episodes, 24,968 frames (13.8 min at 30 fps): kettle switch 25 episodes, 11,034 frames; white mug 32 episodes, 13,934 frames"
+    "text": "256 episodes, 82,438 frames (45.8 min at 30 fps): kettle switch 25 episodes / 11,034 frames; pick up the white mug 107 / 36,456 (32 at 13 positions, 50 café 2, 25 café 3); mug on the X mark 50 / 11,812; mug under the coffee dripper 74 / 23,136 (49 café 2, 25 café 3)"
    },
    "availability": "public",
-   "access": "Four ungated Hugging Face repos under LCAD-UFES: prometheus-g1-dex3-kettle-switch-tactile and prometheus-g1-dex3-pick-white-mug-tactile (raw LeRobot v3.0, 159 MB and 190 MB per the cards) and their -wla conversions for UnifoLM-WLA training.",
+   "access": "14 ungated Hugging Face repos under LCAD-UFES with full hand touch: 7 raw LeRobot v3.0 recordings (kettle-switch-tactile, pick-white-mug-tactile, cafe2-pick-white-mug, cafe2-mug-on-x, cafe2-mug-under-dripper, cafe3-pick-white-mug, cafe3-mug-under-dripper; about 1.7 GB together per the cards) and their 7 -wla conversions for UnifoLM-WLA training.",
    "license": "CC BY 4.0",
    "caveats": [
     "No paper; the cards are in Portuguese with one-line English notes, and the code repository i2ca/UnifoLM-WLA-Prometheus is private (the card says to ask the contact for access).",
     "The kettle is unplugged for safety, so the switch moves but the light does not turn on. Episodes 8 and 18 of the 27 kettle recordings were removed for a bad pinch.",
     "The raw repos keep the Dex3-1 108-slot pressure layout with 30000 in empty slots; the hardware has 33 pressure points per hand (maker spec). The WLA repos reduce touch to 9 per-pad sums in kPa with a per-episode rest baseline.",
     "Head depth in the WLA repos is computed offline from the ZED stereo pair with Depth Anything V2 and stored as a TURBO colour video of 1/Z between 0.3 and 1.2 m, not metric depth values.",
-    "On 2026-12-18 the top-level listing of both -wla repos showed only meta/ and videos/, with no data/ parquet folder although their cards point to data/*/*.parquet.",
-    "The WLA cards say these sets fine-tune UnifoLM-WLA-1.0 with the 18 pad pressures added to the robot state (LCAD-UFES/prometheus-wla-v15); that model has no paper and is not catalogued."
+    "On 2026-12-18 the top-level listing of the kettle-switch and white-mug -wla repos showed only meta/ and videos/, with no data/ parquet folder although their cards point to data/*/*.parquet. cafe2-pick-white-mug-wla listed data/ on 2026-12-19; the other café -wla listings were not checked.",
+    "The WLA cards say these sets fine-tune UnifoLM-WLA-1.0 with the 18 pad pressures added to the robot state (LCAD-UFES/prometheus-wla-v15); that model has no paper and is not catalogued.",
+    "Twelve other Prometheus repos published on 2026-12-17 are left out of this entry: apple-on-black-x, pick-white-mug-v1 and -v2, mug-under-strainer-v1 and -v2 and pick-apple (raw and -wla). Their cards say a recording bug cut each hand's pressure vector to its first 33 values and that it does not work as touch; their -wla conversions carry no pressure.",
+    "The café 2 and café 3 raw repos store head_stereo_left, head_depth and a 360x640 head_panoramica view and drop head_stereo_right. Café 2 used the striped café table (Nov 2026); café 3 used a table covered with a white cloth (recorded 1-2 Dec 2026 per the café 3 white-mug card).",
+    "In café 3 mug-under-dripper the dripper stayed in the same place (within 1 cm) in all 25 episodes; the card warns that a model tends to memorise the position. One café 2 dripper episode (49) was discarded."
    ],
    "links": {
     "data": "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-pick-white-mug-tactile",
@@ -16116,18 +16119,27 @@
     ],
     "other": [
      "whole-body controller keeps the G1 standing; base command vx, vy, vyaw, height in the action",
-     "UnifoLM-WLA conversions add end-effector poses in the pelvis frame and normalized finger closure (fig6d)"
+     "UnifoLM-WLA conversions add end-effector poses in the pelvis frame and normalized finger closure (fig6d)",
+     "café 2 and café 3 repos add observation.images.head_panoramica (360x640); the card does not say which camera produces it"
     ]
    },
    "sources": [
     "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-kettle-switch-tactile (README.md, Hugging Face API metadata and top-level listing)",
-    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-pick-white-mug-tactile (README.md, Hugging Face API metadata and top-level listing)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-pick-white-mug-tactile (README.md, Hugging Face API metadata and top-level listing; re-read 2026-12-19)",
     "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-kettle-switch-tactile-wla (README.md, Hugging Face API metadata and top-level listing)",
-    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-pick-white-mug-tactile-wla (README.md, Hugging Face API metadata and top-level listing)"
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-pick-white-mug-tactile-wla (README.md, Hugging Face API metadata and top-level listing)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe2-pick-white-mug (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe2-pick-white-mug-wla (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe2-mug-on-x (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe2-mug-under-dripper (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe3-pick-white-mug (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe3-mug-under-dripper (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-apple-on-black-x, -pick-white-mug-v1, -pick-white-mug-v2, -mug-under-strainer-v1, -mug-under-strainer-v2, -pick-apple and -pick-apple-wla (README.md, 2026-12-19; the 33-value pressure note)"
    ],
    "unconfirmed": [
-    "hours = 24,968 frames / 30 fps / 3600, from the cards' frame counts.",
-    "objects = 2 counts the kettle and the white mug named in the task sentences.",
+    "hours = 82,438 frames / 30 fps / 3600, from the cards' frame counts.",
+    "objects = 3 counts the kettle, the white mug and the coffee dripper named in the task sentences; the X mark is a table marking.",
+    "The café -wla conversions other than cafe2-pick-white-mug-wla were not opened; their Hugging Face tags list tactile and depth like the one that was read.",
     "scene_types lab: the cards name the LCAD/UFES humanoid but do not describe the room.",
     "Coverage tip, phalanx and palm from the catalog's Dex3-1 hardware entry (maker page); the cards only say 9 pads per hand.",
     "Files not opened."
@@ -16264,6 +16276,217 @@
     "flags": {
      "calibrated": false,
      "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "paxini_paper_bag",
+   "name": "PaXini Paper Bag Challenge",
+   "title": "PaXini GEN4 Paper Bag Challenge Tactile Dataset (91 Hz, 340 Taxels)",
+   "authors": "YiChuLau (Hugging Face user)",
+   "year": 2026,
+   "venue": "Hugging Face dataset release (no paper)",
+   "summary": "391 single squeezes of bread and decoy specimens by two people wearing a glove with four PaXini PX-6AX GEN4 fingertip sensors (thumb, index, middle and little tips, 85 three-axis taxels each, about 91 Hz), labelled with 7 classes from 94 specimens for blindfolded bread-type recognition.",
+   "embodiment": "human",
+   "hand": "human hand in a fabric glove with 4 PaXini fingertip sensors",
+   "bimanual": false,
+   "sensor": {
+    "type": "magnetic",
+    "taxels_per_hand": 340,
+    "sensors_per_hand": 4,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 91,
+    "note": "Per episode npz: tactile_taxels (T, 4, 85, 3) int16 raw fx, fy, fz in LSB for Thumb-Tip, Index-Tip, Middle-Tip, Little-Tip; resultant_wrench (T, 4, 3) in N; contact_metrics (T, 4, 3) = area mm2, peak kPa, shear N; optional aruco_uv (T, 4, 2) fingertip image coordinates.",
+    "maker": "PaXini Tech",
+    "model": "PX-6AX GEN4 High-Speed fingertip",
+    "principle": "magnetic",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [],
+   "scale": {
+    "hours": null,
+    "episodes": 391,
+    "frames": null,
+    "tasks": 1,
+    "objects": 94,
+    "subjects": 2,
+    "scenes": null,
+    "scene_types": [],
+    "text": "391 squeeze episodes of 94 specimens in 7 classes (locked split: 286 train from 75 specimens, 105 test from 19 unseen specimens), 2 collectors with their own gloves"
+   },
+   "availability": "public",
+   "access": "Hugging Face YiChuLau/paxini-paper-bag-tactile-91hz, ungated: data/train.jsonl and data/test.jsonl (28 physics features and 6x64 waveforms per episode) plus paper_bag_joint_391.zip (4.4 MB) with the raw per-episode npz files.",
+   "license": "MIT",
+   "caveats": [
+    "No paper; a one-person release created on 2026-12-19, with collection code, glove build notes and a 3D-printable exoskeleton design in GitHub yichulau/paxini-grip (MIT).",
+    "Fingertips only: four sensors (no ring finger in the card's list), no phalanx or palm touch.",
+    "Each episode is one short squeeze of a held specimen (the README describes a 1.5 s squeeze at 2-6 N), not a manipulation task. In the challenge setup the hand reaches into an opaque paper bag; whether the bag was used during recording is not stated.",
+    "Classes are unbalanced (15 to 101 episodes); stale_baguette and water_bottle have no test episodes.",
+    "The GitHub README's verified setup lists 2-4 fingertips of 85 taxels, so some episodes may have fewer live sensors; files not opened.",
+    "The companion classifier YiChuLau/paxini-tacnet-91hz (pure NumPy) has no paper and is not catalogued."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz",
+    "code": "https://github.com/yichulau/paxini-grip"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "other",
+      "system": "ArUco tags on the fingertips (optional)",
+      "note": "aruco_uv (T, 4, 2) holds fingertip image coordinates when present; the README mentions an optional RGB or wrist camera for keyframes and labelling, and no video is released"
+     }
+    ],
+    "other": [
+     "per-fingertip resultant force (Fx, Fy, Fz) in N, contact area, peak pressure and shear",
+     "two collectors, each with their own glove"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
+    "https://github.com/yichulau/paxini-grip (GitHub API metadata and the README as rendered on the repository page, 2026-12-19)"
+   ],
+   "unconfirmed": [
+    "sensor.type and principle magnetic from the catalog's PX-6AX hardware entry (vendor 'Hall array'); the card does not name the principle.",
+    "objects = 94 counts specimens in the locked split (75 train + 19 test); the card gives class counts, not a specimen list.",
+    "bimanual false: the card and README describe one glove per collector; which hand wears it is not stated.",
+    "Episode length and frame counts are not published; the 1.5 s squeeze is the README's description of the challenge, not a measured duration.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 1,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": false,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "ctu_deformable_grasp",
+   "name": "CTU single-grasp deformable objects",
+   "title": "Single-grasp deformable object discrimination: the effect of gripper morphology, sensing modalities, and action parameters",
+   "authors": "Michal Pliska et al.",
+   "year": 2024,
+   "venue": "IEEE T-RO 40, 2024 (arXiv 2204.06343)",
+   "summary": "Single squeeze grasps of 9 ordinary deformable objects and 20 polyurethane foam blocks by four grippers at two to four closing speeds; on the Barrett Hand each grasp records 96 pressure cells (24 per fingertip, 24 on the palm), 3 fingertip torques and 8 joint angles, within 23,820 measurements across the Barrett Hand, qb SoftHand, Robotiq 2F-85 and OnRobot RG6.",
+   "embodiment": "robot",
+   "hand": "Barrett Hand (3 fingers); also qb SoftHand, Robotiq 2F-85 and OnRobot RG6, without touch",
+   "bimanual": false,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 96,
+    "sensors_per_hand": 4,
+    "coverage": [
+     "tip",
+     "palm"
+    ],
+    "rate_hz": 25,
+    "note": "Barrett Hand only: 96 pressure-sensitive cells (24 on each of the three fingertips, 24 on the palm), logged at 200 Hz with tactile updates at about 25 Hz, plus 3 fingertip torque sensors and 8 joint encoders. The qb SoftHand (10 Hz), Robotiq 2F-85 (100 Hz) and OnRobot RG6 (15 Hz) record only position and motor current.",
+    "maker": "Barrett Technology",
+    "model": "Barrett Hand built-in tactile pads",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [],
+   "scale": {
+    "hours": null,
+    "episodes": null,
+    "frames": null,
+    "tasks": 1,
+    "objects": 29,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [],
+    "text": "23,820 measurements over 4 grippers and 29 objects (9 ordinary, 20 polyurethane foams); Barrett Hand: 2 finger configurations x 2 joint velocities; the Barrett Hand's share of the measurements is not stated"
+   },
+   "availability": "public",
+   "access": "Public OSF project osf.io/zetg3, organised by gripper, object set and action parameters, with the collection and processing code and interactive visualisation tools.",
+   "license": "CC BY 4.0",
+   "caveats": [
+    "Only the Barrett Hand has touch; the qb SoftHand and the two parallel-jaw grippers record position and motor current only.",
+    "Each measurement is one close-and-squeeze of a static object for stiffness-based classification, not a manipulation task.",
+    "Tactile cells update at about 25 Hz although the logs are written at 200 Hz.",
+    "Tactile units and the cell layout are not given on the OSF wiki; the paper text read does not state them either.",
+    "No cameras: the data are proprioceptive and tactile time series only.",
+    "The OSF file listing was read only in part (folders Wiki images, code-data-collection-and-processing and Data_Visualization_Interactive_Tools seen); data files not opened."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2204.06343",
+    "data": "https://osf.io/zetg3/"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Barrett Hand 8 joint encoders and 3 fingertip torque sensors",
+      "note": "qb SoftHand, Robotiq 2F-85 and OnRobot RG6: gripper position and motor current"
+     }
+    ],
+    "other": [
+     "Barrett Hand finger configurations: opposing (a1) and lateral (a2); joint velocities 0.6 and 1.2 rad/s",
+     "foam set comes with reference density (kg/m3) and CV40 elasticity (kPa) from the mattress maker"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2204.06343 (arXiv API metadata and abstract, v3)",
+    "https://arxiv.org/html/2204.06343v3 (methods: grippers, sensors, rates, objects, dataset link)",
+    "https://api.osf.io/v2/nodes/zetg3/ (OSF project metadata, public, license id)",
+    "https://api.osf.io/v2/licenses/563c1cf88c5e4a3877f9e96a/ (CC-By Attribution 4.0 International)",
+    "https://api.osf.io/v2/wikis/6p2y4/content/ (OSF wiki: folder structure, 23,820 measurements, rates, object list)",
+    "https://api.osf.io/v2/nodes/zetg3/files/osfstorage/ (top-level folder listing, partly read)"
+   ],
+   "unconfirmed": [
+    "objects = 29 from the paper (9 ordinary + 20 foams); the wiki names only 7 of the 9 ordinary objects.",
+    "scale.episodes left null: the 23,820 measurements cover all four grippers and the Barrett Hand share is not stated.",
+    "sensor.type unspecified: the paper and wiki call them pressure-sensitive cells and do not name the principle.",
+    "sensors_per_hand = 4 counts the three fingertip pads and the palm pad.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 1,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": false,
      "hand_pose": true,
      "scale": false,
      "diversity": false
