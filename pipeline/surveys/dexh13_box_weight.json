@@ -1,0 +1,138 @@
+{
+ "id": "dexh13_box_weight",
+ "surveyed": "2026-12-20",
+ "entry": {
+  "id": "dexh13_box_weight",
+  "name": "DexH13 box weight (tactile)",
+  "title": "DexH13 Box Lifting with Tactile Sensing (LeRobot)",
+  "authors": "Hugging Face user Mario12355 (Qiang Li lab, Shenzhen Technology University)",
+  "year": 2026,
+  "venue": "Hugging Face dataset release (no paper)",
+  "summary": "VR-teleoperated lifting of one of two visually identical closed boxes (normal or heavier) by a left PaXini DexH13 four-finger hand on an Agile Robots Diana7 arm, the heavier box then placed into a carton: 78 episodes, 33,722 frames at 30 fps with a third-person camera, 11 joint angles and 23 tactile features (summed normal and shear counts, active and saturated taxel counts) from 5 of the hand's 11 tactile modules.",
+  "embodiment": "robot",
+  "hand": "PaXini DexH13 (left, 4 fingers) on an Agile Robots Diana7 arm",
+  "bimanual": false,
+  "sensor": {
+   "type": "magnetic",
+   "taxels_per_hand": 1140,
+   "sensors_per_hand": 11,
+   "coverage": [
+    "tip",
+    "phalanx"
+   ],
+   "rate_hz": 30,
+   "note": "observation.state[11:34]: for each active module (index_tip, middle_tip, ring_tip, thumb_bottom, thumb_tip; 120 taxels each) the sum of z (normal), the sums of x and y (shear, module frame), the number of active taxels and, for three modules, the number of saturated taxels (z = 255); the 6 other modules were dropped as zero-variance. No per-taxel arrays in this release.",
+   "maker": "PaXini Tech",
+   "model": "DexH13 built-in tactile modules (PaXini SDK 11-module layout)",
+   "principle": "magnetic",
+   "range": "uncalibrated SDK integer counts; z clipped to 0-255, x and y to -128..127 (card)",
+   "calibrated": false
+  },
+  "modalities": [
+   "rgb",
+   "robot_action"
+  ],
+  "scale": {
+   "hours": 0.31,
+   "episodes": 78,
+   "frames": 33722,
+   "tasks": 1,
+   "objects": 2,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "78 episodes (37 heavier box, 41 normal box) in 4 sessions on 2026-12-18 and 2026-12-19, 33,722 frames at 30 fps (about 18.7 min), one task"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face repo Mario12355/dexh13_box_weight_tactile in LeRobot v3.0 (44.5 MB, with train/test and session splits in extras/); the card names a paired copy without touch, Mario12355/dexh13_box_weight_notactile.",
+  "license": "CC BY 4.0",
+  "caveats": [
+   "No paper or project page; the card says the data were recorded in Prof. Qiang Li's lab at Shenzhen Technology University for a Tactile Robotics course. Uploaded 2026-12-19.",
+   "Touch is reduced to 23 per-module summary features; there are no taxel arrays. The card names a raw archive, Mario12355/dexh13_box_weight_raw, which returned HTTP 401 on 2026-12-20.",
+   "Only 5 of the hand's 11 tactile modules carry data (index, middle and ring fingertips, thumb tip and thumb proximal); the proximal and middle modules of the index, middle and ring fingers were removed as zero-variance.",
+   "Tactile values are uncalibrated SDK counts with 8-bit clipping at peak contact, and the card says the module mapping is inferred from the PaXini SDK and not verified by a touch test.",
+   "The card warns that within a session arm joint angles alone reveal the box class (about 88% during lifting) and recommends evaluating with its session split.",
+   "Only the left arm and hand are active; one third-person camera at 320x180, no wrist camera; offline evaluation only, no robot rollouts (card)."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/Mario12355/dexh13_box_weight_tactile"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "third_person",
+     "count": 1,
+     "model": null,
+     "type": "RGB",
+     "resolution": "320x180",
+     "fps": 30,
+     "mount": "static"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Diana7 arm joints (7) and DexH13 logical joints of index, middle, ring and thumb (4)",
+     "note": "observation.state[0:11] in rad, measured logical joint space; action (11) is commanded targets in active motor space, so hand values can differ under contact (card)"
+    },
+    {
+     "target": "fingers",
+     "method": "other",
+     "system": "VR teleoperation (device not named)",
+     "note": "card: recorded via VR teleoperation at 30 FPS"
+    }
+   ],
+   "other": [
+    "box class, session, trim bounds and phase timestamps per episode in extras/episodes.csv"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/Mario12355/dexh13_box_weight_tactile (README.md and Hugging Face API metadata and top-level listing, 2026-12-20)",
+   "https://huggingface.co/datasets/Mario12355/dexh13_box_weight_tactile/raw/main/meta/info.json (episode, frame and fps counts, observation.state names; 2026-12-20)",
+   "https://huggingface.co/datasets/Mario12355/dexh13_box_weight_raw (HTTP 401 on 2026-12-20)"
+  ],
+  "unconfirmed": [
+   "hours = 33,722 frames / 30 fps = 1,124 s, about 0.31 h; the card gives about 18.7 min.",
+   "taxels_per_hand 1140 and sensors_per_hand 11 from the card's PaXini SDK module table (120 taxels per tip and proximal module, 60 per middle module); the release carries only summaries of 5 modules (600 taxels).",
+   "coverage phalanx from the thumb_bottom module, read as the thumb's proximal pad from its name.",
+   "principle magnetic from the catalog's DexH13 hardware entry; the card does not name the principle.",
+   "objects = 2 counts the two box types (normal, heavier); the carton is not counted.",
+   "Camera mount static is assumed from 'third-person scene camera'; resolution 320x180 is the released size, resized from 1280x720.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC BY 4.0",
+  "redistribution": "allowed",
+  "quote": "license: cc-by-4.0",
+  "url": "https://huggingface.co/datasets/Mario12355/dexh13_box_weight_tactile"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/Mario12355/dexh13_box_weight_tactile",
+  "access": "open",
+  "format": "LeRobot v3.0 parquet + h264 mp4",
+  "total_size": "44.5 MB (Hugging Face storage figure)",
+  "per_episode": "about 0.6 MB (44.5 MB / 78 episodes), derived",
+  "partial_fetch": "LeRobot v3.0 chunked parquet and mp4; files not opened"
+ },
+ "channels": [
+  {"name": "observation.state[11:34]", "kind": "other", "shape": "(23,)", "rate_hz": 30, "unit": "raw SDK counts and taxel counts", "frame": "per tactile module: index_tip, middle_tip, ring_tip, thumb_bottom, thumb_tip", "note": "z_sum, x_sum, y_sum, n_active, n_sat (n_sat dropped for middle and ring tips); from the dataset card and meta/info.json; files not opened"},
+  {"name": "observation.state[0:11]", "kind": "joint_state", "shape": "(11,)", "rate_hz": 30, "unit": "rad", "frame": "left arm joints 1-7, hand logical joints 1, 5, 9, 14", "note": "from the dataset card; files not opened"},
+  {"name": "action", "kind": "action", "shape": "(11,)", "rate_hz": 30, "unit": "rad", "frame": "left arm joints 1-7, hand active motors 1, 4, 7, 11", "note": "from the dataset card; files not opened"},
+  {"name": "observation.images.scene", "kind": "camera", "shape": "(3, 180, 320)", "rate_hz": 30, "unit": null, "frame": "third-person view", "note": "h264 video; from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "extras/episodes.csv and meta/episodes",
+  "count": 78,
+  "fields": ["session", "class label (normal or heavier)", "trim bounds", "phase timestamps"],
+  "tasks": [
+   "lift a closed box, place the heavier one into a carton and set the normal one back down"
+  ],
+  "scenes": null
+ }
+}
