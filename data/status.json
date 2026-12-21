@@ -2,79 +2,101 @@
  "runs": {
   "discovery": {
    "flow": "discovery",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "model": "claude-opus-5-5",
    "reviewed": 60,
-   "added": {
-    "datasets": 1,
-    "models": 1,
-    "hardware": 0
-   },
-   "updated": 2,
-   "queue_left": 340,
-   "searches": [
-    "human tactile demonstration dataset robot hand",
-    "tactile pretraining dexterous policy human glove",
-    "电子皮肤 灵巧手 数据集",
-    "tactile hand dataset ModelScope OR OpenDataLab"
-   ],
-   "for_the_owner": [
-    "Judgment call: dexh13_box_weight is a course-project release with no paper. It is in scope (DexH13 hand touch during box lifting), but the release holds only 23 per-module summary features, not taxel arrays, and its raw archive Mario12355/dexh13_box_weight_raw returned HTTP 401.",
-    "Judgment call: doi:10.5281/zenodo.22839403 (SARA, tactile in-hand reorientation on a 16-DoF tendon-driven hand) was rejected because its only sources are a Zenodo record and a working-paper page of 'Technische Universitat Eisenfeld' (tu-eisenfeld.de), an institution that could not be verified, and the hand is unnamed. If the owner knows the institution to be real, it would qualify as a model with code and weights not released.",
-    "Judgment call: vihope is catalogued as a model although its real-hand use is qualitative only (Allegro Hand with XELA uSkin in a figure and videos); all reported numbers come from synthetic data.",
-    "Viewer samples wanted: dexh13_box_weight is public and has no viewer samples."
-   ],
-   "notes": [
-    "All 60 queue candidates at positions 0-59 were decided: 1 dataset (dexh13_box_weight), 1 model (vihope), 1 duplicate (BrainCoTech/CoMaR_OXT, attached to comar) and 57 rejects.",
-    "python3 pipeline/merge_entry.py was refused by the shell again tonight. The dexh13_box_weight entry was written into data/datasets.json by hand to match the survey's entry block; rank, contents, viewer and thumb were not touched.",
-    "data/hardware.json: paxini_dexh13 now lists dexh13_box_weight (role robot hand).",
-    "Lead for the next run: ViTa (Dikhale et al., RA-L 2022, 'VisuoTactile 6D pose estimation of an in-hand object using vision and tactile sensor data'), the baseline in ViHOPE, likely uses the same Allegro and uSkin setup; not checked against scope tonight.",
-    "Not catalogued: YiChuLau/paxini-tacnet-91hz (classifier for paxini_paper_bag) has no paper; shaniaguo/tactile-dc is a bare checkpoint with no card.",
-    "Search sweep (queries 6-9): every hit was already catalogued (DexViTac, DexTac, TacOT, RoboTacDex, UVTA 2609.34182, TactAlign, H-Tac 2607.01067, TouchWorld, Spark-0, UniTacHand, TouchHub, OpenTouch, Zenodo 4607289, Dex-MPTD) or decided before (HapTile, MimicTouch, Mendeley 3tncp8yp7r, Ti3D-contact, WireFishing-M, arXiv 2404.19448, wrc.cie.org.cn). An eastmoney press article was not followed (no primary source named). No new hits."
-   ],
-   "started": "2026-12-20T06:30:04Z",
-   "finished": "2026-12-20T06:40:42Z",
-   "ok": true,
-   "review_exit": 0,
-   "guard": "nightly guard passed: 9 changed files, 2 new entries"
-  },
-  "status": {
-   "flow": "status",
-   "date": "2026-12-20",
-   "model": "claude-sonnet-5-5",
-   "reviewed": 6,
    "added": {
     "datasets": 0,
     "models": 0,
     "hardware": 0
    },
-   "updated": 3,
+   "updated": 0,
+   "queue_left": 340,
    "searches": [
-    "DexViTac dataset code release GitHub Hugging Face",
-    "TacAlign tactile code weights release dexterous",
-    "ExoBridge tactile exoskeleton human-to-robot code release",
-    "HiMoDex dataset tactile hand release"
+    "tactile pretraining dexterous policy human glove",
+    "电子皮肤 灵巧手 数据集",
+    "tactile hand dataset ModelScope OR OpenDataLab",
+    "egocentric video tactile glove dataset"
+   ],
+   "for_the_owner": [],
+   "notes": [
+    "Queue positions 0-59 decided: 59 rejects, 1 duplicate (Mario12355/dexh13_box_weight_notactile, the touch-free copy of dexh13_box_weight, already named in its access text), no additions.",
+    "All four search queries returned only items already in the catalog (TactAlign, H-Tac/TTP, UniTacHand, TouchWorld/EgoTouch, Spark-0, TouchHub, TouchSight, TouchScale, FEEL, HandSense, OpenTouch, Dex-MPTD, DexViTac, ADL-21, STAG, WireFishing-M) or already in reviewed.json; no new keys recorded from the sweep.",
+    "TacMimic (arXiv 2612.30622) rejected: its tactile-aware world model trains on simulated contact forces and the real Wuji Hand 2 run uses no touch. Revisit if a later version reports recorded hand touch.",
+    "The Hugging Face publisher scan for Mario12355 (publisher of dexh13_box_weight) keeps surfacing unrelated chess-arm and German LLM repos; 11 were rejected tonight."
+   ],
+   "started": "2026-12-21T06:30:04Z",
+   "finished": "2026-12-21T06:36:05Z",
+   "ok": true,
+   "review_exit": 0,
+   "guard": "nightly guard passed: 4 changed files, 0 new entries"
+  },
+  "status": {
+   "flow": "status",
+   "date": "2026-12-21",
+   "model": "claude-sonnet-5-5",
+   "reviewed": 3,
+   "added": {
+    "datasets": 0,
+    "models": 0,
+    "hardware": 0
+   },
+   "updated": 2,
+   "searches": [
+    "OSMO open-source tactile glove dataset human demonstrations",
+    "RoboTacDex dataset tactile dexterous hand",
+    "EgoExplorer tactile glove dataset release code",
+    "HandSense Glove2Hand tactile dataset release",
+    "DexHLM dataset dexterous hand tactile release",
+    "HT-Bench tactile hand benchmark dataset",
+    "TipDex VTLA tactile dataset code",
+    "BiGS bimanual tactile glove dataset",
+    "Clinician Bathing Demonstrations tactile dataset robot hand",
+    "LASR gentle grasping tactile dataset dexterous hand",
+    "Tachin tactile glove dataset Hugging Face",
+    "TacWAM tactile world action model dataset pick up bottle",
+    "Talos electrician sensor removal tactile dataset",
+    "VICON tactile glove dataset hand manipulation release",
+    "DexGrasp-VLA tactile code release github",
+    "UniDex-ViTac code weights release",
+    "TouchTwin tactile dexterous hand code release",
+    "Touch-JEPA tactile code weights",
+    "OmniVTLA visuo-tactile language action code weights",
+    "RealDexUMI tactile code dataset release",
+    "Touch2Robot tactile dexterous hand code",
+    "HTD Humanoid Transformer with Touch Dreaming code release",
+    "DexMove tactile dexterous hand code release github",
+    "DexTac contact-aware visuotactile policy hand-by-hand teaching code release",
+    "Dex-Blind-Grasp tactile blind grasping code release",
+    "CATFA tactile dexterous hand code",
+    "KineDex tactile kinesthetic teaching dexterous hand code release",
+    "TaSA tactile dexterous hand code release",
+    "TouchBridge tactile dexterous hand code weights",
+    "VTAO-BiManip bimanual visuo-tactile code release",
+    "HandTouch HT-Bench vector-quantized vision tactile encoder code weights",
+    "Tac2Pix tactile to image dexterous hand code",
+    "TF2-Steering tactile force steering policy code",
+    "WiTac tactile glove code release"
    ],
    "for_the_owner": [
-    "Judgment call, OPARA: the DOIs for lasr_gentle_grasping (OPARA-787) and lasr_grasp_stability (OPARA-1588) returned HTTP 503 on two scans in a row, and the OPARA item page of Gentle Grasping and both DOIs returned 503 again on a manual check. The rule for two failed scans was applied (availability public -> unclear, caveat, logged as withdrawn), but both datasets are on the same host, so an OPARA outage is likely. If the host answers again, set both back to public with the next scan.",
-    "Tonight's deep check was partial. Of the 59 entries listed, only DexViTac, TactAlign, ExoBridge and HiMoDex got a web search, and TouchBridge got a repository and commit check; the other entries and the authors' GitHub and Hugging Face organisations were not looked at. Later nights will pick up the rest.",
+    "Judgment call, OPARA: doi.org/10.25532/OPARA-787 and doi.org/10.25532/OPARA-1588 still return HTTP 503 on a manual check tonight (third night). lasr_gentle_grasping and lasr_grasp_stability stay at availability unclear. Both datasets sit on the same host, so an outage is likely; set them back to public once the host answers again.",
+    "Tonight's deep check was partial. Of the 60 entries listed, 14 datasets and 20 models got a web search and TACIT got a direct check of its arXiv record, project page and website repository; the other 25 models (3dtouch, aet_tacnet, ascl, bilevel_inhand, cop_sim2real, dextouch, ego2contact, egopressureformer, fingereye, gradtac, mat, mt_gcn, posefusion, rlhnd, rt2c, star, tact, tactile_gat, tactiskill, tacgnn, transdex, usdconvnet_dg, vihope, vitacdex, vitam) and the authors' GitHub and Hugging Face organisations were not looked at. Later nights will pick up the rest.",
     "No dataset became public tonight and no new gate appeared, so no viewer samples are wanted and nothing to apply for."
    ],
    "notes": [
-    "Signals (9). Edited: the two OPARA signals above and TouchBridge (checked date and release note). No edit needed for the other six.",
-    "PaXini Paper Bag Challenge (priority 2, Hugging Face commit and GitHub README change): the 2026-12-19 commits add an Open-in-Colab badge, model card links, a Quick Start column name fix, data/train.jsonl and data/test.jsonl with viewer configs, and the 391-episode zip upload. The card still reads 391 episodes, MIT, ungated, 4.4 MB zip, so the entry stays as written. The GitHub README text was not returned by the tool tonight (repository pushed 2026-12-20T05:10:02Z).",
-    "DexTacWAM (priority 3 page_text, 1697 -> 1697 characters) and Force-Vision (priority 3 page_text, 1966 -> 1957 characters): the DexTacWAM length is unchanged and the Force-Vision text shrank by 9 characters; the pages themselves were not re-read, and neither change is a catalog fact on its own. No edit.",
-    "Wuji multimodal grasp pilot (priority 3, two gh_push signals, last push 2026-12-20T01:30:54Z): repository metadata read; still no license and no host for the full set, so availability stays partial. The README text was not returned by the tool, so the sample folder was not re-read.",
-    "TouchBridge (model, priority 3 gh_push, pushed 2026-12-19T16:22:18Z): the only new commit is b80540b 'Fix default rotation file path in help text'. Code stays released, weights not released, license not stated. checked set to 2026-12-20.",
-    "Deep check by web search, no new code, data or weights seen: DexViTac (paper promises hardware, dataset and code; no repository found), TactAlign (project page yswi.github.io/tactalign; no weights file seen), ExoBridge (arXiv 2610.07692 promises paired recordings and evaluation code; no repository found), HiMoDex (the search found nothing under that name). Their checked dates and entries are unchanged because search snippets were the only evidence.",
-    "The ExoBridge, DexViTac and TactAlign searches also returned TactiDex and DexHLM; both are already in the catalog (tactidex, dexhlm).",
+    "Signals (3). TACIT (model, priority 2, arXiv v1 -> v2 and a new arXiv comment with a project page): v2 re-read on 2026-12-21, abstract and Table II numbers unchanged (66.7% ball placement, 73.3% peg insertion, 30 trials each, ten demonstrations per task), no code, weights or data statement. The project page laiyanhou.github.io/TACIT-website was added to links.project; its only repository link is github.com/LAIYANHOU/TACIT-website, a static site (index.html, script.js, styles.css, assets) with no policy code, so code and weights stay not_released. release.note, sources and checked (2026-12-21) updated.",
+    "DexTacWAM (dataset, priority 3 page_text, 1697 -> 1697 characters): the dataset is already public, so a priority 3 signal is outside tonight's scope and the length is unchanged. No edit.",
+    "HandTouch (model): arXiv record re-read, still v2 (2026-08-20) with the same release sentence and no link, so code and weights stay announced. Only checked was set to 2026-12-21; no log line.",
+    "Deep check by web search, no new code, data or weights seen for the other entries searched. The search snippets were the only evidence, so their checked dates and entries are unchanged. Hugging Face tiplab/TipDex-VTLA (named by an aggregator page) returns HTTP 401 as both a model and a dataset, so it is not a public repository; TipDex-VTLA stays partial with its ungated TipDex-VTLA/TipDex-Data release.",
+    "Search hits that matched other entries: the Touch-JEPA search surfaced Tactile-JEPA (arXiv 2609.24385, code at github.com/E-Kovtun/tactile), already catalogued as tactile_jepa; the UniDex-ViTac search surfaced UniDex (CVPR 2026), a different project. Neither changes an entry.",
+    "Statements to follow up on the next scans: the RoboTacDex paper (arXiv 2606.31836) says the dataset will be open-sourced soon, the Clinician Bathing paper (arXiv 2608.09127, RSS 2026) is reported to plan a public release, and the HandSense project page still reads 'stay tuned for the dataset release'; all three were seen through search results and match the catalog's current non-public status.",
     "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run; nobody contacted."
    ],
-   "started": "2026-12-20T09:30:01Z",
-   "finished": "2026-12-20T09:38:51Z",
+   "started": "2026-12-21T09:30:01Z",
+   "finished": "2026-12-21T09:40:01Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 12 changed files, 2 new entries"
+   "guard": "nightly guard passed: 8 changed files, 0 new entries"
   }
  }
 }
