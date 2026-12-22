@@ -5320,6 +5320,40 @@
    "checked": "2026-12-06"
   },
   {
+   "id": "touch_state_ae_lstm",
+   "name": "AE-LSTM (touch-state constraints)",
+   "title": "Focused Blind Switching Manipulation Based on Constrained and Regional Touch States of Multi-Fingered Hand Using Deep Learning",
+   "authors": "Satoshi Funabashi et al.",
+   "year": 2025,
+   "venue": "arXiv 2503.07757",
+   "kind": "policy",
+   "summary": "Blind cap-opening policy for an Allegro Hand in which two autoencoders compress uSkin touch (368 tri-axial sensors, 1,104 values) from the whole hand and from the thumb, an attention layer weights them against joint angles and torques by touch state, and an LSTM predicts the next joint, torque and tactile features to slide a bottle and twist off its cap; with the touch-state loss and attention it fully completed 84.4% of trials on trained bottles and 66.7% on untrained ones.",
+   "embodiment": "robot",
+   "touch": "both",
+   "uses": [],
+   "own_data": "40 scripted cap-opening trajectories on an Allegro Hand with uSkin (4 bottle types x 5 start positions x 2 trials); not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv abstract page and HTML v1 link no code, data or project page and state no release (read 2026-12-22)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2503.07757"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2503.07757 (abstract page)",
+    "https://arxiv.org/html/2503.07757v1 (hand, sensors, data collection, architecture, Table I)"
+   ],
+   "unconfirmed": [
+    "The paper does not say where the 368 uSkin sensors sit on the fingertips, phalanges or palm.",
+    "Table I gives the untrained complete-success count as 24/32; 66.7% matches 24/36, so the count is read as a typo.",
+    "Training motions were programmed joint-angle targets, not teleoperation; no venue is stated on arXiv v1."
+   ],
+   "checked": "2026-12-22"
+  },
+  {
    "id": "t_aog",
    "name": "T-AOG",
    "title": "Unsupervised Learning of Hierarchical Models for Hand-Object Interactions",
@@ -5452,25 +5486,30 @@
    "own_data": "161 manipulation sessions (144,626 stereo timestamps) by three collectors with optical motion capture on the gloves and rig; release of these MoCap sessions not stated.",
    "dataset": "tachin_glove_emf",
    "release": {
-    "code": "not_released",
-    "weights": "not_released",
-    "note": "The arXiv v1 HTML links a project website and the Hugging Face dataset Tachin-TachinTech/TachinGlove_Pro-E ('poses inferred by TachinPose-VET'); no code or weights link (read 2026-12-04)."
+    "code": "released",
+    "weights": "released",
+    "note": "Weights on Hugging Face Tachintech/TachinPose-VET, created 2026-12-22 (model.safetensors 3.3 GB from the end of epoch 10, plus a 76.4 MB TorchScript RT-DETRv2 glove detector, Apache-2.0, ungated); inference code in GitHub TachinTech/TachinPose-VET (infer.py, download_weights.py, tachinpose/, release v1.5.1 on 2026-12-22, Apache-2.0). Earlier, 2026-12-04: arXiv v1 linked only a project website and the TachinGlove_Pro-E dataset."
    },
-   "license": "not stated",
+   "license": "Apache-2.0",
    "links": {
-    "paper": "https://arxiv.org/abs/2612.04906"
+    "paper": "https://arxiv.org/abs/2612.04906",
+    "code": "https://github.com/TachinTech/TachinPose-VET",
+    "weights": "https://huggingface.co/Tachintech/TachinPose-VET"
    },
    "sources": [
     "https://arxiv.org/abs/2612.04906 (abstract page)",
     "https://arxiv.org/html/2612.04906v1 (glove, dataset, architecture, results)",
-    "https://huggingface.co/datasets/Tachin-TachinTech/TachinGlove_Pro-E (README.md)"
+    "https://huggingface.co/datasets/Tachin-TachinTech/TachinGlove_Pro-E (README.md)",
+    "https://huggingface.co/Tachintech/TachinPose-VET (README.md, file listing, 2026-12-22)",
+    "https://github.com/TachinTech/TachinPose-VET (repository metadata, top level and release v1.5.1, 2026-12-22)"
    ],
    "unconfirmed": [
     "The released LeRobot poses are labelled TachinPose 1.5 / 1.5.1; whether that is the paper's TachinPose-VET model is not stated on the card.",
     "Tasks in the paper's sessions: hand postures, inter-hand contact, object manipulation, pouring, cable handling, writing or wiping, and tool use; objects not named.",
-    "Results are averages over two seeds on a session-disjoint split (132 train, 29 validation sessions)."
+    "Results are averages over two seeds on a session-disjoint split (132 train, 29 validation sessions).",
+    "The weights card says the glove-fusion mode needs the LingBot-Touch-Small encoder and NVIDIA SOMA-X assets fetched from their own repositories at pinned revisions; NVIDIA EgoHand parts keep the OpenMDW 1.1 license. Files not opened."
    ],
-   "checked": "2026-12-06"
+   "checked": "2026-12-22"
   },
   {
    "id": "m_tasa",
