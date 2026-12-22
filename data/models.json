@@ -2429,7 +2429,7 @@
    "title": "Learning Versatile Humanoid Manipulation with Touch Dreaming",
    "authors": "Yaru Niu et al.",
    "year": 2026,
-   "venue": "arXiv 2604.13015",
+   "venue": "IROS 2026 (arXiv 2604.13015)",
    "kind": "policy",
    "summary": "Encoder-decoder Transformer policy for a Unitree G1 with two Inspire RH56DFTP hands: head and wrist images, proprioception, hand joint forces and 1,062-taxel tactile arrays in, action chunks for end-effector pose, torso, base velocity and hands out; in training it also predicts future hand-joint forces and future tactile latents from an EMA target encoder; 90.9% relative gain in mean success over the stronger ACT baseline on five real tasks.",
    "embodiment": "robot",
@@ -2463,9 +2463,9 @@
    "unconfirmed": [
     "touch 'both': tactile arrays are a policy input; the touch-dreaming heads that predict future forces and tactile latents are used in training only, not at deployment.",
     "The 709 training demonstrations come from the paper; the public release holds 760 DFTP episodes for the same five tasks plus 111 F1 lab episodes that the paper does not report.",
-    "The project page lists IROS 2026; the arXiv record has no venue."
+    "Venue IROS 2026 comes from the arXiv journal reference ('2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026, pp. 4991-4998', seen 2026-12-22), which matches the project page; the proceedings were not opened."
    ],
-   "checked": "2026-12-08"
+   "checked": "2026-12-22"
   },
   {
    "id": "tactile_jepa",
@@ -3257,27 +3257,33 @@
    "own_data": "850 real teleoperated demonstrations over 6 tasks (100 per task, 150 for Close Cap, 300 for Close Lid) and 50 simulated demonstrations per UniVTAC task; release not stated.",
    "dataset": null,
    "release": {
-    "code": "announced",
-    "weights": "not_released",
-    "note": "The page 88runaway.github.io/tacforcing, given as 'Project Website' in arXiv v1 and listing the authors, shows 'Code · Coming soon' (read 2026-11-28; its repository was last pushed 2026-08-28). arXiv v2 links the anonymous page tacforcing-review.pages.dev instead, which has no code or model link, and v2 has no release statement. Weights are not mentioned. Re-checked 2026-12-15: the 88runaway.github.io page still shows 'Code · Coming soon', and a web search for the name with code found no repository."
+    "code": "released",
+    "weights": "released",
+    "note": "Code: github.com/SJTU-DENG-Lab/TacForcing (Apache-2.0, created 2026-12-18, last push 2026-12-18) with UniVTAC evaluation and training scripts. Weights: Hugging Face 88runaway/TacForcing (created 2026-12-18, not gated, about 71 GB; mirror at ModelScope JianboZhou/TacForcing) holds six single-task UniVTAC simulation policies (lift bottle, lift can, pull out key, put bottle in shelf, insert hole, insert tube), about 12.8 GB each; the card says they are pi0.5 Base fine-tuned with a task-specific FTP-1 tactile encoder, under custom TacForcing model terms plus the Gemma Terms of Use. No real-world checkpoints or real-robot code were seen. The project page 88runaway.github.io/tacforcing showed 'Code · Coming soon' on 2026-11-28 and 2026-12-15 and links the repository and both weight mirrors on 2026-12-22; the arXiv v3 page (2026-12-21) has no code link."
    },
-   "license": "not stated",
+   "license": "Apache-2.0 (code); weights under TacForcing model terms and the Gemma Terms of Use",
    "links": {
     "paper": "https://arxiv.org/abs/2608.25798",
-    "project": "https://tacforcing-review.pages.dev/"
+    "project": "https://88runaway.github.io/tacforcing/",
+    "code": "https://github.com/SJTU-DENG-Lab/TacForcing",
+    "weights": "https://huggingface.co/88runaway/TacForcing"
    },
    "sources": [
     "https://arxiv.org/html/2608.25798 (v2: hardware, inputs, outputs, data, results)",
+    "https://arxiv.org/abs/2608.25798v3 (abstract and submission history, read 2026-12-22; v3 revised text and expanded real-world experiments)",
     "https://tacforcing-review.pages.dev/ (per-task results, no code link)",
     "https://arxiv.org/html/2608.25798v1 (project website link; read 2026-11-28)",
-    "https://88runaway.github.io/tacforcing/ ('Code · Coming soon'; read 2026-11-28)"
+    "https://88runaway.github.io/tacforcing/ (results tables, code and weight links; read 2026-12-22)",
+    "https://github.com/SJTU-DENG-Lab/TacForcing (README and repository metadata)",
+    "https://huggingface.co/88runaway/TacForcing (model card, file list, commit history)"
    ],
    "unconfirmed": [
-    "The page with the 'Code · Coming soon' label still shows the v1 results (three real tasks, 69% average); the figures here are from v2 (six tasks, 66%).",
+    "The figures here (six real tasks, 66%; six UniVTAC tasks, 65%) match the v3 abstract and the project page tables; the v3 paper text was not read, so what the expanded real-world experiments added is not checked.",
+    "Whether the real-world policies will be released is not stated; the checkpoints seen are the UniVTAC simulation ones. Files not opened.",
     "The tactile encoder is initialised from the catalog model FTP-1; whether the ftp1_sharpa data itself enters TacForcing's training is not stated, so no uses link was made.",
     "The fingertip sensor is not named; the paper says it produces deformation maps. The Sharpa North arm and hand are not described."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-22"
   },
   {
    "id": "3dtouch",
@@ -5965,9 +5971,9 @@
    "release": {
     "code": "released",
     "weights": "released",
-    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-08). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated, Apache-2.0 on the card) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
+    "note": "Code: github.com/PhanesAI/TouchWAM (created 2026-12-01, last push 2026-12-21; its LICENSE file is CC BY-NC 4.0, and the repository was Apache-2.0 until 2026-12-21). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated; the card said Apache-2.0 until commit 30f71826 on 2026-12-21 and now says CC BY-NC 4.0, with Wan2.2 and UMT5 components under their upstream licenses) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
    },
-   "license": "Apache-2.0 (code and weights)",
+   "license": "CC BY-NC 4.0 (code and weights; changed from Apache-2.0 on 2026-12-21; third-party components keep their own licenses)",
    "links": {
     "paper": "https://arxiv.org/abs/2612.09653",
     "project": "https://touchwam.phanes-ai.com/",
@@ -5995,7 +6001,7 @@
     "Simulation benchmarks are Bench2Dex, DexJoCo, UniVTAC and HandsOn (README); which of them feed touch to the policy was not checked.",
     "TouchAnything-v2, the contact estimator used to label egocentric video, is described on the project page; no separate paper for it was found. Its code repository and checkpoint appeared on 2026-12-08 (README and model card read, weights and code not opened); it predicts palmar MANO contact from RGB video, so it is not catalogued as its own entry."
    ],
-   "checked": "2026-12-10"
+   "checked": "2026-12-22"
   },
   {
    "id": "touchhub",
