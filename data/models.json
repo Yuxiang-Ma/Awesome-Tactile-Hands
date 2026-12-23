@@ -6645,6 +6645,153 @@
     "Venue year 2023 is from the PDF header 'Accepted August, 2023'; volume and DOI not read."
    ],
    "checked": "2026-12-20"
+  },
+  {
+   "id": "feelformer",
+   "name": "FeelFormer",
+   "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+   "authors": "Yifan Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.37032",
+   "kind": "estimation",
+   "summary": "Four consecutive 512x288 egocentric RGB frames and optional camera intrinsics go into a V-JEPA 2.1 ViT-B/16 model that outputs, for both hands on the MANO mesh, hand pose, a surface interaction field, contact and relative tactile response; touch supervision comes from tactile-glove datasets (HumanTouch 115.6 h, TouchScale 90.6 h, EgoTac-SC 34.5 h, EgoTouch 19.8 h, TachinGlove EMF) with OpenTouch held out, and its labels on bare-hand video are used to pretrain tactile forecasting on a robot hand.",
+   "embodiment": "human",
+   "touch": "output",
+   "uses": [
+    {"id": "humantouch", "role": "training", "note": "115.6 h of tactile supervision (project page, Figure 4)"},
+    {"id": "touchscale", "role": "training", "note": "90.6 h of tactile supervision (project page, Figure 4)"},
+    {"id": "egotac_sc", "role": "training", "note": "34.5 h of tactile supervision (project page, Figure 4)"},
+    {"id": "egotouch", "role": "training", "note": "19.8 h of tactile supervision (project page, Figure 4)"},
+    {"id": "tachin_glove_emf", "role": "training", "note": "named as a training source in Figures 1 and 4; hours not stated"},
+    {"id": "opentouch", "role": "evaluation", "note": "2.8 h, the held-out out-of-domain tactile set (Table I caption on the project page)"}
+   ],
+   "own_data": null,
+   "dataset": "touch_aoe",
+   "release": {
+    "code": "released",
+    "weights": "released",
+    "note": "github.com/ant-research/Touch-AoE (created 2026-12-21, no license file) holds the touch_aoe package with FeelFormer inference and visualization; the FeelFormer-Base checkpoint is weights/model.pt in the Hugging Face dataset repo inclusionAI/Touch-AoE (ungated) and on ModelScope (read 2026-12-23)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.37032",
+    "project": "https://ant-research.github.io/Touch-AoE/",
+    "code": "https://github.com/ant-research/Touch-AoE",
+    "weights": "https://huggingface.co/datasets/inclusionAI/Touch-AoE/tree/main/weights"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.37032 (arXiv API metadata and abstract, v1 2026-12-22)",
+    "https://ant-research.github.io/Touch-AoE/ (dataset hours per source, held-out sets, method figure; read 2026-12-23)",
+    "https://github.com/ant-research/Touch-AoE (repo metadata and README; read 2026-12-23)",
+    "https://huggingface.co/datasets/inclusionAI/Touch-AoE (Model Weights and license sections of README.md; read 2026-12-23)"
+   ],
+   "unconfirmed": [
+    "The code README states no license for the Touch-AoE code (bundled V-JEPA files keep MIT), and the dataset license grants no rights to code or weights, so license is 'not stated'.",
+    "The robot hand, its tactile sensors and the forecasting numbers are not named on the project page or README; the arXiv PDF exceeded the fetch size and was not read.",
+    "Which datasets are held out is read from the Table I caption quoted on the project page ('Held-out OakInk2 (geometry) or OpenTouch (touch)'); the other nine public sources (ARCTIC, H2O, HO-Cap, HOI4D, HOT3D, HRDexDB, SHOW3D, TACO, OakInk2) supervise geometry only and are not catalog entries."
+   ],
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "dexwla",
+   "name": "DexWLA",
+   "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+   "authors": "Sharpa et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.35449",
+   "kind": "policy",
+   "summary": "World-language-action model for two 22-DoF Sharpa W01 hands on the Sharpa North robot that takes multi-view images, language and visual prompts and ten-fingertip contact tokens from a Contact Encoder over optical fingertip tactile images (pretrained on 900 h of internal visuotactile data), with a training-only Contact Expert predicting future contact; after pretraining on 32k h of egocentric video and 1,831 h of Sharpa W01 demonstrations it runs at 25 Hz and averages 69.2% over six contact-rich real tasks after fine-tuning (insert battery 100%, reinsert Type-C 30%).",
+   "embodiment": "robot",
+   "touch": "both",
+   "uses": [],
+   "own_data": "About 2,400 h of Sharpa W01 visuotactile teleoperation and play (1,831 h in pre-training), 1,033 h of Sharpa North teleoperation with tactile signals from all ten fingertips (2,508 h after augmentation) and a 900 h internal visuotactile set for the Contact Encoder; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page dexwla.github.io shows only the title and 'Coming soon' (read 2026-12-23); the arXiv HTML v1, read up to character 200,000 of 215,804, states no release of code, weights or data."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.35449",
+    "project": "https://dexwla.github.io"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.35449 (arXiv API metadata and abstract, v1 2026-12-21)",
+    "https://arxiv.org/html/2612.35449v1 (Sec. 2.1 data, 3.2-3.3 training stages and Contact Encoder, 5.4 real platform, contact-rich results; first 200,000 characters read)",
+    "https://dexwla.github.io (read 2026-12-23)"
+   ],
+   "unconfirmed": [
+    "touch 'both': tactile tokens are an input, and the Contact Expert predicts future contact representations during training only (Sec. 3.3.1); it is discarded at deployment.",
+    "The 69.2% six-task mean (69.17%) includes tactile input; no with- and without-touch ablation was found in the text read. Baselines include the catalog's FTP-1 and T-Rex.",
+    "No public catalog dataset is named as training data in the text read; the Sharpa datasets are described as internal."
+   ],
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "sa_semnet",
+   "name": "SA-SEMNet",
+   "title": "SA-SEMNet: A Network Fused Tactile Information and Semantic Attributes for Object Recognition",
+   "authors": "Shengjie Qiu et al.",
+   "year": 2025,
+   "venue": "International Journal of Robotics and Automation 40(5), 2025",
+   "kind": "representation",
+   "summary": "CNN with spatial attention that classifies everyday objects from low-resolution whole-hand tactile frames of a stretchable tactile glove dataset, adding object-category and adjective-attribute scores through a weighted sum of two losses; 95.32% average recognition accuracy.",
+   "embodiment": "human",
+   "touch": "input",
+   "uses": [],
+   "own_data": null,
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The OpenAlex record lists the article as closed access with no repository, code or data link (read 2026-12-23)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.2316/j.2025.206-1210"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.2316/j.2025.206-1210 (abstract, venue, authors)"
+   ],
+   "unconfirmed": [
+    "Full text not read (closed access); the summary rests on the abstract.",
+    "The abstract names the 'Stretchable Tactile Glove dataset' without a citation; it is probably the catalog's STAG (Sundaram et al., Nature 2019), but this was not confirmed, so uses is left empty.",
+    "Number of object classes and the train/test split are not given in the abstract."
+   ],
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "sp_resnet",
+   "name": "SP-ResNet",
+   "title": "A tactile glove for object recognition based on palmar pressure and joint bending strain sensing",
+   "authors": "Xuefeng Zhang et al.",
+   "year": 2025,
+   "venue": "Journal of Measurement Science and Instrumentation 16(2), 2025",
+   "kind": "representation",
+   "summary": "Lightweight ResNet-18 variant that classifies 16 objects from 32x32 tactile images of a Velostat glove with 243 palm pressure units and 126 finger-joint bending-strain units; using both reaches 95.50% precision, 4.33 points above the better single sensor type.",
+   "embodiment": "human",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Three tactile-image sets (palm pressure, joint strain, combined) for 16 objects from the authors' glove; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The OpenAlex record (open access, CC BY) lists no code or data link (read 2026-12-23)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.62756/jmsi.1674-8042.2025017"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.62756/jmsi.1674-8042.2025017 (abstract, venue, authors)"
+   ],
+   "unconfirmed": [
+    "Full text not read; the summary rests on the abstract. How the objects were grasped and how many subjects took part were not checked.",
+    "The model name SP-ResNet is from the abstract; pages 173-185."
+   ],
+   "checked": "2026-12-23"
   }
  ]
 }
