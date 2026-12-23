@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-22"
+  "last_updated": "2026-12-23"
  },
  "datasets": [
   {
@@ -208,6 +208,12 @@
    },
    "used_by": [
     {
+     "name": "FeelFormer, arXiv 2612.37032",
+     "url": "https://arxiv.org/abs/2612.37032",
+     "note": "90.6 h of tactile supervision (project page, Figure 4)",
+     "model": "feelformer"
+    },
+    {
      "name": "TouchAnything, arXiv 2605.13083",
      "url": "https://arxiv.org/abs/2605.13083",
      "note": "Third-party: the TouchScale paper (arXiv 2610.10288, Sec. 4.1) retrains TouchAnything on a 16 h TouchScale subset, on fractions of TouchScale and on the full set.",
@@ -408,6 +414,12 @@
      "url": "https://arxiv.org/abs/2610.22932",
      "note": "Human training data, with a seen-object test set of 179 episodes and an unseen-object test set of 85 episodes; compared against TouchAnything, which the authors reproduce.",
      "model": "ego2contact"
+    },
+    {
+     "name": "FeelFormer, arXiv 2612.37032",
+     "url": "https://arxiv.org/abs/2612.37032",
+     "note": "19.8 h of tactile supervision (project page, Figure 4)",
+     "model": "feelformer"
     },
     {
      "name": "HandTouch, arXiv 2606.19161",
@@ -902,6 +914,12 @@
      "url": "https://arxiv.org/abs/2608.15060",
      "note": "Out-of-domain force-dynamics benchmark only (force cosine, rise and fall F1 after normalizing to [0, 1]); not used for training. Converted to MANO with OpenTouch's own processing instructions.",
      "model": "egotac"
+    },
+    {
+     "name": "FeelFormer, arXiv 2612.37032",
+     "url": "https://arxiv.org/abs/2612.37032",
+     "note": "2.8 h, the held-out out-of-domain tactile set (Table I caption on the project page)",
+     "model": "feelformer"
     },
     {
      "name": "FTP-1, arXiv 2606.13102",
@@ -5166,6 +5184,12 @@
      "own": true
     },
     {
+     "name": "FeelFormer, arXiv 2612.37032",
+     "url": "https://arxiv.org/abs/2612.37032",
+     "note": "34.5 h of tactile supervision (project page, Figure 4)",
+     "model": "feelformer"
+    },
+    {
      "name": "FTP-1, arXiv 2606.13102",
      "url": "https://arxiv.org/abs/2606.13102",
      "note": "'EgoTac-Open' (8.2%), 'EgoTac-Kitchen' (5.5%) and 'EgoTac-Hotel' (3.8%) make up 17.5% of the resampled pretraining mix, with AetherGlove as an array-type sensor. The paper does not say whether these are the EgoTac-SC release; the checkpoint stores them as AetherData_20260331, AetherData_260204_7.5H_v0211 and AetherData_260121_5H_v0211.",
@@ -6534,6 +6558,12 @@
      "url": "https://arxiv.org/abs/2609.20649",
      "note": "World-model pretraining on about 100 h of HumanTouch-system recordings over 50 bimanual tasks (Moxian gloves under MANUS MetaGloves, 320 of 360 taxels per hand kept), together with 5 h of robot data over 6 tasks; adding 100 h of human data raised held-out robot Contact-F1 from 0.55 to 0.71. The public HumanTouch release covers 10 tasks, so this corpus is a different task set.",
      "model": "dextouch_wm"
+    },
+    {
+     "name": "FeelFormer, arXiv 2612.37032",
+     "url": "https://arxiv.org/abs/2612.37032",
+     "note": "115.6 h of tactile supervision (project page, Figure 4)",
+     "model": "feelformer"
     },
     {
      "name": "Spark-0, arXiv 2610.22342",
@@ -13830,7 +13860,15 @@
      "scale": false,
      "diversity": false
     }
-   }
+   },
+   "used_by": [
+    {
+     "name": "FeelFormer, arXiv 2612.37032",
+     "url": "https://arxiv.org/abs/2612.37032",
+     "note": "named as a training source in Figures 1 and 4; hours not stated",
+     "model": "feelformer"
+    }
+   ]
   },
   {
    "id": "bigs",
@@ -16617,6 +16655,132 @@
      "video": true,
      "hand_pose": true,
      "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "touch_aoe",
+   "name": "Touch-AoE",
+   "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+   "authors": "Yifan Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.37032",
+   "summary": "Two egocentric stereo benchmark tracks from Ant Group's Phecda Lab: 406 tactile recordings (12.19 h) in which both hands wear tactile gloves read at 252 sites per hand, each mapped to a MANO vertex, and 239 geometry recordings (11.81 h) with optical motion capture of both hands and 50 objects; released with the FeelFormer weights and its pseudo labels on four bare-hand video sources.",
+   "embodiment": "human",
+   "hand": "tactile gloves x 2 (maker and model not named)",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 252,
+    "coverage": [],
+    "rate_hz": null,
+    "note": "Per hand, targets.npz holds *_response (relative response at 252 sites, shown on the project page as normalized intensity 0-1), *_vertex (site-to-MANO-vertex map over 778 vertices) and contact and validity flags; tactile targets are counted at 30 fps of the stereo video. The glove's native rate, units and site layout are not stated.",
+    "maker": null,
+    "model": null,
+    "principle": "unspecified",
+    "range": null
+   },
+   "modalities": [
+    "egocentric",
+    "hand_pose",
+    "object_pose",
+    "mocap"
+   ],
+   "scale": {
+    "hours": 24,
+    "episodes": 645,
+    "frames": 2592053,
+    "tasks": null,
+    "objects": 50,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [],
+    "text": "645 recordings, 24.00 h, 2,592,053 stereo pairs: tactile track 406 recordings, 1,316,288 pairs, 12.19 h; geometry track 239 recordings, 1,275,765 pairs, 11.81 h; 50 objects in six categories (47 scanned)"
+   },
+   "availability": "public",
+   "access": "Ungated Hugging Face dataset inclusionAI/Touch-AoE (232.3 GB with weights and pseudo labels), mirrored on ModelScope; the card gives hf download --include patterns to fetch the tactile or geometry track alone.",
+   "license": "Touch-AoE Dataset License 1.0 (research and commercial use with attribution)",
+   "caveats": [
+    "Both tracks are released as test splits (configs geometry and tactile, split test); the card calls them ground-truth benchmarks, and no training split of these recordings is listed.",
+    "Touch is a relative response per site, not calibrated force or pressure; the glove maker, model and sampling rate are not named on the card, project page or code README. Tachin Technology is an author affiliation.",
+    "Touch and motion capture are separate recordings: the tactile track pairs stereo video with glove readings, and the geometry track pairs it with optical motion capture of hands and objects.",
+    "MANO-derived annotations fall under the MANO license as well; MANO models are not included. The dataset license grants no rights to the code or the FeelFormer weights in the same repository.",
+    "The repository also holds FeelFormer pseudo labels on EgoDex, Open-AoE, HumanCOIN L1 and NVIDIA Human-1M (1 h edition 0.6 GB, 100 h edition 62.4 GB with 28,047 clips; 2,000 h edition listed as TBD); HumanCOIN-derived labels carry a noncommercial restriction."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.37032",
+    "project": "https://ant-research.github.io/Touch-AoE/",
+    "data": "https://huggingface.co/datasets/inclusionAI/Touch-AoE",
+    "code": "https://github.com/ant-research/Touch-AoE"
+   },
+   "image": "https://ant-research.github.io/Touch-AoE/assets/img/arxiv-20261222/overview.webp",
+   "setup": {
+    "cameras": [
+     {
+      "role": "egocentric",
+      "count": 2,
+      "model": null,
+      "type": "stereo",
+      "resolution": null,
+      "fps": 30,
+      "mount": "head"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "optical_mocap",
+      "system": null,
+      "note": "geometry track only: both hands, fitted to MANO (21 joints, 778 vertices per hand); system not named"
+     },
+     {
+      "target": "object",
+      "method": "optical_mocap",
+      "system": null,
+      "note": "geometry track only: tracked poses for every object in all 239 recordings, linked to scans by asset_id"
+     }
+    ],
+    "other": [
+     "object scans (47 of 50 objects)",
+     "surface interaction field (direction and distance to the nearest object surface) per hand vertex"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/inclusionAI/Touch-AoE (API metadata, top-level listing, README.md including the license section; read 2026-12-23)",
+    "https://arxiv.org/abs/2612.37032 (arXiv API metadata and abstract, v1 2026-12-22)",
+    "https://ant-research.github.io/Touch-AoE/ (read 2026-12-23)",
+    "https://github.com/ant-research/Touch-AoE (repo metadata and README; read 2026-12-23)"
+   ],
+   "unconfirmed": [
+    "Camera mount 'head' is read from the project page ('stereo headset'); the card calls the cameras calibrated stereo fisheye with a KB4 distortion model. 512x288 is the model input size, so resolution is left null.",
+    "frames counts stereo pairs, each counted once, as the card does.",
+    "Glove coverage (tip, phalanx, palm) is not stated; the 252 sites map to MANO vertices, the project page shows 16 illustrative MANO regions per hand, and the card lists a metadata/anatomical_regions.json file.",
+    "Number of participants and task list not stated on the card or project page; the arXiv PDF exceeded the fetch size and was not read.",
+    "The image URL is the project page's Figure 1 path (assets/img/arxiv-20261222/overview.webp) resolved against the page address.",
+    "Files not opened."
+   ],
+   "thumb": "assets/thumbs/touch_aoe.jpg",
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 3,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": true,
      "diversity": false
     }
    }

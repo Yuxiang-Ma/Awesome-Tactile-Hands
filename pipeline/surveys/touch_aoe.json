@@ -1,0 +1,137 @@
+{
+ "id": "touch_aoe",
+ "surveyed": "2026-12-23",
+ "entry": {
+  "id": "touch_aoe",
+  "name": "Touch-AoE",
+  "title": "Touch-AoE: Joint Tactile and Geometric Modeling of Egocentric Hand Manipulation",
+  "authors": "Yifan Yang et al.",
+  "year": 2026,
+  "venue": "arXiv 2612.37032",
+  "summary": "Two egocentric stereo benchmark tracks from Ant Group's Phecda Lab: 406 tactile recordings (12.19 h) in which both hands wear tactile gloves read at 252 sites per hand, each mapped to a MANO vertex, and 239 geometry recordings (11.81 h) with optical motion capture of both hands and 50 objects; released with the FeelFormer weights and its pseudo labels on four bare-hand video sources.",
+  "embodiment": "human",
+  "hand": "tactile gloves x 2 (maker and model not named)",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 252,
+   "coverage": [],
+   "rate_hz": null,
+   "note": "Per hand, targets.npz holds *_response (relative response at 252 sites, shown on the project page as normalized intensity 0-1), *_vertex (site-to-MANO-vertex map over 778 vertices) and contact and validity flags; tactile targets are counted at 30 fps of the stereo video. The glove's native rate, units and site layout are not stated.",
+   "maker": null,
+   "model": null,
+   "principle": "unspecified",
+   "range": null
+  },
+  "modalities": [
+   "egocentric",
+   "hand_pose",
+   "object_pose",
+   "mocap"
+  ],
+  "scale": {
+   "hours": 24,
+   "episodes": 645,
+   "frames": 2592053,
+   "tasks": null,
+   "objects": 50,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [],
+   "text": "645 recordings, 24.00 h, 2,592,053 stereo pairs: tactile track 406 recordings, 1,316,288 pairs, 12.19 h; geometry track 239 recordings, 1,275,765 pairs, 11.81 h; 50 objects in six categories (47 scanned)"
+  },
+  "availability": "public",
+  "access": "Ungated Hugging Face dataset inclusionAI/Touch-AoE (232.3 GB with weights and pseudo labels), mirrored on ModelScope; the card gives hf download --include patterns to fetch the tactile or geometry track alone.",
+  "license": "Touch-AoE Dataset License 1.0 (research and commercial use with attribution)",
+  "caveats": [
+   "Both tracks are released as test splits (configs geometry and tactile, split test); the card calls them ground-truth benchmarks, and no training split of these recordings is listed.",
+   "Touch is a relative response per site, not calibrated force or pressure; the glove maker, model and sampling rate are not named on the card, project page or code README. Tachin Technology is an author affiliation.",
+   "Touch and motion capture are separate recordings: the tactile track pairs stereo video with glove readings, and the geometry track pairs it with optical motion capture of hands and objects.",
+   "MANO-derived annotations fall under the MANO license as well; MANO models are not included. The dataset license grants no rights to the code or the FeelFormer weights in the same repository.",
+   "The repository also holds FeelFormer pseudo labels on EgoDex, Open-AoE, HumanCOIN L1 and NVIDIA Human-1M (1 h edition 0.6 GB, 100 h edition 62.4 GB with 28,047 clips; 2,000 h edition listed as TBD); HumanCOIN-derived labels carry a noncommercial restriction."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2612.37032",
+   "project": "https://ant-research.github.io/Touch-AoE/",
+   "data": "https://huggingface.co/datasets/inclusionAI/Touch-AoE",
+   "code": "https://github.com/ant-research/Touch-AoE"
+  },
+  "image": "https://ant-research.github.io/Touch-AoE/assets/img/arxiv-20261222/overview.webp",
+  "setup": {
+   "cameras": [
+    {
+     "role": "egocentric",
+     "count": 2,
+     "model": null,
+     "type": "stereo",
+     "resolution": null,
+     "fps": 30,
+     "mount": "head"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "optical_mocap",
+     "system": null,
+     "note": "geometry track only: both hands, fitted to MANO (21 joints, 778 vertices per hand); system not named"
+    },
+    {
+     "target": "object",
+     "method": "optical_mocap",
+     "system": null,
+     "note": "geometry track only: tracked poses for every object in all 239 recordings, linked to scans by asset_id"
+    }
+   ],
+   "other": [
+    "object scans (47 of 50 objects)",
+    "surface interaction field (direction and distance to the nearest object surface) per hand vertex"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/inclusionAI/Touch-AoE (API metadata, top-level listing, README.md including the license section; read 2026-12-23)",
+   "https://arxiv.org/abs/2612.37032 (arXiv API metadata and abstract, v1 2026-12-22)",
+   "https://ant-research.github.io/Touch-AoE/ (read 2026-12-23)",
+   "https://github.com/ant-research/Touch-AoE (repo metadata and README; read 2026-12-23)"
+  ],
+  "unconfirmed": [
+   "Camera mount 'head' is read from the project page ('stereo headset'); the card calls the cameras calibrated stereo fisheye with a KB4 distortion model. 512x288 is the model input size, so resolution is left null.",
+   "frames counts stereo pairs, each counted once, as the card does.",
+   "Glove coverage (tip, phalanx, palm) is not stated; the 252 sites map to MANO vertices, the project page shows 16 illustrative MANO regions per hand, and the card lists a metadata/anatomical_regions.json file.",
+   "Number of participants and task list not stated on the card or project page; the arXiv PDF exceeded the fetch size and was not read.",
+   "The image URL is the project page's Figure 1 path (assets/img/arxiv-20261222/overview.webp) resolved against the page address.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "Touch-AoE Dataset License 1.0",
+  "redistribution": "allowed",
+  "quote": "You may use the Touch-AoE dataset for research and commercial purposes with attribution to Touch-AoE.",
+  "url": "https://huggingface.co/datasets/inclusionAI/Touch-AoE"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/inclusionAI/Touch-AoE",
+  "access": "open",
+  "format": "per recording left.mp4, right.mp4 and targets.npz; metadata as parquet and jsonl; object scans; FeelFormer weights at weights/model.pt",
+  "total_size": "232.3 GB",
+  "per_episode": null,
+  "partial_fetch": "hf download --include patterns per track (tactile/*, metadata/tactile_*) or per file"
+ },
+ "channels": [
+  {"name": "left.mp4 / right.mp4", "kind": "camera", "shape": "stereo pair, native aspect ratio varies (16:10, 4:3)", "rate_hz": 30, "unit": "RGB video", "frame": "head-worn stereo fisheye", "note": "from the dataset card; files not opened"},
+  {"name": "targets.npz *_response", "kind": "tactile_grid", "shape": "(252,) per hand", "rate_hz": 30, "unit": "relative response", "frame": "glove sites mapped to MANO vertices by *_vertex", "note": "tactile track; from the dataset card; files not opened"},
+  {"name": "targets.npz contact / valid", "kind": "contact_flag", "shape": "per hand", "rate_hz": 30, "unit": "flag", "frame": "MANO surface (778 vertices)", "note": "API returns response, contact, valid and weight shaped [hand, 778]; from the dataset card; files not opened"},
+  {"name": "geometry hand pose", "kind": "hand_pose", "shape": "21 joints, 778 vertices per hand", "rate_hz": null, "unit": "not documented", "frame": "camera", "note": "geometry track; from the dataset card; files not opened"},
+  {"name": "object_poses.npz", "kind": "object_pose", "shape": "per tracked object", "rate_hz": null, "unit": "not documented", "frame": "camera", "note": "geometry track; from the dataset card; files not opened"},
+  {"name": "surface interaction field and geometric contact", "kind": "other", "shape": "per hand vertex", "rate_hz": null, "unit": "direction and distance", "frame": "MANO surface", "note": "geometry track; from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "metadata/tactile_test.jsonl, metadata/geometry_test.jsonl (and parquet)",
+  "count": 645,
+  "fields": ["track", "objects"],
+  "tasks": [],
+  "scenes": []
+ }
+}

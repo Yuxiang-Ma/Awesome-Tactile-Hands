@@ -2,77 +2,55 @@
  "runs": {
   "discovery": {
    "flow": "discovery",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "model": "claude-opus-5-5",
-   "reviewed": 62,
+   "reviewed": 61,
    "added": {
-    "datasets": 0,
-    "models": 1,
+    "datasets": 1,
+    "models": 4,
     "hardware": 0
    },
-   "updated": 1,
+   "updated": 0,
    "queue_left": 340,
    "searches": [
-    "电子皮肤 灵巧手 数据集",
     "tactile hand dataset ModelScope OR OpenDataLab",
     "egocentric video tactile glove dataset",
-    "tactile foundation model multi-finger hand open source"
+    "tactile foundation model multi-finger hand open source",
+    "tactile glove dataset dexterous manipulation"
    ],
    "for_the_owner": [
-    "Judgment call: TAPTIC (Hugging Face org, 5 members, no paper or project page) publishes Panda + right XHand LeRobot sets with 3-axis force at all five fingertips and a tactile_raw folder, Apache-2.0 and ungated: TAPTIC/whiteboard (100 episodes, 25,861 frames at 10 fps) and TAPTIC/grasp_plastic_glasses_wobig (80 episodes). The cards have no task text, authors or paper, so both are held as later; say if they should be added as datasets now. https://huggingface.co/TAPTIC"
+    "Viewer samples wanted: Touch-AoE (new, public and ungated, 232.3 GB; one tactile recording is left.mp4, right.mp4 and targets.npz) https://huggingface.co/datasets/inclusionAI/Touch-AoE",
+    "Judgment call: FeelTheForce (arXiv 2506.01944) records human touch with one magnetometer pad under the glove's thumb and runs its force-prediction policy on a Franka parallel-jaw gripper; rejected as gripper-only. Say if glove-trained policies deployed on grippers should count as models."
    ],
    "notes": [
-    "Queue positions 0-59 decided: 58 rejects (3 of them TAPTIC eval rollouts, rejected as policy evaluations), 1 model (touch_state_ae_lstm, arXiv 2503.07757), 1 duplicate (TachinPose-VET weights); 2 TAPTIC demonstration sets from the org page recorded as later.",
-    "TachinPose-VET weights appeared on Hugging Face on 2026-12-22 with inference code on GitHub (release v1.5.1); the model entry was moved to code and weights released in this discovery run because the status scan does not watch that new repo.",
-    "TacFRS (arXiv 2612.30045), the top-scoring candidate, uses gripper-mounted ViTaMin-B sensors; AgiBot World (arXiv 2503.06669) puts its visuo-tactile sensors on a gripper only. Both rejected.",
-    "All four search queries returned only items already in the catalog (ADL-21, OpenTouch, TouchScale, EgoTouch, TouchSight, FEEL, HandSense, Dex-MPTD, WireFishing-M, STAG, LingBot-Touch, FTP-1, Sparsh-skin, TouchWAM) or already in reviewed.json (TacViT, T3, FreeTacMan, Ti3D-contact, ST-MNIST, the Mendeley e-skin record); no new keys from the sweep.",
-    "komokomo7 keeps uploading Sciurus17 gripper ACT checkpoints and rollouts under 'tactile' names; 29 more rejected tonight."
+    "Queue positions 0-59 decided: 1 dataset (Touch-AoE, under both its arXiv and Hugging Face keys), 3 models from the queue (DexWLA, SA-SEMNet, SP-ResNet), 1 lead (the arXiv 2612.32297 tactile world-model review) and 54 rejects; FeelFormer was added from the Touch-AoE paper, and arXiv 2609.09597 from the review's references was rejected (simulated touch only).",
+    "python3 pipeline/merge_entry.py pipeline/surveys/touch_aoe.json was refused by the shell twice; the survey's entry was appended to data/datasets.json by hand as merge_entry.py does (append, indent 1), and build_readme.py --validate passed afterwards.",
+    "Touch-AoE does not name its glove (252 sites per hand, matching no catalogued glove); Tachin Technology is an author affiliation, so no hardware was linked.",
+    "SA-SEMNet trains on a 'Stretchable Tactile Glove dataset' that is probably STAG; uses was left empty because the closed-access paper could not be read to confirm it.",
+    "All four search queries returned only items already in the catalog (OpenTouch, EgoTouch, TouchSight, TouchScale, HandSense, FEEL, DexViTac, TacCompress, TactiDex, DeskTask-Tac, Spark-0/HumanTouch, Ego2Real, DexMani, FTP-1, Sparsh-skin, TouchWAM, LingBot-Touch) or in reviewed.json (Ti3D-contact, T3, TacViT, AdvDex, the heterogeneous tactile representation paper); no new keys from the sweep.",
+    "The TAPTIC demonstration sets (TAPTIC/whiteboard, TAPTIC/grasp_plastic_glasses_wobig) still wait on the owner's call from 2026-12-22; three more TAPTIC eval rollouts were rejected tonight."
    ],
-   "started": "2026-12-22T06:30:02Z",
-   "finished": "2026-12-22T06:39:49Z",
+   "started": "2026-12-23T06:30:02Z",
+   "finished": "2026-12-23T06:53:34Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 6 changed files, 1 new entries"
+   "guard": "nightly guard passed: 9 changed files, 5 new entries",
+   "scan_problems": [
+    "arXiv: 1 of 16 queries for 2026-12-02 to 2026-12-23 not answered; the next run asks again"
+   ]
   },
   "status": {
    "flow": "status",
-   "date": "2026-12-22",
-   "model": "claude-sonnet-5-5",
-   "reviewed": 11,
-   "added": {
-    "datasets": 0,
-    "models": 0,
-    "hardware": 0
-   },
-   "updated": 5,
-   "searches": [
-    "ExoBridge tactile dataset code release",
-    "TouchBench tactile dexterous hand dataset release",
-    "TacRoss tactile dataset code weights",
-    "Text2Touch tactile code weights github",
-    "GradTac dataset release tactile",
-    "TouchAnything dexterous hand code weights huggingface"
-   ],
-   "for_the_owner": [
-    "Judgment call, TouchWAM: the code and the PHANES-AI/TouchWAM-Pretrain weights moved from Apache-2.0 to CC BY-NC 4.0 on 2026-12-21 (new LICENSE files, commit 30f71826). The catalog license now reads CC BY-NC 4.0; check whether the README license badge or any text says Apache-2.0 for this model.",
-    "Judgment call, TacForcing: only the six UniVTAC simulation policies are released, under custom TacForcing model terms plus the Gemma Terms of Use. release.weights is set to released with the scope in the note; change it if you want real-robot checkpoints to be the bar.",
-    "No dataset became public tonight and no new gate appeared, so no viewer samples are wanted and nothing to apply for."
-   ],
-   "notes": [
-    "Signals (13). Priority 1 and 2 (11): reviewed. Priority 3 (2, DexTacWAM links_removed and HRDexDB page_text): both datasets are already public, so they are outside tonight's scope and have no edit.",
-    "TacForcing (arXiv v2 -> v3, 2026-12-21): the v3 abstract has the same numbers (65% simulation, 66% real world). The project page 88runaway.github.io/tacforcing, which read 'Code · Coming soon' on 2026-12-15, now links github.com/SJTU-DENG-Lab/TacForcing (Apache-2.0), Hugging Face 88runaway/TacForcing and ModelScope JianboZhou/TacForcing. The repository and weights were created 2026-12-18, three days before v3. Links, license, release, sources and checked updated; the v3 paper text was not read.",
-    "TouchWAM (hf_license, gh_license, gh_readme, hf_commit): the Hugging Face commit log shows three license commits on 2026-12-21 and the GitHub LICENSE file is the CC BY-NC 4.0 text. The 13 -> 15 file count matches the LICENSE and THIRD_PARTY_LICENSE.txt files in the current listing (earlier listing not compared). License, release note and checked (2026-12-22) updated.",
-    "CoMaR (hf_commit, 19,148 -> 19,790 files): 25 commits on 2026-12-22, all episode or index uploads. Scale text, access and the upload caveat updated; availability stays partial because the card still says the release is in progress.",
-    "HTD (arxiv_journal_ref, dataset and model): venue set to IROS 2026 on both entries. The Hugging Face commit on 2026-12-22 (aa289e1a) only changed the Dataset Viewer examples, so there is no data change; HTD model checked set to 2026-12-22.",
-    "PaXini Paper Bag Challenge (gh_readme): repository pushed 2026-12-22; the Hugging Face dataset has no commit after 2026-12-19, and the GitHub page shows the same 391-episode, 7-class dataset and the MIT license. No catalog fact changed, so no edit and no log line.",
-    "Deep check was partial: 59 entries were listed and 6 got a web search (exobridge, touchbench, tacross, text2touch, gradtac, touchanything). The tacross search was typed 'TacRoss' and returned nothing about it, so tacross was effectively not checked. Text2Touch's old project page still reads 'View Code (Coming soon)', while the catalog already records its GitHub repository. No new code, data or weights were seen for these six. The other 53 entries and the authors' GitHub and Hugging Face organisations were not looked at; later nights pick them up.",
-    "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run; nobody contacted."
-   ],
-   "started": "2026-12-22T09:30:01Z",
-   "finished": "2026-12-22T09:40:02Z",
-   "ok": true,
-   "review_exit": 0,
-   "guard": "nightly guard passed: 10 changed files, 1 new entries"
+   "date": "2026-12-23",
+   "started": "2026-12-23T09:30:02Z",
+   "finished": "2026-12-23T09:36:40Z",
+   "ok": false,
+   "review_exit": 1,
+   "guard": "nightly guard passed: 10 changed files, 5 new entries",
+   "model": "sonnet",
+   "guard_output": [
+    "nightly guard passed: 10 changed files, 5 new entries"
+   ]
   }
  }
 }

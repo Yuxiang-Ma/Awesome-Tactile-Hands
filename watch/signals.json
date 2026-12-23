@@ -1,19 +1,9 @@
 {
- "generated": "2026-12-22T09:37:13Z",
+ "generated": "2026-12-23T09:36:39Z",
  "baseline": false,
- "urls_checked": 577,
- "seconds": 431,
+ "urls_checked": 588,
+ "seconds": 397,
  "signals": [
-  {
-   "kind": "dataset",
-   "id": "comar",
-   "name": "CoMaR",
-   "url": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman",
-   "priority": 1,
-   "type": "hf_commit",
-   "detail": "files 19148 -> 19790, last modified 2026-12-22T09:33:13.000Z",
-   "availability": "partial"
-  },
   {
    "kind": "dataset",
    "id": "dextacwam",
@@ -21,22 +11,80 @@
    "url": "https://huggingface.co/collections/JensenYuan/dextacwam-6aba3aa25d3362d882cdefbc",
    "priority": 1,
    "type": "links_added",
-   "detail": "https://huggingface.co/front/build/kube-c6977ed/index.js https://huggingface.co/front/build/kube-c6977ed/katex.css https://huggingface.co/front/build/kube-c6977ed/style.css",
+   "detail": "https://huggingface.co/front/build/kube-d7c0574/index.js https://huggingface.co/front/build/kube-d7c0574/katex.css https://huggingface.co/front/build/kube-d7c0574/style.css",
+   "availability": "public"
+  },
+  {
+   "kind": "dataset",
+   "id": "htd",
+   "name": "Humanoid Touch Dream (HTD)",
+   "url": "https://humanoid-touch-dream.github.io/",
+   "priority": 1,
+   "type": "links_added",
+   "detail": "https://huggingface.co/datasets/chrisyrniu/HumanoidTouchDream_OXT",
    "availability": "public"
   },
   {
    "kind": "model",
-   "id": "touchwam",
-   "name": "TouchWAM",
-   "url": "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain",
+   "id": "adept",
+   "name": "ADEPT",
+   "url": "https://github.com/NVlabs/Dex",
    "priority": 1,
-   "type": "hf_license",
-   "detail": "apache-2.0 -> cc-by-nc-4.0",
+   "type": "gh_release",
+   "detail": "None -> v1.1.0 2026-12-23",
    "availability": {
     "code": "released",
-    "weights": "released",
-    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-08). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated, Apache-2.0 on the card) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
+    "weights": "not_released",
+    "note": "The project page now links github.com/NVlabs/Dex (pushed 2026-12-15, 193 stars). Its README lists 'ADEPT: Pre-train reposing, post-train an FMB insertion teacher and distill a perceptive student', with a tutorial for Rizon-Sharpa FMB insertion and TacMap tactile images for the visuotactile student. The tutorial calls these 'maintained dex-rl/program-environment recipes, not established reproductions of the paper's runs', and the README says the real-robot path is not in the repository. No pretrained checkpoint is offered: checkpoints are outputs of the user's own training runs. Robot models, objects and insertion datasets come from the separate Hugging Face dataset nvidia/dex-assets (ungated, 8.7 GB, no license on the card). Read 2026-12-16."
    }
+  },
+  {
+   "kind": "model",
+   "id": "adept",
+   "name": "ADEPT",
+   "url": "https://github.com/NVlabs/Dex",
+   "priority": 1,
+   "type": "gh_readme",
+   "detail": "README changed",
+   "availability": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "The project page now links github.com/NVlabs/Dex (pushed 2026-12-15, 193 stars). Its README lists 'ADEPT: Pre-train reposing, post-train an FMB insertion teacher and distill a perceptive student', with a tutorial for Rizon-Sharpa FMB insertion and TacMap tactile images for the visuotactile student. The tutorial calls these 'maintained dex-rl/program-environment recipes, not established reproductions of the paper's runs', and the README says the real-robot path is not in the repository. No pretrained checkpoint is offered: checkpoints are outputs of the user's own training runs. Robot models, objects and insertion datasets come from the separate Hugging Face dataset nvidia/dex-assets (ungated, 8.7 GB, no license on the card). Read 2026-12-16."
+   }
+  },
+  {
+   "kind": "model",
+   "id": "htd",
+   "name": "HTD (Humanoid Transformer with Touch Dreaming)",
+   "url": "https://humanoid-touch-dream.github.io/",
+   "priority": 1,
+   "type": "links_added",
+   "detail": "https://huggingface.co/datasets/chrisyrniu/HumanoidTouchDream_OXT",
+   "availability": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "github.com/chrisyrniu/humanoid-touch-dream (MIT, last push 2026-11-02) holds htd_policy/ with HTD, MXT and ACT training code, and example whole-body-controller checkpoints; the README links no manipulation-policy checkpoint and tells users to train on their own demonstrations (read 2026-11-03)."
+   }
+  },
+  {
+   "kind": "dataset",
+   "id": "comar",
+   "name": "CoMaR",
+   "url": "https://arxiv.org/abs/2612.22294",
+   "priority": 2,
+   "type": "arxiv_version",
+   "detail": "1 -> 2",
+   "availability": "partial"
+  },
+  {
+   "kind": "dataset",
+   "id": "dextraverse",
+   "name": "DextraVerse",
+   "url": "https://huggingface.co/datasets/ntumars/DextraVerse_OXT",
+   "priority": 2,
+   "type": "hf_commit",
+   "detail": "files 49 -> 49, last modified 2026-12-23T06:07:45.000Z",
+   "availability": "public"
   },
   {
    "kind": "dataset",
@@ -45,17 +93,7 @@
    "url": "https://huggingface.co/datasets/chrisyrniu/HumanoidTouchDream_OXT",
    "priority": 2,
    "type": "hf_commit",
-   "detail": "files 889 -> 890, last modified 2026-12-22T05:02:44.000Z",
-   "availability": "public"
-  },
-  {
-   "kind": "dataset",
-   "id": "htd",
-   "name": "Humanoid Touch Dream (HTD)",
-   "url": "https://arxiv.org/abs/2604.13015",
-   "priority": 2,
-   "type": "arxiv_journal_ref",
-   "detail": "None -> 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026, pp. 4991-4998",
+   "detail": "files 890 -> 898, last modified 2026-12-23T06:13:21.000Z",
    "availability": "public"
   },
   {
@@ -69,73 +107,27 @@
    "availability": "public"
   },
   {
-   "kind": "model",
-   "id": "htd",
-   "name": "HTD (Humanoid Transformer with Touch Dreaming)",
-   "url": "https://arxiv.org/abs/2604.13015",
-   "priority": 2,
-   "type": "arxiv_journal_ref",
-   "detail": "None -> 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026, pp. 4991-4998",
-   "availability": {
-    "code": "released",
-    "weights": "not_released",
-    "note": "github.com/chrisyrniu/humanoid-touch-dream (MIT, last push 2026-11-02) holds htd_policy/ with HTD, MXT and ACT training code, and example whole-body-controller checkpoints; the README links no manipulation-policy checkpoint and tells users to train on their own demonstrations (read 2026-11-03)."
-   }
-  },
-  {
-   "kind": "model",
-   "id": "tacforcing",
-   "name": "TacForcing",
-   "url": "https://arxiv.org/abs/2608.25798",
-   "priority": 2,
-   "type": "arxiv_version",
-   "detail": "2 -> 3",
-   "availability": {
-    "code": "announced",
-    "weights": "not_released",
-    "note": "The page 88runaway.github.io/tacforcing, given as 'Project Website' in arXiv v1 and listing the authors, shows 'Code · Coming soon' (read 2026-11-28; its repository was last pushed 2026-08-28). arXiv v2 links the anonymous page tacforcing-review.pages.dev instead, which has no code or model link, and v2 has no release statement. Weights are not mentioned. Re-checked 2026-12-15: the 88runaway.github.io page still shows 'Code · Coming soon', and a web search for the name with code found no repository."
-   }
-  },
-  {
-   "kind": "model",
-   "id": "touchwam",
-   "name": "TouchWAM",
-   "url": "https://github.com/PhanesAI/TouchWAM",
-   "priority": 2,
-   "type": "gh_readme",
-   "detail": "README changed",
-   "availability": {
-    "code": "released",
-    "weights": "released",
-    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-08). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated, Apache-2.0 on the card) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
-   }
-  },
-  {
-   "kind": "model",
-   "id": "touchwam",
-   "name": "TouchWAM",
-   "url": "https://github.com/PhanesAI/TouchWAM",
-   "priority": 2,
-   "type": "gh_license",
-   "detail": "Apache-2.0 -> NOASSERTION",
-   "availability": {
-    "code": "released",
-    "weights": "released",
-    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-08). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated, Apache-2.0 on the card) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
-   }
-  },
-  {
-   "kind": "model",
-   "id": "touchwam",
-   "name": "TouchWAM",
-   "url": "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain",
+   "kind": "dataset",
+   "id": "trex",
+   "name": "T-Rex",
+   "url": "https://huggingface.co/datasets/zekaiwang/trex_dataset",
    "priority": 2,
    "type": "hf_commit",
-   "detail": "files 13 -> 15, last modified 2026-12-21T15:02:38.000Z",
+   "detail": "files 7903 -> 7903, last modified 2026-12-23T00:29:14.000Z",
+   "availability": "public"
+  },
+  {
+   "kind": "model",
+   "id": "spark_0",
+   "name": "Spark-0",
+   "url": "https://arxiv.org/abs/2610.22342",
+   "priority": 2,
+   "type": "arxiv_version",
+   "detail": "1 -> 2",
    "availability": {
     "code": "released",
     "weights": "released",
-    "note": "Code: github.com/PhanesAI/TouchWAM (Apache-2.0, created 2026-12-01, last push 2026-12-08). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated, Apache-2.0 on the card) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
+    "note": "Code: github.com/XsparkAI/Spark-0 (MIT, created 2026-10-16, last push 2026-10-24), linked from the project page, plus a Spark_0 policy in XPolicyLab. Weights: the README's Model Zoo links huggingface.co/TianxingChen/Spark-0, which holds pretrain_spark_0/ (10.2 GB, not gated, card states no license), read via the HF API on 2026-10-25. The project page marks SparkArena-Sim code 'Coming soon'."
    }
   },
   {
@@ -145,7 +137,7 @@
    "url": "https://huggingface.co/collections/JensenYuan/dextacwam-6aba3aa25d3362d882cdefbc",
    "priority": 3,
    "type": "links_removed",
-   "detail": "https://huggingface.co/front/build/kube-9c160a2/index.js https://huggingface.co/front/build/kube-9c160a2/katex.css https://huggingface.co/front/build/kube-9c160a2/style.css",
+   "detail": "https://huggingface.co/front/build/kube-c6977ed/index.js https://huggingface.co/front/build/kube-c6977ed/katex.css https://huggingface.co/front/build/kube-c6977ed/style.css",
    "availability": "public"
   },
   {
@@ -155,110 +147,114 @@
    "url": "https://snuvclab.github.io/HRDexDB/",
    "priority": 3,
    "type": "page_text",
-   "detail": "text length 3412 -> 3202",
+   "detail": "text length 3202 -> 3186",
    "availability": "public"
   }
  ],
  "deep_check_tonight": [
   {
    "kind": "dataset",
-   "id": "bimanual_large_grasp"
+   "id": "ace_data_0"
   },
   {
    "kind": "dataset",
-   "id": "comar"
+   "id": "bvt20"
   },
   {
    "kind": "dataset",
-   "id": "dexumi"
+   "id": "dex_mptd"
   },
   {
    "kind": "dataset",
-   "id": "exobridge"
+   "id": "dexvitac"
   },
   {
    "kind": "dataset",
-   "id": "gradtac"
+   "id": "gist_vta"
   },
   {
    "kind": "dataset",
-   "id": "htac"
+   "id": "himodex"
   },
   {
    "kind": "dataset",
-   "id": "lasr_grasp_stability"
+   "id": "kaiwu"
   },
   {
    "kind": "dataset",
-   "id": "paxini_omnisharing"
+   "id": "mt_hoi"
   },
   {
    "kind": "dataset",
-   "id": "rss_dual_arm_tactile"
+   "id": "realdexumi"
   },
   {
    "kind": "dataset",
-   "id": "tacross"
+   "id": "sharpa_origami"
   },
   {
    "kind": "dataset",
-   "id": "tacwam_wetlab"
+   "id": "tactalign"
   },
   {
    "kind": "dataset",
-   "id": "talos_electrician_wirenuts"
+   "id": "talos_electrician_conduit"
   },
   {
    "kind": "dataset",
-   "id": "touchbench"
+   "id": "tams_elastic_glove"
   },
   {
    "kind": "dataset",
-   "id": "vtg"
+   "id": "touchscale"
+  },
+  {
+   "kind": "dataset",
+   "id": "wuji_grasp_pilot"
   },
   {
    "kind": "model",
-   "id": "adadexgrasp"
+   "id": "adept"
   },
   {
    "kind": "model",
-   "id": "am_tec"
+   "id": "anyrotate"
   },
   {
    "kind": "model",
-   "id": "audiotactile_esn"
+   "id": "bat_wam"
   },
   {
    "kind": "model",
-   "id": "biview_touch"
+   "id": "card"
   },
   {
    "kind": "model",
-   "id": "cgp"
+   "id": "contact_neural_dynamics"
   },
   {
    "kind": "model",
-   "id": "dap"
+   "id": "decal"
   },
   {
    "kind": "model",
-   "id": "dexfit"
+   "id": "dexflex"
   },
   {
    "kind": "model",
-   "id": "dexmani"
+   "id": "dexmemer"
   },
   {
    "kind": "model",
-   "id": "dexninja"
+   "id": "dexscrew"
   },
   {
    "kind": "model",
-   "id": "dextachil_rl"
+   "id": "dextag"
   },
   {
    "kind": "model",
-   "id": "dextouch_wm"
+   "id": "dexwla"
   },
   {
    "kind": "model",
@@ -314,90 +310,94 @@
   },
   {
    "kind": "model",
-   "id": "scs"
+   "id": "sa_semnet"
   },
   {
    "kind": "model",
-   "id": "stick_roller"
+   "id": "sp_resnet"
   },
   {
    "kind": "model",
-   "id": "tacbpm"
+   "id": "t_aog"
   },
   {
    "kind": "model",
-   "id": "tachoi"
+   "id": "tacgnn"
   },
   {
    "kind": "model",
-   "id": "tacross"
+   "id": "tacot"
   },
   {
    "kind": "model",
-   "id": "tactful"
+   "id": "tactalign"
   },
   {
    "kind": "model",
-   "id": "tactilegcn"
+   "id": "tactile_viewgcn"
   },
   {
    "kind": "model",
-   "id": "taptactouch"
+   "id": "tactofind"
   },
   {
    "kind": "model",
-   "id": "text2touch"
+   "id": "tavi"
   },
   {
    "kind": "model",
-   "id": "tma"
+   "id": "tk_stgn"
   },
   {
    "kind": "model",
-   "id": "touch_dexterity"
+   "id": "touch2trace"
   },
   {
    "kind": "model",
-   "id": "touchanything"
+   "id": "touch_state_ae_lstm"
   },
   {
    "kind": "model",
-   "id": "touchhub"
+   "id": "touchbridge"
   },
   {
    "kind": "model",
-   "id": "touchwgnn"
+   "id": "touchtwin"
   },
   {
    "kind": "model",
-   "id": "tte_handover"
+   "id": "transdex"
   },
   {
    "kind": "model",
-   "id": "unitachand"
+   "id": "unidex_vitac"
   },
   {
    "kind": "model",
-   "id": "uvta"
+   "id": "usdconvnet_dg"
   },
   {
    "kind": "model",
-   "id": "vint_net"
+   "id": "vihope"
   },
   {
    "kind": "model",
-   "id": "vitacformer"
+   "id": "vitacdex"
   },
   {
    "kind": "model",
-   "id": "vt_wm"
+   "id": "vitam"
   },
   {
    "kind": "model",
-   "id": "vtg_ms_gcn"
+   "id": "vtao_bimanip"
+  },
+  {
+   "kind": "model",
+   "id": "witac"
   }
  ],
- "not_fully_released": 179,
+ "not_fully_released": 181,
  "errors": [],
  "problems": [],
  "sources_failed": []
