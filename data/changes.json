@@ -2,6 +2,78 @@
  "changes": [
   {
    "kind": "added",
+   "target": "model",
+   "id": "foco_wam",
+   "text": "FoCo-WAM (arXiv 2612.34891): dual-arm world action model that predicts how finger contact forces and outcomes change under a proposed motion for an LLM planner; pretrained on 1,000 h of human video with sEMG-estimated finger forces and post-trained on 100 demonstrations from LinkerHand L25 hands with ten-channel finger force; real Plug Charger success 30% -> 70% over vision alone; code, weights and human data announced.",
+   "source": "https://arxiv.org/abs/2612.34891",
+   "date": "2026-12-24",
+   "flow": "discovery"
+  },
+  {
+   "kind": "added",
+   "target": "model",
+   "id": "tacspace",
+   "text": "TacSpace (arXiv 2612.39639): language-conditioned flow-matching policy for an XHand on a UR5 that queries local visual and three-axis fingertip tactile features (600 taxels) at hand-surface anchors; 77.8% mean over six real tasks against 62.2% for the best vision-only baseline; no release.",
+   "source": "https://arxiv.org/abs/2612.39639",
+   "date": "2026-12-24",
+   "flow": "discovery"
+  },
+  {
+   "kind": "added",
+   "target": "model",
+   "id": "tacrefinenet",
+   "text": "TacRefineNet (IEEE RA-L, arXiv 2509.25746): tactile-only Siamese policy from Xiaomi Robotics that corrects wrist pose from current and target 11x9 fingertip tactile images, trained on 156,007 MuJoCo samples and run zero-shot on an 11-DoF five-finger hand; 80.7% fixed-target success on seen objects; code on GitHub (MIT), no weights.",
+   "source": "https://github.com/NoneJou072/tacrefinenet",
+   "date": "2026-12-24",
+   "flow": "discovery"
+  },
+  {
+   "kind": "added",
+   "target": "model",
+   "id": "rlmp",
+   "text": "RLMP (Biomimetics 10(3), 2025): glove-demonstration-seeded RL grasping on a six-DoF five-finger hand with 5x5 fingertip pressure arrays, plus a Tactile-Driven DCNN that recognises four objects from fingertip pressure at 98.5%; data on request, no code.",
+   "source": "https://doi.org/10.3390/biomimetics10030186",
+   "date": "2026-12-24",
+   "flow": "discovery"
+  },
+  {
+   "kind": "added",
+   "target": "model",
+   "id": "fakp",
+   "text": "FAKP (arXiv 2612.30865): Force-Aware Keypoint Policies for tongs and tweezers that anticipate tool-transmitted force from visual keypoints and fingertip touch; mainly a gripper with two 3-axis tactile sensors, extended to a multi-finger hand with thumb, index and middle fingertip sensors (8 demonstrations); no code.",
+   "source": "https://arxiv.org/abs/2612.30865",
+   "date": "2026-12-24",
+   "flow": "discovery"
+  },
+  {
+   "kind": "released",
+   "target": "model",
+   "id": "adept",
+   "text": "ADEPT: trained checkpoints are now offered. The NVlabs/Dex v1.1.0 release notes (2026-12-23) point to the gated Hugging Face repository nvidia/ADEPT for a Rizon-Sharpa reposing teacher and Rizon-Sharpa and Kuka-Allegro FMB insertion teachers; the notes say these are not the runs the paper reports, and no visuotactile student checkpoint is named. Weights not_released -> released (accept-conditions gate, files not opened); code stays released.",
+   "source": "https://github.com/NVlabs/Dex/releases/tag/v1.1.0",
+   "date": "2026-12-24",
+   "flow": "status"
+  },
+  {
+   "kind": "updated",
+   "target": "dataset",
+   "id": "comar",
+   "text": "CoMaR: upload still in progress on Hugging Face, 19,790 -> 25,778 files and 1.9 TB stored on 2026-12-24, after episode commits on 2026-12-23 (screw and unscrew lightbulb, assemble and disassemble toy airplane) and a card refresh that now names 119 tasks, against 104 in the paper; availability stays partial.",
+   "source": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman",
+   "date": "2026-12-24",
+   "flow": "status"
+  },
+  {
+   "kind": "updated",
+   "target": "dataset",
+   "id": "dextacwam",
+   "text": "DexTacWAM: the Open-X-Tactile repository JensenYuan/DexTacWAM_OXT was updated to v2 on 2026-12-23, adding per-side arm and hand joint action labels (absolute controller targets, 30 Hz) to all six zarr.zip task files, now 572.0 GB; other arrays and the 595 trajectories are unchanged per the card.",
+   "source": "https://huggingface.co/datasets/JensenYuan/DexTacWAM_OXT",
+   "date": "2026-12-24",
+   "flow": "status"
+  },
+  {
+   "kind": "added",
    "target": "dataset",
    "id": "touch_aoe",
    "text": "Touch-AoE (arXiv 2612.37032): egocentric stereo benchmark from Ant Group's Phecda Lab with 406 tactile-glove recordings (12.19 h, 252 sites per hand mapped to MANO vertices, relative response) and 239 motion-capture geometry recordings (11.81 h) over 50 objects; public and ungated on Hugging Face (232.3 GB with weights and pseudo labels) under the Touch-AoE Dataset License 1.0, released as test splits.",

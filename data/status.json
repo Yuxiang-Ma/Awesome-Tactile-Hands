@@ -2,55 +2,73 @@
  "runs": {
   "discovery": {
    "flow": "discovery",
-   "date": "2026-12-23",
+   "date": "2026-12-24",
    "model": "claude-opus-5-5",
-   "reviewed": 61,
+   "reviewed": 60,
    "added": {
-    "datasets": 1,
-    "models": 4,
+    "datasets": 0,
+    "models": 5,
     "hardware": 0
    },
    "updated": 0,
    "queue_left": 340,
    "searches": [
-    "tactile hand dataset ModelScope OR OpenDataLab",
     "egocentric video tactile glove dataset",
     "tactile foundation model multi-finger hand open source",
-    "tactile glove dataset dexterous manipulation"
+    "tactile glove dataset dexterous manipulation",
+    "full-hand tactile dataset release Hugging Face"
    ],
    "for_the_owner": [
-    "Viewer samples wanted: Touch-AoE (new, public and ungated, 232.3 GB; one tactile recording is left.mp4, right.mp4 and targets.npz) https://huggingface.co/datasets/inclusionAI/Touch-AoE",
-    "Judgment call: FeelTheForce (arXiv 2506.01944) records human touch with one magnetometer pad under the glove's thumb and runs its force-prediction policy on a Franka parallel-jaw gripper; rejected as gripper-only. Say if glove-trained policies deployed on grippers should count as models."
+    "Judgment call: FAKP (arXiv 2612.30865) was added as a model although its main tong experiments run on a parallel-jaw gripper; only a short extension (8 demonstrations) uses a multi-finger hand with thumb, index and middle fingertip sensors. Say if such gripper-first papers should be rejected instead.",
+    "Judgment call: FoCo-WAM's announced 1,000 h human visuo-tactile dataset was not added as a dataset because its finger forces are estimated from wrist sEMG, with no touch sensor on the hand. Say if sEMG-estimated finger force should count as hand touch."
    ],
    "notes": [
-    "Queue positions 0-59 decided: 1 dataset (Touch-AoE, under both its arXiv and Hugging Face keys), 3 models from the queue (DexWLA, SA-SEMNet, SP-ResNet), 1 lead (the arXiv 2612.32297 tactile world-model review) and 54 rejects; FeelFormer was added from the Touch-AoE paper, and arXiv 2609.09597 from the review's references was rejected (simulated touch only).",
-    "python3 pipeline/merge_entry.py pipeline/surveys/touch_aoe.json was refused by the shell twice; the survey's entry was appended to data/datasets.json by hand as merge_entry.py does (append, indent 1), and build_readme.py --validate passed afterwards.",
-    "Touch-AoE does not name its glove (252 sites per hand, matching no catalogued glove); Tachin Technology is an author affiliation, so no hardware was linked.",
-    "SA-SEMNet trains on a 'Stretchable Tactile Glove dataset' that is probably STAG; uses was left empty because the closed-access paper could not be read to confirm it.",
-    "All four search queries returned only items already in the catalog (OpenTouch, EgoTouch, TouchSight, TouchScale, HandSense, FEEL, DexViTac, TacCompress, TactiDex, DeskTask-Tac, Spark-0/HumanTouch, Ego2Real, DexMani, FTP-1, Sparsh-skin, TouchWAM, LingBot-Touch) or in reviewed.json (Ti3D-contact, T3, TacViT, AdvDex, the heterogeneous tactile representation paper); no new keys from the sweep.",
-    "The TAPTIC demonstration sets (TAPTIC/whiteboard, TAPTIC/grasp_plastic_glasses_wobig) still wait on the owner's call from 2026-12-22; three more TAPTIC eval rollouts were rejected tonight."
+    "Queue positions 0-59 decided: 5 models (FoCo-WAM, TacRefineNet, RLMP, FAKP, TacSpace) and 55 rejects, 34 of them unrelated inclusionAI LLM and benchmark repos (plus Open-AoE, video and hand pose without touch) picked up because inclusionAI publishes the catalog's Touch-AoE; the 'hf publisher of a catalog entry' source will keep feeding that org's releases.",
+    "Three Mario12355 LeRobot Diffusion Policy checkpoints trained on the catalog's dexh13_box_weight were rejected (no paper, stock method retrained); the all78 card says it was only evaluated offline and its decisions do not change when the tactile values are swapped.",
+    "TacSpace's hand is called only 'XHand'; its 12 DoF and 120 three-axis taxels per fingertip match robotera_xhand1, but no hardware was linked because models do not carry hardware links and the paper does not name the model.",
+    "All four search queries returned only items already in the catalog (OpenTouch, EgoTouch, TouchScale, TouchSight, HandSense, FEEL, FTP-1, Sparsh-skin, TactiDex, DeskTask-Tac, LET-Dex, STAG, WireFishing-M, LingBot-Touch via press) or in reviewed.json (TouchWAM, T3, Spark-0, AdvDex, DexMani, Ego2Real, HT-Bench, the heterogeneous tactile representation paper, FreeTacMan, HA-Multi-Samples, carsonk10/tactile_data_full); no new keys from the sweep. Queries 10, 11 and 0 repeat last night's sweep."
    ],
-   "started": "2026-12-23T06:30:02Z",
-   "finished": "2026-12-23T06:53:34Z",
+   "started": "2026-12-24T06:30:01Z",
+   "finished": "2026-12-24T06:40:04Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 9 changed files, 5 new entries",
-   "scan_problems": [
-    "arXiv: 1 of 16 queries for 2026-12-02 to 2026-12-23 not answered; the next run asks again"
-   ]
+   "guard": "nightly guard passed: 6 changed files, 5 new entries"
   },
   "status": {
    "flow": "status",
-   "date": "2026-12-23",
-   "started": "2026-12-23T09:30:02Z",
-   "finished": "2026-12-23T09:36:40Z",
-   "ok": false,
-   "review_exit": 1,
-   "guard": "nightly guard passed: 10 changed files, 5 new entries",
-   "model": "sonnet",
-   "guard_output": [
-    "nightly guard passed: 10 changed files, 5 new entries"
-   ]
+   "date": "2026-12-24",
+   "model": "claude-sonnet-5-5",
+   "reviewed": 10,
+   "added": {
+    "datasets": 0,
+    "models": 0,
+    "hardware": 0
+   },
+   "updated": 3,
+   "searches": [
+    "BiGS tactile glove dataset release code",
+    "DexHLM tactile dataset release Hugging Face",
+    "OSMO tactile glove human-to-robot dataset code release",
+    "RoboTacDex dataset release",
+    "TipDex VTLA tactile dataset code",
+    "EgoExplorer tactile dataset release"
+   ],
+   "for_the_owner": [
+    "Judgment call, ADEPT: release.weights is set to released because the NVlabs/Dex v1.1.0 notes point to the gated Hugging Face repository nvidia/ADEPT (accept-conditions gate, license tag mit, empty card, files not opened). The notes say the checkpoints are simulation teachers and not the paper's runs, and no visuotactile student is named. Change it if real-robot or student checkpoints should be the bar, and check the license text once the gate is accepted: the code is under the NVIDIA License.",
+    "No dataset became public tonight and no new gate appeared on a dataset, so no viewer samples are wanted and nothing to apply for."
+   ],
+   "notes": [
+    "Signals (10). Priority 1 (2): CoMaR hf_commit reviewed and updated; DexTacWAM links_added is only Hugging Face front-end asset hashes (kube-ad531c0 replacing kube-d7c0574, also the P3 links_removed), but the collection page showed DexTacWAM_OXT as updated one day earlier, and its commit log shows the v2 action-label update of 2026-12-23, so the entry was updated for that.",
+    "Priority 3 (8): ADEPT gh_push is the v1.0.0 and v1.1.0 releases of 2026-12-23 (see the log); no edit for TACIT (page text +130 characters, only link is still the website repository LAIYANHOU/TACIT-website, pushed 2026-12-24, static site files; checked set to 2026-12-24). No edit for T-AOG (page text -9 characters; entry checked 2026-12-11) and FeelFormer and Touch-AoE (same page, length unchanged at 12,465; the page still links GitHub, Hugging Face and ModelScope; the Hugging Face dataset inclusionAI/Touch-AoE shows a commit on 2026-12-23, ungated, 232.3 GB, not diffed). SharpaDex v1.0 (sharpa.com home page, +49 characters) and the Talos wire-nut sample (datarade page, +29 characters) show no catalog-relevant change in the text read.",
+    "CoMaR: the card figure alt text and the README say 119 tasks while the paper says 104 and the task table was not counted, so the catalog keeps tasks 104 and records the card figure in the scale text and caveat.",
+    "Deep check was partial: 62 entries were listed and 6 got a web search (bigs, dexhlm, osmo, robotacdex, tipdex_vtla, egoexplorer). None showed a new release; the BiGS search returned unrelated glove work, the DexHLM search did not show the paper's data link, and the OSMO search did not settle where its demonstration data is hosted. The other 56 entries and the authors' GitHub and Hugging Face organisations were not looked at; later nights pick them up.",
+    "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run; nobody contacted."
+   ],
+   "started": "2026-12-24T09:30:01Z",
+   "finished": "2026-12-24T09:38:40Z",
+   "ok": true,
+   "review_exit": 0,
+   "guard": "nightly guard passed: 10 changed files, 5 new entries"
   }
  }
 }
