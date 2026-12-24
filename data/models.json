@@ -3814,7 +3814,7 @@
     "The ring fingertip has no sensor; the tactile sample rate is not stated apart from the 20 Hz recorder.",
     "In simulation the gain is smaller (peg 14.8% against 2.5%, cube stacking 20.9% against 10.7%); fruit placement ties and handover shows no clear advantage."
    ],
-   "checked": "2026-12-21"
+   "checked": "2026-12-24"
   },
   {
    "id": "fingereye",
@@ -4980,28 +4980,31 @@
    "dataset": null,
    "release": {
     "code": "released",
-    "weights": "not_released",
-    "note": "The project page now links github.com/NVlabs/Dex (pushed 2026-12-15, 193 stars). Its README lists 'ADEPT: Pre-train reposing, post-train an FMB insertion teacher and distill a perceptive student', with a tutorial for Rizon-Sharpa FMB insertion and TacMap tactile images for the visuotactile student. The tutorial calls these 'maintained dex-rl/program-environment recipes, not established reproductions of the paper's runs', and the README says the real-robot path is not in the repository. No pretrained checkpoint is offered: checkpoints are outputs of the user's own training runs. Robot models, objects and insertion datasets come from the separate Hugging Face dataset nvidia/dex-assets (ungated, 8.7 GB, no license on the card). Read 2026-12-16."
+    "weights": "released",
+    "note": "Update 2026-12-24: GitHub releases v1.0.0 and v1.1.0 of NVlabs/Dex were published on 2026-12-23 (source archives only). The v1.1.0 notes say a stage can be skipped by 'downloading a trained checkpoint from the nvidia/ADEPT Hugging Face repository': a Rizon-Sharpa reposing teacher and Rizon-Sharpa and Kuka-Allegro FMB insertion teachers after post-training, and that the published ADEPT checkpoints are not the runs the paper reports. The repository huggingface.co/nvidia/ADEPT exists, is behind an accept-conditions gate (files not opened, card empty, license tag mit), and no visuotactile student checkpoint is named in the notes. Earlier note, read 2026-12-16: The project page now links github.com/NVlabs/Dex (pushed 2026-12-15, 193 stars). Its README lists 'ADEPT: Pre-train reposing, post-train an FMB insertion teacher and distill a perceptive student', with a tutorial for Rizon-Sharpa FMB insertion and TacMap tactile images for the visuotactile student. The tutorial calls these 'maintained dex-rl/program-environment recipes, not established reproductions of the paper's runs', and the README says the real-robot path is not in the repository. No pretrained checkpoint was offered on that date (superseded by the update above). Robot models, objects and insertion datasets come from the separate Hugging Face dataset nvidia/dex-assets (ungated, 8.7 GB, no license on the card). Read 2026-12-16."
    },
-   "license": "NVIDIA License (non-commercial, research or evaluation only, NVIDIA processors only)",
+   "license": "NVIDIA License (non-commercial, research or evaluation only, NVIDIA processors only) for the code; the nvidia/ADEPT weights repository carries a license tag mit, its card is empty",
    "links": {
     "paper": "https://arxiv.org/abs/2608.19182",
     "project": "https://adept-dexterity.github.io/",
-    "code": "https://github.com/NVlabs/Dex"
+    "code": "https://github.com/NVlabs/Dex",
+    "weights": "https://huggingface.co/nvidia/ADEPT"
    },
    "sources": [
     "https://arxiv.org/abs/2608.19182 (abstract page)",
     "https://arxiv.org/html/2608.19182 (hardware, Table 4; first 100,000 characters read)",
     "https://adept-dexterity.github.io/ (venue CoRL 2026, pipeline; code link; read 2026-12-16)",
     "https://github.com/NVlabs/Dex (README, LICENSE, docs/manual/tutorial-adept.md; read 2026-12-16)",
-    "https://huggingface.co/datasets/nvidia/dex-assets (file listing)"
+    "https://huggingface.co/datasets/nvidia/dex-assets (file listing)",
+    "https://github.com/NVlabs/Dex/releases/tag/v1.1.0 (release notes, weights pointer; read 2026-12-24)",
+    "https://huggingface.co/nvidia/ADEPT (gate page, license tag; read 2026-12-24)"
    ],
    "unconfirmed": [
     "The fingertip sensors are described only as 'a vision-based tactile sensor' on each Sharpa fingertip; maker and model are not named in the pages read, and the hand is called a '22 DoF Sharpa five-fingered hand', not Sharpa Wave.",
     "Policy training uses simulated touch; recorded touch enters only at real deployment. The KUKA-Allegro student has no touch.",
     "The released code covers Rizon-Sharpa FMB insertion and Kuka-Allegro insertion in simulation; the repository does not say which source revision produced the paper's runs, and dish-rack placement from the paper is not a maintained recipe."
    ],
-   "checked": "2026-12-19"
+   "checked": "2026-12-24"
   },
   {
    "id": "text2touch",
