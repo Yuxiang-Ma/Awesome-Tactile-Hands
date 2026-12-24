@@ -6816,6 +6816,180 @@
     "The model name SP-ResNet is from the abstract; pages 173-185."
    ],
    "checked": "2026-12-23"
+  },
+  {
+   "id": "foco_wam",
+   "name": "FoCo-WAM",
+   "title": "FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents",
+   "authors": "Jiachen Zhang et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.34891",
+   "kind": "world_model",
+   "summary": "Dual-arm world action model that takes images, a proposed motion and a finger-force history and predicts how contact forces and outcomes (jamming, slip, obstructed motion) change relative to holding still, so an LLM planner can revise the action; pretrained on 1,000 h of human video with sEMG-estimated five-finger forces, post-trained on 100 Plug Charger demonstrations from two LinkerHand L25 hands with ten-channel finger force sensing, it raises real success from 30% to 70% (10 trials) and RoboDojo stage progress from 20.8 to 42.2.",
+   "embodiment": "robot",
+   "touch": "both",
+   "uses": [],
+   "own_data": "1,000 h of human demonstrations with egocentric stereo video, 3D hand pose and five-finger forces estimated from wrist sEMG (announced for release; forces are not measured at the hand), and 100 real Plug Charger demonstrations on LinkerHand L25 hands with ten-channel finger force; the robot data is not announced.",
+   "dataset": null,
+   "release": {
+    "code": "announced",
+    "weights": "announced",
+    "note": "The arXiv abstract (v1, 2026-12-21) says 'We will release our code, pre-trained models, and human visuo-tactile dataset.' No repository or project URL is given in the paper text read (first 100,000 of 130,497 characters)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.34891"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.34891 (arXiv API metadata and abstract, v1 2026-12-21)",
+    "https://arxiv.org/html/2612.34891 (pre-training data, real LinkerHand L25 setup, post-training demonstrations, Plug Charger and RoboDojo results; first 100,000 characters read)"
+   ],
+   "unconfirmed": [
+    "The finger force sensor on the LinkerHand L25 is described only as 'ten-channel finger-force adapters'; its maker and principle are not named in the text read.",
+    "RoboDojo runs a dual-arm ARX X5 in Isaac Sim; the paper does not say whether its end effectors are hands or grippers, so the simulated numbers may not involve a hand.",
+    "Only one physical task (Plug Charger, 10 matched initial poses) is reported; no real run with reactive force feedback alone.",
+    "The human pre-training forces come from wrist sEMG, so the announced human dataset was not added as a catalog dataset (no tactile sensing on the hand)."
+   ],
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "tacspace",
+   "name": "TacSpace",
+   "title": "TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation",
+   "authors": "Xingting Li et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.39639",
+   "kind": "policy",
+   "summary": "Language-conditioned flow-matching policy for a 12-DoF XHand on a UR5 that samples the hand surface by forward kinematics into the RGB-D scene cloud and a cloud of three-axis fingertip taxels (120 per fingertip, 600 per hand), then queries local visual-tactile features at those hand anchors; one multi-task policy averages 77.8% over six real tasks (board wiping 93.3%, water dripping 43.3%) against 62.2% for the best vision-only baseline FP3.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "80 teleoperated demonstrations per task for six tasks (480) plus 30 each for two out-of-distribution adaptations, recorded on a UR5 with a right XHand driven by an HTC Vive tracker and a MANUS glove; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The project page tacspace2026.github.io links only the arXiv paper and videos (read 2026-12-24); the paper makes no release commitment for code, data or weights."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.39639",
+    "project": "https://tacspace2026.github.io"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.39639 (arXiv API metadata and abstract, v1 2026-12-23)",
+    "https://arxiv.org/html/2612.39639 (hardware, taxel count, demonstrations, per-task results, baselines)",
+    "https://tacspace2026.github.io (read 2026-12-24)"
+   ],
+   "unconfirmed": [
+    "The tactile sensor maker is not named; 12 DoF and 120 three-axis taxels per fingertip match the catalog's XHAND 1 record (robotera_xhand1, 5 x 120 points), but the paper says only 'XHand', so the model was not confirmed.",
+    "No ablation that removes tactile input is reported for success rate; the 13.4-point gain is over vision-only 3D policies (DP3 61.1%, FP3 62.2%), and tactile zeroing appears only in a drift analysis."
+   ],
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "tacrefinenet",
+   "name": "TacRefineNet",
+   "title": "TacRefineNet: Goal-Conditioned Tactile Grasp Refinement for Edge-Prominent Objects",
+   "authors": "Shuaijun Wang et al.",
+   "year": 2025,
+   "venue": "IEEE RA-L (arXiv 2509.25746)",
+   "kind": "policy",
+   "summary": "Tactile-only Siamese policy that takes current and target multi-finger tactile images (11x9 piezoresistive taxels per fingertip) with hand-joint configurations and outputs corrective wrist pose increments in a regrasp loop; trained on 156,007 MuJoCo samples from 15 plates, discs and rods and deployed zero-shot on an 11-DoF five-fingered hand, reaching 80.7% (fixed target) and 59.3% (random target) success on seen objects at 10 degrees and 10 mm.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "156,007 simulated tactile samples from 15 objects in MuJoCo; no real training data. Not released as a dataset.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "not_released",
+    "note": "The project site links github.com/NoneJou072/tacrefinenet (MIT, created 2026-07-15, last push 2026-08-07, top level mivt/ and experiments/, README empty; read 2026-12-24). No checkpoint is linked; the site's 'Dataset' button points back to the arXiv paper."
+   },
+   "license": "MIT",
+   "links": {
+    "paper": "https://arxiv.org/abs/2509.25746",
+    "project": "https://sites.google.com/view/tacrefinenet",
+    "code": "https://github.com/NoneJou072/tacrefinenet"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2509.25746 (arXiv API metadata and abstract, v2 2026-07-21)",
+    "https://arxiv.org/html/2509.25746v2 (sensor layout, Xiaomi Robotics affiliation, real-world results)",
+    "https://sites.google.com/view/tacrefinenet (code link, RA-L venue; read 2026-12-24)",
+    "https://github.com/NoneJou072/tacrefinenet (repo metadata; read 2026-12-24)"
+   ],
+   "unconfirmed": [
+    "The hand and sensor maker are not named; the paper calls the sensors custom piezoresistive arrays (11x9 per fingertip, about 1.1 mm spacing, 0-255 output). All authors are listed with Xiaomi Robotics.",
+    "RA-L is from the project site; volume and DOI not read.",
+    "The repository's files were not opened; whether it holds the training code for this paper is inferred from the project site's Code link."
+   ],
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "rlmp",
+   "name": "RLMP",
+   "title": "Human-like Dexterous Grasping Through Reinforcement Learning and Multimodal Perception",
+   "authors": "Wen Qi et al.",
+   "year": 2025,
+   "venue": "Biomimetics 10(3), 186, 2025",
+   "kind": "policy",
+   "summary": "Grasping framework for a 6-DoF tactile five-finger hand with a 5x5 pressure array (0-5 N) on each fingertip: demonstrations from an operator's IMU and flex-sensor glove seed a reinforcement-learning policy that adjusts finger kinematics from real-time tactile feedback, and a Tactile-Driven DCNN recognises the grasped object from spatiotemporal fingertip pressure patterns (98.5% on four objects: rubber doll, bouncy ball, plastic cup, paper cup).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Fingertip pressure recordings from RL grasps of four objects and glove demonstrations by eight operators (more than 10 trials per object type); available from the corresponding author on request.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The MDPI article (open access, CC BY) mentions no code release; its data availability statement says raw data is available from the corresponding author upon reasonable request (read 2026-12-24)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.3390/biomimetics10030186"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.3390/biomimetics10030186 (abstract, venue, authors)",
+    "https://www.mdpi.com/2313-7673/10/3/186 (hand, fingertip sensor arrays, glove, objects, data availability)"
+   ],
+   "unconfirmed": [
+    "The hand and its tactile sensors are not named; Section 3.3 describes the tactile input as a 25x5 matrix (five 5x5 arrays).",
+    "Total number of tactile samples is not reported."
+   ],
+   "checked": "2026-12-24"
+  },
+  {
+   "id": "fakp",
+   "name": "FAKP",
+   "title": "Force-Aware Keypoint Policies: Visuo-Tactile Generalization for Tool-Use",
+   "authors": "Yuka Ariki et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.30865",
+   "kind": "policy",
+   "summary": "Transformer policy for tong and tweezer use that fuses a few visual tool keypoints with fingertip tactile signals by cross-attention to anticipate the force the tool will transmit, and conditions action generation on that estimate; main experiments use a parallel-jaw gripper with two 3-axis fingertip tactile sensors (55 tong demonstrations, six tongs, three held out), with an extension to a multi-finger hand carrying tactile sensors on the thumb, index and middle fingertips (8 demonstrations).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "55 tong and 18 tweezer demonstrations on a gripper and 8 on a multi-finger hand; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv HTML v1 (2026-12-18) mentions no code, weights or data release and links no repository (read 2026-12-24)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.30865"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.30865 (arXiv API metadata and abstract, v1 2026-12-18)",
+    "https://arxiv.org/html/2612.30865 (gripper and multi-finger hand setups, tactile sensors, demonstration counts)"
+   ],
+   "unconfirmed": [
+    "The multi-finger hand is not named, and its results are a short extension; the headline numbers come from the gripper. Kept as in scope because the policy is also trained and run on a three-fingertip tactile hand.",
+    "The gripper sensor (4x4 elastic hemispheres over 12x12 pressure nodes, 3-axis force) is read as one per finger, two in total; the paper does not state the count."
+   ],
+   "checked": "2026-12-24"
   }
  ]
 }
