@@ -1,955 +1,313 @@
 {
- "generated": "2026-12-24T06:33:35Z",
+ "generated": "2026-12-25T06:42:04Z",
  "log": [
-  "arXiv recent (2026-12-03 to 2026-12-24): 4 new",
-  "arXiv backfill 2025-07 (2025-07-01 to 2025-10-01): 9 new",
-  "OpenAlex search recent (2026-11-24 to 2026-12-24): 10 new",
-  "OpenAlex search backfill 2025-01 (2025-01-01 to 2025-04-01): 38 new",
-  "OpenAlex citations of 190 catalog papers: 224 new",
-  "Hugging Face: 232 new from name searches, 59 new from publishers of catalog entries",
-  "GitHub: 8 new"
+  "arXiv recent (2026-12-04 to 2026-12-25): 4 new",
+  "arXiv backfill 2025-10 (2025-10-01 to 2026-01-01): 8 new",
+  "OpenAlex search recent (2026-11-25 to 2026-12-25): 6 new; 2 of 5 queries not answered",
+  "OpenAlex search backfill 2025-04 (2025-04-01 to 2025-07-01): 38 new; 3 of 5 queries not answered",
+  "OpenAlex citations of 190 catalog papers: 0 new; 5 papers not looked up",
+  "Hugging Face: 229 new from name searches, 24 new from publishers of catalog entries",
+  "GitHub: 9 new"
  ],
- "problems": [],
- "sources_failed": [],
- "new_tonight": 110,
+ "problems": [
+  "OpenAlex search: 2 of 5 queries for 2026-11-25 to 2026-12-25 not answered; the next run asks again",
+  "OpenAlex search: 3 of 5 queries for 2025-04-01 to 2025-07-01 not answered; the next run asks again",
+  "OpenAlex citations: 8 of 8 lists and 5 paper lookups not answered; the next run asks again"
+ ],
+ "sources_failed": [
+  "OpenAlex"
+ ],
+ "new_tonight": 60,
  "queued": 400,
- "dropped_low_score": 283,
+ "dropped_low_score": 46,
  "candidates": [
   {
-   "key": "arxiv:2612.36281",
-   "title": "4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation",
-   "date": "2026-12-22",
-   "url": "https://arxiv.org/abs/2612.36281",
-   "authors": "Haoming Li et al.",
-   "abstract": "Tactile sensing is critical for contact-rich manipulation, yet tactile sensors remain costly, fragile, and absent from most robot datasets. We present 4DTac, which lets robot policies perceive and predict contact without tactile hardware by treating touch as 3D geometry. 4DTac introduces three components. (i) A geometry-driven procedure that synthesizes pseudo-tactile signals from object geometry and pose. (ii) A lightweight 3D-aware renderer that infers these signals from camera-derived scene geometry and robot kinematics alone, enabling sensor-free deployment. (iii) A dedicated tactile expert that integrates the rendered signals into a world action model as a 4D tactile modality, jointly predicting tactile dynamics, video, 3D pointmaps, and actions. Without a tactile sensor, adding 4DTac raises the world action model flex-$π$ on the touch-centric UniVTAC benchmark from 78.8% to 82.8%, above the sensor-reading TacDyn-WAM, and a Code-as-Policies pipeline from 64.0% to 97.4%; flex-$π$ + 4DTac reaches 98.7% and 92.3% on LIBERO and LIBERO-Plus. On real tactile data, rendered images keep the open-loop errors of the visuo-tactile policy VTAM far closer to those with its GelSight input than with no contact. Fine-tuned only in a digital twin, flex-$π$ + 4DTac raises zero-shot success over flex-$π$ on a real UR5 arm without tactile sensors from 63.3% to 73.3%.",
-   "score": 14.5,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:vt_wm",
-    "openalex cites dataset:ftp1_sharpa",
-    "openalex cites model:tacforcing",
-    "openalex cites dataset:dextacwam",
-    "openalex cites model:lingbot_touch"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "arxiv:2612.34891",
-   "title": "FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents",
-   "date": "2026-12-21",
-   "url": "https://arxiv.org/abs/2612.34891",
-   "authors": "Jiachen Zhang et al.",
-   "abstract": "Fine-grained manipulation is often decided by millimeters, yet robot agents built on large language models (LLMs) plan mainly from images and observe contact forces only after an action has failed. We introduce FoCo-WAM, a force-enhanced counterfactual world action model that equips an LLM planner with physical foresight before acting. Given a proposed motion, FoCo-WAM predicts how contact forces and physical outcomes (such as jamming, slip, or obstructed motion) will change relative to holding still, so the planner can identify failure modes and refine the action before execution. We pre-train visuo-tactile priors on 1,000 h of human demonstrations and transfer them into a single task-agnostic dual-arm model trained with scale-normalized objectives that prevent action-ignoring shortcuts. At inference time, FoCo-WAM evaluates local action perturbations at low latency, calibrates force scale online to unseen contact stiffnesses, and uses uncertainty gating to regulate when counterfactual guidance modifies a proposed action. Across five contact-rich bimanual tasks in RoboDojo, an LLM agent equipped with FoCo-WAM more than doubles average stage progress over vision alone (20.8 to 42.2 out of 100) and outperforms reactive force feedback (24.1) by 18.1 points; on a physical dual-arm robot, it lifts task success from 30% to 70% over vision alone. We will release our code, pre-trained models, and human visuo-tactile dataset.",
-   "score": 9.5,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:vt_wm"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.3390/aisens0004781773",
-   "title": "Toward Humanoid Tactile Intelligence: Scaling Iontronic Skins from Sensing to Cognition",
-   "date": "2026-12-22",
-   "url": "https://doi.org/10.3390/aisens0004781773",
-   "authors": "Zhibin Li et al.",
-   "abstract": "Humanoid robots rely on touch to perceive their physical surroundings and manipulate objects. Iontronic skins can combine sensing functions with mechanical compliance. However, a sensory system in a robotic system requires coordinated sensing, readout, and interpretation. This review examines these challenges through three interconnected themes: iontronic sensing, signal modulation, and tactile cognition. Focusing on iontronic sensors, we discuss sensing mechanisms, ionic dynamics, and material and structural designs for reliable, scalable skin integration. We then review electrical readout interfaces, array addressing, signal encoding, and near-sensor processing, highlighting how these strategies determine the spatial and temporal information available for tactile perception. We further explore tactile learning, edge inference, multimodal fusion, and tactile-guided decision-making, drawing on related tactile technologies where iontronic demonstrations remain limited. Finally, we outline challenges and future directions in long-term reliability, task-adaptive acquisition, transferable tactile representations, and closed-loop robotic interaction. By connecting iontronic sensing with information processing and embodied intelligence, this review provides a framework for advancing large-scale iontronic skins toward dexterous manipulation, whole-body perception, and safe human–robot interaction.",
-   "score": 9.0,
-   "hints": [],
-   "found_by": [
-    "openalex cites dataset:stag",
-    "openalex cites model:touch_dexterity",
-    "openalex cites model:tavi",
-    "openalex cites dataset:sparsh_x"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.1016/j.birob.2025.100217",
-   "title": "SoftGrasp: Adaptive grasping for dexterous hand based on multimodal imitation learning",
-   "date": "2025-01-28",
-   "url": "https://doi.org/10.1016/j.birob.2025.100217",
-   "authors": "Yihong Li et al.",
-   "abstract": "Biomimetic grasping is crucial for robots to interact with the environment and perform complex tasks, making it a key focus in robotics and embodied intelligence. However, achieving human-level finger coordination and force control remains challenging due to the need for multimodal perception, including visual, kinesthetic, and tactile feedback. Although some recent approaches have demonstrated remarkable performance in grasping diverse objects, they often rely on expensive tactile sensors or are restricted to rigid objects. To address these challenges, we introduce SoftGrasp, a novel multimodal imitation learning approach for adaptive, multi-stage grasping of objects with varying sizes, shapes, and hardness. First, we develop an immersive demonstration platform with force feedback to collect rich, human-like grasping datasets. Inspired by human proprioceptive manipulation, this platform gathers multimodal signals, including visual images , robot finger joint angles, and joint torques, during demonstrations. Next, we utilize a multi-head attention mechanism to align and integrate multimodal features, dynamically allocating attention to ensure comprehensive learning. On this basis, we design a behavior cloning method based on an angle-torque loss function, enabling multimodal imitation learning. Finally, we validate SoftGrasp in extensive experiments across various scenarios, demonstrating its ability to adaptively adjust joint forces and finger angles based on real-time input",
+   "key": "arxiv:2510.09229",
+   "title": "Glovity: Learning Dexterous Contact-Rich Manipulation via Spatial Wrench Feedback Teleoperation System",
+   "url": "https://arxiv.org/abs/2510.09229",
+   "date": "2025-10-10",
+   "authors": "Yuyang Gao et al.",
+   "abstract": "We present Glovity, a novel, low-cost wearable teleoperation system that integrates a spatial wrench (force-torque) feedback device with a haptic glove featuring fingertip Hall sensor calibration, enabling feedback-rich dexterous manipulation. Glovity addresses key challenges in contact-rich tasks by providing intuitive wrench and tactile feedback, while overcoming embodiment gaps through precise retargeting. User studies demonstrate significant improvements: wrench feedback boosts success rates in book-flipping tasks from 48% to 78% and reduces completion time by 25%, while fingertip calibration enhances thin-object grasping success significantly compared to commercial glove. Furthermore, incorporating wrench signals into imitation learning (via DP-R3M) achieves high success rate in novel contact-rich scenarios, such as adaptive page flipping and force-aware handovers. All hardware designs, software will be open-sourced. Project website: https://glovity.github.io/",
    "score": 7.5,
    "hints": [
-    "hand",
-    "dataset",
+    "glove",
     "model"
    ],
    "found_by": [
-    "openalex backfill 2025-01"
+    "arxiv backfill 2025-10"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "hf:models/mario12355/dexh13_box_weight_dp_tactile_all78",
-   "title": "Mario12355/dexh13_box_weight_dp_tactile_all78",
-   "url": "https://huggingface.co/Mario12355/dexh13_box_weight_dp_tactile_all78",
-   "date": "2026-12-23",
-   "authors": "Mario12355",
-   "abstract": "lerobot safetensors diffusion-policy tactile-robotics dexh13 robotics dataset:Mario12355/dexh13_box_weight_tactile",
-   "score": 7.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "hf models 'tactile'",
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/mario12355/dexh13_box_weight_dp_tactile_foldb",
-   "title": "Mario12355/dexh13_box_weight_dp_tactile_foldB",
-   "url": "https://huggingface.co/Mario12355/dexh13_box_weight_dp_tactile_foldB",
-   "date": "2026-12-23",
-   "authors": "Mario12355",
-   "abstract": "lerobot safetensors diffusion-policy tactile-robotics dexh13 robotics dataset:Mario12355/dexh13_box_weight_tactile",
-   "score": 7.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "hf models 'tactile'",
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/mario12355/dexh13_box_weight_dp_tactile_folda",
-   "title": "Mario12355/dexh13_box_weight_dp_tactile_foldA",
-   "url": "https://huggingface.co/Mario12355/dexh13_box_weight_dp_tactile_foldA",
-   "date": "2026-12-23",
-   "authors": "Mario12355",
-   "abstract": "lerobot safetensors diffusion-policy tactile-robotics dexh13 robotics dataset:Mario12355/dexh13_box_weight_tactile",
-   "score": 7.0,
-   "hints": [
-    "dataset",
-    "model"
-   ],
-   "found_by": [
-    "hf models 'tactile'",
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "arxiv:2507.09117",
-   "title": "Towards Human-level Dexterity via Robot Learning",
-   "url": "https://arxiv.org/abs/2507.09117",
-   "date": "2025-07-12",
-   "authors": "Gagan Khandate",
-   "abstract": "Dexterous intelligence -- the ability to perform complex interactions with multi-fingered hands -- is a pinnacle of human physical intelligence and emergent higher-order cognitive skills. However, contrary to Moravec's paradox, dexterous intelligence in humans appears simple only superficially. Many million years were spent co-evolving the human brain and hands including rich tactile sensing. Achieving human-level dexterity with robotic hands has long been a fundamental goal in robotics and represents a critical milestone toward general embodied intelligence. In this pursuit, computational sensorimotor learning has made significant progress, enabling feats such as arbitrary in-hand object reorientation. However, we observe that achieving higher levels of dexterity requires overcoming very fundamental limitations of computational sensorimotor learning. I develop robot learning methods for highly dexterous multi-fingered manipulation by directly addressing these limitations at their root cause. Chiefly, through key studies, this disseration progressively builds an effective framework for reinforcement learning of dexterous multi-fingered manipulation skills. These methods adopt structured exploration, effectively overcoming the limitations of random exploration in reinforcement learning. The insights gained culminate in a highly effective reinforcement learning that incorporates sampling-based planning for direct exploration. Additionally, this thesis explores a new paradigm of",
-   "score": 7.0,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "arxiv backfill 2025-07"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/docgallery",
-   "title": "inclusionAI/DocGallery",
-   "url": "https://huggingface.co/datasets/inclusionAI/DocGallery",
-   "date": "2026-11-30",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:visual-question-answering task_categories:image-text-to-text language:zh language:en license:cc-by-nc-4.0 arxiv:2612.01118 document-understanding multi-hop-reasoning high-resolution benchmark arxiv:2612.01118",
+   "key": "doi:10.1021/acsaelm.5c00268",
+   "title": "Smart Glove Integrated Sponge-Based Composite Sensors for Haptic Sensing Applications",
+   "date": "2025-05-21",
+   "url": "https://doi.org/10.1021/acsaelm.5c00268",
+   "authors": "Aniket Chakraborthy et al.",
+   "abstract": "The paper presents the fabrication and implementation of highly flexible graphene/PEDOT:PSS composite-based sensors. While there is a huge demand for printable low-cost sensors for strain-induced applications, graphene composites are a remarkable benchmark due to their high robustness and mechanical integrity. These nanocomposites have been mixed with various polymers to develop sensors for human motion. The presence of conductive polymers like poly(3,4-ethylenedioxythiophene):poly(styrene-sulfonate) (PEDOT:PSS) in the graphene sensor has shown compelling performance in terms of sensitivity and longevity. The electromechanical characterization of the sensors highlighted their efficient performance under widely applied pressure ranges. Additionally, sponge substrates have allowed the detection of physiological movements when used on a graphic user interface (GUI)-embedded human glove. These prototypes have displayed significant performance of sponge-based flexible electronic systems to detect fine and gross strain-induced movements.",
    "score": 6.0,
    "hints": [
+    "glove",
     "dataset"
    ],
    "found_by": [
-    "hf publisher of a catalog entry"
+    "openalex backfill 2025-04"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "hf:models/inclusionai/zwz2-27b-qwen3.8",
-   "title": "inclusionAI/ZwZ2-27B-Qwen3.8",
-   "url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8",
-   "date": "2026-11-30",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text arxiv:2610.37037 zwz2 vision-language visual-reasoning reinforcement-learning grpo conversational en dataset:inclusionAI/ZwZ2-RL-VQA arxiv:2602.11858 base_model:Qwen/Qwen3.8-27B base_model:finetune:Qwen/Qwen3.8-27B endpoints_compatible",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/zwz2-27b-qwen3.8-gguf",
-   "title": "inclusionAI/ZwZ2-27B-Qwen3.8-GGUF",
-   "url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8-GGUF",
-   "date": "2026-11-30",
-   "authors": "inclusionAI",
-   "abstract": "gguf zwz2 vision-language image-text-to-text en dataset:inclusionAI/ZwZ2-RL-VQA arxiv:2610.37037 base_model:inclusionAI/ZwZ2-27B-Qwen3.8 base_model:quantized:inclusionAI/ZwZ2-27B-Qwen3.8 license:apache-2.0 endpoints_compatible conversational",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/skill-venus-data",
-   "title": "inclusionAI/Skill-Venus-Data",
-   "url": "https://huggingface.co/datasets/inclusionAI/Skill-Venus-Data",
-   "date": "2026-11-26",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:text-retrieval license:other arxiv:2611.38132 agent-skills information-retrieval agentic-evaluation contrastive-learning benchmark agent",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/lingsante-medguard",
-   "title": "inclusionAI/LingSante-MedGuard",
-   "url": "https://huggingface.co/datasets/inclusionAI/LingSante-MedGuard",
-   "date": "2026-11-18",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:text-classification arxiv:2611.25509 medical safety guardrail benchmark",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/advspot-public",
-   "title": "inclusionAI/advspot-public",
-   "url": "https://huggingface.co/datasets/inclusionAI/advspot-public",
-   "date": "2026-09-21",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:visual-question-answering task_categories:image-to-text language:en language:zh license:apache-2.0 arxiv:2608.20122 ocr adversarial-ocr grounded-ocr benchmark visual-question-answering multimodal vision-language vqa",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/finfirst",
-   "title": "inclusionAI/FinFIRST",
-   "url": "https://huggingface.co/datasets/inclusionAI/FinFIRST",
-   "date": "2026-09-02",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:question-answering language:zh language:en license:apache-2.0 finance financial-research information-retrieval web-search agents benchmark",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/conceptedit-bench",
-   "title": "inclusionAI/ConceptEdit-Bench",
-   "url": "https://huggingface.co/datasets/inclusionAI/ConceptEdit-Bench",
-   "date": "2026-08-17",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:image-to-image license:apache-2.0 arxiv:2608.16812 image-generation benchmark evaluation",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/a3s-bench",
-   "title": "inclusionAI/A3S-Bench",
-   "url": "https://huggingface.co/datasets/inclusionAI/A3S-Bench",
-   "date": "2026-05-27",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:text-generation task_categories:question-answering language:en language:zh license:apache-2.0 arxiv:2605.22321 agent agent-safety llm-security red-teaming benchmark prompt-injection tool-use evaluation",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/zoombench",
-   "title": "inclusionAI/ZoomBench",
-   "url": "https://huggingface.co/datasets/inclusionAI/ZoomBench",
-   "date": "2026-02-12",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:image-text-to-text language:en license:apache-2.0 arxiv:2602.11858 benchmark",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/swe-care",
-   "title": "inclusionAI/SWE-CARE",
-   "url": "https://huggingface.co/datasets/inclusionAI/SWE-CARE",
-   "date": "2025-10-15",
-   "authors": "inclusionAI",
-   "abstract": "task_categories:text-generation task_categories:question-answering language:en license:apache-2.0 arxiv:2509.14856 code code-review software-engineering benchmark python",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/ming-freeform-audio-edit-benchmark",
-   "title": "inclusionAI/Ming-Freeform-Audio-Edit-Benchmark",
-   "url": "https://huggingface.co/datasets/inclusionAI/Ming-Freeform-Audio-Edit-Benchmark",
-   "date": "2025-09-29",
-   "authors": "inclusionAI",
-   "abstract": "license:apache-2.0",
-   "score": 6.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "arxiv:2612.38303",
-   "title": "DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success",
-   "url": "https://arxiv.org/abs/2612.38303",
-   "date": "2026-12-23",
-   "authors": "Langyong Shi et al.",
-   "abstract": "A robot can prevent an object from falling either by gripping it tightly from the start or by tightening its grip when tactile sensors detect slippage. Task success alone cannot distinguish between these strategies. We introduce DexGauge, a simulation benchmark for evaluating vision-tactile-language-action policies in dexterous manipulation. Seven tasks cover single-hand control, bimanual coordination, and manipulation of deformable objects. We provide 700 scripted demonstrations for two hand designs, LinkerHand L20 and O6. An independent evaluator tracks task progress and detects constraint violations through measurements of contact forces, object motion, and deformation. Across all 11 controllers on the O6 leaderboard, only cup stacking and ball grasping yielded successful trials, leaving success rates unable to distinguish controllers on the remaining five tasks. To examine how policies rely on touch, we conduct paired trials from identical initial states with tactile feedback intact or removed. In ten paired handover trials, an imitation policy never completed the transfer. With tactile feedback, the receiving hand secured the box in every trial. Without it, the two hands never supported the box together. In 20 paired slip recovery trials, removing tactile feedback increased the number of trials reaching every stage from 13 to 15. However, the number of trials with excessive initial grip force also rose from five to 20. The controller passed no trials after tactile feedba",
+   "key": "arxiv:2612.40788",
+   "title": "DexTrust: Learning Dexterous Manipulation from Noisy Hand-Object Estimates in Monocular Videos",
+   "url": "https://arxiv.org/abs/2612.40788",
+   "date": "2026-12-24",
+   "authors": "Haoxuan Xu et al.",
+   "abstract": "Learning dexterous manipulation from human videos is important for scaling robot skills. A common approach estimates the hand and object poses from a monocular video and learns the task with reinforcement learning (RL) in simulation. However, the estimated poses are inevitably noisy, and residual errors can remain even after reference refinement. We observe that the reference errors that affect task success change at contact: an error of the whole hand slows down learning before contact, and an error of the fingers can break the grasp after contact. Based on this observation, we present DexTrust, a residual RL framework that decides which part of the reference to trust, and when. A tactile contact gate detects contact from fingertip forces. Before contact, the reward follows the hand-object distance in simulation, and after contact, it follows the motion of the reference object. DexTrust further corrects the bias of the reference online and restarts episodes from pre-contact states that the policy has reached. On DexYCB and TACO, DexTrust outperforms existing methods on three dexterous hands, and on ACE-Data-0 it remains robust as the reference quality decreases. It trains each policy in about half an hour on a single GPU. Project page: https://haoxuanxu1024.github.io/DexTrust/",
    "score": 5.5,
    "hints": [
-    "dataset",
+    "hand",
     "model"
    ],
    "found_by": [
     "arxiv recent"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "arxiv:2507.17294",
-   "title": "VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback",
-   "url": "https://arxiv.org/abs/2507.17294",
-   "date": "2025-07-23",
-   "authors": "Jianxin Bi et al.",
-   "abstract": "Tactile feedback is generally recognized to be crucial for effective interaction with the physical world. However, state-of-the-art Vision-Language-Action (VLA) models lack the ability to interpret and use tactile signals, limiting their effectiveness in contact-rich tasks. Incorporating tactile feedback into these systems is challenging due to the absence of large multi-modal datasets. We present VLA-Touch, an approach that enhances generalist robot policies with tactile sensing \\emph{without fine-tuning} the base VLA. Our method introduces two key innovations: (1) a pipeline that leverages a pretrained tactile-language model that provides semantic tactile feedback for high-level task planning, and (2) a diffusion-based controller that refines VLA-generated actions with tactile signals for contact-rich manipulation. Through real-world experiments, we demonstrate that our dual-level integration of tactile feedback improves task planning efficiency while enhancing execution precision. Code is open-sourced at \\href{https://github.com/jxbi1010/VLA-Touch}{this URL}.",
+   "key": "doi:10.1609/aaai.v39i14.33599",
+   "title": "Multi-fingered Hand Grasps with Visuo-Tactile Fusion via Multi-Agent Deep Reinforcement Learning",
+   "date": "2025-04-11",
+   "url": "https://doi.org/10.1609/aaai.v39i14.33599",
+   "authors": "Peida Jia et al.",
+   "abstract": "Humans achieve contact-rich dexterous grasping through the synergy of visual and tactile information. However, the high-dimensional action space of high DoF multi-fingered hands poses significant challenges to this operation. In this study, we address this complexity by controlling the robotic hand at the reduced dimensional level of individual fingers instead of the entire hand, and develop a finger-based multi-agent deep reinforcement learning strategy by regarding the wrist, arm, and each finger of the hand as intelligent agents. We commence by applying a single-agent reinforcement learning algorithm to guide the whole hand to reach the feasible approaching direction and distance to the object. Then, we develop neuroscience-inspired visuo-tactile fusion networks to train multiple agents to control their assigned fingers by effectively leveraging visual and tactile feedback. This enables dynamic and collaborative adjustments of finger-object interactions, ultimately achieving precise contact with specific areas of the objects. The grasping results on 8 objects show that our approach can achieve stable and compliant grasps. To the best of our knowledge, this is the first work that employs a finger-based multi-agent reinforcement learning approach to control the dexterous grasping process under the guidance of both visual and tactile feedback.",
    "score": 5.5,
    "hints": [
-    "dataset",
+    "hand",
     "model"
    ],
    "found_by": [
-    "arxiv backfill 2025-07"
+    "openalex backfill 2025-04"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "hf:models/lucazanett/pi05_plug_insertion_bs_low_01_no_tactile_no_affine_swap20",
-   "title": "lucazanett/pi05_plug_insertion_bs_low_01_no_tactile_no_affine_swap20",
-   "url": "https://huggingface.co/lucazanett/pi05_plug_insertion_bs_low_01_no_tactile_no_affine_swap20",
-   "date": "2026-12-23",
-   "authors": "lucazanett",
-   "abstract": "lerobot safetensors pi05 robotics dataset:lucazanett/plug_insertion_bs_low_01_clean base_model:lerobot/pi05_base base_model:finetune:lerobot/pi05_base license:gemma",
-   "score": 5.0,
-   "hints": [
-    "dataset"
-   ],
-   "found_by": [
-    "hf models 'tactile'"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/openaoe-2000h",
-   "title": "inclusionAI/OpenAoE-2000h",
-   "url": "https://huggingface.co/datasets/inclusionAI/OpenAoE-2000h",
-   "date": "2026-07-07",
-   "authors": "inclusionAI",
-   "abstract": "language:zh language:en license:other arxiv:2607.14183 egocentric manipulation mano hand-pose atomic-actions",
+   "key": "hf:datasets/narsai/touch-aoe",
+   "title": "NarsAI/Touch-AoE",
+   "url": "https://huggingface.co/datasets/NarsAI/Touch-AoE",
+   "date": "2026-12-24",
+   "authors": "NarsAI",
+   "abstract": "license:other arxiv:2612.37032 egocentric-vision hand-object-interaction stereo motion-capture 3d-hand-pose computer-vision tactile-sensing",
    "score": 5.0,
    "hints": [],
    "found_by": [
-    "hf publisher of a catalog entry"
+    "hf datasets 'touch'"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "arxiv:2509.25746",
-   "title": "TacRefineNet: Goal-Conditioned Tactile Grasp Refinement for Edge-Prominent Objects",
-   "url": "https://arxiv.org/abs/2509.25746",
-   "date": "2025-09-30",
-   "authors": "Shuaijun Wang et al.",
-   "abstract": "Accurate final grasp alignment remains challenging for edge-prominent objects such as thin plates, discs, and rods, whose sparse contacts are easily occluded and poorly resolved by depth sensing. We present TacRefineNet, a tactile-only, goal-conditioned framework for local refinement along tactilely observable pose dimensions. Given current and target multi-finger tactile images and their corresponding hand-joint configurations, a Siamese policy network directly predicts corrective wrist pose increments. The hand iteratively opens, moves, and regrasps, forming an external-dexterity tactile servoing loop. Cross-combination training pairs current and target samples, allowing targets within the sampled pose range to be specified without retraining. We collect 156,007 simulated samples from 15 plates, discs, and rods and train the policy entirely in MuJoCo before zero-shot deployment to an 11-DoF five-fingered hand with piezoresistive sensors. On seen objects, the real system achieves 80.7\\% and 59.3\\% success under the $10^\\circ$/10\\,mm criterion for fixed and random targets, respectively; after five steps, the mean errors are approximately 5.2\\,mm and $3.5^\\circ$. Experiments further show continuous correction under long-horizon perturbations and limited within-category transfer to unseen objects, with reduced performance for symmetric or weakly discriminative contacts. Project website is available at https://sites.google.com/view/tacrefinenet",
+   "key": "arxiv:2510.14647",
+   "title": "Spatially anchored Tactile Awareness for Robust Dexterous Manipulation",
+   "url": "https://arxiv.org/abs/2510.14647",
+   "date": "2025-10-16",
+   "authors": "Jialei Huang et al.",
+   "abstract": "Dexterous manipulation requires precise geometric reasoning, yet existing visuo-tactile learning methods struggle with sub-millimeter precision tasks that are routine for traditional model-based approaches. We identify a key limitation: while tactile sensors provide rich contact information, current learning frameworks fail to effectively leverage both the perceptual richness of tactile signals and their spatial relationship with hand kinematics. We believe an ideal tactile representation should explicitly ground contact measurements in a stable reference frame while preserving detailed sensory information, enabling policies to not only detect contact occurrence but also precisely infer object geometry in the hand's coordinate system. We introduce SaTA (Spatially-anchored Tactile Awareness for dexterous manipulation), an end-to-end policy framework that explicitly anchors tactile features to the hand's kinematic frame through forward kinematics, enabling accurate geometric reasoning without requiring object models or explicit pose estimation. Our key insight is that spatially grounded tactile representations allow policies to not only detect contact occurrence but also precisely infer object geometry in the hand's coordinate system. We validate SaTA on challenging dexterous manipulation tasks, including bimanual USB-C mating in free space, a task demanding sub-millimeter alignment precision, as well as light bulb installation requiring precise thread engagement and rotational",
    "score": 5.0,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "arxiv backfill 2025-07"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.1109/icct-pacific63901.2025.11012835",
-   "title": "Development of Cutaneous Feedback Haptic Glove for VR Industrial Training",
-   "date": "2025-03-29",
-   "url": "https://doi.org/10.1109/icct-pacific63901.2025.11012835",
-   "authors": "Vence Jumar A. Sasing et al.",
-   "abstract": "Traditional industrial training methods often require extensive time, cost, and resources for effective preparation and execution. This paper presents a virtual reality (VR)-based solution for industrial training, enhanced by a cutaneous feedback haptic glove that improves the immersive learning experience. The developed haptic glove integrates a high-resolution tactile pin array that provides realistic feedback through the fingertips, allowing users to sense interactions with virtual objects. The VR training environment, created using Unity, simulates a crane sorting system that replicates real-world industrial operations. This setup enables users to manipulate a virtual crane through hand motions, with the haptic glove delivering tactile feedback that enhances the sense of realism. This approach not only advances skill acquisition but also opens opportunities for safe and cost-effective training in complex industrial tasks. By leveraging VR and cutaneous feedback, this study contributes to the modernization of training methods, reducing risks associated with real-world training scenarios and offering a pathway toward more immersive, effective industrial training.",
-   "score": 5.0,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.1080/23279095.2025.2481482",
-   "title": "Development and user experience evaluation of a virtual reality-based cognitive-assessment tool for older adults: Preliminary study",
-   "date": "2025-03-25",
-   "url": "https://doi.org/10.1080/23279095.2025.2481482",
-   "authors": "Kyoung-Mi Jang et al.",
-   "abstract": "Virtual reality (VR) has demonstrated its potential across a wide range of applications, particularly in education, healthcare, and psychology. Within neuropsychology, VR-based research on cognitive function assessment and treatment is gaining momentum, leading to the development of innovative neuropsychological VR paradigms. Despite advancements, limited research has focused on using VR to assess cognitive functions in older adults. This study aimed to develop an immersive VR-based cognitive-assessment tool to evaluate spatial and sensory-information processing in older adults. The program was implemented using multisensory feedback incorporating visual and auditory stimuli, as well as tactile and gesture-based hand interactions through haptic gloves. Ten individuals (three females and seven males; mean age = 65 years) participated in user-experience evaluations and in-depth interviews to explore the effectiveness and areas for improvement of the proposed program. Survey responses were analyzed using descriptive statistics to assess user experience across four categories. The participants assessed the tool as exceptionally safe (5.00 points), satisfactory (4.33 points), and well-designed (4.73 points). However, they also reported issues such as discomfort during object-hand interactions, inaccurate auditory-feedback recognition, and difficulty performing tactile-attention tasks. The results indicate that the proposed VR-based cognitive-assessment tool holds considerable pote",
-   "score": 5.0,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.3390/biomimetics10030186",
-   "title": "Human-like Dexterous Grasping Through Reinforcement Learning and Multimodal Perception",
-   "date": "2025-03-18",
-   "url": "https://doi.org/10.3390/biomimetics10030186",
-   "authors": "Wen Qi et al.",
-   "abstract": "Dexterous robotic grasping with multifingered hands remains a critical challenge in non-visual environments, where diverse object geometries and material properties demand adaptive force modulation and tactile-aware manipulation. To address this, we propose the Reinforcement Learning-Based Multimodal Perception (RLMP) framework, which integrates human-like grasping intuition through operator-worn gloves with tactile-guided reinforcement learning. The framework's key innovation lies in its Tactile-Driven DCNN architecture-a lightweight convolutional network achieving 98.5% object recognition accuracy using spatiotemporal pressure patterns-coupled with an RL policy refinement mechanism that dynamically correlates finger kinematics with real-time tactile feedback. Experimental results demonstrate reliable grasping performance across deformable and rigid objects while maintaining force precision critical for fragile targets. By bridging human teleoperation with autonomous tactile adaptation, RLMP eliminates dependency on visual input and predefined object models, establishing a new paradigm for robotic dexterity in occlusion-rich scenarios.",
-   "score": 5.0,
-   "hints": [
-    "hand",
-    "model"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.3390/designs9020032",
-   "title": "Design of an Environment for Virtual Training Based on Digital Reconstruction: From Real Vegetation to Its Tactile Simulation",
-   "date": "2025-03-10",
-   "url": "https://doi.org/10.3390/designs9020032",
-   "authors": "Alessandro Martinelli et al.",
-   "abstract": "The exploitation of immersive simulation platforms to improve traditional training techniques in the agricultural industry sector would enable year-round accessibility, flexibility, safety, and consistent high-quality training for agricultural operators. An innovative workflow in virtual simulations for training and educational purposes includes an immersive environment in which the operator can interact with plants through haptic interfaces, following instructions imparted by a non-playing character (NPC) instructor. This study allows simulating the pruning of a complex case study, a hazelnut tree, reproduced in very high detail to offer agricultural operators a more realistic and immersive training environment than those currently existing. The process of creating a multisensorial environment starts with the integrated survey of the plant with a laser scanner and photogrammetry and then generates a controllable parametric model from roots to leaves with the exact positioning of the original branches. The model is finally inserted into a simulation, where haptic gloves with tactile resistance responsive to model collisions are tested. The results of the experimentation demonstrate the correct execution of this innovative design simulation, in which branches and leaves can be cut using a shear, with immediate sensory feedback. The project therefore aims to finalize this product as a realistic training platform for pruning, but not limited to it, paving the way for high-fideli",
-   "score": 5.0,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.1109/edtm61175.2025.11041582",
-   "title": "Neuromorphic Multisensory Numerosity Perception Enhanced by a Tactile Glove",
-   "date": "2025-03-09",
-   "url": "https://doi.org/10.1109/edtm61175.2025.11041582",
-   "authors": "Hongwei Tan et al.",
-   "abstract": "Neuromorphic numerosity perception utilizes bioinspired sensory systems to process and interpret numerical information, mimicking how the human brain perceives quantity. Here, we present a tactile glove with gesture-learning capability to enhance neuromorphic numerosity perception, generated by vision or auditory inputs. Equipped with 10 flexible pressure sensors strategically positioned on finger joints, the glove accurately recognizes hand gestures representing numbers. By integrating these tactile signals with visual and auditory cues through multisensory integration, the system significantly improves numerosity perception.",
-   "score": 5.0,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.1109/icmre64970.2025.10976300",
-   "title": "Design and Fabrication of Wearable Flexible 3D Tactile Sensors",
-   "date": "2025-02-24",
-   "url": "https://doi.org/10.1109/icmre64970.2025.10976300",
-   "authors": "Naijia Xu et al.",
-   "abstract": "In recent years, flexible haptic sensors have gained significant attention for their potential in robotics, inspired by the tactile sensing capabilities of human skin. These sensors enable robots to detect a wide range of haptic information, such as pressure and slip, thereby enhancing their flexibility and sensory capabilities. This paper introduces a flexible 3D haptic sensor with high sensitivity and low hysteresis, designed to detect both normal and tangential forces. The sensor features a three-layer structure: the top layer consists of a flexible square magnet that deforms under external forces, enabling force detection; the middle layer is made of Ecoflex 00–30 elastomer; and the bottom layer is a flexible circuit board (FPCB) embedded with Hall sensors that convert magnetic field changes into electrical signals. The flexible sensor is integrated into a smart glove by sewing it onto the thumb and index finger positions. By combining sensor data with machine learning algorithms, the glove achieves handwriting recognition with a classification accuracy of 96.67%. Additionally, the glove incorporates slip sensing capabilities to monitor grip states in real-time during object manipulation. These features make the sensor highly suitable for applications in wearable technology and human-computer interaction, with promising prospects for advancing human-robot interaction and robotics in general.",
-   "score": 5.0,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.1021/acsnano.4c15530",
-   "title": "Soft Nanomembrane Sensor-Enabled Wearable Multimodal Sensing and Feedback System for Upper-Limb Sensory Impairment Assistance",
-   "date": "2025-01-31",
-   "url": "https://doi.org/10.1021/acsnano.4c15530",
-   "authors": "Tae Woog Kang et al.",
-   "abstract": "Sensory rehabilitation in pediatric patients with traumatic spinal cord injury is challenging due to the ongoing development of their nervous systems. However, these sensory problems often result in nonuse of the impaired limb, which disturbs impaired limb rehabilitation and leads to overuse of the contralateral limb and other physical or psychological issues that may persist. Here, we introduce a soft nanomembrane sensor-enabled wearable glove system that wirelessly delivers a haptic sensation from the hand with tactile feedback responses for sensory impairment assistance. The smart glove system uses gold nanomembranes, copper-elastomer composites, and laser-induced graphene for the sensitive detection of pressure, temperature, and strain changes. The nanomaterial sensors are integrated with low-profile tactile actuators and wireless flexible electronics to offer real-time sensory feedback. The wearable system's thin-film sensors demonstrate 98% and 97% accuracy in detecting pressure and finger flexion, respectively, along with a detection coverage of real-life temperature changes as an effective rehabilitation tool. Collectively, the upper-limb sensory impairment assistance system embodies the latest in soft materials and wearable technology to incorporate soft sensors and miniaturized actuators and maximize its compatibility with human users, offering a promising solution for patient sensory rehabilitation.",
-   "score": 5.0,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "doi:10.3390/s25030722",
-   "title": "Smart Glove for Maintenance of Industrial Equipment",
-   "date": "2025-01-25",
-   "url": "https://doi.org/10.3390/s25030722",
-   "authors": "Natalia Koteleva et al.",
-   "abstract": "Maintenance and service are important tasks for any industrial enterprise. This article presents a methodology for technical maintenance that employs a smart glove equipped with tactile sensors, an electronic unit responsible for processing and transmitting information, and a unit designed to interpret the results. Tactile sensors are graphene-based. The main idea of the method is to use sensors to record the strength of contact between the operator's fingertips and the equipment. Afterwards, these values are recorded, transferred to processing, and the output signal from the sensors is compared with the steps of various repair works. The work contains methods for creating each component of the glove, their effectiveness is evaluated, and experiments are described to assess the feasibility of using the developed device for the maintenance and repair of equipment. The device discussed in this work is a wearable device. The obtained results demonstrate the applicability of the smart glove for equipment maintenance and repair.",
-   "score": 5.0,
-   "hints": [
-    "glove"
-   ],
-   "found_by": [
-    "openalex backfill 2025-01"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "arxiv:2612.30865",
-   "title": "Force-Aware Keypoint Policies: Visuo-Tactile Generalization for Tool-Use",
-   "date": "2026-09-01",
-   "url": "https://arxiv.org/abs/2612.30865",
-   "authors": "Yuka Ariki et al.",
-   "abstract": "Generalizing robotic tool-use skills across different tools remains challenging, since differences in geometry and compliance change the force needed for successful manipulation. Existing imitation learning methods perform well on a specific tool, but even small changes in tong shape, mass, or stiffness often require collecting new training data. In this paper, we propose Force-Aware Keypoint Policies (FAKP), a visuo-tactile framework for tong manipulation. Our method represents tongs and tweezers using a small set of visual keypoints and combines them with tactile signals through cross-attention to estimate the grasp force needed for manipulation. This grasp force estimate conditions a transformer-based policy that generates low-level actions for grasping and placing. Experiments on a real robot manipulating multiple types of tongs show that FAKP outperforms strong baselines, especially in zero-shot generalization to unseen tongs.",
-   "score": 4.5,
-   "hints": [
-    "model"
-   ],
-   "found_by": [
-    "openalex cites model:vitacformer"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "arxiv:2509.17057",
-   "title": "RoboManipBaselines: A Unified Framework for Imitation Learning in Robotic Manipulation across Real and Simulation Environments",
-   "url": "https://arxiv.org/abs/2509.17057",
-   "date": "2025-09-21",
-   "authors": "Masaki Murooka et al.",
-   "abstract": "We present RoboManipBaselines, an open-source software framework for imitation learning research in robotic manipulation. The framework supports the entire imitation learning pipeline, including data collection, policy training, and rollout, across both simulation and real-world environments. Its design emphasizes integration through a consistent workflow, generality across diverse environments and robot platforms, extensibility for easily adding new robots, tasks, and policies, and reproducibility through evaluations using publicly available datasets. RoboManipBaselines systematically implements the core components of imitation learning: environment, dataset, and policy. Through a unified interface, the framework supports multiple simulators and real robot environments, as well as multimodal sensors and a wide variety of policy models. We further present benchmark evaluations in both simulation and real-world environments and introduce several research applications, including data augmentation, integration with tactile models, interactive robotic systems, 3D sensing evaluation, and hardware extensions. These results demonstrate that RoboManipBaselines provides a useful foundation for advancing research and experimental validation in robotic manipulation using imitation learning. https://isri-aist.github.io/RoboManipBaselines-ProjectPage",
-   "score": 4.5,
    "hints": [
     "dataset",
     "model"
    ],
    "found_by": [
-    "arxiv backfill 2025-07"
+    "arxiv backfill 2025-10"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "doi:10.26714/jipmi.v4i1.594",
-   "title": "Penyuluhan Penerapan Alat Smart Gloves Scale Pada Masyarakat di Desa Pudakpayung",
-   "date": "2025-01-31",
-   "url": "https://doi.org/10.26714/jipmi.v4i1.594",
-   "authors": "Melyana Nurul Widyawati et al.",
-   "abstract": "Latar belakang: Pijat merupakan salah satu bentuk dari terapi sentuh yang berfungsi sebagai salah satu teknik pengobatan penting. Praktik pijat ini dilakukan dengan pandangan untuk membuat ibu hamil, ibu postpartum dan bayi sehat, karena dengan pijat dapat menghasilkan perubahan fisiologis (berkaitan dengan zat hidup seperti organ, jaringan atau sel) yang menguntungkan dan dapat diukur secara ilmiah seperti kadar hormon stres dan gelombang otak. Teknik pijatan berkaitan erat dengan tekanan pada jaringan tubuh. Tekanan merupakan salah satu besaran fisika yang digunakan disemua bidang kegiatan termasuk pada pijat. Resiko tekanan yang terlalu kuat pada pijat dapat membuat kerusakan jaringan, sedangkan tekanan yang kurang atau terlalu ringan justru kurang memberikan dampak sesuai tujuan pijat. Tujuan: Melihat tingkat pengetahuan peserta sebelum dan sesudah pemberian penyuluhan penerapan alat smart gloves scale untuk kader, ibu menyusui dan ibu yang memiliki bayi/balita. Metode: Metode pelaksanaan nya dengan praktik lapangan dan demonstrasi kemudian dilanjutkan dengan metode diskusi. Hasil: Terdapat peningkatan pengetahuan yang signifikan pada peserta setelah diberikan penyuluha mengenai penerapan alat smart gloves scale ini. Kesimpulan: Dari hasil kegiatan ini pengabdian Masyarakat ini, alat standar tekanan pijat dapat sangat membantu ibu, kader dan bidan dalam melakukan pijat pada ibu hamil, ibu nifas dan bayi yang sesuai dengan rekomendasi ahli. Kata kunci: bayi, ibu hamil, ibu",
-   "score": 4.5,
+   "key": "doi:10.65521/ijaeee.v14i1.527",
+   "title": "A wearable haptic glove for dumb people using flex sensors to provide tactile feedback",
+   "date": "2025-06-01",
+   "url": "https://doi.org/10.65521/ijaeee.v14i1.527",
+   "authors": "Akshada N. Kawade et al.",
+   "abstract": "The integration of wearable haptic technology has emerged as a promising solution for enhancing spatial awareness in individuals with hearing impairments. This review explores the development and application of a haptic glove designed to provide real-time spatial cues through vibratory or pressure feedback. The glove utilizes flex sensors embedded into the fabric to detect finger movements and hand gestures, which are translated into electrical signals and processed by a microcontroller to activate corresponding haptic responses. These feedback patterns assist users in perceiving environmental stimuli, such as object proximity and directional changes, thereby compensating for the absence of auditory cues. By enabling greater independence in navigating both indoor and outdoor environments, this wearable device aims to improve the quality of life for hearing-impaired individuals. The paper also discusses challenges in system design, including sensor accuracy, user comfort, and adaptive feedback mechanisms. Future advancements in sensor technologies, machine learning, and personalization strategies are also highlighted as areas for further exploration.",
+   "score": 5.0,
    "hints": [
     "glove"
    ],
    "found_by": [
-    "openalex backfill 2025-01"
+    "openalex backfill 2025-04"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "arxiv:2612.39639",
-   "title": "TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation",
-   "url": "https://arxiv.org/abs/2612.39639",
-   "date": "2026-12-23",
-   "authors": "Xingting Li et al.",
-   "abstract": "Contact-rich dexterous manipulation requires accurate geometric alignment and fine-grained multi-finger force regulation, yet single-view 3D policies suffer from hand self-occlusion and lack direct contact feedback. Existing visual-tactile methods often omit full 3D hand morphology or pool visual and tactile features globally, failing to link fingertip forces with local object geometry. We present TacSpace, a language-conditioned, hand-anchored 3D visual-tactile policy framework. Using forward kinematics, TacSpace samples the articulated hand surface into both the RGB-D scene cloud and three-axis fingertip tactile cloud in a shared robot-base frame, completing occluded hand geometry while establishing shared 3D anchors for spatially aligned scene and tactile encoding. It then fuses language, robot state, and global observations into a base condition to query local visual-tactile features at these anchors, and injects the retrieved features via a gated residual into flow-matching action generation, coupling finger-level contact feedback with nearby object surfaces. Across six real-world contact-rich tasks, a single multi-task TacSpace policy achieves a 77.8% mean success rate, outperforming the strongest baseline by 13.4 percentage points and generalizing across zero-shot and few-shot out-of-distribution variations. Ablations and counterfactual analyses confirm higher 3D hand-target accuracy and stable contact-phase predictions under occlusion. Project page and videos are avai",
-   "score": 4.0,
+   "key": "doi:10.1007/s40670-025-02403-x",
+   "title": "Promoting Empathy in Audiology Education Through Virtual Reality and Tactile Technologies: A Pilot Study for Patient-Centered Care in Individuals with Hearing Loss and Manual Dexterity Limitations",
+   "date": "2025-05-24",
+   "url": "https://doi.org/10.1007/s40670-025-02403-x",
+   "authors": "Razan Alfakir et al.",
+   "abstract": "Objective: This study evaluates the effectiveness of a virtual reality (VR)-based empathy training program, augmented with a haptic glove, in fostering cognitive, affective, and compassionate empathy among audiology students for patients with hearing loss (HL) and manual dexterity limitations. Methods: Using a mixed-methods design, two immersive VR simulation scenarios were developed to replicate challenges faced by patients with HL and impaired manual dexterity. Students participated in these scenarios while wearing Cambridge simulation gloves to restrict hand movement, simulating physical limitations. Pre- and post-intervention surveys assessed empathy using the Jefferson Scale of Empathy, alongside measures of immersion, usefulness, educational value, and adverse effects. Qualitative feedback provided insights into participants' reflections. Results: Empathy scores significantly improved from pre- to post-intervention (Hedges' g = 0.50, 95% CI 0.061-0.915; P < .05). High levels of immersion (74-86%), perceived usefulness (87%), and perceived educational value (91-100%) were reported. Qualitative feedback highlighted the training's ability to engage students in the three key empathy dimensions. Conclusion: The VR-based training, integrated with haptic Cambridge simulation gloves, effectively enhanced students' understanding of patient challenges related to HL and impaired manual dexterity. This innovative approach demonstrates the potential for fostering empathy in audiolog",
+   "score": 5.0,
    "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/jsen.2025.3570230",
+   "title": "Ergonomic Smart Gloves Made on Textile for Tactile Force Sensing",
+   "date": "2025-05-20",
+   "url": "https://doi.org/10.1109/jsen.2025.3570230",
+   "authors": "Ali Raza et al.",
+   "abstract": "In this study, we developed a force-sensing glove system capable of measuring real-time hand forces during everyday tasks and providing immediate feedback to the user. The system comprises gloves equipped with strategically positioned tactile sensors and utilizes a radio-frequency (RF) module for wireless data transmission. A novel calibration method was introduced, specifically tailored for dynamic calibration, to account for force measurements in natural and varied environments. A suite of algorithms was implemented to deliver accurate feedback on hand performance under typical working conditions, thereby enabling the prediction and prevention of potential accidents. Validation tests demonstrate the effectiveness of the system in monitoring hand performance in real-world settings, measuring the force in Newtons (N) applied to individual fingers. The accompanying software allows for the adjustment of sensor settings and optimizes sensitivity for specific application needs.",
+   "score": 5.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/icra55743.2025.11127966",
+   "title": "Visuo-Tactile Object Pose Estimation for a Multi-Finger Robot Hand With Low-Resolution in-Hand Tactile Sensing",
+   "date": "2025-05-19",
+   "url": "https://doi.org/10.1109/icra55743.2025.11127966",
+   "authors": "Lukas Mack et al.",
+   "abstract": "Accurate 3D pose estimation of grasped objects is an important prerequisite for robots to perform assembly or in-hand manipulation tasks, but object occlusion by the robot's own hand greatly increases the difficulty of this perceptual task. Here, we propose that combining visual information and proprioception with binary, low-resolution tactile contact measurements from across the interior surface of an articulated robotic hand can mitigate this issue. The visuo-tactile object-pose-estimation problem is formulated probabilistically in a factor graph. The pose of the object is optimized to align with the three kinds of measurements using a robust cost function to reduce the influence of visual or tactile outlier readings. The advantages of the proposed approach are first demonstrated in simulation: a custom 15-DoF robot hand with one binary tactile sensor per link grasps 17 YCB objects while observed by an RGB-D camera. This low-resolution inhand tactile sensing significantly improves object-pose estimates under high occlusion and also high visual noise. We also show these benefits through grasping tests with a preliminary real version of our tactile hand, obtaining reasonable visuo-tactile estimates of object pose at approximately 13.3 Hz on average.",
+   "score": 5.0,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1021/acsami.5c04794",
+   "title": "High-Sensitivity All-Fiber Sensor Smart Gloves for Hand Perception",
+   "date": "2025-05-15",
+   "url": "https://doi.org/10.1021/acsami.5c04794",
+   "authors": "Yuan Pan et al.",
+   "abstract": "Flexible piezoresistive sensors (FPSs) with high sensitivity and conformability are crucial for achieving fine operations in electronic gloves. In this work, a chemical grafting method is used to ensure strong interfacial bonding between the conductive phase and the flexible polyimide (PI) matrix with a high glass transition temperature (Tg). This design helps to tackle the stress relaxation and interfacial debonding problems commonly faced by FPSs. Silver fiber electrodes are prepared by in situ reduction of silver nanoparticles on PI fibers to further improve the sensitivity. This FPS is characterized by high sensitivity (214.6 kPa-1), low response time and recovery time (44 and 42 ms, respectively), outstanding recoverable performance (with a low hysteresis of 4.58% FS), and remarkable dynamic stability (a 3.6% decay of signal intensity after 24,000 cycles). An all-fiber flexible piezoresistive sensor array glove has been constructed to achieve conformal contact with the robot hand. Furthermore, comprehensive detection of multipoint pressures on the hand and high-sensitivity tactile perception for the robot hand have been achieved.",
+   "score": 5.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1016/j.matdes.2025.114090",
+   "title": "Smart gloves with strain/pressure dual-mode tactile sensor for UAV flight control",
+   "date": "2025-05-10",
+   "url": "https://doi.org/10.1016/j.matdes.2025.114090",
+   "authors": "Zikai Yang et al.",
+   "abstract": "Unmanned aerial vehicle (UAV) flight control enables precise navigation and obstacle avoidance in harsh weather conditions or challenging terrains, whereas conventional control methods mainly rely on external devices with operation complexity, limited flexibility and slower response time. This paper develops a sensing glove integrated with ultra-sensitive dual-mode e-skin for finger compression-based UAV flight control, where any of the pressure, strain, or their combinations can correspond to diverse signals in real time without signal overlap. The proposed polyurethane (TPU)/multi-walled carbon nanotube (MWCNT) electronic skin, termed TMES, features a flexible, biomimetic polydimethylsiloxane (PDMS) microcones interlocked with a microscale cracked TPU/MWCNT conductive network, exhibiting exceptional sensitivity in its positive resistance response to strain (630 at 70 %) and negative resistance response to pressure (−0.14004 kPa −1 in the 0–2.5 kPa range), as well as long-term stable working performance (>10,000 cycles). Extensive tests have confirmed that TMES is capable of accurately distinguishing a series of precise physiological signals and joint movements such as pulse, heartbeat, breathing and maintain reliable performance among multiple activities including bending, stretching, and pressing. The wireless sensing glove equipped with TMES has been implemented successfully for practical missions on real-world semi-physical simulation platform scenarios comprising disast",
+   "score": 5.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1016/j.apergo.2025.104513",
+   "title": "Computer vision and tactile glove: A multimodal model in lifting task risk assessment",
+   "date": "2025-04-04",
+   "url": "https://doi.org/10.1016/j.apergo.2025.104513",
+   "authors": "Haozhi Chen et al.",
+   "abstract": "",
+   "score": 5.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1021/acsaelm.5c00165",
+   "title": "A Haptic Glove with Flexible Piezoresistive Sensors Made by Graphene and Polyurethane Sponge for Object Recognition Based on Machine Learning Methods",
+   "date": "2025-04-02",
+   "url": "https://doi.org/10.1021/acsaelm.5c00165",
+   "authors": "Yang Song et al.",
+   "abstract": "The rapid advancement of artificial intelligence technology has propelled flexible tactile sensors into a wide range of application prospects across multiple domains. Flexible tactile sensors can convert the active dynamic tactile sensing signals into digital signals, which provide real-time insight and prediction capabilities by using machine learning methods to analyze the digital signals. This paper reports a low-cost and efficient strategy to fabricate flexible piezoresistive sensors with porous sponge structures. The prepared flexible piezoresistive sensors based on polyurethane (PU) sponge and graphene exhibit excellent properties such as excellent sensitivity (1.7356 kPa –1 at 0–55 kPa pressure), fast response/recovery time (147 ms/59 ms), small hysteresis error (6.51%), and stable repeatability (under 2000 cyclic pressure tests). The sensor is well suited for wearable devices due to its sensitivity over a wide range and its fast, cost-effective design process. Therefore, a haptic glove is designed with the flexible piezoresistive sensors for object recognition. By wearing the haptic glove, 1500 sets of time series signals during the grasp process for 15 different objects are detected and collected precisely. Then, the Residual Network (ResNet) with great feature extraction and generalization ability is constructed to recognize the 15 objects by the tactile time serial signals detected from the haptic glove, and the corresponding recognition accuracy is 95.67%. This wo",
+   "score": 5.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.4018/979-8-3373-2307-7.ch003",
+   "title": "AI-Driven Haptic Technologies Revolutionizing Patient Rehabilitation",
+   "date": "2025-05-09",
+   "url": "https://doi.org/10.4018/979-8-3373-2307-7.ch003",
+   "authors": "Indra Kishor et al.",
+   "abstract": "Motor disabilities resulting from stroke affect millions of people worldwide and necessitate long-term rehabilitation. . This research develops an AI-driven haptic rehabilitation system (HAIRL-Stroke) with deep reinforcement learning (DRL) and real-time biomechanical sensing for enhancing stroke patient motor recovery. The system adapts to learn to dynamically optimize adaptive haptic force feedback, adjusting therapy in relation to patient progress and delivering personalized rehabilitation exercises. The conceptualized system makes use of wearable haptic gloves and exoskeletons along with biomechanical sensors to sense muscle activation, joint mobility, and movement response. results demonstrate that HAIRL-Stroke boosts muscle activation by 42%, reduces rehabilitation time by 35%, and improves neuromotor coordination by 47% when compared to traditional physiotherapy. The AI-based system has an 18 ms average response latency, providing real-time adaptivity. Patients have enhanced grip strength, motor ability, and therapy participation with shorter recovery times for functions.",
+   "score": 4.5,
+   "hints": [
+    "glove",
     "model"
    ],
    "found_by": [
-    "arxiv recent"
+    "openalex backfill 2025-04"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "arxiv:2612.39744",
-   "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
-   "url": "https://arxiv.org/abs/2612.39744",
-   "date": "2026-12-23",
-   "authors": "Lennart Röstel et al.",
-   "abstract": "We study purely tactile, goal-conditioned in-hand reorientation: a multi-fingered robotic hand manipulates an object to a desired goal pose using only joint position and torque measurements, without vision. Unlike prior work, we give the agent no information about the initial object pose, so it must identify the pose through manipulation before it can reorient the object, all without dropping it. Our agent combines a learned particle-filter state estimator with a reinforcement learning policy conditioned on the full particle belief, both trained jointly from shared experience in simulation. Training is made efficient by a scalable off-policy actor-critic variant that exploits privileged information without imitation, and by a flow-matching particle filter trained from single-step objectives. Information-seeking behaviour emerges from the task reward alone, where the policy seeks disambiguating contacts while the belief is uncertain. The agent reaches a success rate of 92% in simulation and transfers zero-shot to a torque-controlled humanoid hand, reorienting challenging objects with success rates of 76% to 95%.",
-   "score": 4.0,
+   "key": "doi:10.1109/robosoft63089.2025.11020976",
+   "title": "Behaviour Range Optimization of the Dexterous Robotic Open Parametric Hand",
+   "date": "2025-04-22",
+   "url": "https://doi.org/10.1109/robosoft63089.2025.11020976",
+   "authors": "Robin Carlet et al.",
+   "abstract": "Embodied intelligence could grant soft, robotic manipulators with increased performance in adaptability and dexterity. However, we currently have a lack of tools for the forward design of finger behaviours with high-dimensional morphology. We take an open-source parametric hand design, which mimicks the degrees of freedom and tendon routing of a human hand, as the basis for morphology and behaviour exploration. Then, through simplified modeling and behaviour classification, we explore 60000 simulated designs, verify 10 fingers with rapid manufacturing, and compare 3 complete anthropomorphic hands which leverage selected finger designs. For initial exploration of desireable behaviours, we evaluate two optimizations, reaction behaviour diversity and dynamic stiffness range, leading to real-world grasping force improvements and bias towards different manipulation behaviours such as pinching or tactile exploration. Overall, the kinematic model, behaviour analysis, and rapid real world testing through parametric design offers a promising platform for furthering our understanding of designing exploitable and adaptive behaviour during dexterous manipulation.",
+   "score": 4.5,
    "hints": [
-    "hand",
-    "model"
+    "hand"
    ],
    "found_by": [
-    "arxiv recent"
+    "openalex backfill 2025-04"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "hf:models/inclusionai/mergebench-vl",
-   "title": "inclusionAI/MergeBench-VL",
-   "url": "https://huggingface.co/inclusionAI/MergeBench-VL",
-   "date": "2026-12-23",
+   "key": "hf:models/inclusionai/uni-merge-qwen3.5-0.8b-domainmix-16in1",
+   "title": "inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+   "date": "2026-12-24",
    "authors": "inclusionAI",
-   "abstract": "safetensors license:apache-2.0",
+   "abstract": "transformers safetensors qwen3_5 image-text-to-text arxiv:2612.38977 merge model-merging uni-merge unimerge modulefit multimodal 0.8b domain-mix-16in1 llm mllm vlm ocr gui coding math reasoning medical ecommerce embodied multilingual conversational en zh fr th base_model:ATH-MaaS/OvisOCR3 base_model:merge:ATH-MaaS/OvisOCR3 base_model:Hcompany/Holo-3.1-0.8B base_model:merge:Hcompany/Holo-3.1-0.8B base_model:OmniJev/OneJev1.6-0.8B base_model:merge:OmniJev/OneJev1.6-0.8B base_model:OpenMed/Qwen3.5-0.8B-WSP-Clinical-Direct base_model:merge:OpenMed/Qwen3.5-0.8B-WSP-Clinical-Direct base_model:Qwen/Q",
    "score": 4.0,
    "hints": [],
    "found_by": [
     "hf publisher of a catalog entry"
    ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
-   "key": "hf:models/inclusionai/uni-merge-qwen3.5-2b-domainmix-16in1",
-   "title": "inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
-   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1",
-   "date": "2026-12-23",
+   "key": "hf:models/inclusionai/uni-merge-qwen3.5-0.8b-general-10in1",
+   "title": "inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1",
+   "date": "2026-12-24",
    "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text merge model-merging uni-merge unimerge modulefit multimodal 2b domain-mix-16in1 llm mllm vlm ocr document-parsing gui sql math reasoning medical healthcare embodied-ai ecommerce translation multilingual conversational en zh base_model:Alibaba-DAMO-Academy/RynnBrain1.1-2B base_model:merge:Alibaba-DAMO-Academy/RynnBrain1.1-2B base_model:AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B base_model:merge:AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B base_model:AminiTech/Soma-1X-lite base_model:merge:AminiTech/Soma-1X-lite base_model:IndexTeam/Index-Transla",
+   "abstract": "transformers safetensors qwen3_5 image-text-to-text arxiv:2612.38977 merge model-merging uni-merge unimerge calibflow multimodal 0.8b edge general-10in1 llm mllm vlm ocr gui coding math reasoning spatial-reasoning conversational en zh multilingual base_model:ATH-MaaS/OvisOCR3 base_model:merge:ATH-MaaS/OvisOCR3 base_model:Hcompany/Holo-3.1-0.8B base_model:merge:Hcompany/Holo-3.1-0.8B base_model:OmniJev/OneJev1.6-0.8B base_model:merge:OmniJev/OneJev1.6-0.8B base_model:Qwen/Qwen3.5-0.8B base_model:merge:Qwen/Qwen3.5-0.8B base_model:apodex/Apodex-1.0-0.8B-SFT base_model:merge:apodex/Apodex-1.0-0.8",
    "score": 4.0,
    "hints": [],
    "found_by": [
     "hf publisher of a catalog entry"
    ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/uni-merge-qwen3.5-4b-domainmix-16in1",
-   "title": "inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
-   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
-   "date": "2026-12-23",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text merge model-merging uni-merge unimerge cads-flow multimodal 4b domain-mix-16in1 llm mllm vlm ocr document-parsing gui coding math reasoning spatial-reasoning medical healthcare ecommerce multilingual conversational en zh base_model:McGill-NLP/AfriqueQwen3.5-4B-50Langs-Instruct-v1 base_model:merge:McGill-NLP/AfriqueQwen3.5-4B-50Langs-Instruct-v1 base_model:Qwen/Qwen3.5-4B base_model:merge:Qwen/Qwen3.5-4B base_model:TokenRhythm/NeoHorse-1-4B base_model:merge:TokenRhythm/NeoHorse-1-4B base_model:YijiaFan/CaPtain-4B base_model:merge:YijiaFan/CaPt",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/uni-merge-qwen3.5-9b-domainmix-16in1",
-   "title": "inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
-   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
-   "date": "2026-12-23",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text merge model-merging uni-merge unimerge calibflow multimodal 9b domain-mix-16in1 llm mllm vlm ocr gui gui-agent coding math reasoning spatial-reasoning medical healthcare embodied-ai ecommerce translation multilingual conversational en zh base_model:Alibaba-DAMO-Academy/RynnBrain1.1-9B base_model:merge:Alibaba-DAMO-Academy/RynnBrain1.1-9B base_model:Cloudflare/clairic-flash base_model:merge:Cloudflare/clairic-flash base_model:ConnorYU/Qwen3.5-9B-GRPO-ifeval-v0-think-step200 base_model:merge:ConnorYU/Qwen3.5-9B-GRPO-ifeval-v0-think-step200 base",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/uni-merge-qwen3.5-2b-general-10in1",
-   "title": "inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
-   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1",
-   "date": "2026-12-22",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text merge model-merging uni-merge unimerge cads-flow multimodal 2b general-10in1 llm mllm vlm ocr document-parsing gui sql math reasoning conversational en zh base_model:AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B base_model:merge:AlioLeuchtmann/qwen-3.5-sql-27B-Distill-2B base_model:AminiTech/Soma-1X-lite base_model:merge:AminiTech/Soma-1X-lite base_model:Qwen/Qwen3.5-2B base_model:merge:Qwen/Qwen3.5-2B base_model:allenai/tmax-2b base_model:merge:allenai/tmax-2b base_model:empero-ai/Qwen3.8-2B-Distill base_model:merge:empero-ai/Qwen3.8-2B-Distill",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/uni-merge-qwen3.5-4b-general-10in1",
-   "title": "inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
-   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
-   "date": "2026-12-22",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text merge model-merging uni-merge unimerge cads-flow multimodal 4b general-10in1 llm mllm vlm ocr document-parsing gui coding math reasoning spatial-reasoning conversational en zh base_model:Qwen/Qwen3.5-4B base_model:merge:Qwen/Qwen3.5-4B base_model:TokenRhythm/NeoHorse-1-4B base_model:merge:TokenRhythm/NeoHorse-1-4B base_model:ccore/Qwen3.5-4B-3D-Coder base_model:merge:ccore/Qwen3.5-4B-3D-Coder base_model:empero-ai/Qwen3.8-4B-Distill base_model:merge:empero-ai/Qwen3.8-4B-Distill base_model:h2oai/h2o-lightning-4b base_model:merge:h2oai/h2o-light",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/uni-merge-qwen3.5-9b-general-10in1",
-   "title": "inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
-   "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
-   "date": "2026-12-22",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text merge model-merging uni-merge unimerge cads-flow multimodal 9b general-10in1 llm mllm vlm ocr gui gui-agent coding math reasoning spatial-reasoning conversational en zh base_model:Cloudflare/clairic-flash base_model:merge:Cloudflare/clairic-flash base_model:ConnorYU/Qwen3.5-9B-GRPO-ifeval-v0-think-step200 base_model:merge:ConnorYU/Qwen3.5-9B-GRPO-ifeval-v0-think-step200 base_model:Qwen/Qwen3.5-9B base_model:merge:Qwen/Qwen3.5-9B base_model:Tesslate/OmniCoder-9B base_model:merge:Tesslate/OmniCoder-9B base_model:empero-ai/Qwen3.8-9B-Distill bas",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/agent-venus-35ba3b",
-   "title": "inclusionAI/Agent-Venus-35BA3B",
-   "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
-   "date": "2026-12-22",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen4_moe image-text-to-text agent agent-venus multimodal reasoning tool-use function-calling computer-use gui safety moe en zh base_model:Qwen/Qwen4-35B-A3B base_model:finetune:Qwen/Qwen4-35B-A3B license:apache-2.0 endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/agent-venus-125ba6b",
-   "title": "inclusionAI/Agent-Venus-125BA6B",
-   "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
-   "date": "2026-12-22",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen4_exp image-text-to-text agent agent-venus multimodal reasoning tool-use function-calling computer-use gui safety moe conversational en zh base_model:Qwen/Qwen3.8-Flash-Next base_model:finetune:Qwen/Qwen3.8-Flash-Next license:other endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/lingsante-pulse-refineicl-2",
-   "title": "inclusionAI/LingSante-Pulse-RefineICL-2",
-   "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
-   "date": "2026-12-22",
-   "authors": "inclusionAI",
-   "abstract": "refineicl safetensors tabular-classification tabular-regression tabular-foundation-model in-context-learning pytorch en license:other",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/finerich",
-   "title": "inclusionAI/finerich",
-   "url": "https://huggingface.co/datasets/inclusionAI/finerich",
-   "date": "2026-12-17",
-   "authors": "inclusionAI",
-   "abstract": "license:cc-by-4.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/finerich_27b",
-   "title": "inclusionAI/finerich_27B",
-   "url": "https://huggingface.co/inclusionAI/finerich_27B",
-   "date": "2026-12-17",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text finerich document-understanding optical-character-recognition visual-grounding visual-question-answering grpo conversational arxiv:2612.11339 endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/finerich_8b",
-   "title": "inclusionAI/finerich_8B",
-   "url": "https://huggingface.co/inclusionAI/finerich_8B",
-   "date": "2026-12-17",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_vl image-text-to-text finerich document-understanding optical-character-recognition visual-grounding visual-question-answering grpo conversational arxiv:2612.11339 endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/finerich_4b",
-   "title": "inclusionAI/finerich_4B",
-   "url": "https://huggingface.co/inclusionAI/finerich_4B",
-   "date": "2026-12-17",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_vl image-text-to-text finerich document-understanding optical-character-recognition visual-grounding visual-question-answering grpo conversational arxiv:2612.11339 endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/groovascore",
-   "title": "inclusionAI/GroovaScore",
-   "url": "https://huggingface.co/inclusionAI/GroovaScore",
-   "date": "2026-12-17",
-   "authors": "inclusionAI",
-   "abstract": "pytorch audio music music-information-retrieval music-aesthetic-evaluation audio-regression arxiv:2612.11348 license:other",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/ling-3.2-flash",
-   "title": "inclusionAI/Ling-3.2-flash",
-   "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
-   "date": "2026-12-07",
-   "authors": "inclusionAI",
-   "abstract": "safetensors bailing_moe_v3_vl custom_code license:mit eval-results fp8",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/singvl_s1_27b_gguf",
-   "title": "inclusionAI/SingVL_S1_27B_GGUF",
-   "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B_GGUF",
-   "date": "2026-12-04",
-   "authors": "inclusionAI",
-   "abstract": "gguf decision-model typed-decisions multimodal qwen3_5 endpoints_compatible conversational",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:datasets/inclusionai/medlonghallu",
-   "title": "inclusionAI/MedLongHallu",
-   "url": "https://huggingface.co/datasets/inclusionAI/MedLongHallu",
-   "date": "2026-12-03",
-   "authors": "inclusionAI",
-   "abstract": "license:apache-2.0",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/lemondecider-4b-preview",
-   "title": "inclusionAI/LemonDecider-4B-preview",
-   "url": "https://huggingface.co/inclusionAI/LemonDecider-4B-preview",
-   "date": "2026-12-03",
-   "authors": "inclusionAI",
-   "abstract": "safetensors lemondecider_decision custom_code",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/qwen3.8-27b-ubtree",
-   "title": "inclusionAI/Qwen3.8-27B-UBTree",
-   "url": "https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree",
-   "date": "2026-12-01",
-   "authors": "inclusionAI",
-   "abstract": "sglang safetensors qwen3 speculative-decoding tree-speculative-decoding ubtree dflash qwen3.8 arxiv:2609.39972 text-generation zh en base_model:Qwen/Qwen3.8-27B base_model:adapter:Qwen/Qwen3.8-27B license:mit",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/singvl_s1_27b",
-   "title": "inclusionAI/SingVL_S1_27B",
-   "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B",
-   "date": "2026-12-01",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3_5 image-text-to-text decision-model typed-decisions multimodal conversational license:apache-2.0 endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
-  },
-  {
-   "key": "hf:models/inclusionai/skill-venus-embedding-0.6b",
-   "title": "inclusionAI/Skill-Venus-Embedding-0.6B",
-   "url": "https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B",
-   "date": "2026-11-26",
-   "authors": "inclusionAI",
-   "abstract": "transformers safetensors qwen3 feature-extraction skill-retrieval embeddings arxiv:2611.38132 base_model:Qwen/Qwen3-Embedding-0.6B base_model:finetune:Qwen/Qwen3-Embedding-0.6B license:apache-2.0 text-embeddings-inference endpoints_compatible",
-   "score": 4.0,
-   "hints": [],
-   "found_by": [
-    "hf publisher of a catalog entry"
-   ],
-   "first_seen": "2026-12-24"
+   "first_seen": "2026-12-25"
   },
   {
    "key": "hf:models/inclusionai/ming-image-0.2-design-layer",
@@ -1321,6 +679,182 @@
    "first_seen": "2026-12-24"
   },
   {
+   "key": "doi:10.1049/icp.2025.1376",
+   "title": "Gesture-controlled smart glove for enhancing industrial safety and monitoring",
+   "date": "2025-06-27",
+   "url": "https://doi.org/10.1049/icp.2025.1376",
+   "authors": "Naveen Tatikonda et al.",
+   "abstract": "The “Industrial Smart Glove for Monitoring and Safety” is an innovative wearable device designed to enhance workplace safety and efficiency. Equipped with advanced sensors and powered by the ESP32 microcontroller, this smart glove continuously monitors key parameters such as finger movement, applied pressure, temperature, humidity, air quality, and the presence of flammable gases. Additionally, it incorporates features like directional tracking and accelerometer data to offer comprehensive situational awareness. The glove includes an OLED display for real-time data visualization and wireless connectivity for seamless communication. An on-board buzzer provides immediate alerts in hazardous conditions. This project represents a significant step forward in wearable technology, offering a practical and adaptable solution for industrial safety and monitoring.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1021/acsami.5c09442",
+   "title": "Dual-Mode Temperature–Pressure MXene Sensor for Enhanced Firefighter Safety and Deep Learning-Enhanced Smart Gloves",
+   "date": "2025-06-24",
+   "url": "https://doi.org/10.1021/acsami.5c09442",
+   "authors": "Xu Zhang et al.",
+   "abstract": "Dual-mode sensors capable of detecting multiple physical stimuli simultaneously offer significant advantages for advanced applications in human-machine interaction, robotics, and healthcare. However, the flammability of conventional materials limits their widespread adoption. The recently developed two-dimensional transition metal carbide (MXene) combines exceptional thermoelectric properties, metallic-like conductivity, and flame retardancy, making it a promising solution to these limitations. In this study, we present multifunctional sensors designed to accurately detect temperature and pressure stimuli by integrating MXene sheets onto flexible, fire-resistant polyimide (PI) substrates. These sensors demonstrate excellent performance in both temperature and pressure sensing, making them ideal for smart firefighting suits, which can monitor firefighters' health in real time. Moreover, when integrated with deep-learning algorithms, the sensors, assembled into smart gloves, can recognize objects of varying weights and temperatures. This work provides a simple and effective method for preparing multifunctional wearable sensors capable of distinguishing multiple stimuli across diverse environments.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1021/acs.langmuir.5c01119",
+   "title": "Ionic Polymer Sensors with High Stability and Fast Preparation Process Based on Spraying Coating and Ionic Liquid Immersion",
+   "date": "2025-06-13",
+   "url": "https://doi.org/10.1021/acs.langmuir.5c01119",
+   "authors": "Chun Sheng Zhao et al.",
+   "abstract": "Ionic polymer sensors (IPS) can replicate the topological structures of human skin based on the ion migration mechanism, which has great application potential in the fields of medical monitoring and electronic skins. The existing piezoelectric IPS are usually prepared through chemical methods and utilize cations and water as the electrolyte, which has two challenges: a slow preparation process and solvent volatilization. In this article, we proposed a fast method to prepare piezoelectric IPS by integrating spraying and electrodepositing Au processes. Meanwhile, the method of heating in ionic liquid solution was adopted to effectively enhance the long-term stability of IPS. Compared with the traditional IPS based on Na+, the sensitivity of the prepared IPS to humidity was decreased by 1531%, increasing the environmental stability. Besides, the signal amplitude of the prepared IPS showed no decay caused by the volatilization of the electrolyte during 12 days of exposure, exhibiting excellent long-time stability. Moreover, the prepared IPS was integrated into a wearable sensing glove, which realized the functions of gesture recognition, pulse measurement, and grip force monitoring and showed good application potential in the field of wearable sensing.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.46632/jeae/4/2/39",
+   "title": "Speaking System for Dumb People Using Hand Gestures",
+   "date": "2025-06-07",
+   "url": "https://doi.org/10.46632/jeae/4/2/39",
+   "authors": null,
+   "abstract": "Speech is the easiest way for communication in the world. It becomes difficult for speech impaired people to communicate with normal people as they use sign language for communication. When a speech-impaired person communicates with normal person, the gap between speech impaired and normal masses is too much to fill. The gesture recognition can be done in two ways, Image processing based and sensor-based. The \"Smart Gloves for Deaf and Dumb People\" project seeks to provide practical solution for individuals with speech and hearing impairments, enabling them to communicate more easily with others. The project utilizes an ESP32 micro-controller, a versatile and powerful platform, to control and process the data from touch sensors integrated into the gloves. These touch sensors are designed to recognize specific hand gestures made by the user, with each gesture corresponding to a particular rerecorded voice message. The APR33A3 voice record and audio playback board plays a critical role in this project, as it stores and outputs audio files linked to the detected gestures. By using the board's 8-channel capability, a range of messages can be stored, providing a variety of responses for different gestures. The system is aimed at enhancing communication for individuals who are deaf or mute by translating sign language or hand gestures into audible speech, thereby improving interaction with others and enhancing social inclusion. This innovative approach combines hardware, software, ",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1002/admt.202500613",
+   "title": "High‐Performance MXene/TPU Flexible Piezoresistive Sensors for Enhanced Gesture Recognition and Interactive Control Applications",
+   "date": "2025-06-01",
+   "url": "https://doi.org/10.1002/admt.202500613",
+   "authors": "Zewen Li et al.",
+   "abstract": "Recent advancements in human‐machine interaction have demanded flexible sensors with high sensitivity and mechanical robustness for real‐time gesture recognition. In this study, a novel MXene/TPU‐based flexible piezoresistive sensor is developed through a combination of electrospinning and MXene functionalization techniques. By optimizing the soaking–drying cycles of MXene nanosheets on TPU nanofiber membranes, the sensor achieved tunable sensitivity. The sensor demonstrated an exceptional sensitivity of 78 556 within the strain range of 110–150% and exhibited outstanding durability (>3000 cycles). Furthermore, a smart glove embedded with five sensors is developed, integrated with a low‐power multichannel acquisition system and an LSTM–Transformer hybrid model. The integrated system delivers superior gesture recognition accuracy of 99.47% across 32 gestures, outperforming conventional methods such as SVM (96.47%), KNN (93.51%), and RNN (98.77%). In addition, real‐time robotic hand control and VR interaction further validated its practicality in wearable electronics. Overall, this study presents a comprehensive framework for the design of flexible sensors with enhanced sensitivity, stretchability, and stability, contributing to the advancement of intelligent human‐machine interface technologies.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/iccc65605.2025.11022855",
+   "title": "Extending the Functionality of a Haptic Glove for Controlling a Robotic Platform",
+   "date": "2025-05-19",
+   "url": "https://doi.org/10.1109/iccc65605.2025.11022855",
+   "authors": "Florina-Luminiţa Petcu et al.",
+   "abstract": "In the era of advanced technologies, haptic interfaces gained popularity due to their ability to provide users with an intuitive and immersive interactive experience. Haptic gloves, originally used for virtual reality applications, are a notable example, allowing precise control of virtual objects through natural gestures. In this context, the present study explores the integration of an adapted haptic glove with the humanoid robot NAO in order to use it as a control interface. The haptic glove initially developed and used for virtual reality applications demonstrated high reliability in precise control of virtual objects, providing users with an immersive experience and intuitive control. Originally intended for virtual simulations, the glove was tested and optimized, which facilitated direct interaction with objects in a virtual environment. The success achieved in underlining the potential of this technology is to be extended to real-world applications, especially for the control of robotic devices. Therefore, the research focused on integrating the haptic glove with the humanoid robot NAO in order to use it as a control interface. This integration allows the transfer of the user's movements to the robot, providing a natural and intuitive method of manipulating the robot's functions, with the study focusing on hand movements. Preliminary tests have highlighted that the glove can successfully render user movements in real-time, ensuring precise synchronization and prompt ro",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1038/s41528-025-00422-7",
+   "title": "An ultrastretchable and multifunctional hydrophobic/electrostatic dual-crosslinked hydrogel for self-healing flexible touch panel and sensor",
+   "date": "2025-05-16",
+   "url": "https://doi.org/10.1038/s41528-025-00422-7",
+   "authors": "Yichen Li et al.",
+   "abstract": "Hydrogels have emerged as promising candidates for the next generation of flexible electronics for human-machine interaction, owing to their excellent biocompatibility, safety, and flexibility. In this work, a novel hydrophobic/electrostatic dual-crosslinked hydrogel, polyacrylic acid-divinylbenzene-liquid metal (PAAD-LM) hydrogel, was synthesized for the first time by a facile one-step γ-radiation method. PAAD-LM hydrogel exhibits remarkable stretchability (elongation at break of 5257 ± 170%, areal strain of > 7000% without break), self-healing capability, and excellent responsiveness as flexible touch panel and strain sensor. The hydrogel-based device demonstrates versatile functionalities, including painting, keyboard and mouse control applications, high-sensitivity recording of various human body movement signals, and VR smart gloves. The function of the hydrogel-based device is converted successfully through circuit and program design. With its stretchable and self-healing properties, PAAD-LM hydrogel holds great potential for advanced multifunctional wearable electronic devices. This work also provides novel insights into the synthesis of high-tensile, sensitive and multifunctional hydrogels.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1002/smsc.202500081",
+   "title": "Highly Sensitive Parylene C‐Based Flexible Pressure Sensors for Wearable Systems",
+   "date": "2025-05-14",
+   "url": "https://doi.org/10.1002/smsc.202500081",
+   "authors": "Zhao Wang et al.",
+   "abstract": "Flexible pressure sensors based on piezoelectric materials are being extensively investigated, but the potential of Parylene C in this application has rarely been explored, even though it has superior electrical insulation, excellent chemical inertness, flexibility, biocompatibility, and biostability. This study utilizes Parylene C as the piezoelectric layer, sandwiched between two copper electrodes and encapsulated with polyimide to fabricate a piezoelectric pressure sensor. Different Parylene C films of thicknesses comprising 10, 25, and 45 μm are prepared for the fabrication of the pressure sensors. The pressure sensors exhibit high sensitivities, with maximum pressure and frequency sensitivities of 87.62 and 580.95 mV Hz-1. Interestingly, increasing the Parylene C thickness results in an ≈300% increase in output voltage at a frequency of 9 Hz due to improved piezoelectric coefficients (d 33). This study further presents a fully flexible and biocompatible Parylene C-based dynamic pressure sensor array for integration in intelligent and smart gloves, enabling real-time pressure monitoring and wireless data transmission using low-range Bluetooth technology. This research should significantly advance the use of Parylene C in flexible wearable sensing technologies, with promise for applications in human-machine interfaces, healthcare, and other smart wearables.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1021/acsaelm.5c00490",
+   "title": "Stretchable, Antifreeze, and Water-Retaining Silk Fibroin-Based Ionic Conductive Hydrogel for Wearable Sensors",
+   "date": "2025-04-30",
+   "url": "https://doi.org/10.1021/acsaelm.5c00490",
+   "authors": "Jiajun Xiang et al.",
+   "abstract": "Silk fibroin shows great potential for epidermal electronics and implantable medical devices due to its excellent biocompatibility. However, its practical application as a hydrogel is limited by poor mechanical properties, low water retention, and freezing susceptibility. To address these challenges, we developed a composite ionic conductive hydrogel (SF-PAM) from polyacrylamide and silk fibroin. This material exhibits outstanding mechanical performance with an elongation rate of 1663%, a tensile strength of 0.38 MPa, and a toughness of 12.58 kJ m –2, alongside excellent biocompatibility. Enhanced by lithium ions and sodium carboxylate pyrrolidone, SF-PAM achieves remarkable water retention (90% after 30 days) and antifreeze capabilities (unfrozen at −70 °C). A strain sensor made from SF-PAM demonstrates a wide detection range of 1 to 1200%. Additionally, we integrated this sensor into a smart cart, enabling a wearable electronic skin system that allows precise control through finger movements detected by a smart glove, significantly improving motion monitoring and user experience in wearable technology.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1002/adts.202401551",
+   "title": "FEM‐Assisted Deep Learning for Object Recognition in Wearable Smart Gloves",
+   "date": "2025-04-08",
+   "url": "https://doi.org/10.1002/adts.202401551",
+   "authors": "Yan Zhang et al.",
+   "abstract": "Wearable smart gloves have transformative potential in fields such as robotics, rehabilitation, and human‐computer interaction, enabling precise gesture recognition and pressure sensing. However, sensor noise, environmental factors, and user‐specific differences hinder their real‐world application. This work presents an innovative framework that combines finite element modeling (FEM) with machine learning (ML) to improve pressure prediction and object recognition in smart gloves. FEM simulations accurately predicted contact pressure distributions during hand‐object interactions, with a mean absolute error (MAE) of 0.0184 MPa and high correlation with experimental data (Pearson's r = 0.875, Spearman's ρ = 0.971). Using this data, a backpropagation neural network (BP‐NN) was trained, significantly enhancing object classification accuracy across 21 categories. A baseline model (Model 1) performed well but struggled under noisy conditions. Model 2, incorporating noise reduction techniques such as Gaussian noise injection, grip force variability and sensor dropout, achieved a 95.05% classification accuracy, demonstrating improved adaptability to real‐world variability. This approach bridges FEM and ML to create a robust framework for smart gloves, addressing key limitations and enabling scalable, high‐accuracy solutions in robotics, virtual reality, and healthcare systems.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/ictmim65579.2025.10988294",
+   "title": "Sensing of Surface Texture using Smart Glove for Post Stroke Rehabilitation",
+   "date": "2025-04-07",
+   "url": "https://doi.org/10.1109/ictmim65579.2025.10988294",
+   "authors": "S. Sathya Priya et al.",
+   "abstract": "Post-stroke patients need to be rehabilitated in order to gain partly or fully some of the motor facilities that seem to have ceased to function effectively. According to the research, post-stroke deficits in the human ability to palpate and comprehend surface features is the major difficulty a stroke survivor may experience; often they cause harm or accidentally destroy objects due to an incorrect manner of holding them. This research offers a new strategy with the aid of wearable haptic interface in the form of a smart glove that employs an ESP32 microcontroller and force sensors to identify surface texture. Using pattern recognition, we can effectively distinguish between a rough and a smooth surface to adapt to the pressure required to hold any object. This innovation apart from improving safety also gives the patient feedback in the process of rehabilitation. The use of machine learning in particular proves to be more preferable when it comes to texture recognition preventing shortcomings observed in other senor-based approaches.",
+   "score": 4.0,
+   "hints": [
+    "glove"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
    "key": "doi:10.1109/icbsii65145.2025.11013342",
    "title": "An Advanced Smart Glove for Stroke Rehabilitation Using IOT",
    "date": "2025-03-26",
@@ -1450,6 +984,36 @@
    "first_seen": "2026-12-24"
   },
   {
+   "key": "arxiv:2511.07381",
+   "title": "Residual Rotation Correction using Tactile Equivariance",
+   "url": "https://arxiv.org/abs/2511.07381",
+   "date": "2025-11-10",
+   "authors": "Yizhe Zhu et al.",
+   "abstract": "Visuotactile policy learning augments vision-only policies with tactile input, facilitating contact-rich manipulation. However, the high cost of tactile data collection makes sample efficiency the key requirement for developing visuotactile policies. We present EquiTac, a framework that exploits the inherent SO(2) symmetry of in-hand object rotation to improve sample efficiency and generalization for visuotactile policy learning. EquiTac first reconstructs surface normals from raw RGB inputs of vision-based tactile sensors, so rotations of the normal vector field correspond to in-hand object rotations. An SO(2)-equivariant network then predicts a residual rotation action that augments a base visuomotor policy at test time, enabling real-time rotation correction without additional reorientation demonstrations. On a real robot, EquiTac accurately achieves robust zero-shot generalization to unseen in-hand orientations with very few training samples, where baselines fail even with more training data. To our knowledge, this is the first tactile learning method to explicitly encode tactile equivariance for policy learning, yielding a lightweight, symmetry-aware module that improves reliability in contact-rich tasks.",
+   "score": 3.5,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "arxiv backfill 2025-10"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "arxiv:2510.09817",
+   "title": "Cross-Sensor Touch Generation",
+   "url": "https://arxiv.org/abs/2510.09817",
+   "date": "2025-10-10",
+   "authors": "Samanta Rodriguez et al.",
+   "abstract": "Today's visuo-tactile sensors come in many shapes and sizes, making it challenging to develop general-purpose tactile representations. This is because most models are tied to a specific sensor design. To address this challenge, we propose two approaches to cross-sensor image generation. The first is an end-to-end method that leverages paired data (Touch2Touch). The second method builds an intermediate depth representation and does not require paired data (T2D2: Touch-to-Depth-to-Touch). Both methods enable the use of sensor-specific models across multiple sensors via the cross-sensor touch generation process. Together, these models offer flexible solutions for sensor translation, depending on data availability and application needs. We demonstrate their effectiveness on downstream tasks such as in-hand pose estimation and behavior cloning, successfully transferring models trained on one sensor to another. Project page: https://samantabelen.github.io/cross_sensor_touch_generation.",
+   "score": 3.5,
+   "hints": [],
+   "found_by": [
+    "arxiv backfill 2025-10"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
    "key": "arxiv:2509.19892",
    "title": "D3Grasp: Diverse and Deformable Dexterous Grasping for General Objects",
    "url": "https://arxiv.org/abs/2509.19892",
@@ -1465,6 +1029,118 @@
     "arxiv backfill 2025-07"
    ],
    "first_seen": "2026-12-24"
+  },
+  {
+   "key": "arxiv:2411.18507",
+   "title": "Vibrations at First Contact Encode Object Stiffness Before Grasp Completion",
+   "date": "2025-06-30",
+   "url": "https://arxiv.org/abs/2411.18507",
+   "authors": "Anway S. Pimpalkar et al.",
+   "abstract": "Current methods for stiffness estimation in artificial dexterous systems depend on force and displacement measurements after an object is fully grasped. This delays grasp adjustments until the grasping process is complete. The proposed approach in this study introduces a novel method for stiffness estimation at first contact, exploiting the time window created by “asymmetry” in grasp dynamics when one finger contacts an object before the others. We integrated a biomimetic tactile sensor inspired by human skin anatomy into an artificial dexterous hand that simultaneously captures both force and vibration information. Vibrational signals from the first finger's initial contact were found to encode stiffness information, achieving high-accuracy discrimination (98.6%) and regression (error: 2.39 Shore A) of object stiffness using machine learning models. Despite the brief temporal window (mean: 16.65 ms), models could infer stiffness in under 1.5 ms, allowing time for grasp modulation with the remaining fingers before the object is fully secured. Vibration sensing in object grasping establishes a new paradigm for rapid stiffness estimation, with significant potential for advancing dexterous manipulation in delicate tasks for robotics.",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.15607/rss.2025.xxi.056",
+   "title": "PP-Tac: Paper Picking Using Omnidirectional Tactile Feedback in Dexterous Robotic Hands",
+   "date": "2025-06-21",
+   "url": "https://doi.org/10.15607/rss.2025.xxi.056",
+   "authors": "Pei Lin et al.",
+   "abstract": "",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/jsen.2025.3578352",
+   "title": "Ultrathin Hydrogel e-Skin With High Resolution for Thermal and Tactile Haptics",
+   "date": "2025-06-16",
+   "url": "https://doi.org/10.1109/jsen.2025.3578352",
+   "authors": "Xifan Fu et al.",
+   "abstract": "Electronic skin (e-skin) that can perceive thermal and tactile stimuli with high resolution enables intelligent robots a realistic haptic sensation. These e-skins usually achieve spatial perception through an array arrangement of multiple sensors. However, the resolution of most e-skins is limited to centimeter level due to the structural complexity and manufacturing difficulty. Herein, we proposed a hydrogel e-skin that realizes high-resolution spatial mapping of temperature and pressure by constructing an electrode array-thermogalvanic hydrogel-electrode array sandwich structure. This hydrogel e-skin achieves temperature and pressure dual sensing through the thermogalvanic and piezoresistive effect of the redox couple in the horizontal and vertical direction, respectively. A reference electrode for temperature sensing is introduced in the horizontal direction so that the temperature shift of the bottom electrode under external thermal stimuli will no longer affect the accuracy of thermal perception. The reduction in hydrogel thickness effectively eliminates crosstalk between pixels and achieves millimeter-level spatial resolution of both temperature and pressure. The dexterous robot hand covered by our hydrogel e-skin shows the ability of distinguishing the contact object by perceiving the external temperature and pressure distribution. Our work provides a new strategy for multifunctional e-skin with high resolution and may promote the development of human-machine interacti",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/icra55743.2025.11127318",
+   "title": "Task-Specific Embodied Tactile Sensing for Dexterous Hand",
+   "date": "2025-05-19",
+   "url": "https://doi.org/10.1109/icra55743.2025.11127318",
+   "authors": "Qi Wei et al.",
+   "abstract": "In order to obtain a good tactile sensing, traditional dexterous hands always enable all the sensing units installed on them all the time, even if just a few sensor units are actually used, which make the tactile sensing system resource-wasting and energy consuming. In order to reduce their complexities by placing the tactile sensing units only at critical locations, this work proposes an embodied tactile dexterous hand (ET-Hand) and a novel multimodal sensor placement framework that learns multiple tasks to generate optimal placement proposal. Furthermore, our ET-Hand can dynamically adjust the perceived tactile sensor positions, types and numbers during robotic manipulation, providing novel tools and methods for investigating the tactile channels and placement scale required for robot exploration. In the object recognition and slip detection tasks, the results show that our proposed method performs close to or even better than traditional sensing way with large-scale placement.",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/nems67320.2025.11169976",
+   "title": "A MEMS Piezoresistive 3D Force Sensor for Robotic Dexterous Hands",
+   "date": "2025-05-11",
+   "url": "https://doi.org/10.1109/nems67320.2025.11169976",
+   "authors": "Junyan Li et al.",
+   "abstract": "Tactile sensors for robot have received widespread attention from researchers. However, current robot tactile sensors are mainly based on flexible materials, which have large volume, poor consistency, and poor stability. This paper proposes a micro-electro-mechanical system (MEMS) piezoresistive three-dimensional (3D) force sensor for robot tactile perception based on a rigid-flexible coupling structure. The sensor, which is composed of a MEMS force sensing chip featuring four cantilevers, an encapsulated shell, and an elastic force transmission layer, is fabricated through a series of MEMS processes. When the robotic fingertip is subjected to a force, the resistances of piezoresistors on the micro-cantilevers will be changed, transforming the tactile force into electrical signals. The proposed sensor exhibits linear response to 3D forces, possess fast response capability (~ 30 ms). This sensor has great potential for applications in robot tactile perception and human-machine interaction.",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1109/nems67320.2025.11170019",
+   "title": "A Stretchable 3D Force Sensor with High Stability for Robotic Dexterous Hands",
+   "date": "2025-05-11",
+   "url": "https://doi.org/10.1109/nems67320.2025.11170019",
+   "authors": "Wenjun Huo et al.",
+   "abstract": "This paper proposes a stretchable three-dimensional (3D) force sensor for robotic dexterous hands, featuring a high stability. The sensor employs a cross-linked interpenetrating network structure to prevent mechanical mismatch between functional layers, thereby enhancing stability under complex mechanical conditions while maintaining stretchability. The sensor consists of four sensing units and a deep neural network is utilized for 3D force decoupling to convert the nonlinear response of the four sensing units into 3D force outputs. Compared to traditional 3D tactile force sensors, the proposed sensor is soft, transparent, and stretchable, enabling it to adapt to the structural and motion characteristics of dexterous hands while maintaining stable operation under more than $\\mathbf{10,000}$ cycling tests. Furthermore, the proposed 3D force sensor exhibits high sensitivity, little hysteresis, rapid response (58.3 ms) and recovery ($\\mathbf{51.2~ms}$).",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "doi:10.1145/3733774.3735332",
+   "title": "Tactile perception and object grasping of a dexterous hand in a humanoid robot",
+   "date": "2025-05-07",
+   "url": "https://doi.org/10.1145/3733774.3735332",
+   "authors": "Kangheng Liu et al.",
+   "abstract": "The sense of human hand touch plays a significant role in object grasping. A human can successfully grasp objects of different weights and shapes by judging the magnitude of the applied force through tactile perception. In this paper, a flexible array of piezoresistive-based tactile sensors for a humanoid robotic dexterous hand is designed to be mounted on the palm and fingers to realize the safe grasping of different objects. The tactile sensor has a 16*16 array for the palm part and a 4*4 array for the four fingers (except the thumb) part. We designed the structure of the tactile sensor, the data acquisition circuit, and the software. In addition, we designed the grasping control system of the dexterous hand based on this tactile sensor. Finally, we fabricated the tactile sensor and dexterous hand prototype and carried out the dexterous hand motion test, tactile sensor test, and object grasping test experiments to verify the effectiveness of the tactile sensor in grasping objects with the dexterous hand.",
+   "score": 3.5,
+   "hints": [
+    "hand"
+   ],
+   "found_by": [
+    "openalex backfill 2025-04"
+   ],
+   "first_seen": "2026-12-25"
   },
   {
    "key": "doi:10.36948/ijfmr.2025.v07i01.35718",
@@ -1497,6 +1173,48 @@
     "openalex backfill 2025-01"
    ],
    "first_seen": "2026-12-24"
+  },
+  {
+   "key": "hf:datasets/komokomo7/record_act_tactile_sciurus17_4fold_2color_by_kf_2026_1225_30ep",
+   "title": "komokomo7/record_act_tactile_sciurus17_4fold_2color_by_kf_2026_1225_30ep",
+   "url": "https://huggingface.co/datasets/komokomo7/record_act_tactile_sciurus17_4fold_2color_by_kf_2026_1225_30ep",
+   "date": "2026-12-25",
+   "authors": "komokomo7",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'tactile'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/komokomo7/record_act_tactile_sciurus17_v-o-blue-by-hh_2026_1225_132335_29ep",
+   "title": "komokomo7/record_act_tactile_sciurus17_v-o-blue-by-hh_2026_1225_132335_29ep",
+   "url": "https://huggingface.co/datasets/komokomo7/record_act_tactile_sciurus17_v-o-blue-by-hh_2026_1225_132335_29ep",
+   "date": "2026-12-25",
+   "authors": "komokomo7",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'tactile'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/komokomo7/record_act_tactile_sciurus17_test_2026_1225_131126_1ep",
+   "title": "komokomo7/record_act_tactile_sciurus17_test_2026_1225_131126_1ep",
+   "url": "https://huggingface.co/datasets/komokomo7/record_act_tactile_sciurus17_test_2026_1225_131126_1ep",
+   "date": "2026-12-25",
+   "authors": "komokomo7",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'tactile'"
+   ],
+   "first_seen": "2026-12-25"
   },
   {
    "key": "hf:datasets/komokomo7/eval_act_tactile_sciurus17_4fold1223_n24_10000ep_aug_chest_c25_320_tacpress",
@@ -1553,6 +1271,22 @@
     "hf datasets 'tactile'"
    ],
    "first_seen": "2026-12-24"
+  },
+  {
+   "key": "arxiv:2612.40558",
+   "title": "SuTaR: Surrogate-Guided Tactile Residual Learning for Vision-Language-Action Models",
+   "url": "https://arxiv.org/abs/2612.40558",
+   "date": "2026-12-24",
+   "authors": "Bo Yin et al.",
+   "abstract": "Adapting pretrained vision-language-action (VLA) models to contact-rich manipulation with limited tactile demonstrations remains challenging. Action-level supervision provides only indirect guidance on how tactile features should modify the policy's predictions. We introduce Surrogate-Guided Tactile Residual Learning (SuTaR), a post-training method that constructs explicit supervision for tactile residuals. SuTaR reuses a frozen pretrained tactile encoder and integrates its features through lightweight adapters that add contact-conditioned residuals to intermediate action-expert features. During training, a response surrogate predicts how candidate residual modifications change the policy's flow-velocity prediction and guides a search for modifications that reduce prediction error. The current policy verifies the selected candidates, and only residuals from candidates that reduce the error become supervision targets for the adapters. The surrogate is used only during training; deployment runs the adapted policy directly. Across six UniVTAC simulation tasks, SuTaR achieves mean success rates of 72.0% with GR00T and 69.0% with SmolVLA, improving over the corresponding baselines by 24.7 and 41.8 percentage points, respectively. Across three real-robot tasks, SuTaR achieves 62.7% mean success, compared with 49.3% for tactile residual adaptation trained without surrogate guidance and 26.7% for GR00T.",
+   "score": 3.0,
+   "hints": [
+    "model"
+   ],
+   "found_by": [
+    "arxiv recent"
+   ],
+   "first_seen": "2026-12-25"
   },
   {
    "key": "hf:datasets/komokomo7/eval_act_tactile_sciurus17_4fold1223_n24_2000ep_aug_chest_c50_320_tacpress_cs_sn04",
@@ -1791,6 +1525,22 @@
     "hf models 'haptic'"
    ],
    "first_seen": "2026-12-19"
+  },
+  {
+   "key": "doi:10.48557/fvjbya",
+   "title": "Behavioral Data - Assessing Children Manipulation and Exploration Skills (ARIEL Project)",
+   "date": "2026-12-18",
+   "url": "https://doi.org/10.48557/fvjbya",
+   "authors": "Matilde Antonj et al.",
+   "abstract": "The dataset includes behavioral data, collected in a large cohort of children (N=93, age: 7 – 11 years old) in schools and summer camps in the framework of the ARIEL project with the final goal of assessing children's manipulation and exploration skills. Each observation corresponds to a participant’s haptic behavior at a specific instant of time in the different exercises and is associated with the participant’s information (gender, birth year, dominant hand). Data were anonymized, and each participant was associated to a random code. In the experimental paradigm, participants had to manipulate the myCube, a sensorized cube measuring its orientation in space and the position and pressure of tactile contact points on its faces in different exercises: a) Check Orientation: the myCube was positioned in front of the participant to record its starting position. b) Strength Test: participants were asked to press two opposite faces on the myCube at the same time with their maximum force, alternating the right and left hand in the different trials. c) Find Figure: participants were asked to find a specific figure on the myCube faces, without looking at the device (e.g.: Find the “triangle” on the myCube). d) Count Figure: participants were asked to count the number of specific figures on the myCube faces (e.g.: How many “stars” are there on the myCube?). e) Forward Rotation: participants were asked to repeat a sequence of rotations forward. f) Backward Rotation: participants were as",
+   "score": 3.0,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "openalex recent"
+   ],
+   "first_seen": "2026-12-25"
   },
   {
    "key": "hf:datasets/lucazanett/plug_insertion_adaptive_01_no_tactile_no_force_clean",
@@ -5758,6 +5508,246 @@
     "hf models 'haptic'"
    ],
    "first_seen": "2026-12-20"
+  },
+  {
+   "key": "hf:datasets/asaillenfest/glove",
+   "title": "asaillenfest/GloVe",
+   "url": "https://huggingface.co/datasets/asaillenfest/GloVe",
+   "date": "2026-09-14",
+   "authors": "asaillenfest",
+   "abstract": "language:en license:pddl gender bias",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'glove'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:models/openwam/openwam-alpha-real-dexterous-hand-wuji",
+   "title": "OpenWAM/OpenWAM-Alpha-Real-Dexterous-Hand-Wuji",
+   "url": "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Real-Dexterous-Hand-Wuji",
+   "date": "2026-09-04",
+   "authors": "OpenWAM",
+   "abstract": "openwam robotics world-action-model arxiv:2609.07398 license:apache-2.0",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf models 'dexterous'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:models/shaotingpeng/hapticworld",
+   "title": "ShaotingPeng/HapticWorld",
+   "url": "https://huggingface.co/ShaotingPeng/HapticWorld",
+   "date": "2026-08-26",
+   "authors": "ShaotingPeng",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf models 'haptic'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:models/qqyang/dexteroushands-door-open-outward",
+   "title": "qqyang/dexteroushands-door-open-outward",
+   "url": "https://huggingface.co/qqyang/dexteroushands-door-open-outward",
+   "date": "2026-08-26",
+   "authors": "qqyang",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf models 'dexterous'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/jay-ye99/agibotworld-beta-dexhand-lerobot-v3.0",
+   "title": "jay-ye99/AgiBotWorld-Beta-dexhand-LeRobot-V3.0",
+   "url": "https://huggingface.co/datasets/jay-ye99/AgiBotWorld-Beta-dexhand-LeRobot-V3.0",
+   "date": "2026-07-29",
+   "authors": "jay-ye99",
+   "abstract": "task_categories:robotics license:cc-by-nc-sa-4.0 arxiv:2503.06669 arxiv:2611.24940 LeRobot lerobot-v3 z-sight unidata",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'dexhand'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/lution1019/dexterous-grasping-memory-bank",
+   "title": "lution1019/dexterous-grasping-memory-bank",
+   "url": "https://huggingface.co/datasets/lution1019/dexterous-grasping-memory-bank",
+   "date": "2026-07-27",
+   "authors": "lution1019",
+   "abstract": "license:mit",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'dexterous'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "gh:api-evangelist/6thsense",
+   "title": "api-evangelist/6thsense",
+   "url": "https://github.com/api-evangelist/6thsense",
+   "date": "2026-07-23",
+   "authors": "api-evangelist",
+   "abstract": "6thSense — independent third-party profile of a public API surface, by API Evangelist. 6thSense is a physical-AI hardware company building the touch layer for dexterous robots. It designs and manufactures wearable tactile-sensing data gloves that capture how human hands interact with the world — pressure, contact, grip, and 3D hand pose — alongside apis-json company datasets hardware machine-learning physical-ai robot-manipulation robotics sensors tactile-sensing y-combinator",
+   "score": 3.0,
+   "hints": [
+    "dataset"
+   ],
+   "found_by": [
+    "github 'tactile glove'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/face12345/touchsafebench",
+   "title": "face12345/TouchSafeBench",
+   "url": "https://huggingface.co/datasets/face12345/TouchSafeBench",
+   "date": "2026-07-17",
+   "authors": "face12345",
+   "abstract": "task_categories:video-text-to-text license:mit arxiv:2605.31196 robotics human-robot-interaction safety",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'touch'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/horizon2414/openarms_visuo_tactile_dataset_v1_20260714_164123",
+   "title": "Horizon2414/openarms_visuo_tactile_dataset_v1_20260714_164123",
+   "url": "https://huggingface.co/datasets/Horizon2414/openarms_visuo_tactile_dataset_v1_20260714_164123",
+   "date": "2026-07-14",
+   "authors": "Horizon2414",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'visuo-tactile'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:models/aixfunestudio/iridescent_touch_effect_anima",
+   "title": "AIxFuneStudio/Iridescent_Touch_Effect_Anima",
+   "url": "https://huggingface.co/AIxFuneStudio/Iridescent_Touch_Effect_Anima",
+   "date": "2026-07-14",
+   "authors": "AIxFuneStudio",
+   "abstract": "license:other",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf models 'touch'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/horizon2414/openarms_visuo_tactile_dataset_v1_20260710_184123",
+   "title": "Horizon2414/openarms_visuo_tactile_dataset_v1_20260710_184123",
+   "url": "https://huggingface.co/datasets/Horizon2414/openarms_visuo_tactile_dataset_v1_20260710_184123",
+   "date": "2026-07-10",
+   "authors": "Horizon2414",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'visuo-tactile'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/jingrui77/dexterous-hand-robot-urdf",
+   "title": "Jingrui77/dexterous-hand-robot-urdf",
+   "url": "https://huggingface.co/datasets/Jingrui77/dexterous-hand-robot-urdf",
+   "date": "2026-07-10",
+   "authors": "Jingrui77",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'dexterous'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/ckjs/touchthinker",
+   "title": "ckjs/TouchThinker",
+   "url": "https://huggingface.co/datasets/ckjs/TouchThinker",
+   "date": "2026-06-08",
+   "authors": "ckjs",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'touch'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/hinlole/lerobot_touch_three_erase_c",
+   "title": "hinlole/lerobot_touch_three_erase_c",
+   "url": "https://huggingface.co/datasets/hinlole/lerobot_touch_three_erase_c",
+   "date": "2026-06-01",
+   "authors": "hinlole",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'touch'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/hinlole/lerobot_touch_three_erase_b",
+   "title": "hinlole/lerobot_touch_three_erase_b",
+   "url": "https://huggingface.co/datasets/hinlole/lerobot_touch_three_erase_b",
+   "date": "2026-06-01",
+   "authors": "hinlole",
+   "abstract": "task_categories:robotics license:apache-2.0 LeRobot",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'touch'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:models/1miaow/touchpi",
+   "title": "1miaow/TouchPi",
+   "url": "https://huggingface.co/1miaow/TouchPi",
+   "date": "2026-05-28",
+   "authors": "1miaow",
+   "abstract": "license:apache-2.0",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf models 'touch'"
+   ],
+   "first_seen": "2026-12-25"
+  },
+  {
+   "key": "hf:datasets/zzzzzjhhh/dex-human-gloves-demo",
+   "title": "zzzzzjhhh/dex-human-gloves-demo",
+   "url": "https://huggingface.co/datasets/zzzzzjhhh/dex-human-gloves-demo",
+   "date": "2026-05-24",
+   "authors": "zzzzzjhhh",
+   "abstract": "",
+   "score": 3.0,
+   "hints": [],
+   "found_by": [
+    "hf datasets 'glove'"
+   ],
+   "first_seen": "2026-12-25"
   }
  ]
 }
