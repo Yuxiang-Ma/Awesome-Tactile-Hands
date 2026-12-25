@@ -6993,6 +6993,40 @@
     "The gripper sensor (4x4 elastic hemispheres over 12x12 pressure nodes, 3-axis force) is read as one per finger, two in total; the paper does not state the count."
    ],
    "checked": "2026-12-24"
+  },
+  {
+   "id": "sata",
+   "name": "SaTA",
+   "title": "Spatially anchored Tactile Awareness for Robust Dexterous Manipulation",
+   "authors": "Jialei Huang et al.",
+   "year": 2025,
+   "venue": "arXiv 2510.14647",
+   "kind": "policy",
+   "summary": "ACT-based bimanual policy for two 22-DoF Sharpa Wave hands on RealMan arms that encodes each of the ten fingertip vision-based tactile images (320x240, 30 Hz) with a ResNet and anchors it to that fingertip's forward-kinematics 6D pose by Fourier encoding and FiLM, one token per sensor; 76.7% mean success over card sliding (95%), bimanual USB-C mating (35%) and light bulb installation (100%) against 46.7% for the best visuo-tactile baseline, Tactile-Global.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "200 teleoperated demonstrations per task for three tasks (600), recorded with a head stereo camera, two wrist fisheye cameras and ten fingertip tactile sensors; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv HTML (v2, 2026-02-26) names no project page or repository and makes no release statement for code, data or weights (read 2026-12-25)."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2510.14647"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2510.14647 (arXiv API metadata and abstract, v2 2026-02-26)",
+    "https://arxiv.org/html/2510.14647 (hands, tactile sensors, cameras, architecture, demonstrations, per-task results)"
+   ],
+   "unconfirmed": [
+    "The fingertip sensors are described only as vision-based tactile sensors producing 320x240 images; their maker is not named, though Sharpa is an author affiliation and the hand is the Sharpa Wave.",
+    "The abstract gives a 27% completion-time reduction and Section III-C gives 28%; neither figure is used here.",
+    "The policy section also mentions RGB-D features from multiple viewpoints, which does not match the stereo and fisheye cameras listed in the setup."
+   ],
+   "checked": "2026-12-25"
   }
  ]
 }
