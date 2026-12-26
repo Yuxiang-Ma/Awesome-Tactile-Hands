@@ -1,0 +1,165 @@
+{
+ "id": "uaf_g1_dex3",
+ "surveyed": "2026-12-26",
+ "entry": {
+  "id": "uaf_g1_dex3",
+  "name": "UAF G1 Dex3 sensor-ablation demonstrations",
+  "title": "Active Stereo-Camera Outperforms Multi-Sensor Setup in ACT Imitation Learning for Humanoid Manipulation",
+  "authors": "Robin Kühn et al.",
+  "year": 2026,
+  "venue": "arXiv 2603.28422",
+  "summary": "262 VR-teleoperated episodes (299,703 frames at 30 fps) of a Unitree G1 with two Dex3-1 three-finger hands sorting beverage cans by colour (20 episodes) and placing 15 mm cubes in a box (242 episodes), recording 12 pressure values, 7 joint torques and joint states per hand with six 640x480 camera streams; the master dataset behind Leibniz University Hannover's 14-configuration ACT sensor ablation.",
+  "embodiment": "robot",
+  "hand": "Unitree Dex3-1 (7 DoF, three fingers) x 2 on Unitree G1 (Edu-U4)",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": null,
+   "sensors_per_hand": 12,
+   "coverage": [
+    "tip",
+    "phalanx",
+    "palm"
+   ],
+   "rate_hz": 30,
+   "note": "left_hand_pressure_0-11 and right_hand_pressure_0-11 inside the 110-value observation.state, next to 7 qpos, 7 qvel and 7 current-based torque values per hand; the paper calls them fingertip pressure data and describes the sensors as binary-tending.",
+   "maker": "Unitree",
+   "model": "Dex3-1 hand pressure sensors",
+   "principle": "unspecified",
+   "range": "10 g - 2500 g (maker spec)",
+   "calibrated": null
+  },
+  "modalities": [
+   "rgb",
+   "wrist_rgb",
+   "robot_action"
+  ],
+  "scale": {
+   "hours": 2.78,
+   "episodes": 262,
+   "frames": 299703,
+   "tasks": 2,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "262 episodes, 299,703 frames at 30 fps: sort cans 20 episodes / 99,207 frames (about 1 h); cubes in box 242 episodes / 200,496 frames (about 2 h)"
+  },
+  "availability": "public",
+  "access": "Two ungated Hugging Face repos under kuehnrobin, uaf_g1_sort_cans (7.4 GB) and uaf_g1_cubes_in_box (22.5 GB), in LeRobot v2.1 format; the Unified Ablation Framework code is on GitHub.",
+  "license": "not stated",
+  "caveats": [
+   "Neither repo has a dataset card or license; the facts here come from meta/info.json and the paper.",
+   "The hardware has 33 pressure points per hand in 9 arrays (maker spec) but each episode stores 12 pressure values per hand; neither the paper nor the files say how the 12 map onto the arrays.",
+   "The paper reports that adding the pressure sensors to the active-camera setup lowered sort-cans success from 94.4% to 67.3%, and attributes it to a low signal-to-noise ratio of binary-tending sensors with limited data.",
+   "Hand and arm torques are current-based estimates, not torque sensor readings.",
+   "Teleoperation had 0.5-1.0 s motion-to-photon latency (Meta Quest 3, OpenTelevision and Unitree avp_teleoperate, modified DexPilot retargeting).",
+   "Videos are AV1-encoded."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2603.28422",
+   "data": "https://huggingface.co/datasets/kuehnrobin/uaf_g1_cubes_in_box",
+   "code": "https://github.com/kuehnrobin/UAF_lerobot"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "robot_head",
+     "count": 2,
+     "model": null,
+     "type": "stereo",
+     "resolution": "640x480",
+     "fps": 30,
+     "mount": "robot"
+    },
+    {
+     "role": "robot_head",
+     "count": 2,
+     "model": null,
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 30,
+     "mount": "robot"
+    },
+    {
+     "role": "wrist",
+     "count": 2,
+     "model": null,
+     "type": "RGB",
+     "resolution": "640x480",
+     "fps": 30,
+     "mount": "wrist"
+    }
+   ],
+   "wrist_cameras": 2,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "Unitree G1 and Dex3-1 joint encoders",
+     "note": "observation.state (110): per arm and hand 7 qpos, 7 qvel, 7 torque; 12 pressure values per hand; 2 camera joint positions"
+    },
+    {
+     "target": "wrist",
+     "method": "other",
+     "system": "Meta Quest 3 VR teleoperation (OpenTelevision and Unitree avp_teleoperate)",
+     "note": "hand retargeting with a modified DexPilot; the operator's head moves the active stereo camera"
+    }
+   ],
+   "other": [
+    "active stereo camera moved with the operator's head; camera_qpos_0-1 in state and action",
+    "action (30): 7 arm and 7 hand joint targets per side and 2 camera joint targets"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2603.28422 (arXiv API metadata and abstract, v1 2026-03-30)",
+   "https://arxiv.org/html/2603.28422 (tasks, episode counts, teleoperation, sensors, results, dataset and code links)",
+   "https://huggingface.co/datasets/kuehnrobin/uaf_g1_sort_cans (Hugging Face API metadata, top-level listing, meta/info.json; read 2026-12-26)",
+   "https://huggingface.co/datasets/kuehnrobin/uaf_g1_cubes_in_box (Hugging Face API metadata, top-level listing, meta/info.json; read 2026-12-26)"
+  ],
+  "unconfirmed": [
+   "hours = 299,703 frames / 30 fps / 3600 from meta/info.json; the paper gives about 1 h and about 2 h.",
+   "The six camera keys are cam_left/right_high, cam_left/right_wrist and cam_left/right_active; reading 'active' as the moving stereo pair and 'high' as the paper's static wide-angle head cameras is inferred from the paper's camera list, which does not use these key names.",
+   "Coverage tip, phalanx and palm from the catalog's Dex3-1 hardware entry (maker page); the paper says fingertip pressure.",
+   "scene_types lab inferred from the Leibniz University Hannover affiliation; the room is not described.",
+   "The code repository github.com/kuehnrobin/UAF_lerobot was not opened.",
+   "Per-episode file layout assumed from the LeRobot v2.1 codebase_version in meta/info.json; the data/ and videos/ folders were not listed.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://huggingface.co/datasets/kuehnrobin/uaf_g1_cubes_in_box"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/kuehnrobin/uaf_g1_cubes_in_box",
+  "access": "open",
+  "format": "LeRobot v2.1 parquet + AV1 mp4 videos",
+  "total_size": "29.9 GB (7.4 GB + 22.5 GB Hugging Face used storage)",
+  "per_episode": "about 93 MB for cubes in box and 370 MB for sort cans (used storage / episodes), derived",
+  "partial_fetch": "LeRobot v2.1 stores one parquet and one mp4 per camera per episode; per-file download"
+ },
+ "channels": [
+  {"name": "observation.images.cam_left_active / cam_right_active", "kind": "camera", "shape": "(3, 480, 640)", "rate_hz": 30, "unit": "video", "frame": "active stereo camera on the head", "note": "from meta/info.json; files not opened"},
+  {"name": "observation.images.cam_left_high / cam_right_high", "kind": "camera", "shape": "(3, 480, 640)", "rate_hz": 30, "unit": "video", "frame": "head cameras", "note": "from meta/info.json; files not opened"},
+  {"name": "observation.images.cam_left_wrist / cam_right_wrist", "kind": "camera", "shape": "(3, 480, 640)", "rate_hz": 30, "unit": "video", "frame": "wrist cameras", "note": "from meta/info.json; files not opened"},
+  {"name": "observation.state[left_hand_pressure_0-11, right_hand_pressure_0-11]", "kind": "pressure_scalar", "shape": "(12,) per hand", "rate_hz": 30, "unit": "not stated", "frame": "Dex3-1 pressure sensors, mapping not documented", "note": "from meta/info.json; files not opened"},
+  {"name": "observation.state[*_qpos, *_qvel, *_torque, camera_qpos]", "kind": "joint_state", "shape": "(86,)", "rate_hz": 30, "unit": "not stated", "frame": "7 arm and 7 hand joints per side, 2 camera joints", "note": "torque is current-based per the paper; from meta/info.json; files not opened"},
+  {"name": "action", "kind": "action", "shape": "(30,)", "rate_hz": 30, "unit": "not stated", "frame": "7 arm and 7 hand joint targets per side, 2 camera joints", "note": "from meta/info.json; files not opened"}
+ ],
+ "episode_index": {
+  "where": "meta/ in each repo (LeRobot v2.1 layout; not opened)",
+  "count": 262,
+  "fields": ["task"],
+  "tasks": [
+   "sort cans",
+   "cubes in box"
+  ],
+  "scenes": null
+ }
+}

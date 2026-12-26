@@ -1,0 +1,126 @@
+{
+ "id": "minsound_fabrics",
+ "surveyed": "2026-12-26",
+ "entry": {
+  "id": "minsound_fabrics",
+  "name": "Minsight + Minsound in-hand fabric rubbing",
+  "title": "Adding internal audio sensing to internal vision enables human-like in-hand fabric recognition with soft robotic fingertips",
+  "authors": "Iris Andrussow et al.",
+  "year": 2026,
+  "venue": "IEEE-RAS Humanoids 2025 (arXiv 2602.12918)",
+  "summary": "A four-fingered ISyHand V2 encloses and rubs 20 folded fabrics (silk, tulle, a knitted wool hat, a microfiber towel, a swimsuit and others) between its middle finger, which carries a Minsight camera-based fingertip (308x410 images, about 50 Hz), and its thumb, which carries the Minsound MEMS-microphone fingertip (48 kHz, 16 bit), with a second palm microphone, 18 joint angle, velocity and current values at 50 Hz and photos of each fabric; about eight minutes of rubbing per fabric.",
+  "embodiment": "robot",
+  "hand": "ISyHand V2 (four fingers; six joints used: thumb 3, middle finger 2, palm 1)",
+  "bimanual": false,
+  "sensor": {
+   "type": "vision",
+   "taxels_per_hand": null,
+   "sensors_per_hand": 2,
+   "coverage": [
+    "tip"
+   ],
+   "rate_hz": 50,
+   "note": "Middle finger: Minsight internal-camera fingertip, raw 308x410 images at about 50 Hz (sensor maximum 60 Hz), force estimated from the images. Thumb: Minsound soft fingertip with an internal SPH0645 MEMS microphone, 50 Hz-15 kHz bandwidth, sampled at 48 kHz, 16 bit.",
+   "maker": "custom (MPI for Intelligent Systems)",
+   "model": "Minsight (open source) and Minsound",
+   "principle": "optical",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "audio"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": null,
+   "frames": null,
+   "tasks": 1,
+   "objects": 20,
+   "subjects": null,
+   "scenes": 1,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "20 fabrics plus a no-fabric class, about 8 min of rubbing per fabric; 12 training trials per fabric over two days and 2 test trials on a third day, 50 rubbing motions (about 1,500 time steps) per trial; a separate set under 47-55 dB coffee-shop noise"
+  },
+  "availability": "public",
+  "access": "Edmond (Max Planck research data repository), DOI 10.17617/3.VZLXTJ: seven files, a 101 MB zip, a Python script and five gzip archives of 5.8 to 101.6 GB, about 272.5 GB in total, CC0 1.0.",
+  "license": "CC0 1.0",
+  "caveats": [
+    "Only two fingertips carry touch sensors, and they differ: the middle finger is camera-based (Minsight), the thumb is microphone-based (Minsound). The other fingers are not used.",
+    "The rubbing motion is preprogrammed with the same 0.1 N grasp threshold and finger speed for every fabric; there is no object manipulation beyond grasp-and-rub.",
+    "The paper's test accuracy is 41.15% from Minsight images alone and 95.06% from Minsound audio alone; the best, 97.75%, combines Minsound with the external microphone.",
+    "Holdout property tests use fabric numbers up to 23 (thin real silk, a wool sweater, a knitted acrylic hat), so the release may hold more fabrics than the 20 used for classification; the full list is in the paper's Fig. 5, which was not read.",
+    "Five of the seven files are 5.8 to 101.6 GB gzip archives, so one sample cannot be fetched without a large download."
+  ],
+  "links": {
+   "paper": "https://arxiv.org/abs/2602.12918",
+   "project": "https://sites.google.com/view/multimodaltouch",
+   "data": "https://doi.org/10.17617/3.VZLXTJ",
+   "code": "https://github.com/martius-lab/Minsight-sensor"
+  },
+  "setup": {
+   "cameras": [],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "ISyHand V2 servo motors",
+     "note": "angle, angular velocity and current of six joints (18 values) every 20 ms; servos commanded at 50 Hz"
+    }
+   ],
+   "other": [
+    "external SPH0645 MEMS microphone on the side of the palm, 48 kHz, 16 bit, recording ambient noise",
+    "high-resolution photographs of the 20 fabrics",
+    "fabric property labels: stretchiness (2 levels), thickness (3), roughness (5)",
+    "fabrics hang from a clothes hanger above the hand"
+   ]
+  },
+  "sources": [
+   "https://arxiv.org/abs/2602.12918 (arXiv API metadata and abstract, v1 2026-02-13; journal_ref Humanoids 2025)",
+   "https://arxiv.org/html/2602.12918 (hand, sensors, rates, trials, splits, accuracies, data availability and Edmond DOI)",
+   "https://sites.google.com/view/multimodaltouch (dataset description; read 2026-12-26)",
+   "https://api.datacite.org/dois/10.17617/3.VZLXTJ (DataCite record: creators, CC0-1.0, openAccess, file sizes and formats, available 2026-02-13; read 2026-12-26)"
+  ],
+  "unconfirmed": [
+   "Availability public rests on the DataCite record (CC0-1.0, info:eu-repo openAccess); edmond.mpg.de answered 403 to this run, so the file page and download were not tried.",
+   "Total 272.5 GB is the sum of the seven DataCite file sizes (272,497,411,644 bytes). What each archive holds is not described in the metadata.",
+   "Eight minutes per fabric is from the project page; 20 x 8 min (about 2.7 h) was not entered as hours because the noise set and holdout fabrics are not counted in it.",
+   "sensor.principle is optical for Minsight; Minsound is acoustic (MEMS microphone), which the schema has no value for.",
+   "The Minsight code link is the open-source sensor repository; the paper says the classifier hyperparameters are in code on the project website, which was not found on the page.",
+   "Files not opened."
+  ]
+ },
+ "license": {
+  "name": "CC0 1.0",
+  "redistribution": "allowed",
+  "quote": "Creative Commons Zero v1.0 Universal (DataCite rightsList)",
+  "url": "https://api.datacite.org/dois/10.17617/3.VZLXTJ"
+ },
+ "download": {
+  "where": "https://doi.org/10.17617/3.VZLXTJ",
+  "access": "open",
+  "format": "zip and gzip archives plus one Python script (application/zip, application/gzip, text/x-python per DataCite)",
+  "total_size": "about 272.5 GB (sum of seven DataCite file sizes)",
+  "per_episode": null,
+  "partial_fetch": "none known; the archives are 5.8, 31.4, 33.1, 100.5 and 101.6 GB"
+ },
+ "channels": [
+  {"name": "Minsight images", "kind": "tactile_image", "shape": "(410, 308) raw, 60x80 in training", "rate_hz": 50, "unit": "image", "frame": "middle fingertip", "note": "from the paper; files not opened"},
+  {"name": "Minsound audio", "kind": "audio", "shape": "mono", "rate_hz": 48000, "unit": "16-bit PCM", "frame": "thumb fingertip", "note": "from the paper; files not opened"},
+  {"name": "external microphone", "kind": "audio", "shape": "mono", "rate_hz": 48000, "unit": "16-bit PCM", "frame": "side of the palm", "note": "from the paper; files not opened"},
+  {"name": "proprioception", "kind": "joint_state", "shape": "(18,)", "rate_hz": 50, "unit": "angle, angular velocity, current", "frame": "six ISyHand joints", "note": "from the paper; files not opened"},
+  {"name": "fabric photographs", "kind": "camera", "shape": "not stated", "rate_hz": null, "unit": "image", "frame": "one set per fabric", "note": "from the project page; files not opened"}
+ ],
+ "episode_index": {
+  "where": "not documented in the metadata",
+  "count": null,
+  "fields": ["fabric"],
+  "tasks": [
+   "grasp and rub a folded fabric between thumb and middle finger"
+  ],
+  "scenes": null
+ }
+}
