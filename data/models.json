@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Tactile hand models",
   "scope": "Models trained or evaluated on touch recorded across a hand, with the catalog datasets each one uses and whether its code and weights are released.",
-  "last_updated": "2026-12-25"
+  "last_updated": "2026-12-26"
  },
  "models": [
   {
@@ -3885,7 +3885,7 @@
     "The tactile array maker and the meaning of the 5x10x4 input shape are not stated.",
     "Diffusion Policy with the same interface reaches 63.75%; state-as-action supervision 51.25%."
    ],
-   "checked": "2026-12-19"
+   "checked": "2026-12-26"
   },
   {
    "id": "tacot",
@@ -3918,7 +3918,7 @@
     "On human-only out-of-distribution configurations TacOT reaches 73/60/40/53% against 60/47/27/33% for action-guided OT.",
     "XHand tactile sensor model and taxel count are not stated."
    ],
-   "checked": "2026-12-16"
+   "checked": "2026-12-26"
   },
   {
    "id": "dextac",
@@ -4129,7 +4129,8 @@
    "sources": [
     "https://arxiv.org/html/2504.16649 (hand, sensors, policy inputs and outputs, data, results; v2)",
     "https://peilin-666.github.io/projects/PP-Tac (RSS 2025, links; read 2026-11-28)",
-    "https://github.com/bigai-ai/PP-Tac (repository listing and README; read 2026-11-28)"
+    "https://github.com/bigai-ai/PP-Tac (repository listing and README; read 2026-11-28)",
+    "https://doi.org/10.15607/rss.2025.xxi.056 (RSS 2025 proceedings DOI, title and authors matched in the OpenAlex record; 2026-12-26)"
    ],
    "unconfirmed": [
     "Whether the released code includes the diffusion policy is not clear from the README; the repository centres on the R-Tac sensor.",
@@ -4748,7 +4749,7 @@
     "The ablation (Table 1) is a separate 10-trial run per task; its vision-only value (54%) differs from the main 56.0%.",
     "Tactile sensor type and the arm model are not named."
    ],
-   "checked": "2026-12-06"
+   "checked": "2026-12-26"
   },
   {
    "id": "dexmani",
@@ -7027,6 +7028,115 @@
     "The policy section also mentions RGB-D features from multiple viewpoints, which does not match the stereo and fisheye cameras listed in the setup."
    ],
    "checked": "2026-12-25"
+  },
+  {
+   "id": "caft",
+   "name": "CAFT",
+   "title": "CAFT: Unified Tactile Encoding with Contact-Anchored Force over Time",
+   "authors": "Yan Yang et al.",
+   "year": 2026,
+   "venue": "arXiv 2612.36765",
+   "kind": "representation",
+   "summary": "Sensor-agnostic tactile encoder from Linkerbot that maps each sensor's readings to calibrated force components with availability masks, anchors them at 3D sensing-site positions in the hand frame, and encodes a nine-frame contact history with a shared spatial CNN and causal Transformer into tactile tokens for FTP-1 or ACT; pretrained on LinkerBot O6 five-finger piezoresistive fingertip data and G20 vision-based fingertip data, it raises FTP-1 from 38.33% to 53.33% over blind grasp, pour water and lift bottle on a real O6 hand (20 trials each) and from 66.67% to 95.33% on six UniVTAC gripper tasks in simulation.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Pour-water interaction data from the LinkerBot O6 hand (about 15.3M valid taxel samples) and the G20 sensor for pretraining, and 100 demonstrations per real O6 task; not released.",
+   "dataset": null,
+   "release": {
+    "code": "released",
+    "weights": "announced",
+    "note": "The paper states 'We will release the pretrained CAFT encoder weights'. The project page (linkerbot-org.github.io/CAFT, read 2026-12-26) links github.com/linkerbot-org/CAFT (Apache-2.0, created 2026-12-16, last push 2026-12-25, top level configs/, src/, scripts/, tests/, README empty) and shows 'Checkpoints Coming soon' and 'Dataset Coming soon'; its Hugging Face links linkerbot-org/CAFT-FTP1 and datasets/linkerbot-org/CAFT-UniVTAC returned 401 (not public)."
+   },
+   "license": "Apache-2.0",
+   "links": {
+    "paper": "https://arxiv.org/abs/2612.36765",
+    "project": "https://linkerbot-org.github.io/CAFT",
+    "code": "https://github.com/linkerbot-org/CAFT"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.36765 (arXiv API metadata and abstract, v1 2026-12-22)",
+    "https://arxiv.org/html/2612.36765 (O6 and G20 sensors, pretraining data, real and simulated results, release statement)",
+    "https://linkerbot-org.github.io/CAFT (links and release labels; read 2026-12-26)",
+    "https://github.com/linkerbot-org/CAFT (repo metadata; read 2026-12-26)"
+   ],
+   "unconfirmed": [
+    "The O6 taxel grid is not given; the paper says only fingertip tactile sensors with per-taxel manufacturer calibration that report scalar normal force. The G20 is described as a vision-based sensor with a 12x12x3 deformation map per fingertip; whether it is mounted on a Linkerbot hand is not stated.",
+    "The 'Dataset Coming soon' link points to CAFT-UniVTAC, which by its name is the simulated gripper data; whether the real O6 recordings will be released is not stated.",
+    "The repository's files were not opened; that it holds CAFT's training code is inferred from the project page's Code link and the top-level layout.",
+    "All authors are with Linkerbot (Beijing) Technology Co., Ltd., the maker of the O6 hand."
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "d3grasp",
+   "name": "D3Grasp",
+   "title": "D3Grasp: Diverse and Deformable Dexterous Grasping for General Objects",
+   "authors": "Keyu Wang et al.",
+   "year": 2025,
+   "venue": "arXiv 2509.19892",
+   "kind": "policy",
+   "summary": "PPO grasping policy with an asymmetric actor-critic for the four-finger 16-DoF PaXini DexHand13 on a UR5 that fuses vision with 3D contact forces from 11 tactile sensors on the hand's finger segments; trained with simulated touch in Isaac Sim and run on the real hand's sensors, it reports 95.1% grasp, 91.0% lift and 90.5% disturbance-resistance success over 50+ object categories (rigid, articulated, deformable and fragile, 10 trials per object).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated grasps in Isaac Sim only; no real training data. Not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv HTML (v1, 2025-09-24) makes no release statement; the project page readerek.github.io/D3.github.io (read 2026-12-26) has videos and a paper download and links no code, weights or data."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2509.19892",
+    "project": "https://readerek.github.io/D3.github.io/"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2509.19892 (arXiv API metadata and abstract, v1 2025-09-24)",
+    "https://arxiv.org/html/2509.19892 (hand, tactile sensors, sim-to-real training, real-world results)",
+    "https://readerek.github.io/D3.github.io/ (affiliations Shanghai Jiao Tong University and Paxini Tech, object categories; read 2026-12-26)"
+   ],
+   "unconfirmed": [
+    "The hand is named DexHand13 in the paper; the catalog's hardware record paxini_dexh13 (DexH13 GEN2) is likely the same hand but the model naming was not confirmed, so no hardware link was added (models carry none).",
+    "No ablation without tactile input was read; the per-object success table was not checked."
+   ],
+   "checked": "2026-12-26"
+  },
+  {
+   "id": "gtmf",
+   "name": "GTMF",
+   "title": "Adaptive dexterous manipulation for humanoid robots via a guided tactile multimodal foundation model",
+   "authors": "Xuetao Li et al.",
+   "year": 2026,
+   "venue": "Sci Sin Tech 56(6), 1526-1543, 2026 (in Chinese)",
+   "kind": "generation",
+   "summary": "Guided Tactile Multimodal Framework from Wuhan University that takes one wrist-camera RGB image and outputs a 6D wrist pose increment and a target touch map for five fingertips (5 x 4 x 4 piezoresistive taxels, decoded by a VAE from a CLIP-aligned visuo-tactile space), then closes the hand until the measured glove touch matches the target; the same tactile glove is worn by a human for data collection and by the robot's 6-DoF hand, and on a humanoid it reaches 76% mean success over five grasps (Fanta bottle, Sprite bottle, paper cup, net ball, Rubik's cube; 10 trials each) against 64% for Diffusion Policy.",
+   "embodiment": "both",
+   "touch": "both",
+   "uses": [],
+   "own_data": "100 aligned RGB, wrist-pose and glove-touch triples per scene for three scenes (side-grasped cylinders, lifted bottles, deformable paper cups), touch recorded by a human wearing the glove; not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The open-access PDF on sciengine.com (read 2026-12-26, pages 1-6 and 9-14) gives no code, weights or data link or release statement."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1360/sst-2025-0312"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.1360/sst-2025-0312 (Chinese abstract, venue, volume, pages, open-access PDF URL)",
+    "https://www.sciengine.com/doi/pdf/FEF7141E4EFB41A990240C9B9C1F28FE (full text in Chinese: glove, data collection, architecture, Table 1 results; pages 7-8 not read)"
+   ],
+   "unconfirmed": [
+    "Chinese title: 基于引导式触觉多模态大模型的人形机器人自适应灵巧操作策略; the English title is the journal's.",
+    "The robot hand and glove sensors are not named by maker; the glove is described as piezoresistive sensing chips with silicone contact pads, one 4x4 array per fingertip.",
+    "Mean success 76% for GTMF and 64% for Diffusion Policy on the humanoid are averages of the five Table 1 task rates (80, 80, 60, 80, 80 and 60, 80, 40, 80, 60); the paper states 76% and a 12-point gain. On a desktop dual-arm robot GTMF scores 80% on four tasks and 60% on the paper cup.",
+    "touch 'both': the model outputs a target touch map, and the controller compares it with live glove readings during grasping."
+   ],
+   "checked": "2026-12-26"
   }
  ]
 }

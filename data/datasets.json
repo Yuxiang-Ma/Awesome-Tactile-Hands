@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-25"
+  "last_updated": "2026-12-26"
  },
  "datasets": [
   {
@@ -15814,13 +15814,13 @@
     "subjects": null,
     "scenes": null,
     "scene_types": [],
-    "text": "about 100 h, about 18,000 demonstrations, 104 household tasks (paper); 99 tasks listed on Hugging Face on 2026-12-16, upload in progress (19,790 files and 1.4 TB stored on 2026-12-22; 25,778 files and 1.9 TB stored on 2026-12-24; 31,430 files and 2.4 TB on 2026-12-25; the card says 119 tasks)"
+    "text": "about 100 h, about 18,000 demonstrations, 104 household tasks (paper); 99 tasks listed on Hugging Face on 2026-12-16, upload in progress (19,790 files and 1.4 TB stored on 2026-12-22; 25,778 files and 1.9 TB stored on 2026-12-24; 31,430 files and 2.4 TB on 2026-12-25; 31,664 files and 2.5 TB on 2026-12-26; the card says 119 tasks)"
    },
    "availability": "partial",
-   "access": "Ungated Hugging Face repo BrainCoTech/BrainCo-CoMaR-RevoHuman (one MCAP file plus a JSON annotation per episode, median about 100 MB, 1.3 TB stored on 2026-12-16, 1.4 TB on 2026-12-22, 1.9 TB on 2026-12-24 and 2.4 TB on 2026-12-25; episode index in revohuman/episodes.parquet); the card says the 100 h release is still being uploaded. An Open-X-Tactile zarr export of 67 tasks (3,494 trajectories, about 15.77 h at 30 Hz, touch mapped to a (14, 8, 8) matrix per hand, one tar per task) is in the ungated repo BrainCoTech/CoMaR_OXT.",
+   "access": "Ungated Hugging Face repo BrainCoTech/BrainCo-CoMaR-RevoHuman (one MCAP file plus a JSON annotation per episode, median about 100 MB, 1.3 TB stored on 2026-12-16, 1.4 TB on 2026-12-22, 1.9 TB on 2026-12-24, 2.4 TB on 2026-12-25 and 2.5 TB on 2026-12-26; episode index in revohuman/episodes.parquet); the card says the 100 h release is still being uploaded. An Open-X-Tactile zarr export of 67 tasks (3,494 trajectories, about 15.77 h at 30 Hz, touch mapped to a (14, 8, 8) matrix per hand, one tar per task) is in the ungated repo BrainCoTech/CoMaR_OXT.",
    "license": "CC BY 4.0",
    "caveats": [
-    "Upload in progress: the card says the release of about 100 hours is in progress and episodes are uploaded continuously; on 2026-12-16 the card's task table listed 99 tasks against 104 in the paper, and the latest uploads were dated 2026-12-14. On 2026-12-22 the repository grew from 19,148 to 19,790 files in one day (commits adding episodes for 19 tasks, for example mix_cocktail, fold_placemat_into_triangle and place_cutlery_into_narrow_slot). On 2026-12-24 it held 25,778 files (1.9 TB) after further episode uploads on 2026-12-23 (for example screw_lightbulb_into_socket, unscrew_lightbulb_from_socket, assemble_toy_airplane, disassemble_toy_airplane) and a card refresh that names 119 tasks, against 104 in the paper and 99 on 2026-12-16; the task table was not recounted and the card text for task counts differs from the paper. On 2026-12-25 it held 31,430 files (2.4 TB) after about 25 further episode commits that day (for example write_and_stick_sticky_note, invert_test_tubes_in_rack, solve_2x2_rubiks_cube, open_glue_stick_and_twist_out, coil_and_bind_data_cable); the card still says 119 tasks and still says uploads are ongoing.",
+    "Upload in progress: the card says the release of about 100 hours is in progress and episodes are uploaded continuously; on 2026-12-16 the card's task table listed 99 tasks against 104 in the paper, and the latest uploads were dated 2026-12-14. On 2026-12-22 the repository grew from 19,148 to 19,790 files in one day (commits adding episodes for 19 tasks, for example mix_cocktail, fold_placemat_into_triangle and place_cutlery_into_narrow_slot). On 2026-12-24 it held 25,778 files (1.9 TB) after further episode uploads on 2026-12-23 (for example screw_lightbulb_into_socket, unscrew_lightbulb_from_socket, assemble_toy_airplane, disassemble_toy_airplane) and a card refresh that names 119 tasks, against 104 in the paper and 99 on 2026-12-16; the task table was not recounted and the card text for task counts differs from the paper. On 2026-12-25 it held 31,430 files (2.4 TB) after about 25 further episode commits that day (for example write_and_stick_sticky_note, invert_test_tubes_in_rack, solve_2x2_rubiks_cube, open_glue_stick_and_twist_out, coil_and_bind_data_cable); the card still says 119 tasks and still says uploads are ongoing. On 2026-12-26 the scan saw 31,664 files (Hugging Face reports 2.5 TB stored) after a card and episode index refresh on 2026-12-25 and episode uploads for solve_2x2_rubiks_cube, invert_test_tubes_in_rack, write_and_stick_sticky_note, build_six_layer_tower_and_extract_three_blocks and weigh_scan_and_shelf_products; the card still says 119 tasks and uploads ongoing.",
     "Normal force only: the paper says shear is not measured and the palm is not instrumented.",
     "Same glove system as brainco_revohuman and revohuman_comar_oxt, which hold separate small demo recordings in other formats.",
     "The project page named in the paper (zuozuojia.github.io/comar) returned 404 on 2026-12-16.",
@@ -16782,6 +16782,269 @@
      "video": true,
      "hand_pose": true,
      "scale": true,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "uaf_g1_dex3",
+   "name": "UAF G1 Dex3 sensor-ablation demonstrations",
+   "title": "Active Stereo-Camera Outperforms Multi-Sensor Setup in ACT Imitation Learning for Humanoid Manipulation",
+   "authors": "Robin Kühn et al.",
+   "year": 2026,
+   "venue": "arXiv 2603.28422",
+   "summary": "262 VR-teleoperated episodes (299,703 frames at 30 fps) of a Unitree G1 with two Dex3-1 three-finger hands sorting beverage cans by colour (20 episodes) and placing 15 mm cubes in a box (242 episodes), recording 12 pressure values, 7 joint torques and joint states per hand with six 640x480 camera streams; the master dataset behind Leibniz University Hannover's 14-configuration ACT sensor ablation.",
+   "embodiment": "robot",
+   "hand": "Unitree Dex3-1 (7 DoF, three fingers) x 2 on Unitree G1 (Edu-U4)",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": null,
+    "sensors_per_hand": 12,
+    "coverage": [
+     "tip",
+     "phalanx",
+     "palm"
+    ],
+    "rate_hz": 30,
+    "note": "left_hand_pressure_0-11 and right_hand_pressure_0-11 inside the 110-value observation.state, next to 7 qpos, 7 qvel and 7 current-based torque values per hand; the paper calls them fingertip pressure data and describes the sensors as binary-tending.",
+    "maker": "Unitree",
+    "model": "Dex3-1 hand pressure sensors",
+    "principle": "unspecified",
+    "range": "10 g - 2500 g (maker spec)",
+    "calibrated": null
+   },
+   "modalities": [
+    "rgb",
+    "wrist_rgb",
+    "robot_action"
+   ],
+   "scale": {
+    "hours": 2.78,
+    "episodes": 262,
+    "frames": 299703,
+    "tasks": 2,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "262 episodes, 299,703 frames at 30 fps: sort cans 20 episodes / 99,207 frames (about 1 h); cubes in box 242 episodes / 200,496 frames (about 2 h)"
+   },
+   "availability": "public",
+   "access": "Two ungated Hugging Face repos under kuehnrobin, uaf_g1_sort_cans (7.4 GB) and uaf_g1_cubes_in_box (22.5 GB), in LeRobot v2.1 format; the Unified Ablation Framework code is on GitHub.",
+   "license": "not stated",
+   "caveats": [
+    "Neither repo has a dataset card or license; the facts here come from meta/info.json and the paper.",
+    "The hardware has 33 pressure points per hand in 9 arrays (maker spec) but each episode stores 12 pressure values per hand; neither the paper nor the files say how the 12 map onto the arrays.",
+    "The paper reports that adding the pressure sensors to the active-camera setup lowered sort-cans success from 94.4% to 67.3%, and attributes it to a low signal-to-noise ratio of binary-tending sensors with limited data.",
+    "Hand and arm torques are current-based estimates, not torque sensor readings.",
+    "Teleoperation had 0.5-1.0 s motion-to-photon latency (Meta Quest 3, OpenTelevision and Unitree avp_teleoperate, modified DexPilot retargeting).",
+    "Videos are AV1-encoded."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2603.28422",
+    "data": "https://huggingface.co/datasets/kuehnrobin/uaf_g1_cubes_in_box",
+    "code": "https://github.com/kuehnrobin/UAF_lerobot"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "robot_head",
+      "count": 2,
+      "model": null,
+      "type": "stereo",
+      "resolution": "640x480",
+      "fps": 30,
+      "mount": "robot"
+     },
+     {
+      "role": "robot_head",
+      "count": 2,
+      "model": null,
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 30,
+      "mount": "robot"
+     },
+     {
+      "role": "wrist",
+      "count": 2,
+      "model": null,
+      "type": "RGB",
+      "resolution": "640x480",
+      "fps": 30,
+      "mount": "wrist"
+     }
+    ],
+    "wrist_cameras": 2,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "Unitree G1 and Dex3-1 joint encoders",
+      "note": "observation.state (110): per arm and hand 7 qpos, 7 qvel, 7 torque; 12 pressure values per hand; 2 camera joint positions"
+     },
+     {
+      "target": "wrist",
+      "method": "other",
+      "system": "Meta Quest 3 VR teleoperation (OpenTelevision and Unitree avp_teleoperate)",
+      "note": "hand retargeting with a modified DexPilot; the operator's head moves the active stereo camera"
+     }
+    ],
+    "other": [
+     "active stereo camera moved with the operator's head; camera_qpos_0-1 in state and action",
+     "action (30): 7 arm and 7 hand joint targets per side and 2 camera joint targets"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2603.28422 (arXiv API metadata and abstract, v1 2026-03-30)",
+    "https://arxiv.org/html/2603.28422 (tasks, episode counts, teleoperation, sensors, results, dataset and code links)",
+    "https://huggingface.co/datasets/kuehnrobin/uaf_g1_sort_cans (Hugging Face API metadata, top-level listing, meta/info.json; read 2026-12-26)",
+    "https://huggingface.co/datasets/kuehnrobin/uaf_g1_cubes_in_box (Hugging Face API metadata, top-level listing, meta/info.json; read 2026-12-26)"
+   ],
+   "unconfirmed": [
+    "hours = 299,703 frames / 30 fps / 3600 from meta/info.json; the paper gives about 1 h and about 2 h.",
+    "The six camera keys are cam_left/right_high, cam_left/right_wrist and cam_left/right_active; reading 'active' as the moving stereo pair and 'high' as the paper's static wide-angle head cameras is inferred from the paper's camera list, which does not use these key names.",
+    "Coverage tip, phalanx and palm from the catalog's Dex3-1 hardware entry (maker page); the paper says fingertip pressure.",
+    "scene_types lab inferred from the Leibniz University Hannover affiliation; the room is not described.",
+    "The code repository github.com/kuehnrobin/UAF_lerobot was not opened.",
+    "Per-episode file layout assumed from the LeRobot v2.1 codebase_version in meta/info.json; the data/ and videos/ folders were not listed.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "minsound_fabrics",
+   "name": "Minsight + Minsound in-hand fabric rubbing",
+   "title": "Adding internal audio sensing to internal vision enables human-like in-hand fabric recognition with soft robotic fingertips",
+   "authors": "Iris Andrussow et al.",
+   "year": 2026,
+   "venue": "IEEE-RAS Humanoids 2025 (arXiv 2602.12918)",
+   "summary": "A four-fingered ISyHand V2 encloses and rubs 20 folded fabrics (silk, tulle, a knitted wool hat, a microfiber towel, a swimsuit and others) between its middle finger, which carries a Minsight camera-based fingertip (308x410 images, about 50 Hz), and its thumb, which carries the Minsound MEMS-microphone fingertip (48 kHz, 16 bit), with a second palm microphone, 18 joint angle, velocity and current values at 50 Hz and photos of each fabric; about eight minutes of rubbing per fabric.",
+   "embodiment": "robot",
+   "hand": "ISyHand V2 (four fingers; six joints used: thumb 3, middle finger 2, palm 1)",
+   "bimanual": false,
+   "sensor": {
+    "type": "vision",
+    "taxels_per_hand": null,
+    "sensors_per_hand": 2,
+    "coverage": [
+     "tip"
+    ],
+    "rate_hz": 50,
+    "note": "Middle finger: Minsight internal-camera fingertip, raw 308x410 images at about 50 Hz (sensor maximum 60 Hz), force estimated from the images. Thumb: Minsound soft fingertip with an internal SPH0645 MEMS microphone, 50 Hz-15 kHz bandwidth, sampled at 48 kHz, 16 bit.",
+    "maker": "custom (MPI for Intelligent Systems)",
+    "model": "Minsight (open source) and Minsound",
+    "principle": "optical",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "audio"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": null,
+    "frames": null,
+    "tasks": 1,
+    "objects": 20,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "20 fabrics plus a no-fabric class, about 8 min of rubbing per fabric; 12 training trials per fabric over two days and 2 test trials on a third day, 50 rubbing motions (about 1,500 time steps) per trial; a separate set under 47-55 dB coffee-shop noise"
+   },
+   "availability": "public",
+   "access": "Edmond (Max Planck research data repository), DOI 10.17617/3.VZLXTJ: seven files, a 101 MB zip, a Python script and five gzip archives of 5.8 to 101.6 GB, about 272.5 GB in total, CC0 1.0.",
+   "license": "CC0 1.0",
+   "caveats": [
+    "Only two fingertips carry touch sensors, and they differ: the middle finger is camera-based (Minsight), the thumb is microphone-based (Minsound). The other fingers are not used.",
+    "The rubbing motion is preprogrammed with the same 0.1 N grasp threshold and finger speed for every fabric; there is no object manipulation beyond grasp-and-rub.",
+    "The paper's test accuracy is 41.15% from Minsight images alone and 95.06% from Minsound audio alone; the best, 97.75%, combines Minsound with the external microphone.",
+    "Holdout property tests use fabric numbers up to 23 (thin real silk, a wool sweater, a knitted acrylic hat), so the release may hold more fabrics than the 20 used for classification; the full list is in the paper's Fig. 5, which was not read.",
+    "Five of the seven files are 5.8 to 101.6 GB gzip archives, so one sample cannot be fetched without a large download."
+   ],
+   "links": {
+    "paper": "https://arxiv.org/abs/2602.12918",
+    "project": "https://sites.google.com/view/multimodaltouch",
+    "data": "https://doi.org/10.17617/3.VZLXTJ",
+    "code": "https://github.com/martius-lab/Minsight-sensor"
+   },
+   "setup": {
+    "cameras": [],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "ISyHand V2 servo motors",
+      "note": "angle, angular velocity and current of six joints (18 values) every 20 ms; servos commanded at 50 Hz"
+     }
+    ],
+    "other": [
+     "external SPH0645 MEMS microphone on the side of the palm, 48 kHz, 16 bit, recording ambient noise",
+     "high-resolution photographs of the 20 fabrics",
+     "fabric property labels: stretchiness (2 levels), thickness (3), roughness (5)",
+     "fabrics hang from a clothes hanger above the hand"
+    ]
+   },
+   "sources": [
+    "https://arxiv.org/abs/2602.12918 (arXiv API metadata and abstract, v1 2026-02-13; journal_ref Humanoids 2025)",
+    "https://arxiv.org/html/2602.12918 (hand, sensors, rates, trials, splits, accuracies, data availability and Edmond DOI)",
+    "https://sites.google.com/view/multimodaltouch (dataset description; read 2026-12-26)",
+    "https://api.datacite.org/dois/10.17617/3.VZLXTJ (DataCite record: creators, CC0-1.0, openAccess, file sizes and formats, available 2026-02-13; read 2026-12-26)"
+   ],
+   "unconfirmed": [
+    "Availability public rests on the DataCite record (CC0-1.0, info:eu-repo openAccess); edmond.mpg.de answered 403 to this run, so the file page and download were not tried.",
+    "Total 272.5 GB is the sum of the seven DataCite file sizes (272,497,411,644 bytes). What each archive holds is not described in the metadata.",
+    "Eight minutes per fabric is from the project page; 20 x 8 min (about 2.7 h) was not entered as hours because the noise set and holdout fabrics are not counted in it.",
+    "sensor.principle is optical for Minsight; Minsound is acoustic (MEMS microphone), which the schema has no value for.",
+    "The Minsight code link is the open-source sensor repository; the paper says the classifier hyperparameters are in code on the project website, which was not found on the page.",
+    "Files not opened."
+   ],
+   "rank": {
+    "n": 2,
+    "label": "Open, not checked",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "public download",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 1,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": false,
+     "hand_pose": true,
+     "scale": false,
      "diversity": false
     }
    }
