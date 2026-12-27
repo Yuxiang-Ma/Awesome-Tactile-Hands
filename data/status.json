@@ -2,76 +2,72 @@
  "runs": {
   "discovery": {
    "flow": "discovery",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "model": "claude-opus-5-5",
    "reviewed": 60,
    "added": {
-    "datasets": 2,
-    "models": 3,
+    "datasets": 0,
+    "models": 2,
     "hardware": 0
    },
    "updated": 1,
    "queue_left": 340,
    "searches": [
-    "tactile glove dataset dexterous manipulation",
     "full-hand tactile dataset release Hugging Face",
     "visuo-tactile dexterous hand dataset 2026",
-    "tactile world model dexterous hand"
+    "tactile world model dexterous hand",
+    "触觉手套 数据集 开源"
    ],
    "for_the_owner": [
-    "Viewer samples wanted: uaf_g1_dex3 (public, ungated Hugging Face, kuehnrobin/uaf_g1_sort_cans and uaf_g1_cubes_in_box, LeRobot v2.1, no dataset card or license).",
-    "Viewer samples wanted: minsound_fabrics (Edmond DOI 10.17617/3.VZLXTJ, CC0). edmond.mpg.de answered 403 to this run, so availability 'public' rests on the DataCite record (openAccess); please confirm the files download without login. Five of seven files are 5.8 to 101.6 GB archives.",
-    "Judgment call: doi:10.1126/scirobotics.ady2869 (Qi Ye et al., Science Robotics 2026, visual-tactile pretraining from glove demonstrations, binary touch on a Shadow Hand per secondary notes) was marked later because the abstract names no model and the full text is paywalled; if the paper names its model or uses VTDexManip, it belongs in models.json with a uses link to vtdexmanip.",
-    "Judgment call: doi:10.1109/toh.2024.3506791 (DT-Transformer, IEEE ToH 2024) was marked later because its two public haptic datasets are not named in the abstract; OpenAlex lists a citation of STAG. If it trains on STAG, add it as a model with uses stag."
+    "Judgment call: kuehnrobin (the uaf_g1_dex3 author) has 18 more Unitree_G1_Dex3 LeRobot dataset uploads from May to August 2025 with template cards tagged apache-2.0. Two hold the same 242 cubes-in-box episodes as uaf_g1_cubes_in_box and were marked duplicate. The other 16 (cubes, can packing, cube stacking, pouring by repo name; 3 or 12 pressure values per hand) are not described by the paper and were rejected. If you want them catalogued, they would extend uaf_g1_dex3 or make a separate undocumented entry.",
+    "Judgment call: arXiv 2604.09100 (Caddeo, Marra, Natale, IIT, ECCV 2026; flow-matching amodal reconstruction from RGB, hand proprioception and multi-contact touch, deployed on a real humanoid with fingertip tactile sensors) was rejected because the method is unnamed and the touch is simulated contact. Code is linked at github.com/hsp-iit/physical-generative-reconstruction. Add it as a model if unnamed methods qualify."
    ],
    "notes": [
-    "Queue positions 0-59 decided: 2 datasets, 3 models, 1 duplicate, 2 later and 52 rejects. Rejects were mostly gripper-only visuo-tactile policies (TacFiLM, SuTaR, VTAM, EquiTac, GraspTune, OCRA, PrintTac), komokomo7 Sciurus17 gripper ACT repos, inclusionAI LLM repos, and 2025 sensor-hardware and haptic-feedback papers.",
-    "updated 1: PP-Tac's RSS 2025 proceedings DOI (10.15607/rss.2025.xxi.056) was added to pp_tac sources; no change-log line because no fact changed.",
-    "uaf_g1_dex3 was added to the unitree_dex3_1 hardware record's datasets list. No hardware record was added for ISyHand V2, Minsight or Minsound (minsound_fabrics), the LinkerBot O6 (CAFT) or the glove in GTMF; the first three are described in primary sources and could be added.",
-    "python3 pipeline/merge_entry.py was refused by the shell tonight; both dataset entries were appended to data/datasets.json by hand from their survey files (same content, no merge diff), and build_readme.py --validate passed.",
-    "D3Grasp names its hand DexHand13; it is probably PaXini's DexH13 (paxini_dexh13) but the naming was not confirmed.",
-    "CAFT's project page links Hugging Face repos linkerbot-org/CAFT-FTP1 and datasets/linkerbot-org/CAFT-UniVTAC, both 401 tonight; the status run should watch them.",
-    "Search sweep: every hit was already in the catalog or reviewed.json (TactiDex, the heterogeneous tactile representation paper, AdvDex, DexMani, Spark-0, DeskTask-Tac, Ego2Real, STAG, OpenTouch, HT-Bench, FreeTacMan, LET-Dex, HA-Multi-Samples, carsonk10/tactile_data_full, DexViTac, DECO-50, HRDexDB, DexHand-70K, VTDexManip, VT-WM, DexTacWAM, DTWM, DexWM, DWM, Dream-Tac). One University of Washington ResearchWorks thesis PDF (digital.lib.washington.edu bitstream ef366644-db07-45ea-867f-da91fc839049) exceeded the 10 MB fetch limit and was not identified; the next run can check it."
+    "Queue positions 0-59 decided: 2 models, 2 duplicates and 56 rejects. Most rejects were kuehnrobin G1 uploads, inclusionAI merged LLMs, 2025 glove sensor and haptic-display papers, and gripper-only work (TouchAnything on a UR5e GelSight Mini, the Yu She lab quadruped with a FlexiTac UMI gripper, a direct-drive demonstration gripper).",
+    "Mirror Touch Net's abstract says code is available, but github.com/fun0515/Mirror-Touch-Net holds only LICENSE (GPL-3.0) and an empty README as of 2026-12-27, so code is recorded as announced. The status run should watch the repo.",
+    "DexSim2Real's text and Table 1 disagree on its best baseline (Act3D 65.1% vs 66.1%). The paper does not say outright that the real-world policy reads the XELA sensors; this is recorded under unconfirmed.",
+    "updated 1: uaf_g1_dex3 gained the g1_put_cubes_in_box source and two caveats about the earlier uploads; license left 'not stated' because the uaf_ repos themselves state none.",
+    "Search sweep: every hit was already in the catalog or reviewed.json (OpenTouch, HT-Bench, FreeTacMan, LET-Dex, HA-Multi-Samples, carsonk10/tactile_data_full, DexViTac, DECO-50, HRDexDB, DexHand-70K, VTDexManip, WireFishing-M, VT-WM, DexTacWAM, DTWM, DexWM, DWM, Dream-Tac, TactiDex, LingBot-Touch, SenseNet, Touch100k, the TachinGlove, HANDX and IEEE Spectrum press articles). The University of Washington ResearchWorks thesis PDF (bitstream ef366644-db07-45ea-867f-da91fc839049) came up again, and nightly_tool page returned 0 bytes for it, so it is still unidentified."
    ],
-   "started": "2026-12-26T06:30:02Z",
-   "finished": "2026-12-26T06:45:01Z",
+   "started": "2026-12-27T06:30:01Z",
+   "finished": "2026-12-27T06:39:02Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 10 changed files, 5 new entries"
+   "guard": "nightly guard passed: 7 changed files, 2 new entries"
   },
   "status": {
    "flow": "status",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "model": "claude-sonnet-5-5",
-   "signals": 11,
-   "updated": 1,
+   "reviewed": 6,
    "added": {
     "datasets": 0,
     "models": 0,
     "hardware": 0
    },
-   "released": [],
-   "withdrawn": [],
-   "deep_checked": [
-    "dataset touchscale",
-    "dataset dexvitac",
-    "model realdexumi",
-    "model himodex",
-    "model tacot"
+   "updated": 1,
+   "searches": [
+    "BiGS tactile glove dataset release",
+    "DexHLM tactile dataset release code",
+    "EgoExplorer tactile dataset",
+    "OSMO open-source tactile glove dataset human video robot",
+    "TipDex VTLA dataset tactile",
+    "RobotacDex dataset release tactile"
    ],
-   "for_the_owner": [],
+   "for_the_owner": [
+    "No dataset became public tonight and no new gate appeared, so no viewer samples are wanted and nothing to apply for."
+   ],
    "notes": [
-    "Five Priority 1 'gone' signals (datasets reachgrasp, senstextile, stag; models tactile_gat, vitam) are all doi.org or nature.com paper links that returned HTTP 503 with the same 8,739-byte error page on two scans in a row and again tonight, including a direct nature.com article URL. They are paper links, not data releases. A doi.org lookup of a made-up Science DOI returned an ordinary 404, so doi.org itself answers and the 503 most likely comes from Nature blocking the scanner (not confirmed). No entry was changed and none was logged as withdrawn; the links need a recheck from a browser.",
-    "CoMaR (comar) is still uploading: 31,664 files and 2.5 TB on 2026-12-26. The card says 119 tasks against 104 in the paper; availability stays partial until the upload ends.",
-    "paxini_paper_bag: the GitHub README changed and the repo was pushed on 2026-12-26; the Hugging Face dataset is unchanged since 2026-12-19, so no catalog fact changed.",
-    "Priority 3 page-text signals (dextacwam, galafinger_manipulation, galafinger_pharma, talos_electrician_wirenuts) are length changes of 0 to 21 characters and were not opened.",
-    "Deep check covered 5 of the 63 entries due tonight. TouchScale is unchanged since 2026-10-23 (still 100 h, gated, the 500 h release has not appeared); the DexViTac Hugging Face repo still holds only a placeholder README; RealDexUMI, HiMoDex and TacOT show no code, weights or new arXiv version. The checked date was set to 2026-12-26 on those three models. The other 58 were not looked at tonight."
+    "Signals (6). Priority 1 and 2: TouchBridge (model) and TouchBridge OXT (dataset) both flagged a README change on github.com/touchbridge2026/TouchBridge. The cause is commit 7f04538 of 2026-12-26 ('Use SAM2 masks by default and offer SAM3 with --mask-mode sam3'). The README still says weights are not included, names no GR00T checkpoint or fine-tuning script, and the repository still has no license, so release and license are unchanged and no change-log line was written. The TouchBridge OXT Hugging Face repo has no commit after 2026-12-24. Priority 3: TouchBridge project page text +97 characters with no new link; HRDexDB page text +168 characters (HRDexDB not re-read, no catalog-relevant change looked for beyond the length); DexTacWAM collection text unchanged in length (1691 -> 1691). TouchBridge OXT is public, so its page signal needed no review.",
+    "Edits: touchbridge release.note extended with the 2026-12-27 re-check, checked set to 2026-12-27. No other entry changed.",
+    "Deep check was partial: 64 entries were listed and 6 datasets got a web search (bigs, dexhlm, egoexplorer, osmo, tipdex_vtla, robotacdex). None showed a new release. The DexHLM and EgoExplorer searches returned the papers (arXiv 2611.35954, 2605.13083) with no release information, RoboTacDex (arXiv 2606.31836) is still described as to be open-sourced, and the BiGS search found only the 2016 USC page. The tipdex_vtla search surfaced tiplab/TipDex-VTLA, already catalogued; its Hugging Face dataset URL answered HTTP 401 and was not examined further. The other 58 entries, including all but one of the 50 listed models, and the authors' GitHub and Hugging Face organisations were not looked at; later nights pick them up.",
+    "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run; nobody contacted."
    ],
-   "started": "2026-12-26T09:30:02Z",
-   "finished": "2026-12-26T09:42:01Z",
+   "started": "2026-12-27T09:30:01Z",
+   "finished": "2026-12-27T09:39:25Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 13 changed files, 5 new entries"
+   "guard": "nightly guard passed: 9 changed files, 2 new entries"
   }
  }
 }
