@@ -7137,6 +7137,78 @@
     "touch 'both': the model outputs a target touch map, and the controller compares it with live glove readings during grasping."
    ],
    "checked": "2026-12-26"
+  },
+  {
+   "id": "mirror_touch_net",
+   "name": "Mirror Touch Net",
+   "title": "Let Robots Feel Your Touch: Visuo-Tactile Cortical Alignment for Embodied Mirror Resonance",
+   "authors": "Tianfang Zhu et al.",
+   "year": 2026,
+   "venue": "arXiv 2605.14571",
+   "kind": "generation",
+   "summary": "Tsinghua AIR model (MTNet) that predicts a three-axis force for each of 1,140 taxels on 11 electromagnetic finger-segment sensors of a four-finger robot hand, plus per-sensor contact states, from five consecutive monocular RGB frames, after aligning visual and tactile point-cloud features during training; it reaches NRMSE 0.0102 against 0.0576 for an unaligned baseline, and its human-hand variant AMTNet predicts robot touch from video of a touched human hand, enough to trigger a 0.2 N flick reflex in the matching robot finger.",
+   "embodiment": "both",
+   "touch": "output",
+   "uses": [],
+   "own_data": "VT dataset of 500 interaction episodes (26,788 paired RGB and tactile frames) on the robot hand, and a Hand dataset of 100 human-hand sequences (5,499 frame pairs, no tactile ground truth) reproducing those episodes; no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "announced",
+    "weights": "not_released",
+    "note": "The abstract says 'Code is available at https://github.com/fun0515/Mirror-Touch-Net'; the repo (GPL-3.0, created 2026-05-13, last push 2026-05-15, read 2026-12-27) holds only LICENSE and an empty README.md, with no code or weights."
+   },
+   "license": "GPL-3.0",
+   "links": {
+    "paper": "https://arxiv.org/abs/2605.14571",
+    "code": "https://github.com/fun0515/Mirror-Touch-Net"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2605.14571 (arXiv API metadata and abstract, v1 2026-05-14)",
+    "https://arxiv.org/html/2605.14571 (hand and sensors, inputs and outputs, VT and Hand datasets, Table of metrics, reflex experiment)",
+    "https://github.com/fun0515/Mirror-Touch-Net (repo metadata and top-level listing; read 2026-12-27)"
+   ],
+   "unconfirmed": [
+    "The robot hand's maker, model and DoF and the tactile sampling rate are not stated; the paper calls it 'a four-fingered dexterous hand equipped with distributed electromagnetic sensors' with 1-mm spatial resolution.",
+    "How the 500 VT episodes were produced (the hand grasping objects or being touched by a person or probe) is not described beyond 'interactive episodes' and contact 'across different objects'; the objects are not listed.",
+    "Metrics are means over five runs as reported; the reflex test with observed human touch reports no success rate or trial count.",
+    "embodiment 'both': the tactile ground truth comes from the robot hand only; human hands appear as video input for AMTNet."
+   ],
+   "checked": "2026-12-27"
+  },
+  {
+   "id": "dexsim2real",
+   "name": "DexSim2Real",
+   "title": "DexSim2Real: Foundation Model-Guided Sim-to-Real Transfer for Generalizable Dexterous Manipulation",
+   "authors": "Zijian Zeng et al.",
+   "year": 2026,
+   "venue": "arXiv 2605.05241",
+   "kind": "policy",
+   "summary": "Sim-to-real framework whose Tactile-Visual Cross-Attention Policy (TVCAP) fuses DINOv2 ViT image features, a 1D-CNN over XELA fingertip taxels (15 per finger on four fingers) and joint states to output action chunks for a 16-DoF Allegro Hand on a Franka Panda; trained with PPO in Isaac Sim under VLM-tuned domain randomization, it reports 78.2% mean real-world success over six tasks (50 trials each, pick-place 92.3% to tool use 67.8%), and 70.1% with tactile input removed.",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulated training in Isaac Sim only (4,096 parallel environments); no real training data. Not released.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The arXiv HTML (v1, 2026-05-03, read 2026-12-27) makes no code, weights or data statement and gives no project page."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://arxiv.org/abs/2605.05241"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2605.05241 (arXiv API metadata and abstract, v1 2026-05-03)",
+    "https://arxiv.org/html/2605.05241 (hardware, TVCAP architecture, training, real-world results, tactile ablation)"
+   ],
+   "unconfirmed": [
+    "The paper does not say in so many words that the deployed real-world policy reads the XELA sensors; this is inferred from TVCAP's tactile input and the real-world ablation without touch.",
+    "How touch is simulated in Isaac Sim is not described; the paper mentions only Gaussian noise of 0.05 N on tactile readings.",
+    "Success rates are means over three seeds as reported; the text and Table 1 disagree on the best baseline (Act3D 65.1% in the text, 66.1% in the table).",
+    "Authors are with Tsinghua University, Alibaba Group, Bengbu University and UCSI University; the paper gives no project page, and none was searched for."
+   ],
+   "checked": "2026-12-27"
   }
  ]
 }
