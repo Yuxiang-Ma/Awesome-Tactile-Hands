@@ -2,72 +2,76 @@
  "runs": {
   "discovery": {
    "flow": "discovery",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "model": "claude-opus-5-5",
    "reviewed": 60,
    "added": {
-    "datasets": 0,
+    "datasets": 1,
     "models": 2,
     "hardware": 0
    },
-   "updated": 1,
+   "updated": 0,
    "queue_left": 340,
    "searches": [
-    "full-hand tactile dataset release Hugging Face",
     "visuo-tactile dexterous hand dataset 2026",
     "tactile world model dexterous hand",
-    "触觉手套 数据集 开源"
+    "触觉手套 数据集 开源",
+    "灵巧手 触觉 数据集 发布"
    ],
    "for_the_owner": [
-    "Judgment call: kuehnrobin (the uaf_g1_dex3 author) has 18 more Unitree_G1_Dex3 LeRobot dataset uploads from May to August 2025 with template cards tagged apache-2.0. Two hold the same 242 cubes-in-box episodes as uaf_g1_cubes_in_box and were marked duplicate. The other 16 (cubes, can packing, cube stacking, pouring by repo name; 3 or 12 pressure values per hand) are not described by the paper and were rejected. If you want them catalogued, they would extend uaf_g1_dex3 or make a separate undocumented entry.",
-    "Judgment call: arXiv 2604.09100 (Caddeo, Marra, Natale, IIT, ECCV 2026; flow-matching amodal reconstruction from RGB, hand proprioception and multi-contact touch, deployed on a real humanoid with fingertip tactile sensors) was rejected because the method is unnamed and the touch is simulated contact. Code is linked at github.com/hsp-iit/physical-generative-reconstruction. Add it as a model if unnamed methods qualify."
+    "Viewer samples wanted: vtft_barrett (VTFTdataset, open on Zenodo, 15 zips of 3.0 to 3.4 GB; the zip layout could not be previewed) https://zenodo.org/records/17430061",
+    "Judgment call: InternW0 (arXiv 2609.27656, Shanghai AI Lab) conditions its action expert on force and tactile histories during optional contact-aware post-training and uses this for a pipetting task on a 20-DoF dexterous hand, but neither the paper nor the project page (sage-physicalai.github.io/internw0) names the hand or the tactile sensor. It was rejected. Add it as a model if a tactile-conditioned post-training stage on an unnamed hand qualifies.",
+    "Hardware not added: the Barrett BH8-282 (now used by vtft_barrett, ctu_deformable_grasp, bigs and the MAT model) has no hardware entry; this run did not read a maker page for it."
    ],
    "notes": [
-    "Queue positions 0-59 decided: 2 models, 2 duplicates and 56 rejects. Most rejects were kuehnrobin G1 uploads, inclusionAI merged LLMs, 2025 glove sensor and haptic-display papers, and gripper-only work (TouchAnything on a UR5e GelSight Mini, the Yu She lab quadruped with a FlexiTac UMI gripper, a direct-drive demonstration gripper).",
-    "Mirror Touch Net's abstract says code is available, but github.com/fun0515/Mirror-Touch-Net holds only LICENSE (GPL-3.0) and an empty README as of 2026-12-27, so code is recorded as announced. The status run should watch the repo.",
-    "DexSim2Real's text and Table 1 disagree on its best baseline (Act3D 65.1% vs 66.1%). The paper does not say outright that the real-world policy reads the XELA sensors; this is recorded under unconfirmed.",
-    "updated 1: uaf_g1_dex3 gained the g1_put_cubes_in_box source and two caveats about the earlier uploads; license left 'not stated' because the uaf_ repos themselves state none.",
-    "Search sweep: every hit was already in the catalog or reviewed.json (OpenTouch, HT-Bench, FreeTacMan, LET-Dex, HA-Multi-Samples, carsonk10/tactile_data_full, DexViTac, DECO-50, HRDexDB, DexHand-70K, VTDexManip, WireFishing-M, VT-WM, DexTacWAM, DTWM, DexWM, DWM, Dream-Tac, TactiDex, LingBot-Touch, SenseNet, Touch100k, the TachinGlove, HANDX and IEEE Spectrum press articles). The University of Washington ResearchWorks thesis PDF (bitstream ef366644-db07-45ea-867f-da91fc839049) came up again, and nightly_tool page returned 0 bytes for it, so it is still unidentified."
+    "Queue positions 0-59 decided: 1 dataset, 2 models and 57 rejects. Rejects were mostly 2025 glove sensor, haptic-display and materials papers, three unrelated BCO-DMO geochemistry records matched on 'glove bag', theses with no new data, and gripper-only work (PRISM, DexFruit, the AgiBot World IROS version, the VTAP three-finger gripper).",
+    "The merge script (python3 pipeline/merge_entry.py pipeline/surveys/vtft_barrett.json) was refused twice by the shell. The survey's entry was appended to data/datasets.json by hand, identical to the survey's entry block, and build_readme.py --validate passed.",
+    "TEDHT and HSTGN were written from abstracts, the TEDHT project page and Crossref metadata; both IEEE pages returned no content, so the robot hand, sensor counts and data sizes are in unconfirmed.",
+    "VTFTdataset's record names no paper and lists a contact address for details; the paper behind it (Southeast University by the address domain) should be added once found.",
+    "Search sweep: every hit was already in the catalog or reviewed.json (DexViTac, DexHand-70K, HT-Bench, DECO-50, HRDexDB, VTDexManip, DTWM, DexTacWAM, VT-WM, Dream-Tac, DexWM, DWM, OpenTouch, TactiDex, TacClaw-Infinity, VTouch++, TacCompress, SenseNet, Touch100k, the TachinGlove, HANDX and IEEE Spectrum press articles). The University of Washington ResearchWorks thesis PDF (bitstream ef366644-db07-45ea-867f-da91fc839049) came up again and is still unidentified."
    ],
-   "started": "2026-12-27T06:30:01Z",
-   "finished": "2026-12-27T06:39:02Z",
+   "started": "2026-12-28T06:30:02Z",
+   "finished": "2026-12-28T06:40:35Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 7 changed files, 2 new entries"
+   "guard": "nightly guard passed: 8 changed files, 3 new entries"
   },
   "status": {
    "flow": "status",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "model": "claude-sonnet-5-5",
-   "reviewed": 6,
+   "signals": 3,
+   "updated": 1,
    "added": {
     "datasets": 0,
     "models": 0,
     "hardware": 0
    },
-   "updated": 1,
-   "searches": [
-    "BiGS tactile glove dataset release",
-    "DexHLM tactile dataset release code",
-    "EgoExplorer tactile dataset",
-    "OSMO open-source tactile glove dataset human video robot",
-    "TipDex VTLA dataset tactile",
-    "RobotacDex dataset release tactile"
+   "released": [],
+   "withdrawn": [],
+   "deep_checked": [
+    "dataset exobridge",
+    "dataset touchbench",
+    "dataset dexumi",
+    "model touchworld",
+    "model touch_jepa",
+    "model touchatlas"
    ],
    "for_the_owner": [
-    "No dataset became public tonight and no new gate appeared, so no viewer samples are wanted and nothing to apply for."
+    "Judgment call: PaXini Paper Bag Challenge (paxini_paper_bag) gained a shifts/ directory with 13 uploads from three gloves (glove_win_01 to _03) while the card still says 391 episodes from two collectors. Scale was left at the card's numbers; decide whether to re-survey once the card is updated."
    ],
    "notes": [
-    "Signals (6). Priority 1 and 2: TouchBridge (model) and TouchBridge OXT (dataset) both flagged a README change on github.com/touchbridge2026/TouchBridge. The cause is commit 7f04538 of 2026-12-26 ('Use SAM2 masks by default and offer SAM3 with --mask-mode sam3'). The README still says weights are not included, names no GR00T checkpoint or fine-tuning script, and the repository still has no license, so release and license are unchanged and no change-log line was written. The TouchBridge OXT Hugging Face repo has no commit after 2026-12-24. Priority 3: TouchBridge project page text +97 characters with no new link; HRDexDB page text +168 characters (HRDexDB not re-read, no catalog-relevant change looked for beyond the length); DexTacWAM collection text unchanged in length (1691 -> 1691). TouchBridge OXT is public, so its page signal needed no review.",
-    "Edits: touchbridge release.note extended with the 2026-12-27 re-check, checked set to 2026-12-27. No other entry changed.",
-    "Deep check was partial: 64 entries were listed and 6 datasets got a web search (bigs, dexhlm, egoexplorer, osmo, tipdex_vtla, robotacdex). None showed a new release. The DexHLM and EgoExplorer searches returned the papers (arXiv 2611.35954, 2605.13083) with no release information, RoboTacDex (arXiv 2606.31836) is still described as to be open-sourced, and the BiGS search found only the 2016 USC page. The tipdex_vtla search surfaced tiplab/TipDex-VTLA, already catalogued; its Hugging Face dataset URL answered HTTP 401 and was not examined further. The other 58 entries, including all but one of the 50 listed models, and the authors' GitHub and Hugging Face organisations were not looked at; later nights pick them up.",
+    "Signals (3). DexWLA (model) lost its 'Coming soon' text: dexwla.github.io is now a full project page (overview, architecture, scaling, simulation and real-world results, BibTeX), but its only outbound links are the arXiv abstract and PDF and it names no code, weights or data release. release stays not_released; release.note and sources were extended and checked set to 2026-12-28; no change-log line because no release fact changed.",
+    "PaXini Paper Bag Challenge (dataset): 13 Hugging Face commits on 2026-12-28 upload shifts 20261228_glove_win_01, _02 and _03 (5 to 136 episodes each, 845 episodes summed from the commit titles, which may overlap). The repo grew to 21.2 MB; README and the 391-episode zip are unchanged since 2026-12-19. A caveat, an unconfirmed line and a source were added; the shift files were not opened, and the nightly_tool hf command could not list the shifts/ subdirectory. The GitHub repo yichulau/paxini-grip was pushed on 2026-12-28 and was not read beyond its metadata.",
+    "DexTacWAM (dataset) page-text signal (1691 -> 1691 characters) is the collection page showing the DexTacWAM_OXT repo as updated 5 days ago, which matches the v2 update already logged for 2026-12-23. No change.",
+    "Deep check was partial: 64 entries were listed and 6 got one web search each. None showed a new release. The DexUMI search found NVIDIA GEAR data-collection software documentation and the RealDexUMI follow-up (arXiv 2606.06033) promising a dataset, and no statement about a DexUMI tactile dataset. The ExoBridge, TouchBench, Touch-JEPA, TouchWorld and TouchAtlas searches returned the papers or similarly named projects (Tactile-JEPA arXiv 2609.24385, LingBot-Touch, HT-Bench, TouchCompass) with no code, weights or data link for the catalogued entries. The TouchAtlas search surfaced a TouchCompass model page saying weights and code are still in preparation, which agrees with the catalog. The other 58 entries, the authors' GitHub and Hugging Face organisations, and the checked date on models other than DexWLA were not looked at tonight; later nights pick them up.",
     "Not done: no viewer samples or integrity checks (a person runs them); no gated file opened; no form submitted; no dataset or checkpoint downloaded or run; nobody contacted."
    ],
-   "started": "2026-12-27T09:30:01Z",
-   "finished": "2026-12-27T09:39:25Z",
+   "started": "2026-12-28T09:30:02Z",
+   "finished": "2026-12-28T09:41:18Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 9 changed files, 2 new entries"
+   "guard": "nightly guard passed: 11 changed files, 3 new entries"
   }
  }
 }
