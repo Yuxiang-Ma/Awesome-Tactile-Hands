@@ -17051,6 +17051,101 @@
      "diversity": false
     }
    }
+  },
+  {
+   "id": "vtft_barrett",
+   "name": "VTFTdataset",
+   "title": "VTFTdataset",
+   "authors": "Yuzhen Xie",
+   "year": 2025,
+   "venue": "Zenodo 2025 (dataset record; the paper it supports is not named)",
+   "summary": "Grasps of 15 object categories (cloth box, fan, glass, iron can, iron pot, note, paper box, pen holder, plastic bottle, sponge, sponge triangular prism, teacup, toy, toy box, transparent container) by a Barrett BH8-282 three-finger hand on a UR10 arm, recording capacitive tactile arrays on the fingertips and palm (8 x 3 cells per finger) with 1920 x 1080 RealSense RGB-D video, released as one zip per object, 48.5 GB in total.",
+   "embodiment": "robot",
+   "hand": "Barrett BH8-282 (3 fingers) on a UR10 arm",
+   "bimanual": false,
+   "sensor": {
+    "type": "capacitive",
+    "taxels_per_hand": null,
+    "coverage": [
+     "tip",
+     "palm"
+    ],
+    "rate_hz": null,
+    "note": "Capacitive tactile arrays in the fingertips and palm, 8 x 3 cells per finger, stated accuracy +/-0.01 N per cell, zero-calibrated under no load; the record does not give the palm cell count, the sampling rate or the file format.",
+    "maker": "Barrett Technology",
+    "model": "BH8-282 built-in capacitive tactile arrays",
+    "principle": "capacitive",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "rgb",
+    "depth"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": null,
+    "frames": null,
+    "tasks": 1,
+    "objects": 15,
+    "subjects": null,
+    "scenes": 1,
+    "scene_types": [
+     "lab tabletop"
+    ],
+    "text": "15 object categories, one zip each (3.0 to 3.4 GB, 48.5 GB in total); grasp and frame counts not published"
+   },
+   "availability": "public",
+   "access": "Open Zenodo record 10.5281/zenodo.17430061, no login: one zip per object category plus readme.txt.",
+   "license": "CC BY 4.0",
+   "caveats": [
+    "The record says the data validate a multimodal fusion method 'described in our paper' but does not name or link the paper; no paper was found.",
+    "The record gives no grasp count, sampling rate, tactile units, palm cell count or file format; the Zenodo zip preview reports too many files to list, so the layout inside the zips is unknown.",
+    "Grasping only (UR10 grasping trajectories with the Barrett hand); no in-hand manipulation is described.",
+    "Files not opened."
+   ],
+   "links": {
+    "data": "https://zenodo.org/records/17430061"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "third_person",
+      "count": 1,
+      "model": "Intel RealSense RGB-D",
+      "type": "RGB-D",
+      "resolution": "1920x1080",
+      "fps": null,
+      "mount": "static"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": true,
+    "tracking": [
+     {
+      "target": "wrist",
+      "method": "robot_proprioception",
+      "system": "UR10 arm in position control at 125 Hz",
+      "note": "whether arm or hand joint states are in the files is not stated"
+     }
+    ],
+    "other": [
+     "chessboard camera calibration and hand-eye calibration to the UR10 base frame"
+    ]
+   },
+   "sources": [
+    "https://zenodo.org/records/17430061 (record page: description, file list and sizes, CC BY 4.0)",
+    "https://zenodo.org/api/records/17430061 (record metadata: creator, publication date 2025-10-24, license id cc-by-4.0)",
+    "https://zenodo.org/records/17430061/files/readme.txt (readme, same text as the description)",
+    "https://zenodo.org/records/17430061/preview/note.zip (preview: 'Too many files inside the ZIP file')"
+   ],
+   "unconfirmed": [
+    "Object names are the 15 zip file names; the description says only '15 object categories' of plastic, metal, sponge, wood, fabric and ceramic.",
+    "taxels_per_hand left null: 3 fingers x 24 cells = 72 finger cells from the description; the palm array's size is not given in the record.",
+    "Camera mount static and scenes = 1 assumed from the hand-eye calibration to the UR10 base frame in a single platform.",
+    "Total 48.5 GB is the record's file total; per-zip sizes 3.0 to 3.4 GB from the file list.",
+    "Files not opened."
+   ]
   }
  ]
 }
