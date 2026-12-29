@@ -5975,7 +5975,7 @@
    "release": {
     "code": "released",
     "weights": "released",
-    "note": "Code: github.com/PhanesAI/TouchWAM (created 2026-12-01, last push 2026-12-21; its LICENSE file is CC BY-NC 4.0, and the repository was Apache-2.0 until 2026-12-21). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated; the card said Apache-2.0 until commit 30f71826 on 2026-12-21 and now says CC BY-NC 4.0, with Wan2.2 and UMT5 components under their upstream licenses) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
+    "note": "Code: github.com/PhanesAI/TouchWAM (created 2026-12-01, last push 2026-12-21; its LICENSE file is CC BY-NC 4.0, and the repository was Apache-2.0 until 2026-12-21). Weights: Hugging Face PHANES-AI/TouchWAM-Pretrain (23.3 GB model.safetensors plus tactile_encoder/, created 2026-12-03, not gated; the card said Apache-2.0 until commit 30f71826 on 2026-12-21 and now says CC BY-NC 4.0, with Wan2.2 and UMT5 components under their upstream licenses) and fine-tuned checkpoints TouchWAM-DexJoCo-VA, TouchWAM-HandsOn and per-task TouchWAM-UniVTAC. TouchWAM-Bench2Dex (created 2026-12-29, not gated, CC BY-NC 4.0) adds 26 per-task video_action_tactile checkpoints for the Bench2Dex simulation tasks, about 23.3 GiB each and 605.9 GB in all (model card and file list; weights not opened). The DJ-TFA-2.0 tactile sidecar for DexJoCo is not distributed (README). Companion contact estimator TouchAnything-v2 also released: code github.com/PhanesAI/TouchAnything_v2 (MIT, created 2026-12-02) and a 334 MB checkpoint at Hugging Face PHANES-AI/TouchAnything-v2 (not gated, license other: DINOv3 License). Seen 2026-12-09."
    },
    "license": "CC BY-NC 4.0 (code and weights; changed from Apache-2.0 on 2026-12-21; third-party components keep their own licenses)",
    "links": {
@@ -5986,6 +5986,7 @@
    },
    "sources": [
     "https://huggingface.co/PHANES-AI/TouchWAM-Pretrain (model card, file list)",
+    "https://huggingface.co/PHANES-AI/TouchWAM-Bench2Dex (model card, file list; read 2026-12-29)",
     "https://touchwam.phanes-ai.com/",
     "https://github.com/PhanesAI/TouchWAM (README, repo metadata)",
     "https://github.com/PhanesAI/TouchAnything_v2 (README, repo metadata)",
@@ -7277,6 +7278,70 @@
     "kind policy and touch input are inferred from 'skill transfer from human demonstrations to robotic hands through imitation learning' and the reported success rate."
    ],
    "checked": "2026-12-28"
+  },
+  {
+   "id": "msicnn",
+   "name": "MSICNN",
+   "title": "An Object Recognition and Classification Method for Dexterous Robotic Hands Based on Tactile Perception",
+   "authors": "Zhen Li et al.",
+   "year": 2026,
+   "venue": "NNICE 2026",
+   "kind": "estimation",
+   "summary": "Multi-scale interactive CNN from Qilu University of Technology that classifies objects from a dexterous robot hand's filtered pressure and micro-vibration contact signals, trained and tested on the authors' 25-object NTD-25 set; 98.8% on hardness and 98.5% on object category, above ShuffleNet V2 and MobileNet V2 (abstract).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "NTD-25: contact signals (pressure and micro-vibration) from 25 objects recorded on the authors' dexterous hand; sample count not in the abstract, no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Closed-access 4-page conference paper (pp. 1216-1219); the abstract and the OpenAlex record link no code, weights or data (read 2026-12-29). The DOI landing page returned no content."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/nnice68970.2026.11465816"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.1109/nnice68970.2026.11465816 (abstract, authors, Qilu University of Technology affiliation, pages, closed access)"
+   ],
+   "unconfirmed": [
+    "The robot hand, the tactile sensor type, taxel count and placement, and the NTD-25 sample count are not in the abstract; the paper was not read.",
+    "Whether objects were grasped, pressed or explored by the hand is not stated in the abstract; 'contact signals' recorded on a dexterous hand is the only description."
+   ],
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "ep_ddpg",
+   "name": "EP-DDPG",
+   "title": "EP-DDPG: A deep reinforcement learning framework for visual-tactile fusion in grasping control of humanoid robotic hand",
+   "authors": "Xiaoyu Wang et al.",
+   "year": 2026,
+   "venue": "Biomedical Signal Processing and Control 119, 109897 (2026)",
+   "kind": "policy",
+   "summary": "DDPG grasping policy from Shandong University for a five-fingered humanoid robot hand that fuses visual and tactile input, with entropy regularization on reward and policy update and prioritized experience replay; 93.9% train and 84.8% test grasp success on the real hand, 94.5% and 89.4% in simulation, above DDPG, SAC, PPO and TD3 (abstract).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Simulation and real-hand grasping trials on training and unseen test objects; object and trial counts not in the abstract, no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "The abstract and the OpenAlex record (read 2026-12-29) make no code, weights or data statement; the ScienceDirect page returned 403, so the article's data availability section was not read."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1016/j.bspc.2026.109897"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.1016/j.bspc.2026.109897 (abstract, authors, Shandong University affiliation, volume and article number, hybrid open access under CC BY-NC-ND)"
+   ],
+   "unconfirmed": [
+    "The hand model, its tactile sensors (type, count, placement) and the object set are not in the abstract; the article was not read (publisher page 403).",
+    "That the real-hand success rates come from a policy reading real tactile signals (and not only vision) is assumed from the abstract's description of visual-tactile fusion on the humanoid hand."
+   ],
+   "checked": "2026-12-29"
   }
  ]
 }
