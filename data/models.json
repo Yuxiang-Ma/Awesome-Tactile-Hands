@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Tactile hand models",
   "scope": "Models trained or evaluated on touch recorded across a hand, with the catalog datasets each one uses and whether its code and weights are released.",
-  "last_updated": "2026-12-29"
+  "last_updated": "2026-12-30"
  },
  "models": [
   {
@@ -6827,11 +6827,11 @@
   },
   {
    "id": "foco_wam",
-   "name": "FoCo-WAM",
-   "title": "FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents",
+   "name": "PreAct (FoCo-WAM)",
+   "title": "PreAct: Augmenting Robot-Use Agents with a Counterfactual Physical Reasoning Tool (v1 title: FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents)",
    "authors": "Jiachen Zhang et al.",
    "year": 2026,
-   "venue": "arXiv 2612.34891",
+   "venue": "arXiv 2612.34891 (v2, 2026-12-29)",
    "kind": "world_model",
    "summary": "Dual-arm world action model that takes images, a proposed motion and a finger-force history and predicts how contact forces and outcomes (jamming, slip, obstructed motion) change relative to holding still, so an LLM planner can revise the action; pretrained on 1,000 h of human video with sEMG-estimated five-finger forces, post-trained on 100 Plug Charger demonstrations from two LinkerHand L25 hands with ten-channel finger force sensing, it raises real success from 30% to 70% (10 trials) and RoboDojo stage progress from 20.8 to 42.2.",
    "embodiment": "robot",
@@ -6842,7 +6842,7 @@
    "release": {
     "code": "announced",
     "weights": "announced",
-    "note": "The arXiv abstract (v1, 2026-12-21) says 'We will release our code, pre-trained models, and human visuo-tactile dataset.' No repository or project URL is given in the paper text read (first 100,000 of 130,497 characters)."
+    "note": "The arXiv abstract (v1, 2026-12-21; v2, 2026-12-29) says 'We will release our code, pre-trained models, and human visuo-tactile dataset.' No repository or project URL is given in the v1 paper text read (first 100,000 of 130,497 characters) or in the v2 abstract page and the first 100,000 characters of the v2 HTML."
    },
    "license": "not stated",
    "links": {
@@ -6850,15 +6850,17 @@
    },
    "sources": [
     "https://arxiv.org/abs/2612.34891 (arXiv API metadata and abstract, v1 2026-12-21)",
-    "https://arxiv.org/html/2612.34891 (pre-training data, real LinkerHand L25 setup, post-training demonstrations, Plug Charger and RoboDojo results; first 100,000 characters read)"
+    "https://arxiv.org/html/2612.34891 (pre-training data, real LinkerHand L25 setup, post-training demonstrations, Plug Charger and RoboDojo results; first 100,000 characters read)",
+    "https://arxiv.org/abs/2612.34891v2 (v2 title, abstract and submission history, 2026-12-30)"
    ],
    "unconfirmed": [
+    "v2 (2026-12-29) is retitled PreAct and describes it as a counterfactual physical reasoning tool built on a force-enhanced world action model; the v2 text read (first 100,000 of 129,538 characters of the HTML) does not use the name FoCo-WAM. The catalog entry keeps both names; the summary and scale numbers above were written from v1 and the v2 abstract gives the same results (20.8 to 42.2 stage progress, 30% to 70% real success). What else changed between v1 and v2 was not compared.",
     "The finger force sensor on the LinkerHand L25 is described only as 'ten-channel finger-force adapters'; its maker and principle are not named in the text read.",
     "RoboDojo runs a dual-arm ARX X5 in Isaac Sim; the paper does not say whether its end effectors are hands or grippers, so the simulated numbers may not involve a hand.",
     "Only one physical task (Plug Charger, 10 matched initial poses) is reported; no real run with reactive force feedback alone.",
     "The human pre-training forces come from wrist sEMG, so the announced human dataset was not added as a catalog dataset (no tactile sensing on the hand)."
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-30"
   },
   {
    "id": "tacspace",
@@ -7345,6 +7347,38 @@
     "That the real-hand success rates come from a policy reading real tactile signals (and not only vision) is assumed from the abstract's description of visual-tactile fusion on the humanoid hand."
    ],
    "checked": "2026-12-29"
+  },
+  {
+   "id": "vitadex",
+   "name": "ViTaDex",
+   "title": "ViTaDex: Vision–Tactile Fusion for 6-D Object-in-Hand Pose Estimation in Dexterous Anthropomorphic Manipulation",
+   "authors": "Ling Tong et al.",
+   "year": 2026,
+   "venue": "IEEE Transactions on Industrial Informatics 22(4), 3585-3596 (2026)",
+   "kind": "estimation",
+   "summary": "Vision-tactile adaptive fusion network from Southeast University and King's College London that estimates the 6-D pose of an object held in an anthropomorphic robot hand, weighting tactile features by hand region with a tactile-gated adaptive graph convolution and fusing them with vision through cross-attention gating; evaluated on the authors' own vision-tactile in-hand dataset with occlusion (abstract).",
+   "embodiment": "robot",
+   "touch": "input",
+   "uses": [],
+   "own_data": "Vision-Tactile Object-in-Hand Dexterous Manipulation dataset: human demonstrations teleoperated with an exoskeleton hand and a pose-tracking system, with high-density tactile data across the whole hand; scale not in the abstract, no release stated.",
+   "dataset": null,
+   "release": {
+    "code": "not_released",
+    "weights": "not_released",
+    "note": "Closed-access journal article; the abstract and the OpenAlex record (read 2026-12-30) link no code, weights or data. The King's College London portal page returned 403, so an accepted manuscript was not read."
+   },
+   "license": "not stated",
+   "links": {
+    "paper": "https://doi.org/10.1109/tii.2025.3646626"
+   },
+   "sources": [
+    "https://api.openalex.org/works/doi:10.1109/tii.2025.3646626 (abstract, authors, Southeast University and King's College London affiliations, volume, issue and pages, closed access)"
+   ],
+   "unconfirmed": [
+    "The robot hand model, the tactile sensor type and taxel count, the object set and the reported pose errors are not in the abstract; the paper was not read.",
+    "That the tactile data come from the teleoperated robot hand (and not from the exoskeleton worn by the operator) is read from the abstract's 'high-density tactile data across the entire hand' in a dexterous anthropomorphic manipulation setting; not confirmed against the paper."
+   ],
+   "checked": "2026-12-30"
   }
  ]
 }
