@@ -16107,7 +16107,7 @@
    "access": "14 ungated Hugging Face repos under LCAD-UFES with full hand touch: 7 raw LeRobot v3.0 recordings (kettle-switch-tactile, pick-white-mug-tactile, cafe2-pick-white-mug, cafe2-mug-on-x, cafe2-mug-under-dripper, cafe3-pick-white-mug, cafe3-mug-under-dripper; about 1.7 GB together per the cards) and their 7 -wla conversions for UnifoLM-WLA training.",
    "license": "CC BY 4.0",
    "caveats": [
-    "No paper; the cards are in Portuguese with one-line English notes, and the code repository i2ca/UnifoLM-WLA-Prometheus is private (the card says to ask the contact for access).",
+    "No paper; the cards are in Portuguese with one-line English notes. The code repository i2ca/UnifoLM-WLA-Prometheus (VR teleoperation, LeRobot recording, WLA conversion and LoRA fine-tuning scripts, 182 commits, last push 2026-12-29) opened without sign-in on 2026-12-30, although the dataset cards say it is private and to ask the contact for access; it shows no license file and its DATASETS.md says the fine-tuned models (prometheus-wla-v15, prometheus-er1-lora-v3) are private. DATASETS.md lists the same 7 touch-bearing task sets with the same episode and frame counts as this entry.",
     "The kettle is unplugged for safety, so the switch moves but the light does not turn on. Episodes 8 and 18 of the 27 kettle recordings were removed for a bad pinch.",
     "The raw repos keep the Dex3-1 108-slot pressure layout with 30000 in empty slots; the hardware has 33 pressure points per hand (maker spec). The WLA repos reduce touch to 9 per-pad sums in kPa with a per-episode rest baseline.",
     "Head depth in the WLA repos is computed offline from the ZED stereo pair with Depth Anything V2 and stored as a TURBO colour video of 1/Z between 0.3 and 1.2 m, not metric depth values.",
@@ -16175,7 +16175,8 @@
     "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe2-mug-under-dripper (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
     "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe3-pick-white-mug (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
     "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-cafe3-mug-under-dripper (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
-    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-apple-on-black-x, -pick-white-mug-v1, -pick-white-mug-v2, -mug-under-strainer-v1, -mug-under-strainer-v2, -pick-apple and -pick-apple-wla (README.md, 2026-12-19; the 33-value pressure note)"
+    "https://huggingface.co/datasets/LCAD-UFES/prometheus-g1-dex3-apple-on-black-x, -pick-white-mug-v1, -pick-white-mug-v2, -mug-under-strainer-v1, -mug-under-strainer-v2, -pick-apple and -pick-apple-wla (README.md, 2026-12-19; the 33-value pressure note)",
+    "https://github.com/i2ca/UnifoLM-WLA-Prometheus (GitHub API metadata, repository page and DATASETS.md, 2026-12-30)"
    ],
    "unconfirmed": [
     "hours = 82,438 frames / 30 fps / 3600, from the cards' frame counts.",
@@ -16371,7 +16372,7 @@
     "Classes are unbalanced (15 to 101 episodes); stale_baguette and water_bottle have no test episodes.",
     "The GitHub README's verified setup lists 2-4 fingertips of 85 taxels, so some episodes may have fewer live sensors; files not opened.",
     "The companion classifier YiChuLau/paxini-tacnet-91hz (pure NumPy) has no paper and is not catalogued.",
-    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reports 609.8 MB used against the 4.4 MB archive. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented."
+    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reported 609.8 MB used against the 4.4 MB archive. On 2026-12-30 it grew again: the API reports 1,017.0 MB used and 125 files (102 on 2026-12-29), and 21 further commits titled 'Upload shift 20261230_glove_win_02' (99 to 1,558 episodes each, all worker glove_win_02) were added that day. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented. The GitHub repository was pushed on 2026-12-30 (README changed); its content was not read in full."
    ],
    "links": {
     "data": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz",
@@ -16398,7 +16399,8 @@
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (README.md, Hugging Face API metadata and top-level listing, 2026-12-19)",
     "https://github.com/yichulau/paxini-grip (GitHub API metadata and the README as rendered on the repository page, 2026-12-19)",
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-28)",
-    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz/tree/main/shifts (file browser, commit history and API metadata, 2026-12-29)"
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz/tree/main/shifts (file browser, commit history and API metadata, 2026-12-29)",
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-30)"
    ],
    "unconfirmed": [
     "sensor.type and principle magnetic from the catalog's PX-6AX hardware entry (vendor 'Hall array'); the card does not name the principle.",
