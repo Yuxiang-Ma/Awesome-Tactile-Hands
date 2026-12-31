@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-30"
+  "last_updated": "2026-12-31"
  },
  "datasets": [
   {
@@ -451,6 +451,18 @@
      "url": "https://arxiv.org/abs/2607.07287",
      "note": "The tactile world model (Wan2.2-TI2V-5B with LoRA) is pretrained on EgoTouch egocentric and wrist video, hand pose and bilateral palm pressure maps, converted to visual-tactile goal grids, then fine-tuned on 10 h of the authors' Wuji-hand robot data. The amount of EgoTouch used is not stated.",
      "model": "touchworld"
+    },
+    {
+     "name": "TouchOrPose, arXiv 2612.44071 (benchmark)",
+     "url": "https://huggingface.co/datasets/ReaganWZY/TouchOrPose",
+     "note": "Derived benchmark: 99,374 pairs of EgoTouch test-set frames where the video-estimated hand pose differs by under 0.15 palm lengths but measured pressure differs; a model must say which frame presses harder. Pair accuracy over 128 episodes: pose only 0.552, HOPE 0.701, TouchAnything 0.747. Ships pair indices and pose-only predictions (two parquet files, 1.2 MB), no video or pressure; licence 'other', defers to EgoTouch, which states none (dataset card, 2026-12-31; files not opened)."
+    }
+   ],
+   "used_by_other": [
+    {
+     "name": "TouchOrPose, arXiv 2612.44071 (benchmark)",
+     "url": "https://huggingface.co/datasets/ReaganWZY/TouchOrPose",
+     "note": "Derived benchmark: 99,374 pairs of EgoTouch test-set frames where the video-estimated hand pose differs by under 0.15 palm lengths but measured pressure differs; a model must say which frame presses harder. Pair accuracy over 128 episodes: pose only 0.552, HOPE 0.701, TouchAnything 0.747. Ships pair indices and pose-only predictions (two parquet files, 1.2 MB), no video or pressure; licence 'other', defers to EgoTouch, which states none (dataset card, 2026-12-31; files not opened)."
     }
    ]
   },
@@ -7846,7 +7858,8 @@
    },
    "license": "CC BY-NC-SA 4.0",
    "caveats": [
-    "The Hugging Face repo is a sample; raw data (DF-1) and the full database are commercial. The card's task table lists 9 tasks with 100 episodes each, while the files hold 10 task codes; the ice-scooping and flower-in-vase tasks found in the files are not in the table, and its 'Insert and Remove' task was not identified.",
+    "The Hugging Face repo is a sample; raw data (DF-1) and the full database are commercial. Before 2026-12-31 the card's task table listed 9 tasks with 100 episodes each, while the files hold 10 task codes; the ice-scooping and flower-in-vase tasks found in the files are not in the table, and its 'Insert and Remove' task was not identified.",
+    "On 2026-12-31 a single commit ('Upload folder using huggingface_hub') rewrote the card and the file tree changed: the Hugging Face API now lists 1,251 files (1,002 on the previous scan), still about 1.0 TB used. The new card states 849 quality-verified episodes, 373,464 aligned steps, 3.48 h and 88.15 GiB (94.65 GB) over 7 scenarios and 10 tasks of 41-99 episodes each (including an insertion task, Insert_and_pull_out, 99 episodes), in a data/<scenario>/<task>/ layout, and says all episodes are DF-2 *_glove.hdf5. These card figures do not match the earlier file count (1,000 HDF5 files, 1.08 TB) or the 1.0 TB the API reports; scale above is left at the earlier file-list count and the card's numbers are recorded here. Card and API listing only; the new file tree and the files were not opened. The card's license is cc-by-nc-sa-4.0, unchanged.",
     "Tactile sensor layout, axis order and units are not documented beyond sensor names and lengths; the 15 names read as palm plus thumb (M), index (S), middle (Z), ring (W) and little (X) segments, which is our reading.",
     "36Kr (2026-04-21) describes the PaXini PXCap V glove as having 30 six-axis tactile modules and 3,015 tactile points. The sample has 15 sensors per hand (30 per pair) and 3,465 values per hand (6,930 per pair, or 1,155 three-axis points per hand); neither count matches 3,015, and the sample's glove is labelled exoskeleton_hand_2_0, so it may be a different glove version.",
     "Files are large because RGBD_0 aligned depth is stored as an uncompressed (n, 720, 1280) uint16 array (about 1.8 MB per frame); RGB streams are stored as 1-D byte payloads (HEVC for RGB_Camera*, Matroska for RGBD color) and must be decoded.",
@@ -7904,6 +7917,7 @@
    },
    "sources": [
     "https://huggingface.co/datasets/paxini/Omnisharing_DB_SampleData (README.md, API file list and tree)",
+    "https://huggingface.co/datasets/paxini/Omnisharing_DB_SampleData (card, commit history and API metadata, 2026-12-31)",
     "data/part_04/episode_1552_220118_108_110095_glove.hdf5 (HDF5 structure and all non-image arrays by range reads)",
     "one HDF5 per task code (11 files in part_01 to part_08): meta attributes, audio transcript, tactile arrays, timestamps, camera list, by range reads (~160 MB in total)",
     "https://www.36kr.com/p/3776307484902144",
@@ -16372,7 +16386,7 @@
     "Classes are unbalanced (15 to 101 episodes); stale_baguette and water_bottle have no test episodes.",
     "The GitHub README's verified setup lists 2-4 fingertips of 85 taxels, so some episodes may have fewer live sensors; files not opened.",
     "The companion classifier YiChuLau/paxini-tacnet-91hz (pure NumPy) has no paper and is not catalogued.",
-    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reported 609.8 MB used against the 4.4 MB archive. On 2026-12-30 it grew again: the API reports 1,017.0 MB used and 125 files (102 on 2026-12-29), and 21 further commits titled 'Upload shift 20261230_glove_win_02' (99 to 1,558 episodes each, all worker glove_win_02) were added that day. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented. The GitHub repository was pushed on 2026-12-30 (README changed); its content was not read in full."
+    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reported 609.8 MB used against the 4.4 MB archive. On 2026-12-30 it grew again: the API reports 1,017.0 MB used and 125 files (102 on 2026-12-29), and 21 further commits titled 'Upload shift 20261230_glove_win_02' (99 to 1,558 episodes each, all worker glove_win_02) were added that day. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented. The GitHub repository was pushed on 2026-12-30 (README changed); its content was not read in full. On 2026-12-31 the API reports 156 files (125 on 2026-12-30) and 1.4 GB used; 20 more commits titled 'Upload shift 20261231_glove_win_02' (38 to 166 episodes each) were added that day. The card is unchanged and still describes the 391-episode release; the shift zips were not opened."
    ],
    "links": {
     "data": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz",
@@ -16400,7 +16414,8 @@
     "https://github.com/yichulau/paxini-grip (GitHub API metadata and the README as rendered on the repository page, 2026-12-19)",
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-28)",
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz/tree/main/shifts (file browser, commit history and API metadata, 2026-12-29)",
-    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-30)"
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-30)",
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history, card and API metadata, 2026-12-31)"
    ],
    "unconfirmed": [
     "sensor.type and principle magnetic from the catalog's PX-6AX hardware entry (vendor 'Hall array'); the card does not name the principle.",

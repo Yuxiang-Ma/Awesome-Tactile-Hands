@@ -11,12 +11,15 @@ Browse, filter and compare them on the [live catalog](https://yuxiang-ma.github.
 **What stays out.** Contact estimated from cameras, pressure pads under the hand, or thermal contact maps on objects (PressureVision, EgoPressure, ContactPose, ContactDB); parallel-jaw grippers; tactile hardware papers with no data.
 
 <!-- BEGIN LIST -->
-**118** datasets and **189** models · updated 2026-12-30
+**118** datasets and **189** models · updated 2026-12-31
 
 ## Recent changes
 
 Found by the nightly checks ([pipeline/NIGHTLY.md](pipeline/NIGHTLY.md)); newest first.
 
+- 2026-12-31: EgoTouch: TouchOrPose (arXiv 2612.44071) linked as a derived benchmark, 99,374 test-set frame pairs with near-equal estimated hand pose and different pressure; pair accuracy 0.552 for pose alone, 0.701 for HOPE, 0.747 for TouchAnything. It ships pair indices only, no video or pressure.
+- 2026-12-31: PX OmniSharing DB (sample data): a 2026-12-31 commit rewrote the card, which now states 849 episodes, 373,464 steps, 3.48 h and 88.15 GiB over 10 tasks of 41-99 episodes, while the Hugging Face API lists 1,251 files (1,002 before) and about 1.0 TB; the figures disagree with the earlier 1,000-file count, so scale is unchanged and the card's numbers are in the caveats. License cc-by-nc-sa-4.0 unchanged, files not opened.
+- 2026-12-31: PaXini Paper Bag Challenge: shifts/ grew again on 2026-12-31 (156 files against 125, 20 new 'Upload shift 20261231_glove_win_02' commits of 38 to 166 episodes each); the card still describes the 391-episode archive and the shift zips were not opened.
 - 2026-12-30: ViTaDex (IEEE TII 22(4), 2026): Southeast University and King's College London network that estimates the 6-D pose of an object in an anthropomorphic robot hand from vision and whole-hand touch, with a tactile-gated graph convolution over hand regions; trained on the authors' exoskeleton-teleoperated in-hand dataset, no code or data release stated (closed access).
 - 2026-12-30: VTFTdataset: a second Zenodo record by the same author, PromptFusionNet_dataset (CC BY 4.0, 2026-04-13), lists the same 15 Barrett-hand object zips and adds 1,500 operator text prompts for a method called PromptFusionNet; added as a source and caveat.
 - 2026-12-30: PreAct (FoCo-WAM): arXiv v2 of 2026-12-29 retitled the paper 'PreAct: Augmenting Robot-Use Agents with a Counterfactual Physical Reasoning Tool'; the abstract still says code, pre-trained models and the human visuo-tactile dataset will be released, and no repository link is given; code and weights stay announced.
@@ -44,9 +47,6 @@ Found by the nightly checks ([pipeline/NIGHTLY.md](pipeline/NIGHTLY.md)); newest
 - 2026-12-25: TouchBridge OXT: a 2026-12-24 commit added an OXT_Submission_TouchBridge_OXT folder for the five human groups (425 trajectories, 153,887 frames per the card) with v2.1.0 quality reports, and a human-v1 branch with the matching 67 Zarr archives; the repo went from 93 to 267 files, 410.9 GB stored. The seven-group total of 535 trajectories is unchanged; folder contents not opened.
 - 2026-12-25: Touch-JEPA: github.com/mnseong/touch-jepa answers HTTP 200 again after two 404 scans; it is a new repository created 2026-12-24 holding only an MIT LICENSE file and a README that reads '# touch-jepa'. No code or checkpoint, so code stays announced.
 - 2026-12-24: FoCo-WAM (arXiv 2612.34891): dual-arm world action model that predicts how finger contact forces and outcomes change under a proposed motion for an LLM planner; pretrained on 1,000 h of human video with sEMG-estimated finger forces and post-trained on 100 demonstrations from LinkerHand L25 hands with ten-channel finger force; real Plug Charger success 30% -> 70% over vision alone; code, weights and human data announced.
-- 2026-12-24: TacSpace (arXiv 2612.39639): language-conditioned flow-matching policy for an XHand on a UR5 that queries local visual and three-axis fingertip tactile features (600 taxels) at hand-surface anchors; 77.8% mean over six real tasks against 62.2% for the best vision-only baseline; no release.
-- 2026-12-24: TacRefineNet (IEEE RA-L, arXiv 2509.25746): tactile-only Siamese policy from Xiaomi Robotics that corrects wrist pose from current and target 11x9 fingertip tactile images, trained on 156,007 MuJoCo samples and run zero-shot on an 11-DoF five-finger hand; 80.7% fixed-target success on seen objects; code on GitHub (MIT), no weights.
-- 2026-12-24: RLMP (Biomimetics 10(3), 2025): glove-demonstration-seeded RL grasping on a six-DoF five-finger hand with 5x5 fingertip pressure arrays, plus a Tactile-Driven DCNN that recognises four objects from fingertip pressure at 98.5%; data on request, no code.
 
 ## Ranks
 
