@@ -452,6 +452,13 @@
      "note": "The tactile world model (Wan2.2-TI2V-5B with LoRA) is pretrained on EgoTouch egocentric and wrist video, hand pose and bilateral palm pressure maps, converted to visual-tactile goal grids, then fine-tuned on 10 h of the authors' Wuji-hand robot data. The amount of EgoTouch used is not stated.",
      "model": "touchworld"
     }
+   ],
+   "used_by_other": [
+    {
+     "name": "TouchOrPose, arXiv 2612.44071 (benchmark)",
+     "url": "https://huggingface.co/datasets/ReaganWZY/TouchOrPose",
+     "note": "Derived benchmark: 99,374 pairs of EgoTouch test-set frames where the video-estimated hand pose differs by under 0.15 palm lengths but measured pressure differs; a model must say which frame presses harder. Pair accuracy over 128 episodes: pose only 0.552, HOPE 0.701, TouchAnything 0.747. Ships pair indices and pose-only predictions (two parquet files, 1.2 MB), no video or pressure; licence 'other', defers to EgoTouch, which states none (dataset card, 2026-12-31; files not opened)."
+    }
    ]
   },
   {
