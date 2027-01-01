@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2026-12-31"
+  "last_updated": "2027-01-01"
  },
  "datasets": [
   {
@@ -7859,7 +7859,7 @@
    "license": "CC BY-NC-SA 4.0",
    "caveats": [
     "The Hugging Face repo is a sample; raw data (DF-1) and the full database are commercial. Before 2026-12-31 the card's task table listed 9 tasks with 100 episodes each, while the files hold 10 task codes; the ice-scooping and flower-in-vase tasks found in the files are not in the table, and its 'Insert and Remove' task was not identified.",
-    "On 2026-12-31 a single commit ('Upload folder using huggingface_hub') rewrote the card and the file tree changed: the Hugging Face API now lists 1,251 files (1,002 on the previous scan), still about 1.0 TB used. The new card states 849 quality-verified episodes, 373,464 aligned steps, 3.48 h and 88.15 GiB (94.65 GB) over 7 scenarios and 10 tasks of 41-99 episodes each (including an insertion task, Insert_and_pull_out, 99 episodes), in a data/<scenario>/<task>/ layout, and says all episodes are DF-2 *_glove.hdf5. These card figures do not match the earlier file count (1,000 HDF5 files, 1.08 TB) or the 1.0 TB the API reports; scale above is left at the earlier file-list count and the card's numbers are recorded here. Card and API listing only; the new file tree and the files were not opened. The card's license is cc-by-nc-sa-4.0, unchanged.",
+    "On 2026-12-31 a single commit ('Upload folder using huggingface_hub') rewrote the card and the file tree changed: the Hugging Face API then listed 1,251 files (1,002 on the previous scan), still about 1.0 TB used; the 2027-01-01 scan counted 1,501 files at the same commit (b2c00574), so the listing count is unstable and is not used for scale. The new card states 849 quality-verified episodes, 373,464 aligned steps, 3.48 h and 88.15 GiB (94.65 GB) over 7 scenarios and 10 tasks of 41-99 episodes each (including an insertion task, Insert_and_pull_out, 99 episodes), in a data/<scenario>/<task>/ layout, and says all episodes are DF-2 *_glove.hdf5. These card figures do not match the earlier file count (1,000 HDF5 files, 1.08 TB) or the 1.0 TB the API reports; scale above is left at the earlier file-list count and the card's numbers are recorded here. Card and API listing only; the new file tree and the files were not opened. The card's license is cc-by-nc-sa-4.0, unchanged.",
     "Tactile sensor layout, axis order and units are not documented beyond sensor names and lengths; the 15 names read as palm plus thumb (M), index (S), middle (Z), ring (W) and little (X) segments, which is our reading.",
     "36Kr (2026-04-21) describes the PaXini PXCap V glove as having 30 six-axis tactile modules and 3,015 tactile points. The sample has 15 sensors per hand (30 per pair) and 3,465 values per hand (6,930 per pair, or 1,155 three-axis points per hand); neither count matches 3,015, and the sample's glove is labelled exoskeleton_hand_2_0, so it may be a different glove version.",
     "Files are large because RGBD_0 aligned depth is stored as an uncompressed (n, 720, 1280) uint16 array (about 1.8 MB per frame); RGB streams are stored as 1-D byte payloads (HEVC for RGB_Camera*, Matroska for RGBD color) and must be decoded.",

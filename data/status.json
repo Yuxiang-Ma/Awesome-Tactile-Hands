@@ -2,7 +2,7 @@
  "runs": {
   "discovery": {
    "flow": "discovery",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "model": "claude-opus-5-5",
    "reviewed": 62,
    "added": {
@@ -10,53 +10,59 @@
     "models": 0,
     "hardware": 0
    },
-   "updated": 1,
+   "updated": 0,
    "queue_left": 340,
    "searches": [
-    "灵巧手 触觉 数据集 发布",
-    "human tactile demonstration dataset robot hand",
-    "tactile pretraining dexterous policy human glove",
-    "电子皮肤 灵巧手 数据集"
+    "full-hand tactile dataset release Hugging Face",
+    "visuo-tactile dexterous hand dataset 2026",
+    "tactile world model dexterous hand",
+    "触觉手套 数据集 开源"
    ],
-   "for_the_owner": [
-    "Judgment call: TouchOrPose (arXiv 2612.44071) was recorded as a lead and listed under EgoTouch used_by_other rather than added as a dataset or model. Its release holds EgoTouch pair indices and pose-only predictions with no touch of its own, and its pose-only reference is a baseline. It also reports that one constant map per hand reaches 66% of the best model's overlap score on EgoTouch, which bears on how vision-to-touch models in the catalog (HOPE, TouchAnything, Ego2Contact) report results. https://arxiv.org/abs/2612.44071"
-   ],
+   "for_the_owner": [],
    "notes": [
-    "Queue positions 0-59 decided: 1 lead (TouchOrPose paper), 10 later and 49 rejects. Rejects were mostly haptic-display gloves, sensor and materials papers, VR user studies, gesture and rehabilitation gloves, unrelated inclusionAI models, DigiPalp (palpation of silicone phantoms), the TouchOrPose HF repo (derived indices) and tactile-pt-1200h-40k (no paper, hand and data not named).",
-    "Later, empty repos: paxini/OmniSharing-MultiViewEgo-Tactile-DexHand (created 2026-12-31, only .gitattributes) and four woozziam deux_folding_laundry_tactile_gr00t_261229_30_* splits (train, regrasp, miss, valid; created 2026-12-30, only .gitattributes). The DEUX splits look like a 2026-12-29 recording session for deux_laundry_tactile; check them when files land.",
-    "Later again, still unreadable: PGCSPose (RA-L, DOI 10.1109/lra.2026.3683592), Shao et al. CASE 2026 dual-modal in-hand pose (DOI 10.1109/case69030.2026.11704244) and HandCraft (ACM MM 2025, DOI 10.1145/3746027.3755822); WebSearch found no open copy of any. jack635/visuotactile-bench still has no data files; the SharpaWave deform encoder still has no paper.",
-    "Search sweep: every hit was already in the catalog or reviewed.json (TachinGlove press article, TacClaw-Infinity, TactiDex, VTouch++, Dex-MPTD, DexViTac, DexTac, UVTA, TacOT, HapTile, RoboTacDex, Humanoid VTA, TactAlign, H-Tac, UniTacHand, Spark-0, TouchWorld, ADL-21 on PMC, SmartHand, HANDdata, ST-MNIST, WireFishing-M, the Mendeley electrotactile study and the e-skin market articles). Two new keys were recorded as duplicates: the STAG Nature DOI and the ADL-21 Zenodo record."
+    "Queue positions 0-59 decided: 1 later (jack635/visuotactile-bench) and 59 rejects. Rejects were simulated-touch releases (Sharpa GrimoArena demonstrations, checkpoints and assets; BrainCo TacWhirl-1M; reactive-labs MuJoCo environments; Aero Hand weighing data; DexTactile-Harness, evaluated only on Bench2Dex and DexJoCo2), the bare-hand PX-OmniSharing Egocentric-HumanDemo, 28 komokomo7 Sciurus17 gripper repos, sensor and e-skin papers, haptic-display and rehabilitation gloves, and unrelated inclusionAI models.",
+    "The Nat Commun clinical palpation glove (doi:10.1038/s41467-026-79749-2), held as later since 2026-12-02, is now rejected: its two figshare deposits, rejected on 2026-12-03 and 2026-12-30, hold palpation of patients with no object manipulation.",
+    "reviewed.json held hf:datasets/jack635/visuotactile-bench twice. The later copy (2026-12-01) shadowed the 2026-12-31 decision, so the candidate returned to the queue. The duplicate is removed and the remaining copy carries tonight's recheck: still 0 B, card only.",
+    "Search sweep: most hits were already in the catalog or reviewed.json (OpenTouch, HT-Bench, LET-Dex, FreeTacMan, DexViTac, DECO-50, HRDexDB, VTDexManip, WireFishing-M, VT-WM, DexTacWAM, DTWM, Dream-Tac, DexWM, LingBot-Touch, TactiDex, SenseNet, the TachinGlove and HANDX articles). DexHand-70K and humanarchive/HA-Multi-Samples still return HTTP 401 and stay as later. New keys: a PingWest press article on the Xense VT-TacGlove (2026-12-30 launch, product only, rejected) and the Higuera Arias UW thesis (lead; covers Sparsh-skin and VT-WM, both catalogued)."
    ],
-   "started": "2026-12-31T06:30:01Z",
-   "finished": "2026-12-31T06:38:34Z",
+   "started": "2027-01-01T06:30:02Z",
+   "finished": "2027-01-01T06:37:47Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 6 changed files, 0 new entries"
+   "guard": "nightly guard passed: 4 changed files, 0 new entries"
   },
   "status": {
    "flow": "status",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "model": "claude-sonnet-5-5",
-   "signals": 6,
-   "reviewed": 6,
-   "updated": 2,
-   "released": 0,
-   "withdrawn": 0,
-   "for_the_owner": [
-    "Judgment call: PX OmniSharing DB sample (paxini_omnisharing) changed on 2026-12-31. The card now says 849 episodes, 3.48 h, 88.15 GiB, while the API lists 1,251 files and about 1.0 TB; the catalog still holds the earlier 1,000-file count. Re-list the file tree and decide the scale. https://huggingface.co/datasets/paxini/Omnisharing_DB_SampleData",
-    "Judgment call: PaXini Paper Bag Challenge (paxini_paper_bag) keeps growing under shifts/ (156 files, a new batch of commits every night since 2026-12-28) with no card update. Open one shift zip and decide whether to add it to scale and re-survey the entry. https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz"
+   "reviewed": 7,
+   "added": {
+    "datasets": 0,
+    "models": 0,
+    "hardware": 0
+   },
+   "updated": 1,
+   "queue_left": null,
+   "searches": [
+    "OSMO tactile glove human video dataset release",
+    "TipDex VTLA tactile dataset code",
+    "RoboTacDex dataset",
+    "Touch-JEPA tactile code weights",
+    "TouchWorld tactile world model dexterous hand code",
+    "DexHLM dataset tactile"
    ],
+   "for_the_owner": [],
    "notes": [
-    "dextacwam P1 links_added and P3 links_removed list only Hugging Face front-end build files (kube-66c6186 against kube-403a0b9); no catalog change.",
-    "talos_electrician_wirenuts page text changed by 19 characters (P3); the Datarade page text shown by the tool is site navigation, nothing catalog-relevant seen, no edit.",
-    "Deep check covered only a sample of the 65 entries due tonight: dexumi, exobridge, tacwam_wetlab, touchbench, htac and gradtac, by one WebSearch each. No new code, weights or data link was found (exobridge and tacwam_wetlab returned no release statement; touchbench and htac returned no hit for the name). The other entries were not searched and are due again when their third of the rotation comes round.",
-    "No model status was confirmed tonight, so no model checked date was changed."
+    "Signals: 7 reviewed. DexTacWAM collection (links_added, links_removed) only swapped Hugging Face build asset hashes; the collection still lists the same 8 repos (last update Nov 23, 2026). Gentle Grasping (LASR) page text hash changed at the same length; the page still describes 1,500 grasps and open data. SharpaDex v1.0 (Sharpa home page) and ADEPT (project page) text changed by 16 and 307 characters with no new data, code or weights links; ADEPT already has code and weights released.",
+    "PX OmniSharing DB: file count 1,501 against 1,251 at the same head commit; caveat edited, nothing else changed.",
+    "Deep check was partial: 6 of the 65 entries in deep_check_tonight got one search each (osmo, tipdex_vtla, robotacdex, dexhlm, touch_jepa, touchworld). None showed a release: TipDex-VTLA and RoboTacDex papers still say data will be released, and no code link for TouchWorld was found. The other 59 were not checked, and no model 'checked' dates were advanced.",
+    "A search for Touch-JEPA returned LingBot-Touch (Hugging Face robbyant/lingbot-touch-small and -tiny) and Tactile-JEPA (github.com/E-Kovtun/tactile); whether either is the catalog's touch_jepa entry was not checked."
    ],
-   "started": "2026-12-31T09:30:02Z",
-   "finished": "2026-12-31T09:38:02Z",
+   "started": "2027-01-01T09:30:01Z",
+   "finished": "2027-01-01T09:37:48Z",
    "ok": true,
    "review_exit": 0,
-   "guard": "nightly guard passed: 9 changed files, 0 new entries"
+   "guard": "nightly guard passed: 8 changed files, 0 new entries"
   }
  }
 }
