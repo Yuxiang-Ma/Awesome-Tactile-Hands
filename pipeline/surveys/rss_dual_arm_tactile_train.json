@@ -1,0 +1,128 @@
+{
+ "id": "rss_dual_arm_tactile_train",
+ "surveyed": "2027-01-02",
+ "entry": {
+  "id": "rss_dual_arm_tactile_train",
+  "name": "RSS Dual-Arm Tactile Train (Revo3)",
+  "title": "rss-dual-arm-tactile-train",
+  "authors": "SingleBicycle (Hugging Face account)",
+  "year": 2027,
+  "venue": "Hugging Face dataset (2027)",
+  "summary": "Bimanual trials on two UFACTORY xArm6 arms, each with a BrainCo Revo3 hand (21 joints, 451 touch points per hand), with one fixed head camera: 28 USB-unplug, 50 bulb-screw and 16 bulb-move successes, 23 labelled failures and 40 policy-driven bulb-screw trials, one 30 Hz HDF5 file per trial, behind a Hugging Face gate; uploaded 2027-01-01 by the publisher of rss_dual_arm_tactile.",
+  "embodiment": "robot",
+  "hand": "BrainCo Revo3 x 2 (21 joints each) on UFACTORY xArm6 arms",
+  "bimanual": true,
+  "sensor": {
+   "type": "unspecified",
+   "taxels_per_hand": 451,
+   "coverage": [],
+   "rate_hz": 30,
+   "note": "Card: 'BrainCo Revo3 hand (21 joints, 451 touch points)'; touch is one of the fields in a row every 1/30 s of episode_30hz.h5. The Revo3 variant, the layout of the points, the native sensor rate and the units are not on the public card; files not opened (gated).",
+   "maker": "BrainCo (Zhejiang Qiangnao Technology Co., Ltd.)",
+   "model": "Revo 3 (variant not named on the card)",
+   "principle": "unspecified",
+   "range": null,
+   "calibrated": null
+  },
+  "modalities": [
+   "rgb",
+   "robot_action"
+  ],
+  "scale": {
+   "hours": null,
+   "episodes": 94,
+   "frames": null,
+   "tasks": 3,
+   "objects": null,
+   "subjects": null,
+   "scenes": null,
+   "scene_types": [
+    "lab"
+   ],
+   "text": "USB unplug: 28 successes + 4 failures; bulb screw: 50 successes + 4 failures; bulb move: 16 successes + 15 failures; bulb screw driven by four trained policies: 40 trials (successes and failures). The card marks the failure folders 'Not demonstrations of the whole task'."
+  },
+  "availability": "gated",
+  "access": "Hugging Face SingleBicycle/rss-dual-arm-tactile-train (15 GB on the page, 14.0 GB storage per the API); the files open after agreeing to share Hugging Face contact information (gate listed as manual approval).",
+  "gate": {
+   "kind": "hf_gate",
+   "approval": "manual",
+   "url": "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train",
+   "checked": "2027-01-02",
+   "note": "Gate text: 'You need to agree to share your Hugging Face information to access this dataset.' Hugging Face API reports gated: manual (repository created 2027-01-01 04:39 UTC, last modified 2027-01-01 05:12 UTC); the raw README was not returned, the card text is shown on the dataset page."
+  },
+  "license": "not stated",
+  "caveats": [
+   "No paper or project page; the publisher is a personal account, the same one behind rss_dual_arm_tactile, tacwam_wetlab and tacwam_pick_up_bottle. The name suggests a training companion to rss_dual_arm_tactile, but this card names a different hand (Revo3 with its own touch points, no glove) and different tasks.",
+   "USB unplug: the left hand holds a small box and the right hand pulls a USB cable plug out of it, with the box placed differently from trial to trial. Bulb screw: the right hand holds a table lamp by its base plate and the left hand turns the bulb in from the side until the lamp is on. Bulb move: one hand lifts the bulb out of one of two holders and brings it to the other holder, where the other hand takes it.",
+   "The 40 trials in task_bulb_screw_dual_revo3_policies are policy rollouts of four trained policies, not human demonstrations, and are not counted in episodes.",
+   "The card does not say how the human trials were driven (teleoperation interface not named).",
+   "Per-folder READMEs with the limits and trial tables are behind the gate and were not read."
+  ],
+  "links": {
+   "data": "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train"
+  },
+  "setup": {
+   "cameras": [
+    {
+     "role": "robot_head",
+     "count": 1,
+     "model": null,
+     "type": "RGB",
+     "resolution": null,
+     "fps": null,
+     "mount": "static"
+    }
+   ],
+   "wrist_cameras": 0,
+   "depth": false,
+   "tracking": [
+    {
+     "target": "fingers",
+     "method": "robot_proprioception",
+     "system": "BrainCo Revo3 and xArm6",
+     "note": "joints and flange poses in episode_30hz.h5, per the card"
+    }
+   ],
+   "other": [
+    "commanded actions stored with each row",
+    "per-folder trials.json, trials.csv and SHA256SUMS"
+   ]
+  },
+  "sources": [
+   "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train (public card text and gate prompt via the dataset page; repository metadata and top-level listing via the Hugging Face API; read 2027-01-02; no gated file opened)"
+  ],
+  "unconfirmed": [
+   "episodes = 94 is the sum of the card's successes (28 + 50 + 16); the 23 failures and 40 policy trials are not counted.",
+   "451 touch points per hand matches the U21T variant (451-point piezoresistive array) in BrainCo's Revo 3 table (hardware brainco_revo3); the card does not name the variant, so principle and coverage are left unspecified.",
+   "The 30 Hz rate is the processed file's row rate; the native touch sampling rate is not stated.",
+   "Modalities beyond the head video, joints, flange poses, touch and sent actions are not listed on the public card."
+  ]
+ },
+ "license": {
+  "name": "not stated",
+  "redistribution": "not_stated",
+  "quote": null,
+  "url": "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train"
+ },
+ "download": {
+  "where": "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train",
+  "access": "login",
+  "format": "per trial: <folder>/episodes/<episode>/processed/episode_30hz.h5, raw/shared/rgb_head.mp4 and manifest.json; per folder trials.json, trials.csv, README.md, SHA256SUMS",
+  "total_size": "15 GB",
+  "per_episode": null,
+  "partial_fetch": "per-folder and per-trial files after the gate is approved"
+ },
+ "channels": [
+  {"name": "rgb_head.mp4", "kind": "camera", "shape": null, "rate_hz": null, "unit": "RGB video", "frame": "fixed head camera", "note": "from the dataset card; files not opened"},
+  {"name": "touch (both hands)", "kind": "other", "shape": null, "rate_hz": 30, "unit": null, "frame": "Revo3 touch points, 451 per hand", "note": "from the dataset card; layout and units not stated; files not opened"},
+  {"name": "joints and flange poses", "kind": "joint_state", "shape": null, "rate_hz": 30, "unit": null, "frame": "xArm6 and Revo3 (21 joints per hand)", "note": "from the dataset card; files not opened"},
+  {"name": "sent actions", "kind": "action", "shape": null, "rate_hz": 30, "unit": null, "frame": null, "note": "from the dataset card; files not opened"}
+ ],
+ "episode_index": {
+  "where": "trials.json and trials.csv per folder",
+  "count": 94,
+  "fields": [],
+  "tasks": ["usb_unplug", "bulb_screw", "bulb_move"],
+  "scenes": []
+ }
+}
