@@ -2,7 +2,7 @@
  "metadata": {
   "title": "Awesome Tactile Hands",
   "scope": "Public datasets that record touch across the hand during manipulation: human tactile gloves and dexterous robot hands with tactile sensing.",
-  "last_updated": "2027-01-01"
+  "last_updated": "2027-01-02"
  },
  "datasets": [
   {
@@ -11034,8 +11034,8 @@
     ],
     "text": "Counts on the public card: smoke_test 53 cap-to-tray episodes (14,356 action frames, 8.0 min), smoke_test_v2 60 approved cap-to-tray demonstrations, task1 64 tube-rack transfers (53 train / 11 validation), policy rollouts of N0-VTLA (5 of 10 successes reported); task2 (soft/hard sorting), task3 (whiteboard erasing) and four task4 dual-arm tube-pour folders have no counts on the card. Planned task list T1-T5: cup transport, tube to rack, compliance sorting, tool bench cleanup, dry media transfer."
    },
-   "availability": "gated",
-   "access": "Hugging Face SingleBicycle/tacwam-wetlab-tasks; the files open after agreeing to share Hugging Face contact information (gate listed as manual approval).",
+   "availability": "unclear",
+   "access": "Hugging Face SingleBicycle/tacwam-wetlab-tasks returned HTTP 401 on the 2027-01-01 and 2027-01-02 scans; until then the files opened after agreeing to share Hugging Face contact information (gate listed as manual approval).",
    "gate": {
     "kind": "hf_gate",
     "approval": "manual",
@@ -11050,7 +11050,8 @@
     "The card gives 635 GB as the total size, while the Hugging Face API reports 176.2 GB of storage on 2026-10-29.",
     "The teleoperation glove does not sense thumb opposition; the card says the vendor SDK synthesizes that motor channel from flexion, and the ring and pinky channels saturate at 1000.",
     "Folder READMEs for task2, task3 and task4 and all data files are behind the gate and were not read.",
-    "Re-read 2026-11-23: repository last modified 2026-11-05, 23,225 files (23,188 at the previous scan), 176.7 GB by the Hugging Face API, license tag cc-by-nc-4.0, gate manual. Top-level folders now include task_case_study_20261104, task_media_20261023 and dual_arm_third_person_pov_20261019 next to the task1 to task4 folders; none is described in this entry's counts, the commit that added them could not be read (the commit API returns HTTP 401 for this gated repository), and the files were not opened."
+    "Re-read 2026-11-23: repository last modified 2026-11-05, 23,225 files (23,188 at the previous scan), 176.7 GB by the Hugging Face API, license tag cc-by-nc-4.0, gate manual. Top-level folders now include task_case_study_20261104, task_media_20261023 and dual_arm_third_person_pov_20261019 next to the task1 to task4 folders; none is described in this entry's counts, the commit that added them could not be read (the commit API returns HTTP 401 for this gated repository), and the files were not opened.",
+    "Possible withdrawal, 2027-01-02: the dataset page and the Hugging Face API both answer HTTP 401 on two scans in a row (the page answered HTTP 200 before), while the same account's SingleBicycle/tacwam-pick-up-bottle and SingleBicycle/rss-dual-arm-tactile still answer HTTP 200. The repository may have been deleted, made private or renamed; no new address was found. Availability set to unclear until a scan reaches it again."
    ],
    "links": {
     "data": "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks"
@@ -11095,7 +11096,8 @@
     "other": []
    },
    "sources": [
-    "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks (public card text and gate prompt via the dataset page; repository metadata and top-level listing via the Hugging Face API)"
+    "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks (public card text and gate prompt via the dataset page; repository metadata and top-level listing via the Hugging Face API)",
+    "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks (page and API answered HTTP 401, 2027-01-01 and 2027-01-02 scans)"
    ],
    "unconfirmed": [
     "Tujian = 途见, the Chinese name of Tachin Technology; EI-G is Tachin's glove series and 880 taxels over 15 regions matches the catalog's TachinGlove, so the hardware link rests on the model number and counts.",
@@ -11105,13 +11107,12 @@
     "Language instructions in English are listed per task in the card's task table; whether episodes store them was not read."
    ],
    "rank": {
-    "n": 4,
-    "label": "Apply for access",
+    "n": 6,
+    "label": "Paper only",
     "integrity": "not checked",
     "failed": [],
     "why": [
-     "download after an application: Hugging Face gate, manual approval",
-     "files not opened yet"
+     "availability unclear"
     ]
    },
    "contents": {
@@ -16386,7 +16387,7 @@
     "Classes are unbalanced (15 to 101 episodes); stale_baguette and water_bottle have no test episodes.",
     "The GitHub README's verified setup lists 2-4 fingertips of 85 taxels, so some episodes may have fewer live sensors; files not opened.",
     "The companion classifier YiChuLau/paxini-tacnet-91hz (pure NumPy) has no paper and is not catalogued.",
-    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reported 609.8 MB used against the 4.4 MB archive. On 2026-12-30 it grew again: the API reports 1,017.0 MB used and 125 files (102 on 2026-12-29), and 21 further commits titled 'Upload shift 20261230_glove_win_02' (99 to 1,558 episodes each, all worker glove_win_02) were added that day. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented. The GitHub repository was pushed on 2026-12-30 (README changed); its content was not read in full. On 2026-12-31 the API reports 156 files (125 on 2026-12-30) and 1.4 GB used; 20 more commits titled 'Upload shift 20261231_glove_win_02' (38 to 166 episodes each) were added that day. The card is unchanged and still describes the 391-episode release; the shift zips were not opened."
+    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reported 609.8 MB used against the 4.4 MB archive. On 2026-12-30 it grew again: the API reports 1,017.0 MB used and 125 files (102 on 2026-12-29), and 21 further commits titled 'Upload shift 20261230_glove_win_02' (99 to 1,558 episodes each, all worker glove_win_02) were added that day. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented. The GitHub repository was pushed on 2026-12-30 (README changed); its content was not read in full. On 2026-12-31 the API reports 156 files (125 on 2026-12-30) and 1.4 GB used; 20 more commits titled 'Upload shift 20261231_glove_win_02' (38 to 166 episodes each) were added that day. The card is unchanged and still describes the 391-episode release; the shift zips were not opened. On 2027-01-02 the API reports 332 files (156 on 2026-12-31) and 2.2 GB used (1.4 GB); the commit history shows 25 'Upload shift 20270102_glove_win_03' commits (474 to 584 episodes each, all worker glove_win_03), last modified 2027-01-02. The card is still the 391-episode description and the shift zips were not opened."
    ],
    "links": {
     "data": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz",
@@ -16415,7 +16416,8 @@
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-28)",
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz/tree/main/shifts (file browser, commit history and API metadata, 2026-12-29)",
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-30)",
-    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history, card and API metadata, 2026-12-31)"
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history, card and API metadata, 2026-12-31)",
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history, card and API metadata, 2027-01-02)"
    ],
    "unconfirmed": [
     "sensor.type and principle magnetic from the catalog's PX-6AX hardware entry (vendor 'Hall array'); the card does not name the principle.",
@@ -17187,6 +17189,124 @@
      "calibrated": false,
      "video": true,
      "hand_pose": false,
+     "scale": false,
+     "diversity": false
+    }
+   }
+  },
+  {
+   "id": "rss_dual_arm_tactile_train",
+   "name": "RSS Dual-Arm Tactile Train (Revo3)",
+   "title": "rss-dual-arm-tactile-train",
+   "authors": "SingleBicycle (Hugging Face account)",
+   "year": 2027,
+   "venue": "Hugging Face dataset (2027)",
+   "summary": "Bimanual trials on two UFACTORY xArm6 arms, each with a BrainCo Revo3 hand (21 joints, 451 touch points per hand), with one fixed head camera: 28 USB-unplug, 50 bulb-screw and 16 bulb-move successes, 23 labelled failures and 40 policy-driven bulb-screw trials, one 30 Hz HDF5 file per trial, behind a Hugging Face gate; uploaded 2027-01-01 by the publisher of rss_dual_arm_tactile.",
+   "embodiment": "robot",
+   "hand": "BrainCo Revo3 x 2 (21 joints each) on UFACTORY xArm6 arms",
+   "bimanual": true,
+   "sensor": {
+    "type": "unspecified",
+    "taxels_per_hand": 451,
+    "coverage": [],
+    "rate_hz": 30,
+    "note": "Card: 'BrainCo Revo3 hand (21 joints, 451 touch points)'; touch is one of the fields in a row every 1/30 s of episode_30hz.h5. The Revo3 variant, the layout of the points, the native sensor rate and the units are not on the public card; files not opened (gated).",
+    "maker": "BrainCo (Zhejiang Qiangnao Technology Co., Ltd.)",
+    "model": "Revo 3 (variant not named on the card)",
+    "principle": "unspecified",
+    "range": null,
+    "calibrated": null
+   },
+   "modalities": [
+    "rgb",
+    "robot_action"
+   ],
+   "scale": {
+    "hours": null,
+    "episodes": 94,
+    "frames": null,
+    "tasks": 3,
+    "objects": null,
+    "subjects": null,
+    "scenes": null,
+    "scene_types": [
+     "lab"
+    ],
+    "text": "USB unplug: 28 successes + 4 failures; bulb screw: 50 successes + 4 failures; bulb move: 16 successes + 15 failures; bulb screw driven by four trained policies: 40 trials (successes and failures). The card marks the failure folders 'Not demonstrations of the whole task'."
+   },
+   "availability": "gated",
+   "access": "Hugging Face SingleBicycle/rss-dual-arm-tactile-train (15 GB on the page, 14.0 GB storage per the API); the files open after agreeing to share Hugging Face contact information (gate listed as manual approval).",
+   "gate": {
+    "kind": "hf_gate",
+    "approval": "manual",
+    "url": "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train",
+    "checked": "2027-01-02",
+    "note": "Gate text: 'You need to agree to share your Hugging Face information to access this dataset.' Hugging Face API reports gated: manual (repository created 2027-01-01 04:39 UTC, last modified 2027-01-01 05:12 UTC); the raw README was not returned, the card text is shown on the dataset page."
+   },
+   "license": "not stated",
+   "caveats": [
+    "No paper or project page; the publisher is a personal account, the same one behind rss_dual_arm_tactile, tacwam_wetlab and tacwam_pick_up_bottle. The name suggests a training companion to rss_dual_arm_tactile, but this card names a different hand (Revo3 with its own touch points, no glove) and different tasks.",
+    "USB unplug: the left hand holds a small box and the right hand pulls a USB cable plug out of it, with the box placed differently from trial to trial. Bulb screw: the right hand holds a table lamp by its base plate and the left hand turns the bulb in from the side until the lamp is on. Bulb move: one hand lifts the bulb out of one of two holders and brings it to the other holder, where the other hand takes it.",
+    "The 40 trials in task_bulb_screw_dual_revo3_policies are policy rollouts of four trained policies, not human demonstrations, and are not counted in episodes.",
+    "The card does not say how the human trials were driven (teleoperation interface not named).",
+    "Per-folder READMEs with the limits and trial tables are behind the gate and were not read."
+   ],
+   "links": {
+    "data": "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train"
+   },
+   "setup": {
+    "cameras": [
+     {
+      "role": "robot_head",
+      "count": 1,
+      "model": null,
+      "type": "RGB",
+      "resolution": null,
+      "fps": null,
+      "mount": "static"
+     }
+    ],
+    "wrist_cameras": 0,
+    "depth": false,
+    "tracking": [
+     {
+      "target": "fingers",
+      "method": "robot_proprioception",
+      "system": "BrainCo Revo3 and xArm6",
+      "note": "joints and flange poses in episode_30hz.h5, per the card"
+     }
+    ],
+    "other": [
+     "commanded actions stored with each row",
+     "per-folder trials.json, trials.csv and SHA256SUMS"
+    ]
+   },
+   "sources": [
+    "https://huggingface.co/datasets/SingleBicycle/rss-dual-arm-tactile-train (public card text and gate prompt via the dataset page; repository metadata and top-level listing via the Hugging Face API; read 2027-01-02; no gated file opened)"
+   ],
+   "unconfirmed": [
+    "episodes = 94 is the sum of the card's successes (28 + 50 + 16); the 23 failures and 40 policy trials are not counted.",
+    "451 touch points per hand matches the U21T variant (451-point piezoresistive array) in BrainCo's Revo 3 table (hardware brainco_revo3); the card does not name the variant, so principle and coverage are left unspecified.",
+    "The 30 Hz rate is the processed file's row rate; the native touch sampling rate is not stated.",
+    "Modalities beyond the head video, joints, flange poses, touch and sent actions are not listed on the public card."
+   ],
+   "rank": {
+    "n": 4,
+    "label": "Apply for access",
+    "integrity": "not checked",
+    "failed": [],
+    "why": [
+     "download after an application: Hugging Face gate, manual approval",
+     "files not opened yet"
+    ]
+   },
+   "contents": {
+    "score": 2,
+    "of": 5,
+    "flags": {
+     "calibrated": false,
+     "video": true,
+     "hand_pose": true,
      "scale": false,
      "diversity": false
     }
