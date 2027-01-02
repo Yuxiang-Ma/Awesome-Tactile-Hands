@@ -11034,8 +11034,8 @@
     ],
     "text": "Counts on the public card: smoke_test 53 cap-to-tray episodes (14,356 action frames, 8.0 min), smoke_test_v2 60 approved cap-to-tray demonstrations, task1 64 tube-rack transfers (53 train / 11 validation), policy rollouts of N0-VTLA (5 of 10 successes reported); task2 (soft/hard sorting), task3 (whiteboard erasing) and four task4 dual-arm tube-pour folders have no counts on the card. Planned task list T1-T5: cup transport, tube to rack, compliance sorting, tool bench cleanup, dry media transfer."
    },
-   "availability": "gated",
-   "access": "Hugging Face SingleBicycle/tacwam-wetlab-tasks; the files open after agreeing to share Hugging Face contact information (gate listed as manual approval).",
+   "availability": "unclear",
+   "access": "Hugging Face SingleBicycle/tacwam-wetlab-tasks returned HTTP 401 on the 2027-01-01 and 2027-01-02 scans; until then the files opened after agreeing to share Hugging Face contact information (gate listed as manual approval).",
    "gate": {
     "kind": "hf_gate",
     "approval": "manual",
@@ -11050,7 +11050,8 @@
     "The card gives 635 GB as the total size, while the Hugging Face API reports 176.2 GB of storage on 2026-10-29.",
     "The teleoperation glove does not sense thumb opposition; the card says the vendor SDK synthesizes that motor channel from flexion, and the ring and pinky channels saturate at 1000.",
     "Folder READMEs for task2, task3 and task4 and all data files are behind the gate and were not read.",
-    "Re-read 2026-11-23: repository last modified 2026-11-05, 23,225 files (23,188 at the previous scan), 176.7 GB by the Hugging Face API, license tag cc-by-nc-4.0, gate manual. Top-level folders now include task_case_study_20261104, task_media_20261023 and dual_arm_third_person_pov_20261019 next to the task1 to task4 folders; none is described in this entry's counts, the commit that added them could not be read (the commit API returns HTTP 401 for this gated repository), and the files were not opened."
+    "Re-read 2026-11-23: repository last modified 2026-11-05, 23,225 files (23,188 at the previous scan), 176.7 GB by the Hugging Face API, license tag cc-by-nc-4.0, gate manual. Top-level folders now include task_case_study_20261104, task_media_20261023 and dual_arm_third_person_pov_20261019 next to the task1 to task4 folders; none is described in this entry's counts, the commit that added them could not be read (the commit API returns HTTP 401 for this gated repository), and the files were not opened.",
+    "Possible withdrawal, 2027-01-02: the dataset page and the Hugging Face API both answer HTTP 401 on two scans in a row (the page answered HTTP 200 before), while the same account's SingleBicycle/tacwam-pick-up-bottle and SingleBicycle/rss-dual-arm-tactile still answer HTTP 200. The repository may have been deleted, made private or renamed; no new address was found. Availability set to unclear until a scan reaches it again."
    ],
    "links": {
     "data": "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks"
@@ -11095,7 +11096,8 @@
     "other": []
    },
    "sources": [
-    "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks (public card text and gate prompt via the dataset page; repository metadata and top-level listing via the Hugging Face API)"
+    "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks (public card text and gate prompt via the dataset page; repository metadata and top-level listing via the Hugging Face API)",
+    "https://huggingface.co/datasets/SingleBicycle/tacwam-wetlab-tasks (page and API answered HTTP 401, 2027-01-01 and 2027-01-02 scans)"
    ],
    "unconfirmed": [
     "Tujian = 途见, the Chinese name of Tachin Technology; EI-G is Tachin's glove series and 880 taxels over 15 regions matches the catalog's TachinGlove, so the hardware link rests on the model number and counts.",
@@ -16386,7 +16388,7 @@
     "Classes are unbalanced (15 to 101 episodes); stale_baguette and water_bottle have no test episodes.",
     "The GitHub README's verified setup lists 2-4 fingertips of 85 taxels, so some episodes may have fewer live sensors; files not opened.",
     "The companion classifier YiChuLau/paxini-tacnet-91hz (pure NumPy) has no paper and is not catalogued.",
-    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reported 609.8 MB used against the 4.4 MB archive. On 2026-12-30 it grew again: the API reports 1,017.0 MB used and 125 files (102 on 2026-12-29), and 21 further commits titled 'Upload shift 20261230_glove_win_02' (99 to 1,558 episodes each, all worker glove_win_02) were added that day. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented. The GitHub repository was pushed on 2026-12-30 (README changed); its content was not read in full. On 2026-12-31 the API reports 156 files (125 on 2026-12-30) and 1.4 GB used; 20 more commits titled 'Upload shift 20261231_glove_win_02' (38 to 166 episodes each) were added that day. The card is unchanged and still describes the 391-episode release; the shift zips were not opened."
+    "On 2026-12-28 a new shifts/ directory appeared (13 commits titled 'Upload shift 20261228_glove_win_01' to '_03', 5 to 136 episodes each, workers glove_win_01, glove_win_02 and glove_win_03). On 2026-12-29 it grew: shifts/ holds 2026-12-28/ and 2026-12-29/ subfolders (519 MB in total, 396 MB of it in 2026-12-29/, by the Hugging Face file browser), the 2026-12-29 folder is a set of zip files from worker glove_win_02 with commit titles claiming up to 1,377 episodes, the repository history has 120 commits, and the API reported 609.8 MB used against the 4.4 MB archive. On 2026-12-30 it grew again: the API reports 1,017.0 MB used and 125 files (102 on 2026-12-29), and 21 further commits titled 'Upload shift 20261230_glove_win_02' (99 to 1,558 episodes each, all worker glove_win_02) were added that day. The dataset card still describes the 391-episode release, so the scale above covers the card's archive only; the shift zips were not opened and their labels, split and sensor layout are not documented. The GitHub repository was pushed on 2026-12-30 (README changed); its content was not read in full. On 2026-12-31 the API reports 156 files (125 on 2026-12-30) and 1.4 GB used; 20 more commits titled 'Upload shift 20261231_glove_win_02' (38 to 166 episodes each) were added that day. The card is unchanged and still describes the 391-episode release; the shift zips were not opened. On 2027-01-02 the API reports 332 files (156 on 2026-12-31) and 2.2 GB used (1.4 GB); the commit history shows 25 'Upload shift 20270102_glove_win_03' commits (474 to 584 episodes each, all worker glove_win_03), last modified 2027-01-02. The card is still the 391-episode description and the shift zips were not opened."
    ],
    "links": {
     "data": "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz",
@@ -16415,7 +16417,8 @@
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-28)",
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz/tree/main/shifts (file browser, commit history and API metadata, 2026-12-29)",
     "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history and API metadata, 2026-12-30)",
-    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history, card and API metadata, 2026-12-31)"
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history, card and API metadata, 2026-12-31)",
+    "https://huggingface.co/datasets/YiChuLau/paxini-paper-bag-tactile-91hz (commit history, card and API metadata, 2027-01-02)"
    ],
    "unconfirmed": [
     "sensor.type and principle magnetic from the catalog's PX-6AX hardware entry (vendor 'Hall array'); the card does not name the principle.",
